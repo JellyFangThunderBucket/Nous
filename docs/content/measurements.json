@@ -1,0 +1,45 @@
+{
+  "method": "Headless desktop Chromium at 390x844. Launch: 5 warmups, 15 alternating warmed samples, 1000 links, synchronous layout included, Content unopened. Extraction: 5 warmups, 9 samples. Incremental time includes the intentional 250ms debounce and browser wait scheduling; nodes indicate work visited. Not first-load, heap, iPhone or Safari measurements.",
+  "baseline": {
+    "sourceBytes": 102764,
+    "bookmarkletBytes": 96581,
+    "bookmarkletGzipBytes": 27079
+  },
+  "current": {
+    "sourceBytes": 182366,
+    "bookmarkletBytes": 173199,
+    "bookmarkletGzipBytes": 48156
+  },
+  "launchMedianMs": {
+    "baseline": 21.700000000186265,
+    "current": 21.799999999813735
+  },
+  "scans": [
+    {
+      "fixtureParagraphs": 1000,
+      "medianFullScanMs": 14.900000000372529,
+      "scannedNodes": 1006,
+      "records": 1004,
+      "limited": false,
+      "incremental": {
+        "medianDebouncedSettleMs": 282.5,
+        "medianScannedNodes": 1,
+        "samples": 5
+      }
+    },
+    {
+      "fixtureParagraphs": 5000,
+      "medianFullScanMs": 50,
+      "scannedNodes": 3002,
+      "records": 3000,
+      "limited": true,
+      "incremental": null
+    }
+  ],
+  "recordedAt": "2026-11-28T21:37:57.416Z",
+  "node": "v24.22.1",
+  "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "sourceSha256": "4562e885be077f94d0d569a857c7b4f72ded7093f186a279d51ecbfc852cb216",
+  "chromeZipBytes": 63541,
+  "chromeZipSha256": "cbd1ca899a8079f0daf49de8862f9f419a066e011aa3b02b1a6dd9f83923b84e"
+}

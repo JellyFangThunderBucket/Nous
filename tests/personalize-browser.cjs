@@ -49,7 +49,8 @@ const server=http.createServer((req,res)=>{
    const change=async(key,value)=>q('#setting-visible-'+key).evaluate((e,v)=>{e.checked=v;e.dispatchEvent(new Event('change',{bubbles:true}));},value);
    const open=async text=>{await tab('All').click();await q('#find').fill(text);await q('#items .resource').first().click();};
    const exportData=async()=>{const wait=page.waitForEvent('download');await q('#save').click();return JSON.parse(fs.readFileSync(await (await wait).path(),'utf8'));};
-   const original=await exportData();assert.equal(original.version,'1.6');assert(original.entries.some(e=>e.type==='Frames'));checks++;
+   const stableEntries=entries=>entries.map(({capturedAt,...record})=>record);
+   const original=await exportData();assert.equal(original.version,'2.0');assert(original.entries.some(e=>e.type==='Frames'));assert(original.entries.every(e=>Number.isFinite(Date.parse(e.capturedAt))));checks++;
    const before=requests;await settings();
    assert.equal(await q('#settingspanel #setting-visible-scan').getAttribute('role'),'switch');
    for(const key of keys)assert(await q('#setting-visible-'+key).isChecked());checks++;
@@ -58,9 +59,9 @@ const server=http.createServer((req,res)=>{
    await settings();assert(await q('.tools').isHidden());assert(await q('#settingstab').isVisible());assert(await q('#close').isVisible());checks++;
    await settings();await q('#settingsreset').click();assert.equal(await q('#setting-theme').inputValue(),'light');await q('#setting-theme').selectOption(theme);for(const key of keys)assert(await q('#setting-visible-'+key).isChecked());await settings();assert(await q('.tools').isVisible());checks++;
    await tab('Frames').click();await settings();await set('Frames',false);await settings();assert(await tab('Frames').isHidden());assert.equal(await tab('All').getAttribute('aria-pressed'),'true');
-   const afterHide=await exportData();assert.deepEqual(afterHide.entries,original.entries);checks++;
+   const afterHide=await exportData();assert.deepEqual(stableEntries(afterHide.entries),stableEntries(original.entries));checks++;
    await settings();for(const name of cats)await set(name,false);await settings();assert(await tab('All').isVisible());for(const name of cats)assert(await tab(name).isHidden());
-   const allHidden=await exportData();assert.deepEqual(allHidden.entries,original.entries);checks++;
+   const allHidden=await exportData();assert.deepEqual(stableEntries(allHidden.entries),stableEntries(original.entries));checks++;
    await q('#find').fill('/frame');const filtered=await exportData();assert(filtered.entries.some(e=>e.type==='Frames'));assert(filtered.entries.every(e=>e.value.includes('/frame')));await q('#find').fill('');checks++;
    await settings();await set('minimize',false);await set('maximize',false);await set('sourcestab',false);await settings();
    assert(await q('#minimize').isHidden());assert(await q('#maximize').isHidden());assert(await q('#sourcestab').isHidden());assert(await q('#close').isVisible());checks++;
@@ -76,7 +77,7 @@ const server=http.createServer((req,res)=>{
    await open('Image fixture');await change('inspectpage',false);await change('inspectpage',true);assert(await q('#inspectpage').isHidden());await change('previewcopy',false);assert(await q('#previewcopy').isHidden());assert(await q('#previewclose').isVisible());assert(await q('#previewopen').isVisible());checks++;
    await open('Page fixture');await page.waitForFunction(()=>document.querySelector('#nous-bookmarklet').shadowRoot.querySelector('#previewcanvas iframe')?.dataset.loading==='false');assert(await q('#inspectpage').isVisible());await change('inspectpage',false);assert(await q('#inspectpage').isHidden());await change('inspectpage',true);assert(await q('#inspectpage').isVisible());
    await q('#inspectpage').click();await q('#previewfoot').filter({hasText:/Live scan complete/}).waitFor();assert(await q('#inspectback').isVisible());await q('#inspectback').click();checks++;
-   await q('#find').fill('');await tab('Frames').click();await q('#items .resource').first().click();await page.waitForFunction(()=>document.querySelector('#nous-bookmarklet').shadowRoot.querySelector('#previewcanvas iframe')?.dataset.loading==='false');await q('#inspectpage').click();await q('#previewfoot').filter({hasText:/Live scan complete/}).waitFor();await settings();await q('#settingsreset').click();assert(await q('#inspectback').isVisible());await q('#setting-theme').selectOption(theme);await set('Frames',false);await settings();await q('#inspectback').click();assert.equal(await tab('All').getAttribute('aria-pressed'),'true');assert(await tab('Frames').isHidden());await q('#find').fill('');assert.deepEqual((await exportData()).entries,original.entries);await change('Frames',true);checks++;
+   await q('#find').fill('');await tab('Frames').click();await q('#items .resource').first().click();await page.waitForFunction(()=>document.querySelector('#nous-bookmarklet').shadowRoot.querySelector('#previewcanvas iframe')?.dataset.loading==='false');await q('#inspectpage').click();await q('#previewfoot').filter({hasText:/Live scan complete/}).waitFor();await settings();await q('#settingsreset').click();assert(await q('#inspectback').isVisible());await q('#setting-theme').selectOption(theme);await set('Frames',false);await settings();await q('#inspectback').click();assert.equal(await tab('All').getAttribute('aria-pressed'),'true');assert(await tab('Frames').isHidden());await q('#find').fill('');assert.deepEqual(stableEntries((await exportData()).entries),stableEntries(original.entries));await change('Frames',true);checks++;
    await open('audio[src]');await q('#previewcanvas audio').evaluate(async media=>{media.muted=true;media.loop=true;await media.play();window.heldMedia=media;});
    await change('previewcopy',true);await change('copy',false);await change('inspectpage',false);assert(await q('#inspectpage').isHidden());assert(await q('#previewcanvas audio').evaluate(media=>media===window.heldMedia&&!media.paused));checks++;
    await q('#previewclose').click();await settings();await set('Frames',false);await set('copy',false);await settings();
@@ -84,7 +85,7 @@ const server=http.createServer((req,res)=>{
    await settings();for(let i=0;i<30;i++)await change('scan',i%2===0);await q('#settingsreset').click();assert.equal(await q('#setting-theme').inputValue(),'light');await q('#setting-theme').selectOption(theme);for(const key of keys)assert(await q('#setting-visible-'+key).isChecked());
    await q('#settingspanel .settingsgroup').filter({hasText:/^Customize controls$/}).evaluate(e=>{const panel=e.parentElement;panel.scrollTop+=e.getBoundingClientRect().top-panel.getBoundingClientRect().top;});await q('#toast').waitFor({state:'hidden'});
    if(output)await q('#settingspanel').screenshot({path:path.join(output,'personalize-settings-'+theme+'.png')});
-   await settings();for(const id of ['scan','copy','save','minimize','maximize','sourcestab'])assert(await q('#'+id).isVisible());assert.deepEqual((await exportData()).entries,reopened.entries);checks++;
+   await settings();for(const id of ['scan','copy','save','minimize','maximize','sourcestab'])assert(await q('#'+id).isVisible());assert.deepEqual(stableEntries((await exportData()).entries),stableEntries(reopened.entries));checks++;
    assert.deepEqual(errors,[]);await page.close();
   }
   // Older or malformed preferences preserve original defaults; storage can also be unavailable.

@@ -1,3 +1,31 @@
+NOUS 2.0 — CONTENT AND PROVENANCE
+
+Current executed results, fixture coverage, commands, baseline comparison,
+desktop measurements and unresolved device checks: docs/content/REPORT.md.
+Installation and use: docs/content/USAGE.md. Architecture and limits:
+docs/content/ARCHITECTURE.md. The sections below are historical release evidence,
+not claims of 2.0 pixel/byte parity with 1.3, 1.4 or 1.5.
+
+Build and focused checks (Node.js; browser tests use existing Playwright/Chromium
+development tooling, not application dependencies):
+
+  node build.cjs
+  python3 chrome-extension/package.py
+  python3 chrome-extension/package.py --check
+  node tests/content.cjs
+  node tests/content-engine-browser.cjs
+  node tests/content-ui-browser.cjs
+  NOUS_ENTRY=bookmarklet node tests/content-ui-browser.cjs
+  NOUS_ENTRY=preview node tests/content-ui-browser.cjs
+  NOUS_ENTRY=chrome node tests/content-ui-browser.cjs
+  NOUS_BASELINE=/path/to/pre-2.0/Nous_Source.js node tests/content-preservation.cjs
+  NOUS_BASELINE=/path/to/pre-2.0/Nous_Source.js node tests/content-benchmark.cjs
+
+The exact pre-2.0 baseline is main commit c1d8903. The preservation comparison
+checks original resource fields/order/caps and permits the added provenance.
+Physical iPhone Safari remains untested. Real unpacked Chrome installation is
+separately checked and may report SKIP when administrator policy blocks it.
+
 NOUS 1.4 — TESTING NOTES
 
 VERIFICATION ENVIRONMENT

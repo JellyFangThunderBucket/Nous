@@ -1,11 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Nous",
-  "version": "1.0.0",
-  "version_name": "1.6 + Reveal (desktop 1.0.0)",
-  "description": "Inspect page resources, live HTML, previews and copyable URLs. Includes Video, font files and Reveal on page.",
+  "version": "2.0.0",
+  "version_name": "2.0 - Content and provenance",
+  "description": "Local resource and rendered-content inspector with provenance, capture collections, redacted exports and Reveal.",
   "minimum_chrome_version": "111",
-  "permissions": ["activeTab", "scripting"],
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
   "action": {
     "default_title": "Toggle Nous on this page",
     "default_popup": "launcher.html",
@@ -22,7 +25,10 @@
   },
   "commands": {
     "_execute_action": {
-      "suggested_key": {"default": "Alt+Shift+N", "mac": "MacCtrl+Shift+N"}
+      "suggested_key": {
+        "default": "Alt+Shift+N",
+        "mac": "MacCtrl+Shift+N"
+      }
     }
   }
 }
