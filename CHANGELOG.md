@@ -1,3 +1,16 @@
+# Nous 2.0 — Content and provenance
+
+- Add Content beside the existing resource tabs: rendered article/post/comment records, parent-child relationships, visible authors, timestamps, scores, links, media captions and declared JSON-LD/Open Graph/Schema.org metadata.
+- Add a generic semantic extractor and a modular Reddit adapter. Hidden/restricted/unloaded content is identified where observable; its unavailable text is not retrieved. Open Shadow DOM and accessible same-origin frames retain provenance.
+- Observe changes only while Content is active, using debounced incremental extraction, SPA events, bounded traversal and manual Rescan. No discovery fetches, playback, forced lazy loading, crawling or identity correlation.
+- Classify resources with supporting evidence and uncertainty. Distinguish content embeddings, site/interface references, technical dependencies, analytics, session infrastructure, background timing and unknown ownership without assigning a page subject.
+- Add record/category copy, five export formats, category/technical filters, sensitive session/URL redaction and spreadsheet-safe CSV/TSV. Preserve exact individual resource Copy and raw Sources Copy as explicit inspection controls.
+- Add explicit per-origin captures, individual/combined inspection, cross-page deduplication, collection file import/export, clear and bounded retention. No cross-origin storage service is introduced.
+- Bundle readable modules through the existing build into the 2.0 bookmarklet/preview and 2.0.0 Chrome package; retain old Video/font discovery, Peek, Sources, Reveal, settings and resource Back history.
+- Add local fixtures, engine/UI/regression checks and measured desktop performance/size evidence. Keep the README short; document installation, schema, architecture, privacy boundaries and limitations separately.
+
+See [usage](docs/content/USAGE.md), [architecture](docs/content/ARCHITECTURE.md) and [actual test results](docs/content/REPORT.md). Physical iPhone Safari and real desktop extension installation remain explicit device checks; no stable tag or release publication is implied.
+
 # Nous 1.6 — Personalize (release candidate)
 
 - Add Customize controls inside the existing Settings panel using its existing rows and switches. Show or hide optional toolbar, Peek, navigation/window controls and resource tabs immediately.
@@ -61,3 +74,24 @@ verification limits are recorded in TESTING.txt. No external code was added.
   Styles. Preserve CSS bases, declaration details and merged observations.
 - Keep full video/font URLs visible and row Copy exact. Regenerate bookmarklet
   and preview with build.cjs; add focused discovery and copy regression checks.
+
+## Reveal on page
+- Add a direct Reveal action beside row Copy for HTTP(S) and session URL entries.
+- Briefly highlight matching page elements, cycle shared references, and label
+  hidden, clipped/off-screen, declaration-only, changed and removed references.
+- Keep scrolling explicit, preserve inspection/Peek state, and support accessible
+  embedded documents without loading or moving frames.
+- Create the floating controls on demand and release highlight tracking after
+  2.4 seconds; no new dependencies, observers or discovery requests.
+- Rebuild the bookmarklet and embedded preview. Validation, measurements and
+  remaining device checks: docs/reveal/REPORT.md.
+
+## Chrome desktop package
+- Add chrome-extension/ with a Manifest V3 launcher, matching brand icons and a
+  ready-to-extract Nous-Chrome.zip, built from the complete shared inspector.
+- Launch or close Nous from the toolbar or shortcut with only activeTab and
+  scripting permissions; no automatic content scripts or background worker.
+- Keep the source, bookmarklet and preview unchanged; include the Reveal build
+  from PR #7 and verify the embedded source hash on every package check.
+- Add reproducible ZIP packaging, launcher/desktop fixtures and a real install
+  check that reports a skip when browser administrator policy blocks loading.

@@ -124,5 +124,5 @@ assert.equal(preview('Metadata','<script>alert(1)</script>',false).textContent,'
 assert(nodes['#previewopen'].disabled);
 assert.equal(preview('Links','mailto:a@example.test').textContent,'mailto:a@example.test');
 result.push('Preview routing: images, video, audio, iframe, literal metadata and unsupported schemes');
-console.log(JSON.stringify({passed:result,bookmarkletBytes:Buffer.byteLength(bookmarklet),visualBrowserTest:'blocked by environment; not verified on iOS'},null,2));
+console.log(JSON.stringify({passed:result,bookmarkletBytes:Buffer.byteLength(bookmarklet),visualBrowserTest:'Node fixtures only; rendered browser checks are separate; iOS unverified'},null,2));
 

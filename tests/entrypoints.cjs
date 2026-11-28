@@ -49,6 +49,7 @@ class Element extends EventTarget {
     }
   }
   appendChild(item){this.append(item);return item;}
+  insertBefore(item,reference){if(item.parentNode)item.parentNode.children=item.parentNode.children.filter(child=>child!==item);const index=this.children.indexOf(reference);item.parentNode=this;if(index<0)this.children.push(item);else this.children.splice(index,0,item);return item;}
   replaceChildren(...items){this.children.forEach(x=>{x.parentNode=null;});this.children=[];this.append(...items);}
   remove(){
     if(this.parentNode)this.parentNode.children=this.parentNode.children.filter(x=>x!==this);
@@ -168,7 +169,7 @@ function open(){vm.runInContext(source,context);assert(activeHost);return active
   root.querySelector('#save').click();
   assert.equal(downloads.at(-1).name,'nous-resources.json');
   const exported=JSON.parse(await blobs.get(downloads.at(-1).url).text());
-  assert.equal(exported.version,'1.6');
+  assert.equal(exported.version,'2.0');
   assert.equal(exported.page,'https://example.test/root');
   assert.equal(exported.entries.length,1);
   assert.equal(exported.entries[0].value,'https://example.test/first');
@@ -187,7 +188,7 @@ function open(){vm.runInContext(source,context);assert(activeHost);return active
   assert.equal(root.querySelector('.dock').dataset.theme,'dark');
   root.querySelector('#settingstab').click();
   find.value='';event(find,'input');
-  root.querySelector('#tabs').children[2].click();
+  root.querySelector('#tabs').children.find(tab=>tab.children[0]?.textContent==='Images').click();
   root.querySelector('#items').children[0].children[0].click();
   assert.equal(root.querySelector('#viewer').hidden,false);
   assert.equal(root.querySelector('#previewcanvas').children[0].className,'imagestage');

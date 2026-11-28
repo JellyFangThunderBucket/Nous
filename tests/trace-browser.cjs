@@ -32,7 +32,7 @@ const server=http.createServer((req,res)=>{
     await page.goto(address+'/fixture');await page.evaluate(code);
     const q=s=>page.locator('#nous-bookmarklet '+s);
     await q('#items .resource').first().waitFor();
-    const open=async (search,category='All')=>{await q('#tabs .tab').nth(category==='Network'?9:0).click();await q('#find').fill(search);await q('#items .resource').first().click();};
+    const open=async (search,category='All')=>{await q('#tabs .tab').filter({hasText:category==='Network'?/^Network/:/^All/}).click();await q('#find').fill(search);await q('#items .resource').first().click();};
     const measured=[];
     for(const [search,method,category] of [['Image fixture','img[src]'],['responsive.svg','img.currentSrc'],['Article fixture','a[href]'],['/fixture.js','script[src]'],['/fixture.css','link[rel]'],['Fixture metadata','meta'],['Trace fixture','document.title'],['/video.mp4','video[src]'],['/audio.mp3','audio[src]'],['Embedded content','iframe[src]'],['/fixture.js','Performance API','Network']]){
      await open(search,category);
