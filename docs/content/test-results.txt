@@ -1,0 +1,105 @@
+Nous 2.0 validation — 2026-11-28T21:37:57.416Z
+v24.22.1; Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+Source SHA-256: 4562e885be077f94d0d569a857c7b4f72ded7093f186a279d51ecbfc852cb216
+Baseline: c1d8903
+
+Node and synthetic regressions
+RUN core
+{
+  "passed": [
+    "Scanner: categories, URL resolution, deduplication, metadata, data URLs, srcset, rescan, cap",
+    "Layout logic: viewport bounds, adjoining panels, independent resize, minimize",
+    "Preview routing: images, video, audio, iframe, literal metadata and unsupported schemes"
+  ],
+  "bookmarkletBytes": 173198,
+  "visualBrowserTest": "Node fixtures only; rendered browser checks are separate; iOS unverified"
+}
+RUN discovery
+Passed relative URLs, base paths, distinct queries and fragments, encoded characters, srcset/currentSrc deduplication, picture, audio/video source, empty and dynamic pages, and cap behavior.
+RUN media-fonts
+Passed focused video/font discovery, CSS bases/imports, blocked CSSOM, signed URLs, MIME/context, deduplication, and exclusion checks.
+RUN settings-touch
+{
+  "passed": [
+    "Preference validation and safe defaults",
+    "Live appearance and height changes",
+    "Per-site save and storage failures",
+    "Settings/list transitions",
+    "Title bar touch start and failed pointer capture",
+    "Tracking after capture loss; other fingers ignored",
+    "Independent Peek resizing; cancel and close cleanup",
+    "Touch-event fallback and keyboard resize"
+  ],
+  "visual_iPhone_test": "Not performed"
+}
+RUN inspection-history
+Passed live inspection, redirect and URL resolution, rescan, blocked access, HTML fallback, Back state, five-page history, and cancelled request isolation.
+RUN refinement
+{
+  "source": "/workspace/Nous/Nous_Source.js",
+  "checks": 25,
+  "failures": []
+}
+RUN personalize
+Passed 24 Personalize preference checks: migration, sanitization, conditional controls, empty toolbar, critical actions, rapid changes, reset and unavailable storage.
+RUN reveal
+Passed exact URL/source/srcset/style matching, media/picture deduplication, CSS bases, frame access boundaries, bounded matches/nodes/frames and unchanged normal scanner.
+Passed rendered/hidden/declaration/removed geometry, ancestor clipping and scaled frame offsets.
+RUN content
+Passed content export contracts, sensitive/ordinary URL handling, CSV formula/quoting safety, category/resource selection, collection validation/import idempotence, limits and explicit storage errors.
+RUN chrome-extension
+Passed MV3 permissions/assets, exact engine provenance, protected-page filtering, main-frame launch/toggle, explicit errors and retry checks.
+RUN entrypoints source
+Passed synthetic source entry-point interactions for filtering, copy fallback, JSON export, minimize, expand, settings, previews, both drag handles, short viewport, close and repeated launch.
+RUN entrypoints bookmarklet
+Passed synthetic bookmarklet entry-point interactions for filtering, copy fallback, JSON export, minimize, expand, settings, previews, both drag handles, short viewport, close and repeated launch.
+RUN entrypoints preview
+Passed synthetic preview entry-point interactions for filtering, copy fallback, JSON export, minimize, expand, settings, previews, both drag handles, short viewport, close and repeated launch.
+RUN trace source
+Passed 32 Trace checks (source): retained discovery metadata, duplicates, safe omission, preview warnings/errors, stale callbacks and reopen.
+RUN trace bookmarklet
+Passed 32 Trace checks (bookmarklet): retained discovery metadata, duplicates, safe omission, preview warnings/errors, stale callbacks and reopen.
+RUN trace preview
+Passed 32 Trace checks (preview): retained discovery metadata, duplicates, safe omission, preview warnings/errors, stale callbacks and reopen.
+RUN content-preservation
+Passed pre-2.0 resource URL/order/category/copy-value/cap preservation with new provenance added.
+Passed all 17 Node/synthetic regression invocations.
+
+Content engine
+Passed 26 content-engine browser scenarios: rendered hierarchy/privacy, metadata, frames/shadow, Reddit threads, dynamic/SPA/incremental updates, resource attribution, five safe exports, capture persistence/import/deduplication/limits and cleanup.
+
+Content UI: source
+Passed 54 Content UI checks (source) at mobile/desktop sizes: lazy activation, search/category/record copy, stable live expansion, all exports/redaction, history/import/limits, rescan, filters/settings restoration and cleanup.
+
+Content UI: bookmarklet
+Passed 54 Content UI checks (bookmarklet) at mobile/desktop sizes: lazy activation, search/category/record copy, stable live expansion, all exports/redaction, history/import/limits, rescan, filters/settings restoration and cleanup.
+
+Content UI: preview
+Passed 54 Content UI checks (preview) at mobile/desktop sizes: lazy activation, search/category/record copy, stable live expansion, all exports/redaction, history/import/limits, rescan, filters/settings restoration and cleanup.
+
+Content UI: chrome
+Passed 54 Content UI checks (chrome) at mobile/desktop sizes: lazy activation, search/category/record copy, stable live expansion, all exports/redaction, history/import/limits, rescan, filters/settings restoration and cleanup.
+
+Trace browser
+Passed Chromium Trace interactions at 320/390 CSS pixels, live/repeated/failed inspection, Back, unsupported links, close/reopen, embedded demo; 0 baseline geometry comparisons.
+
+Sources/Peek browser
+Passed Sources/copy/state/large-page checks and working/XFO-denied/CSP-blocked/error/oversize/stale Peek checks at 320/390 CSS pixels. No page scripts or subresources executed by the text preview.
+
+Personalize browser
+Passed 47 Personalize browser scenarios and 0 exact default screenshot comparisons; themes, mobile sizes, persistence, media, history, Sources, exports and recovery.
+
+Reveal browser
+Passed 72 Reveal browser checks (source) at 390/320/280 CSS pixels: on-demand DOM matching, exact signed URLs, shared/hidden/off-screen/declaration references, source mapping, frames, history, cleanup and zero discovery requests/playback.
+
+Chrome engine/launcher browser
+Passed desktop generated-engine fixtures: Video/font full-URL Copy, manifests, Reveal, Sources, Peek/live inspection/Back, export, preferences, toggle/bookmarklet interoperability, failure reporting, zero automatic asset requests and tab separation. Actual extension loading is separately subject to browser administrator policy.
+
+Actual Chrome installation
+SKIP actual Chrome extension installation: unpacked extensions are disabled by the browser administrator. No policy override attempted.
+
+Deterministic packaging
+Built /workspace/Nous/chrome-extension/Nous-Chrome.zip (63541 bytes)
+Built /workspace/Nous/chrome-extension/Nous-Chrome.zip (63541 bytes)
+chrome-extension/Nous-Chrome.zip: OK
+Verified /workspace/Nous/chrome-extension/Nous-Chrome.zip (63541 bytes)

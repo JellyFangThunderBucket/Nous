@@ -1,4 +1,4 @@
 # Nous
 
-My standalone iPhone Safari bookmarklet for pulling apart a page: resources, live HTML, on-page reveals, previews, and copyable URLs, with video in **Video** and font files under **Styles** (search `font`).
-Bookmark URL: [Nous_Bookmarklet.txt](Nous_Bookmarklet.txt); desktop: [Chrome extension](chrome-extension/README.md); source: [Nous_Source.js](Nous_Source.js); rebuild: `node build.cjs` -- discovery stays local and respects browser access limits.
+My page inspector: **Content** keeps rendered text, threads, metadata and provenance together; **Video** finds video URLs, **Styles** finds font files (search `font`), and Peek, Sources and Reveal still do their thing.
+[Bookmarklet](Nous_Bookmarklet.txt) · [Chrome ZIP](chrome-extension/Nous-Chrome.zip) · [usage](docs/content/USAGE.md) · [source](Nous_Source.js) · rebuild: `node build.cjs` — Nous 2.0 stays local; [engineering notes and checks](docs/content/REPORT.md) live off to the side.

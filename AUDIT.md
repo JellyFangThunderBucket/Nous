@@ -1,3 +1,9 @@
+# Nous 2.0 content and attribution audit
+
+The following 1.4/Reveal sections are historical. The current content architecture, bounded-work decisions, adapter contract, source schema, export/redaction scope, storage boundary and known limitations are documented in [docs/content/ARCHITECTURE.md](docs/content/ARCHITECTURE.md). Actual executed checks and measurements are in [docs/content/REPORT.md](docs/content/REPORT.md); exact install/use instructions are in [docs/content/USAGE.md](docs/content/USAGE.md).
+
+The 2.0 resource scanner preserves the prior resource fields and adds attribution; it is no longer byte-identical to the older scanner. Content is a separate, lazily activated engine inside the existing inspector. No new runtime dependencies, extension permissions, discovery fetches or background services are added. Capture storage reads/writes only Nous's own per-origin key; website scripts can read it. Generic publicness detection and token redaction are conservative heuristics, not access-control or confidentiality guarantees. Raw Sources Copy and individual resource URL Copy retain their exact, potentially sensitive values.
+
 # Nous 1.4 maintenance audit
 
 Baseline: the unchanged Nous 1.3 package and source. The release retains the
