@@ -1,0 +1,40 @@
+{
+  "method": "Desktop Chromium, 390x844 mobile/touch emulation, 4x CPU throttle; 2 warmups and 5 measured factory/full scans on 4200 paragraphs plus public links. Wall time includes cooperative yields; maximum slice is instrumented in 2.1 and synchronous call in 2.0. Export timings are medians for 500 selected text records; capture statistics are from the final sample. Not physical iPhone/Safari or heap measurements.",
+  "node": "v24.22.1",
+  "browser": "156.0.8078.79",
+  "sourceSha256": "2c6a9039608765f8257ff64e3eee2847d484769dd262592de68efb145fb9cfeb",
+  "sourceBytes": 182759,
+  "bookmarkletBytes": 173580,
+  "bookmarkletGzipBytes": 48215,
+  "initialMedianMs": 383.80000000074506,
+  "totalMedianMs": 383.80000000074506,
+  "maxSliceMedianMs": 383.80000000074506,
+  "initialRecords": 2997,
+  "records": 2997,
+  "lastParagraph": false,
+  "nodes": 3016,
+  "batches": 1,
+  "complete": false,
+  "formats": {
+    "json": 601683,
+    "text": 232264,
+    "markdown": 271259,
+    "csv": 304954,
+    "tsv": 304954
+  },
+  "commonRecords": 500,
+  "collectionBytes": 1999760,
+  "storedRecords": 1942,
+  "exportMedianMs": {
+    "json": 28,
+    "text": 24,
+    "markdown": 27.599999997764826,
+    "csv": 30.699999999254942,
+    "tsv": 28.800000000745058
+  },
+  "incremental": {
+    "settleMs": 282.19999999925494,
+    "scannedNodes": 2,
+    "stableId": true
+  }
+}

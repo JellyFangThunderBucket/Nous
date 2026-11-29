@@ -1,3 +1,16 @@
+# Nous 2.1 — Accuracy and integrity
+
+- Repair Reddit canonical evidence and post/comment permalinks; retain rejected declarations and uncertainty. Resolve flat replies by declared public parent identity and expose missing/cyclic relationships.
+- Restrict authors to supported content contexts, excluding navigation, avatars and controls. Classify Wikipedia headings, navigation, accessibility helpers, promoted posts, known first-party hosts and timing-only resources more accurately.
+- Extract each semantic text owner once, retain genuinely repeated paragraphs and distinct replies, and merge mirrored comment observations. Keep source IDs stable across rescans/hash navigation and detect recycled public identities.
+- Replace synchronous traversal with resumable batches, coalesced dirty scopes and indexed invalidation. Process JSON-LD as bounded queued work, prioritize rendered primary content, and reuse existing configurable working/retention limits.
+- Factor collection context and attribution into version 3 tables with version 2 import support; retain extra provenance, graph versions and observation history. Reject conflicting IDs, invalid references and cycles.
+- Reduce repeated export text and JSON whitespace; preserve full CSV/TSV values and extra fields. Expand sensitive-parameter redaction across all five formats, legacy resource files, bulk Copy and Base Camp share/download.
+- Recheck current private/hidden boundaries before exporting or capturing live records. Cancel queued cursors, timers and observers on pause/background/close; expose partial coverage, truncation and uncertainty.
+- Repair the current-main merge regression that removed Content and unwired Base Camp, retaining its existing controls and private file handoff. Rebuild bookmarklet, preview and Chrome 2.1.0 without new permissions or runtime dependencies.
+
+[Reproductions, before/after measurements, tests and remaining limitations](docs/accuracy/REPORT.md) · [current usage](docs/content/USAGE.md).
+
 # Nous 2.0 — Content and provenance
 
 - Add Content beside the existing resource tabs: rendered article/post/comment records, parent-child relationships, visible authors, timestamps, scores, links, media captions and declared JSON-LD/Open Graph/Schema.org metadata.

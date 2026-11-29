@@ -1,3 +1,5 @@
+> Historical 2.0 architecture. Current behavior, schema changes and limits: [Nous 2.1](../accuracy/ARCHITECTURE.md).
+
 # Content and attribution implementation
 
 Nous remains one standalone IIFE with the original scanner, resource categories, deduplication, preview routing, Reveal, Sources, settings, geometry and Back stack. Version 2.0 adds a separate bounded content engine and a Content view inside the same shadow-root inspector. There are no runtime dependencies, requests, servers or new extension permissions.

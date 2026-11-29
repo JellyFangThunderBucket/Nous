@@ -1,0 +1,7 @@
+{
+  "method": "Headless desktop Chromium, mobile/touch viewport 390x844; 5 warmups, 15 alternating warmed samples on 1000 links, synchronous layout included, Content unopened, no CPU throttle. Baseline is known working 2.0 e8cdb7b because current-main bootstrap is broken. Not physical iPhone, cold launch or heap measurements.",
+  "baselineMedianMs": 21.199999999254942,
+  "currentMedianMs": 21.900000002235174,
+  "baselineSha256": "4562e885be077f94d0d569a857c7b4f72ded7093f186a279d51ecbfc852cb216",
+  "currentSha256": "03903a075fe375cd970aed937955391d2bd668a77a61e79095b0aa42d9105c84"
+}

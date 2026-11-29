@@ -1,4 +1,4 @@
-# Nous 2.0 usage
+# Nous 2.1 usage
 
 ## Install or update
 
@@ -8,7 +8,7 @@
 2. Bookmark any page in Safari, edit that bookmark, name it **Nous**, and replace its URL with the copied line. To update, replace the existing Nous bookmark's URL with this version.
 3. Visit a page normally, let its public content render, then open the Nous bookmark. Run the bookmark again to close it, or use Close.
 
-The physical iPhone installation and the larger 2.0 bookmarklet still need a device check. Sites and Safari can restrict bookmarklets, frames, clipboard access or downloads; Nous does not change those restrictions.
+The physical iPhone installation and the 2.1 bookmarklet still need a device check. Sites and Safari can restrict bookmarklets, frames, clipboard access or downloads; Nous does not change those restrictions.
 
 **Desktop Chrome extension**
 
@@ -23,6 +23,8 @@ To update an unpacked installation, replace the extracted files with the new ZIP
 Open a page, launch Nous, and tap **Content**, beside All. The familiar search field now searches content, identifiers, selectors, metadata and attribution. Choose a category to narrow it further. The record count, duplicate count, live state and limit warnings describe the current extraction.
 
 Expand a record for its full text or structured JSON, source page, document, canonical URL, permalink, capture time, selector, parent ID and attribution explanation. **Copy record** copies a sanitized JSON envelope containing that record and its provenance. **Open source** opens an available HTTP(S) source explicitly; it does not load anything during extraction.
+
+Extraction progresses in finite batches. The status line distinguishes active work, accessible-scope completion and partial coverage; exports made before completion are marked accordingly. Capture page waits for the requested pass.
 
 The record hierarchy keeps articles, posts, comments, replies, figures, navigation and their fields related through `id` and `parentId`. A comment body is a child of its comment; a nested comment is a child of its parent comment. Authors and communities are observations in that document, not identities correlated elsewhere. Metadata is labeled **declared** rather than presented as rendered or independently verified.
 
@@ -39,7 +41,7 @@ The generic extractor runs everywhere. Reddit adds recognition of public rendere
 - **Captures and options → Include technical resources** adds the original scanner's resource observations to the Content view, with classification and uncertainty explanations. Selecting a technical category enables this switch.
 - The original resource tabs, search, Peek, Reveal, Back and inspection history remain available. **Video → Copy** copies the complete discovered video URL; **Styles → search `font` → Copy** does the same for font files.
 
-Structured exports include each record's source page URL, declared canonical URL when present, capture timestamp, category, value, source selector, permalink, attribution and confidence. JSON retains the graph and extra fields; CSV/TSV flatten it and serialize structured values in quoted cells. Spreadsheet formula prefixes are escaped. Category selection or truncation can leave a `parentId` whose parent was excluded.
+Structured exports include each record's source page URL, declared canonical URL when present, capture timestamp, category, value, source selector, permalink, attribution and confidence. JSON retains the graph and extra fields, using compact whitespace and deriving a singleton observation from the primary source fields when omitted. Plain text/Markdown share numbered source contexts; CSV/TSV flatten the graph and serialize structured values in quoted cells. Spreadsheet formula prefixes are escaped. Category selection or truncation can leave a `parentId` whose parent was excluded.
 
 Content exports, copied Content records/categories, saved collections, the original resource **Copy list**, and resource JSON export apply authentication/session redaction. They remove recognized token/session keys, signed authentication parameters, private chat/sync identifiers, URL credentials, Bearer values and JWT-shaped values; ordinary public URL encoding, query parameters and fragments are preserved. A redacted signed URL may no longer work. Redaction is heuristic: an opaque secret with no recognizable context cannot reliably be identified.
 
@@ -53,7 +55,11 @@ Content exports, copied Content records/categories, saved collections, the origi
 
 Bookmarklets have no shared cross-site storage. Captures persist in the current origin's local storage, which **that website's scripts can read**. On another origin, save a collection first, then import it there and capture that page to combine them. This file-based workflow also works with the Chrome package, whose shared engine deliberately uses the same page context and origin-local storage. Nothing is uploaded or synchronized to a service. Do not use site-local storage as a confidential archive. If storage is unavailable, Nous keeps the collection in memory and asks you to save it before navigating.
 
-Default retention is 10 pages, 5,000 saved records and approximately 1.5 MB, estimated conservatively using serialized UTF-16 characters. Limits are configurable to 1–50 pages, 10–20,000 records and 0.01–4 MB. Oldest captures are removed first; a single oversized capture is truncated and records an `omitted` count. Clearing captures affects only Nous's collection for this origin, not website data or the existing resource Back history. Imports are capped at 4 MB and checked for expected schema/fields; they are observations, not signed evidence.
+Collections now use a compact version 3 file with shared contexts/attribution, while version 2 imports remain supported. Source record IDs survive saving and loading; combined historical revisions use version IDs with a stable sourceId. Conflicting capture IDs and cyclic imported graphs are rejected rather than silently merged.
+
+Combined duplicates retain per-capture source context and any differing fields in `recordChanges`/`absentRecordFields`, applied relative to the retained record. Additional observation fields are preserved even when their URL and selector match the primary observation.
+
+Default retention is 10 pages, 5,000 saved records and approximately 1.5 MB, estimated conservatively using serialized UTF-16 characters. Limits are configurable to 1–50 pages, 10–20,000 records and 0.01–4 MB. The Records setting also extends the live working window above its 3,000-record minimum; smaller retention settings keep that live minimum. Existing maximums are unchanged. Oldest captures are removed first; a single oversized capture is truncated and records an `omitted` count. Clearing captures affects only Nous's collection for this origin, not website data or the existing resource Back history. Imports are capped at 4 MB and checked for expected schema/fields; they are observations, not signed evidence.
 
 ## Boundaries and device checks
 
@@ -61,4 +67,4 @@ Only the current rendered document, accessible open Shadow DOM, accessible same-
 
 Public availability cannot be proven by a generic DOM inspector. Known session/private routes and regions, editable controls and explicit private markers are excluded conservatively, but arbitrary site-specific access rules are not detectable. Run capture on public pages you intend to preserve. Closed Shadow DOM, inaccessible frames, canvas-only text, virtualized/unloaded comments and CSS-only text are unavailable. An open shadow root attached without an observable DOM change may require Rescan. Performance entries describe what the browser recorded, not what rendered or who owns it.
 
-Extraction is bounded; the inspector reports limits rather than claiming complete coverage. See [architecture and limits](ARCHITECTURE.md) and [actual checks, measurements and unresolved device work](REPORT.md). Physical iPhone Safari still needs bookmark installation, long-page responsiveness, real touch/short-landscape layout, clipboard/download/file import, background/resume, SPA transitions and site-specific rendering/security checks.
+Extraction is bounded; the inspector reports limits rather than claiming complete coverage. See [2.1 architecture and limits](../accuracy/ARCHITECTURE.md) and [actual checks, measurements and unresolved device work](../accuracy/REPORT.md). Physical iPhone Safari still needs bookmark installation, long-page responsiveness, real touch/short-landscape layout, clipboard/download/file import, background/resume, SPA transitions and site-specific rendering/security checks.

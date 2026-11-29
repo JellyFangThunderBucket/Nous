@@ -7,6 +7,7 @@ source=source.replace(/    \/\* NOUS_CONTENT_STYLE_START \*\/[\s\S]*?    \/\* NO
 source=source.replace(/      <!-- NOUS_CONTENT_PANEL_START -->[\s\S]*?      <!-- NOUS_CONTENT_PANEL_END -->/,()=>fs.readFileSync(__dirname+'/content/panel.html','utf8').trimEnd());
 fs.writeFileSync(__dirname+'/Nous_Source.js',source);
 const bookmarklet='javascript:'+source.split('\n').map(line=>line.trim()).join(' ').trim();
+new (require('node:vm').Script)(bookmarklet.slice(11),{filename:'Nous_Bookmarklet.txt'});
 fs.writeFileSync(__dirname+'/Nous_Bookmarklet.txt',bookmarklet+'\n');
 let html=fs.readFileSync(__dirname+'/Nous_Preview.html','utf8');
 for(const [name,value] of [['code',source],['text',bookmarklet]]){
