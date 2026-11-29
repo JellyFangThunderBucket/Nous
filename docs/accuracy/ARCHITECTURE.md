@@ -1,7 +1,7 @@
 # Nous 2.1 refinement decisions
 
 The existing IIFE, tabs, mint/dark presentation, scanner, Peek, Sources, Reveal,
-settings, Back history, Base Camp handoff and deployment paths remain. Changes
+settings, Back history and deployment paths remain. Changes
 are confined to extraction, attribution, integrity, lifecycle and their integration.
 No runtime dependency, service, new permission or access-control workaround is added.
 
@@ -111,7 +111,7 @@ oversized capture; omission and retention reasons travel with it. Default retent
 is still 10 pages/5,000 records/~1.5 MB, configurable to 50/20,000/~4 MB; import files
 are capped at 4 MB. Storage is origin-local and readable by that site's scripts.
 
-All five Content exports, legacy resource JSON/bulk Copy and Base Camp files/share
+All five Content exports and legacy resource JSON/bulk Copy
 use the same redaction policy, including encoded redirects, signed envelopes,
 cloud credential names, auth/session keys and recognized credential strings.
 Ordinary URLs retain query encoding/fragments. Redacted resources get distinct

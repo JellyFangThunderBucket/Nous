@@ -1,7 +1,8 @@
 NOUS 2.1 — ACCURACY AND INTEGRITY
 
-Current evidence, baseline reproductions, before/after measurements and device
-limitations: docs/accuracy/REPORT.md. Existing 2.0 results below are historical.
+Current package sizes, remaining regression results and device limitations:
+docs/cleanup/REPORT.md. Refinement reproductions/measurements:
+docs/accuracy/REPORT.md. Existing 2.0 results below are historical.
 
   node build.cjs
   node tests/accuracy-repro.cjs

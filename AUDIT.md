@@ -1,6 +1,6 @@
 # Nous 2.1 refinement audit
 
-Current evidence is in [docs/accuracy/REPORT.md](docs/accuracy/REPORT.md); architectural decisions and data-integrity limits are in [docs/accuracy/ARCHITECTURE.md](docs/accuracy/ARCHITECTURE.md). Earlier audits below remain historical. The refinement retains local read-only discovery, existing deployment/permissions and exact individual resource/Sources Copy controls; sanitized exports and handoff files share the expanded redaction policy.
+Current evidence is in [docs/accuracy/REPORT.md](docs/accuracy/REPORT.md); architectural decisions and data-integrity limits are in [docs/accuracy/ARCHITECTURE.md](docs/accuracy/ARCHITECTURE.md). Earlier audits below remain historical. The refinement retains local read-only discovery, existing deployment/permissions and exact individual resource/Sources Copy controls; sanitized Content and resource exports share the expanded redaction policy.
 
 # Nous 2.0 content and attribution audit
 

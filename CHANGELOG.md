@@ -1,3 +1,9 @@
+# Unreleased — Remove Base Camp
+
+- Remove the toolbar action, visibility setting, handoff/share logic, companion application, installation guide and dedicated tests.
+- Keep native Content captures, collections, import/export and privacy protections; regenerate all distributions without replacement controls or layout changes.
+- [Current regression checks and size reduction](docs/cleanup/REPORT.md).
+
 # Nous 2.1 — Accuracy and integrity
 
 - Repair Reddit canonical evidence and post/comment permalinks; retain rejected declarations and uncertainty. Resolve flat replies by declared public parent identity and expose missing/cyclic relationships.

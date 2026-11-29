@@ -1,4 +1,4 @@
-/* Generated from Nous_Source.js; sha256: 03903a075fe375cd970aed937955391d2bd668a77a61e79095b0aa42d9105c84. Do not edit. */
+/* Generated from Nous_Source.js; sha256: 1c326dd1ea1c9c4054ef5dc7f93042b56ab83e34110f030c958691569844ef2e. Do not edit. */
 (() => {
   const id='nous-bookmarklet',previous=document.getElementById(id);
   try{
@@ -306,7 +306,7 @@
       <div class="grab" id="grab" role="separator" tabindex="0" aria-label="Resize inspector" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" title="Drag or use arrow keys to resize"></div>
       <header class="bar"><span class="brandmark">${mark}</span><div class="brandblock"><div class="wordmark">nous</div><div class="brandtag">mobile inspector</div></div><div class="windowtools"><button class="iconbutton" id="minimize" aria-label="Minimize Nous" title="Minimize">${icon('minimize')}</button><button class="iconbutton" id="maximize" aria-label="Expand inspector" title="Expand">${icon('expand')}</button><button class="iconbutton" id="close" aria-label="Close Nous" title="Close">${icon('close')}</button></div></header>
       <div class="pagecontext"><button type="button" id="inspectback" hidden aria-label="Previous inspected page">${icon('back')}Back</button><span class="dot"></span><span id="site"></span><span class="totalpill" id="total">0 found</span></div>
-      <div class="tools" role="toolbar" aria-label="Inspector actions"><button class="tool" id="scan" aria-label="Rescan page">${icon('refresh')}Rescan</button><button class="tool" id="copy" aria-label="Copy filtered list">${icon('copy')}Copy list</button><button class="tool" id="save" aria-label="Export filtered list as JSON">${icon('download')}Export JSON</button><button class="tool" id="basecamp" aria-label="Send full discovery snapshot to Base Camp">${icon('thread')}Base Camp</button></div>
+      <div class="tools" role="toolbar" aria-label="Inspector actions"><button class="tool" id="scan" aria-label="Rescan page">${icon('refresh')}Rescan</button><button class="tool" id="copy" aria-label="Copy filtered list">${icon('copy')}Copy list</button><button class="tool" id="save" aria-label="Export filtered list as JSON">${icon('download')}Export JSON</button></div>
       <div class="tabstrip"><nav class="tabs" id="tabs" aria-label="Resource categories"><button class="tab" id="contenttab" aria-controls="contentpanel" aria-pressed="false">Content <span class="num" id="contentcount"></span></button></nav><button class="tab settingstab" id="settingstab" aria-controls="settingspanel" aria-pressed="false">${icon('settings')}Settings</button><button class="tab settingstab" id="sourcestab" aria-controls="sourcespanel" aria-pressed="false">Sources</button></div>
       <div class="searchline"><label class="searchbox">${icon('search')}<input id="find" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Search resources…" aria-label="Search resources"></label></div>
       <div class="listhead"><span id="count" role="status" aria-live="polite">RESOURCES</span><span id="hint">Tap to peek</span></div>
@@ -341,7 +341,6 @@
         <label class="settingrow"><span>Rescan</span><span class="switchwrap"><input id="setting-visible-scan" type="checkbox" role="switch"><span class="switchtrack" aria-hidden="true"></span></span></label>
         <label class="settingrow"><span>Copy list</span><span class="switchwrap"><input id="setting-visible-copy" type="checkbox" role="switch"><span class="switchtrack" aria-hidden="true"></span></span></label>
         <label class="settingrow"><span>Export JSON</span><span class="switchwrap"><input id="setting-visible-save" type="checkbox" role="switch"><span class="switchtrack" aria-hidden="true"></span></span></label>
-        <label class="settingrow"><span>Base Camp handoff</span><span class="switchwrap"><input id="setting-visible-basecamp" type="checkbox" role="switch"><span class="switchtrack" aria-hidden="true"></span></span></label>
         <div class="settingsgroup">Peek</div>
         <label class="settingrow"><span>Copy resource</span><span class="switchwrap"><input id="setting-visible-previewcopy" type="checkbox" role="switch"><span class="switchtrack" aria-hidden="true"></span></span></label>
         <label class="settingrow"><span>Inspect this page</span><span class="switchwrap"><input id="setting-visible-inspectpage" type="checkbox" role="switch"><span class="switchtrack" aria-hidden="true"></span></span></label>
@@ -391,7 +390,7 @@
   const downloads=new Set();
   const vh=()=>Math.max(240,viewport?viewport.height:window.innerHeight);
   const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
-  const DEFAULTS=Object.freeze({theme:'light',accent:'mint',textSize:12,density:'compact',inspectorHeight:60,previewHeight:34,wrapUrls:false,rememberSizes:true,visibility:Object.freeze({scan:true,copy:true,save:true,basecamp:true,previewcopy:true,inspectpage:true,sourcestab:true,minimize:true,maximize:true,Links:true,Images:true,Video:true,Audio:true,Scripts:true,Styles:true,Frames:true,Metadata:true,Network:true})});
+  const DEFAULTS=Object.freeze({theme:'light',accent:'mint',textSize:12,density:'compact',inspectorHeight:60,previewHeight:34,wrapUrls:false,rememberSizes:true,visibility:Object.freeze({scan:true,copy:true,save:true,previewcopy:true,inspectpage:true,sourcestab:true,minimize:true,maximize:true,Links:true,Images:true,Video:true,Audio:true,Scripts:true,Styles:true,Frames:true,Metadata:true,Network:true})});
   const PREF_KEY='__nous_preferences_v1';
   function sanitizePreferences(input){
     const p=input&&typeof input==='object'?input:{}, out={...DEFAULTS,visibility:{...DEFAULTS.visibility}};
@@ -426,9 +425,9 @@
     const visible=preferences.visibility;
     if(!visible.sourcestab&&sourcesOpen)setSourcesView(false);
     if(!visible.minimize&&mini)toggleMini();
-    for(const id of ['scan','copy','save','basecamp','previewcopy','sourcestab','minimize','maximize'])$('#'+id).hidden=!visible[id];
+    for(const id of ['scan','copy','save','previewcopy','sourcestab','minimize','maximize'])$('#'+id).hidden=!visible[id];
     $('#inspectpage').hidden=!visible.inspectpage||!peekFrame;
-    $('.tools').hidden=settingsOpen||sourcesOpen||!(visible.scan||visible.copy||visible.save||visible.basecamp);
+    $('.tools').hidden=settingsOpen||sourcesOpen||!(visible.scan||visible.copy||visible.save);
     for(const [name,tab] of tabs)tab.button.hidden=name!=='All'&&!visible[name];
     if(category!=='All'&&!visible[category]){category='All';render();}
   }
@@ -454,7 +453,7 @@
     settingsOpen=open;
     if(open&&previewActive)closePreview();
     $('#settingspanel').hidden=!open;$('#items').hidden=open;
-    $('.tools').hidden=open||!(preferences.visibility.scan||preferences.visibility.copy||preferences.visibility.save||preferences.visibility.basecamp);$('.searchline').hidden=open;$('.listhead').hidden=open;
+    $('.tools').hidden=open||!(preferences.visibility.scan||preferences.visibility.copy||preferences.visibility.save);$('.searchline').hidden=open;$('.listhead').hidden=open;
     $('#settingstab').classList.toggle('active',open);$('#settingstab').setAttribute('aria-pressed',String(open));
     if(open)syncSettings();
     if(redraw)render();
@@ -494,7 +493,7 @@
     }
     sourcesOpen=open;
     $('#sourcespanel').hidden=!open;$('#items').hidden=open;
-    $('.tools').hidden=open||!(preferences.visibility.scan||preferences.visibility.copy||preferences.visibility.save||preferences.visibility.basecamp);$('.searchline').hidden=open;$('.listhead').hidden=open;
+    $('.tools').hidden=open||!(preferences.visibility.scan||preferences.visibility.copy||preferences.visibility.save);$('.searchline').hidden=open;$('.listhead').hidden=open;
     $('#sourcestab').classList.toggle('active',open);$('#sourcestab').setAttribute('aria-pressed',String(open));
     if(open)showSources();
     else{sourceSnapshot='';$('#sourcecode').textContent='';}
@@ -2341,9 +2340,9 @@ function createNousContent(options={}){
   on($('#inspectpage'),'click',inspectPreview);
   on($('#inspectback'),'click',backInspection);
   on($('#copy'),'click',()=>{const core=contentCore();copyText(contentOpen?core.exportData(contentRendered,'text',{includeTechnical:contentTechnical}):core.exportData(core.resourceRecords(filtered,contentContext()),'tsv',{includeTechnical:true}));});
-  function resourceExportPayload(input,transfer){
+  function resourceExportPayload(input){
     const core=contentCore(),context=contentContext(),source=currentScan.url,rows=core.resourceRecords(input,context),publicSource=core.publicPageURL(source,context.doc),restricted=publicSource.endsWith('/[REDACTED]');
-    return core.sanitize({app:'Nous',version:'2.1',page:core.publicPageURL(source,context.doc),sourcePageUrl:core.publicPageURL(source,context.doc),canonicalUrl:core.publicPageURL(core.canonicalURL(context.doc),context.doc),capturedAt:new Date().toISOString(),stats:{scope:'resources',complete:!skipped&&!restricted&&rows.length===input.length,limited:!!skipped,omitted:input.length-rows.length,reasons:[...(skipped?['resource-budget']:[]),...(restricted?['restricted-source']:[])]},entries:rows,...(transfer?{transfer}:{})});
+    return core.sanitize({app:'Nous',version:'2.1',page:core.publicPageURL(source,context.doc),sourcePageUrl:core.publicPageURL(source,context.doc),canonicalUrl:core.publicPageURL(core.canonicalURL(context.doc),context.doc),capturedAt:new Date().toISOString(),stats:{scope:'resources',complete:!skipped&&!restricted&&rows.length===input.length,limited:!!skipped,omitted:input.length-rows.length,reasons:[...(skipped?['resource-budget']:[]),...(restricted?['restricted-source']:[])]},entries:rows});
   }
   function downloadExport(data,filename){
     const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));downloads.add(url);
@@ -2351,17 +2350,6 @@ function createNousContent(options={}){
     later(()=>{URL.revokeObjectURL(url);downloads.delete(url);},30000);
   }
   on($('#save'),'click',()=>{downloadExport(resourceExportPayload(filtered),'nous-resources.json');note('Your threads, exported with session parameters redacted.');});
-  on($('#basecamp'),'click',()=>{
-    const data=resourceExportPayload(records,{protocol:'nous-basecamp-v1',scope:'all-resources'});
-    const filename='nous-basecamp-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
-    const fallback=()=>{if(!closed){downloadExport(data,filename);note('Base Camp snapshot saved. Import the JSON in Minis.');}};
-    if(typeof File==='undefined'||!navigator.share||!navigator.canShare){fallback();return;}
-    try{
-      const file=new File([JSON.stringify(data)],filename,{type:'application/json'});
-      if(!navigator.canShare({files:[file]})){fallback();return;}
-      navigator.share({title:'Nous — Base Camp',files:[file]}).then(()=>{if(!closed)note('Snapshot shared.');}).catch(error=>{if(error?.name!=='AbortError'&&!closed)fallback();});
-    }catch{fallback();}
-  });
   on($('#previewclose'),'click',()=>closePreview(true));on($('#previewcopy'),'click',()=>{if(previewEntry)copyText(previewUrl());});on($('#previewopen'),'click',openExternal);
   on($('#close'),'click',closeNous);on($('#minimize'),'click',toggleMini);on($('#maximize'),'click',toggleFull);
   const closeCopy=()=>{$('#copydialog').hidden=true;$('#find').focus({preventScroll:true});};
