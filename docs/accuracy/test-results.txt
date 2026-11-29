@@ -1,33 +1,35 @@
-Nous 2.1 executed checks — November 29, 2026
+Nous 2.1 subtractive cleanup — November 29, 2026
 Node v24.22.1; Chromium 156.0.8078.79; local/intercepted fixtures.
-32 JavaScript invocations passed, 1 actual-install check SKIP; Python: 5 tests pass.
-No physical iPhone Safari or WebKit execution. No baseline pixel comparisons.
-Source SHA-256: 03903a075fe375cd970aed937955391d2bd668a77a61e79095b0aa42d9105c84
-The original baseline resource comparator uses the archived 0d3d29c source.
+All 29 remaining non-benchmark scripts invoked; packaged variants included.
+33 passing invocations, 5 explicit skips, no failures.
+No physical iPhone Safari test or pixel-comparison claim.
+Source SHA-256: 1c326dd1ea1c9c4054ef5dc7f93042b56ab83e34110f030c958691569844ef2e
+Immediate preservation baseline: 7b26048009aa2f06e29358af2c21b18839b1dcb3.
 
 GROUP node
+
 $ node tests/core.cjs
-Exit: 0
+Result: PASS; exit 0
 {
   "passed": [
     "Scanner: categories, URL resolution, deduplication, metadata, data URLs, srcset, rescan, cap",
     "Layout logic: viewport bounds, adjoining panels, independent resize, minimize",
     "Preview routing: images, video, audio, iframe, literal metadata and unsupported schemes"
   ],
-  "bookmarkletBytes": 211529,
+  "bookmarkletBytes": 210268,
   "visualBrowserTest": "Node fixtures only; rendered browser checks are separate; iOS unverified"
 }
 
 $ node tests/discovery.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed relative URLs, base paths, distinct queries and fragments, encoded characters, srcset/currentSrc deduplication, picture, audio/video source, empty and dynamic pages, and cap behavior.
 
 $ node tests/media-fonts.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed focused video/font discovery, CSS bases/imports, blocked CSSOM, signed URLs, MIME/context, deduplication, and exclusion checks.
 
 $ node tests/settings-touch.cjs
-Exit: 0
+Result: PASS; exit 0
 {
   "passed": [
     "Preference validation and safe defaults",
@@ -43,11 +45,11 @@ Exit: 0
 }
 
 $ node tests/inspection-history.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed live inspection, redirect and URL resolution, rescan, blocked access, HTML fallback, Back state, five-page history, and cancelled request isolation.
 
 $ node tests/refinement.cjs
-Exit: 0
+Result: PASS; exit 0
 {
   "source": "/workspace/Nous/Nous_Source.js",
   "checks": 25,
@@ -55,61 +57,74 @@ Exit: 0
 }
 
 $ node tests/personalize.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed 24 Personalize preference checks: migration, sanitization, conditional controls, empty toolbar, critical actions, rapid changes, reset and unavailable storage.
 
 $ node tests/reveal.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed exact URL/source/srcset/style matching, media/picture deduplication, CSS bases, frame access boundaries, bounded matches/nodes/frames and unchanged normal scanner.
 Passed rendered/hidden/declaration/removed geometry, ancestor clipping and scaled frame offsets.
 
 $ node tests/content.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed content export contracts, sensitive/ordinary URL handling, CSV formula/quoting safety, category/resource selection, collection validation/import idempotence, limits and explicit storage errors.
 
 $ node tests/chrome-extension.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed MV3 permissions/assets, exact engine provenance, protected-page filtering, main-frame launch/toggle, explicit errors and retry checks.
 
-$ node tests/basecamp.cjs
-Exit: 0
-Nous Base Camp static regression tests passed.
-
 $ node tests/accuracy-integrity.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed 37 accuracy/data-integrity contracts: all formats, signed/encoded/session redaction, ordinary URLs, CSV/TSV roundtrips, compact v3/v2 migration, provenance, persistence, revision graph, conflict/cycle rejection and missing-reference safety.
 
 $ NOUS_ENTRY=source node tests/entrypoints.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed synthetic source entry-point interactions for filtering, copy fallback, JSON export, minimize, expand, settings, previews, both drag handles, short viewport, close and repeated launch.
 
 $ NOUS_ENTRY=bookmarklet node tests/entrypoints.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed synthetic bookmarklet entry-point interactions for filtering, copy fallback, JSON export, minimize, expand, settings, previews, both drag handles, short viewport, close and repeated launch.
 
 $ NOUS_ENTRY=preview node tests/entrypoints.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed synthetic preview entry-point interactions for filtering, copy fallback, JSON export, minimize, expand, settings, previews, both drag handles, short viewport, close and repeated launch.
 
 $ NOUS_ENTRY=source node tests/trace.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed 32 Trace checks (source): retained discovery metadata, duplicates, safe omission, preview warnings/errors, stale callbacks and reopen.
 
 $ NOUS_ENTRY=bookmarklet node tests/trace.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed 32 Trace checks (bookmarklet): retained discovery metadata, duplicates, safe omission, preview warnings/errors, stale callbacks and reopen.
 
 $ NOUS_ENTRY=preview node tests/trace.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed 32 Trace checks (preview): retained discovery metadata, duplicates, safe omission, preview warnings/errors, stale callbacks and reopen.
 
-$ NOUS_BASELINE=/path/to/0d3d29c/Nous_Source.js node tests/content-preservation.cjs
-Exit: 0
+$ NOUS_BASELINE=/path/to/7b26048/Nous_Source.js node tests/content-preservation.cjs
+Result: PASS; exit 0
 Passed baseline resource URL/order/category/copy-value/cap preservation with new provenance added.
 
+$ node tests/preservation.cjs
+Result: SKIP; exit 0
+Preservation comparison skipped; set NOUS_BASELINE to the Nous 1.3 source path.
+
+$ node tests/trace-preservation.cjs
+Result: SKIP; exit 0
+Trace preservation skipped; set NOUS_BASELINE to the stable 1.4 source.
+
+$ node tests/sources-preservation.cjs
+Result: SKIP; exit 0
+Sources preservation skipped; set NOUS_BASELINE to the maintained 1.5 source.
+
+$ node tests/personalize-preservation.cjs
+Result: SKIP; exit 0
+Personalize preservation skipped; set NOUS_BASELINE to the maintained 1.5 source.
+
 GROUP focus
+
 $ node tests/accuracy-repro.cjs
-Exit: 0
+Result: PASS; exit 0
 PASS Reddit canonical must not be the homepage
 PASS Comment text resolves its own permalink
 PASS Navigation/profile avatars are not authors
@@ -135,75 +150,83 @@ PASS Current main launches all original controls and Content
 Passed: 22; failed: 0
 
 $ node tests/accuracy-live-browser.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed 16 live/mobile-emulation scenarios: recycled identities, changing roles/metadata/parents, cycle repair, stable hash navigation, shadow removal, immediate private-source exports, duplicate DOM IDs, background/resume, bounded cancellation and observer/timer/history cleanup.
 
 $ node tests/content-engine-browser.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed 26 content-engine browser scenarios: rendered hierarchy/privacy, metadata, frames/shadow, Reddit threads, dynamic/SPA/incremental updates, resource attribution, five safe exports, capture persistence/import/deduplication/limits and cleanup.
 
 $ node tests/accuracy-exports-browser.cjs
-Exit: 0
-Passed 20 mobile/desktop legacy export and Base Camp checks: raw row Copy preserved, redacted bulk Copy/JSON/all-resource file/share, ordinary encoded URLs, retry/cancellation/close guards and zero discovery requests.
+Result: PASS; exit 0
+Passed 12 mobile/desktop legacy resource export checks: raw row Copy preserved, redacted bulk Copy/JSON, ordinary encoded URLs, private page/canonical redaction and zero discovery requests.
 
 GROUP ui
+
 $ NOUS_ENTRY=source node tests/content-ui-browser.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed 54 Content UI checks (source) at mobile/desktop sizes: lazy activation, search/category/record copy, stable live expansion, all exports/redaction, history/import/limits, rescan, filters/settings restoration and cleanup.
 
 $ NOUS_ENTRY=bookmarklet node tests/content-ui-browser.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed 54 Content UI checks (bookmarklet) at mobile/desktop sizes: lazy activation, search/category/record copy, stable live expansion, all exports/redaction, history/import/limits, rescan, filters/settings restoration and cleanup.
 
 $ NOUS_ENTRY=preview node tests/content-ui-browser.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed 54 Content UI checks (preview) at mobile/desktop sizes: lazy activation, search/category/record copy, stable live expansion, all exports/redaction, history/import/limits, rescan, filters/settings restoration and cleanup.
 
 $ NOUS_ENTRY=chrome node tests/content-ui-browser.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed 54 Content UI checks (chrome) at mobile/desktop sizes: lazy activation, search/category/record copy, stable live expansion, all exports/redaction, history/import/limits, rescan, filters/settings restoration and cleanup.
 
 GROUP legacy
+
 $ node tests/trace-browser.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed Chromium Trace interactions at 320/390 CSS pixels, live/repeated/failed inspection, Back, unsupported links, close/reopen, embedded demo; 0 baseline geometry comparisons.
 
 $ node tests/sources-preview-browser.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed Sources/copy/state/large-page checks and working/XFO-denied/CSP-blocked/error/oversize/stale Peek checks at 320/390 CSS pixels. No page scripts or subresources executed by the text preview.
 
 $ node tests/personalize-browser.cjs
-Exit: 0
-Passed 49 Personalize browser scenarios and 0 exact default screenshot comparisons; themes, mobile sizes, persistence, media, history, Sources, exports and recovery.
+Result: PASS; exit 0
+Passed 47 Personalize browser scenarios and 0 exact default screenshot comparisons; themes, mobile sizes, persistence, media, history, Sources, exports and recovery.
 
-$ node tests/reveal-browser.cjs
-Exit: 0
+$ NOUS_ENTRY=source node tests/reveal-browser.cjs
+Result: PASS; exit 0
 Passed 72 Reveal browser checks (source) at 390/320/280 CSS pixels: on-demand DOM matching, exact signed URLs, shared/hidden/off-screen/declaration references, source mapping, frames, history, cleanup and zero discovery requests/playback.
 
+$ NOUS_ENTRY=bookmarklet node tests/reveal-browser.cjs
+Result: PASS; exit 0
+Passed 72 Reveal browser checks (bookmarklet) at 390/320/280 CSS pixels: on-demand DOM matching, exact signed URLs, shared/hidden/off-screen/declaration references, source mapping, frames, history, cleanup and zero discovery requests/playback.
+
+$ NOUS_ENTRY=preview node tests/reveal-browser.cjs
+Result: PASS; exit 0
+Passed 72 Reveal browser checks (preview) at 390/320/280 CSS pixels: on-demand DOM matching, exact signed URLs, shared/hidden/off-screen/declaration references, source mapping, frames, history, cleanup and zero discovery requests/playback.
+
 $ node tests/chrome-extension-browser.cjs
-Exit: 0
+Result: PASS; exit 0
 Passed desktop generated-engine fixtures: Video/font full-URL Copy, manifests, Reveal, Sources, Peek/live inspection/Back, export, preferences, toggle/bookmarklet interoperability, failure reporting, zero automatic asset requests and tab separation. Actual extension loading is separately subject to browser administrator policy.
 
 $ node tests/chrome-extension-install.cjs
-Exit: 0
+Result: SKIP; exit 0
 SKIP actual Chrome extension installation: unpacked extensions are disabled by the browser administrator. No policy override attempted.
 
-$ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s basecamp/tests
-.....
-----------------------------------------------------------------------
-Ran 5 tests in 0.170s
-
-OK
-
 $ node build.cjs
-Completed before packaged entry-point checks.
-$ python3 chrome-extension/package.py (twice), checksum comparison and --check
-Built chrome-extension/Nous-Chrome.zip (74393 bytes)
-Built chrome-extension/Nous-Chrome.zip (74393 bytes)
-cmp of repeated-build SHA-256 files: exit 0
-Verified chrome-extension/Nous-Chrome.zip (74393 bytes)
+Completed; generated distributions tested above.
+$ python3 chrome-extension/package.py (twice)
+Built chrome-extension/Nous-Chrome.zip (74027 bytes), twice.
+$ cmp repeated-build checksum files
+Exit 0; identical checksums.
+$ python3 chrome-extension/package.py --check
+Verified chrome-extension/Nous-Chrome.zip (74027 bytes).
 
 $ git diff --check
 Exit 0; no whitespace errors.
 
-Separate baseline reproductions and serial benchmark runs: see reproductions.json and measurements-*.json.
+Static audit: Content modules, build scripts, manifest/permissions, brand assets and historical changelog entries are unchanged.
+Residual audit: source/docs/tests/generated payloads/ZIP text entries contain no removed integration references outside the historical changelog.
+
+Supplementary legacy preference normalization check using the existing sanitizer:
+PASS: stale visibility key ignored and removed on save; remaining preferences preserved.

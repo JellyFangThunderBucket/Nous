@@ -1,0 +1,43 @@
+{
+  "baselineRevision": "7b26048009aa2f06e29358af2c21b18839b1dcb3",
+  "sourceSha256": "1c326dd1ea1c9c4054ef5dc7f93042b56ab83e34110f030c958691569844ef2e",
+  "artifacts": {
+    "Nous_Source.js": {
+      "beforeBytes": 222427,
+      "afterBytes": 221112,
+      "reductionBytes": 1315,
+      "reductionPercent": 0.591
+    },
+    "Nous_Bookmarklet.txt": {
+      "beforeBytes": 211530,
+      "afterBytes": 210269,
+      "reductionBytes": 1261,
+      "reductionPercent": 0.596
+    },
+    "Nous_Preview.html": {
+      "beforeBytes": 446981,
+      "afterBytes": 444353,
+      "reductionBytes": 2628,
+      "reductionPercent": 0.588
+    },
+    "chrome-extension/nous.js": {
+      "beforeBytes": 223078,
+      "afterBytes": 221763,
+      "reductionBytes": 1315,
+      "reductionPercent": 0.589
+    },
+    "chrome-extension/Nous-Chrome.zip": {
+      "beforeBytes": 74393,
+      "afterBytes": 74027,
+      "reductionBytes": 366,
+      "reductionPercent": 0.492
+    }
+  },
+  "removedFileBytes": 25994,
+  "removedFileCount": 5,
+  "bookmarkletGzipLevel9": {
+    "beforeBytes": 58527,
+    "afterBytes": 58166,
+    "reductionBytes": 361
+  }
+}

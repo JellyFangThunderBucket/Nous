@@ -1,5 +1,9 @@
 # Nous 2.1 — extraction accuracy and integrity
 
+The refinement measurements below describe commit f7dece2 before the subtractive
+package cleanup. Current package sizes and rerun results are in the
+[package cleanup report](../cleanup/REPORT.md).
+
 Implemented and checked on November 29, 2026, against main commit `0d3d29c`.
 This refines the existing inspector and shared bookmarklet/Chrome engine; it
 adds no runtime dependency, service, permission, crawler or access workaround.
@@ -41,9 +45,6 @@ live production-site certification.
 | Large article stops in the initial synchronous scan | Resume bounded DOM/metadata work, prioritize primary content and use the existing Records setting |
 | Main throws during launch because Content markup was missing | Restore its existing button and initialization path |
 
-Inspection also found the existing Base Camp button/settings without its handoff
-handlers after integration. The original file/share workflow is restored using
-the same sanitized export payload; protocol `nous-basecamp-v1` is unchanged.
 The archived main distributions were also out of sync: its 84,501-byte
 bookmarklet did not match its readable source, and its Chrome ZIP pinned the
 known-working `e8cdb7b` source. All 2.1 distributions are regenerated and checked
@@ -124,69 +125,33 @@ The implementation is larger; no dependency is hidden in those numbers. The
 installable bookmarklet remains the existing line-joined JavaScript workflow.
 Its increased length still requires a physical Safari installation check.
 Raw measurements: [before](measurements-before.json), [after](measurements-after.json),
-[launch](measurements-launch.json). The final source SHA-256 is
+[launch](measurements-launch.json). The measured refinement source SHA-256 is
 `03903a075fe375cd970aed937955391d2bd668a77a61e79095b0aa42d9105c84`.
 
-## Executed verification
+## Current verification
 
-**32 JavaScript test invocations passed, one real-install check skipped; five
-Python Base Camp tests passed.** Benchmark and baseline reproduction runs are
-separate from that count. The [transcript](test-results.txt) lists exact invocations
-and output; it does not count a skipped installation as a successful test.
+The [current package report](../cleanup/REPORT.md) and updated
+[test transcript](test-results.txt) record the remaining suites after the
+subtractive cleanup. Coverage includes all five Content export formats,
+collection persistence/import/combination, privacy and private canonical URLs,
+live extraction/lifecycle, four packaged entry points, native resource exports,
+Video/font Copy, Reveal, Sources, Trace, Personalize and Chrome packaging.
 
-- Accuracy: 22 realistic fixture cases, 37 export/persistence/integrity contracts,
-  16 live/lifecycle scenarios, 20 mobile/desktop legacy export/Base Camp checks.
-- Existing Content engine: 26 scenarios including rendered hierarchy, privacy,
-  metadata, frames/shadow roots, Reddit, dynamic/SPA/lazy media, all five formats,
-  captures/import/deduplication/limits and cleanup.
-- Content UI: 54 checks for each of source, bookmarklet, preview and Chrome
-  bundles at mobile/desktop sizes: search, categories, expansion, exact copied
-  envelope, all exports, history/import, limits, filters and cleanup.
-- Original scanner fields, URL/order/category/copy values and resource cap match
-  the retained baseline. Video/font fixtures still cover hidden/direct/source
-  videos, relative/extensionless/signed URLs, manifests, segments, blobs, external
-  CSS/import bases, preloads, blocked CSSOM and merged timing observations.
-- All three synthetic entry points retain exact video/font row Copy, filters,
-  previews, clipboard fallback, export, resize/touch/minimize, settings and close.
-- Trace, Sources/restricted previews, Personalize (49 browser scenarios), Reveal
-  (72 browser checks), inspection/Back history and extension launcher/generated
-  engine fixtures pass. No baseline pixel-comparison claim is made.
-- All Content export formats and legacy bulk Copy/JSON/Base Camp files/share
-  redact the tested credentials, signatures, nested encodings and session IDs.
-  Ordinary encoded URLs/fragments survive; CSV/TSV quoting/formula safety and
-  parent references are checked. Individual resource URL Copy remains exact.
-- Version 2→3 collection migration, storage reload, repeated import, multi-page
-  combination, historical parent versions, extra observations, deep metadata,
-  conflict/cycle/invalid-reference rejection and retention warnings pass.
-- Mutation/SPA/shadow/frame/media paths, changed author text/identity/roles,
-  private boundary changes, background/resume, paused/closed work, timers,
-  observers and owned History API restoration are exercised.
+Reproduction and benchmark data linked above remain the original refinement
+measurements, not a new claim about device performance or current package size.
 
-`node build.cjs` regenerated all entry points. A syntax guard now checks the
-line-joined bookmarklet as well as readable source. The Chrome ZIP was rebuilt
-twice with identical bytes/checksum, then independently checked with
-`python3 chrome-extension/package.py --check`. Manifest version is **2.1.0**;
-permissions remain only `activeTab` and `scripting`.
-
-To reproduce the new checks, run the commands at the top of [TESTING.txt](../../TESTING.txt).
-Browser checks use the repository's existing Playwright/Chromium development
-tooling, not runtime dependencies. Override `CHROMIUM_PATH` if necessary. Archive
-commit `0d3d29c` to a separate directory and set `NOUS_CONTENT_ROOT`/`NOUS_MEASURE_ROOT`
-for baseline runs; use `NOUS_REPRO=1` to record expected baseline failures.
-The launch benchmark requires `NOUS_BASELINE` pointing to `e8cdb7b`'s source.
-
-## Modified files
+## Original refinement files
 
 | Files | Purpose |
 | --- | --- |
 | `content/engine.js` | Incremental work, semantic ownership, stable graph, classification, redaction, collection codec, exports, lifecycle |
 | `content/adapters/reddit.js` | Canonical/permalink/author/entity/parent evidence and platform hosts |
 | `content/ui.js` | Existing Content status, provenance details, saved-selection health and capture timing |
-| `Nous_Source.js`, `build.cjs` | Shared generated integration, restored controls/handoff, safe resource exports and bookmarklet syntax guard |
+| `Nous_Source.js`, `build.cjs` | Shared generated integration, safe resource exports and bookmarklet syntax guard |
 | `Nous_Bookmarklet.txt`, `Nous_Preview.html` | Updated installable and bundled preview |
 | `chrome-extension/manifest.json`, `nous.js`, `source.json`, ZIP/checksum | Versioned matching engine and reproducible desktop package |
 | `tests/accuracy-*.cjs`, `tests/fixtures/accuracy/*.html` | Reproductions, integrity/live/export regressions and measurements |
-| Existing Content, Base Camp, entry-point and Personalize tests | Updated intended version/async/deduplication/integration contracts |
+| Existing Content, entry-point and Personalize tests | Updated intended version/async/deduplication/integration contracts |
 | README, changelog, audit/testing notes, Chrome docs, `docs/content/`, `docs/accuracy/` | Usage, architectural decisions, evidence and limitations |
 
 ## Remaining limitations and device work

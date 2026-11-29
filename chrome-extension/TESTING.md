@@ -22,7 +22,7 @@ entry points. `package.py` packages a fixed allowlist with sorted paths, fixed
 timestamps and permissions. `manifest.json` is at the ZIP root, ready to extract
 for Load unpacked. The package check verifies ZIP integrity, checksum and source
 provenance. Exact sizes and repeated-build evidence are in the
-[2.1 report](../docs/accuracy/REPORT.md).
+[current package report](../docs/cleanup/REPORT.md).
 
 `nous.js` wraps the complete `Nous_Source.js` in a small launcher boundary,
 returning success or a concrete initialization error to the popup. `source.json`
