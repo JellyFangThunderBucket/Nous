@@ -3,8 +3,8 @@ const {chromium}=require('playwright');
 const root=path.join(__dirname,'..'),source=fs.readFileSync(path.join(root,'Nous_Source.js'),'utf8');
 const baseline=process.env.NOUS_BASELINE?fs.readFileSync(process.env.NOUS_BASELINE,'utf8'):null;
 const output=process.env.NOUS_ARTIFACT_DIR;
-const keys=['scan','copy','save','previewcopy','inspectpage','sourcestab','minimize','maximize','Links','Images','Video','Audio','Scripts','Styles','Frames','Metadata','Network'];
-const cats=keys.slice(8),prefKey='__nous_preferences_v1';
+const keys=['scan','copy','save','basecamp','previewcopy','inspectpage','sourcestab','minimize','maximize','Links','Images','Video','Audio','Scripts','Styles','Frames','Metadata','Network'];
+const cats=keys.slice(keys.indexOf('Links')),prefKey='__nous_preferences_v1';
 const fixture='<!doctype html><link rel="icon" href="data:,"><title>Personalize fixture</title><meta name="description" content="Fixture details"><a href="/page">Page fixture</a><img src="/image.svg" alt="Image fixture"><audio src="/tone.wav" preload="none"></audio><script src="/fixture.js"></script><link rel="stylesheet" href="/fixture.css"><iframe src="/frame" title="Frame fixture"></iframe>';
 let requests=0;
 const server=http.createServer((req,res)=>{
@@ -50,12 +50,12 @@ const server=http.createServer((req,res)=>{
    const open=async text=>{await tab('All').click();await q('#find').fill(text);await q('#items .resource').first().click();};
    const exportData=async()=>{const wait=page.waitForEvent('download');await q('#save').click();return JSON.parse(fs.readFileSync(await (await wait).path(),'utf8'));};
    const stableEntries=entries=>entries.map(({capturedAt,...record})=>record);
-   const original=await exportData();assert.equal(original.version,'2.0');assert(original.entries.some(e=>e.type==='Frames'));assert(original.entries.every(e=>Number.isFinite(Date.parse(e.capturedAt))));checks++;
+   const original=await exportData();assert.equal(original.version,'2.1');assert(original.entries.some(e=>e.type==='Frames'));assert(original.entries.every(e=>Number.isFinite(Date.parse(e.capturedAt))));checks++;
    const before=requests;await settings();
    assert.equal(await q('#settingspanel #setting-visible-scan').getAttribute('role'),'switch');
    for(const key of keys)assert(await q('#setting-visible-'+key).isChecked());checks++;
-   for(const id of ['scan','copy','save']){await set(id,false);await settings();assert(await q('#'+id).isHidden());await q('#'+id).evaluate(e=>e.focus());assert(await q('#'+id).evaluate(e=>e.getRootNode().activeElement!==e));await settings();await set(id,true);checks++;}
-   for(const id of ['scan','copy','save'])await set(id,false);
+   for(const id of ['scan','copy','save','basecamp']){await set(id,false);await settings();assert(await q('#'+id).isHidden());await q('#'+id).evaluate(e=>e.focus());assert(await q('#'+id).evaluate(e=>e.getRootNode().activeElement!==e));await settings();await set(id,true);checks++;}
+   for(const id of ['scan','copy','save','basecamp'])await set(id,false);
    await settings();assert(await q('.tools').isHidden());assert(await q('#settingstab').isVisible());assert(await q('#close').isVisible());checks++;
    await settings();await q('#settingsreset').click();assert.equal(await q('#setting-theme').inputValue(),'light');await q('#setting-theme').selectOption(theme);for(const key of keys)assert(await q('#setting-visible-'+key).isChecked());await settings();assert(await q('.tools').isVisible());checks++;
    await tab('Frames').click();await settings();await set('Frames',false);await settings();assert(await tab('Frames').isHidden());assert.equal(await tab('All').getAttribute('aria-pressed'),'true');
@@ -85,7 +85,7 @@ const server=http.createServer((req,res)=>{
    await settings();for(let i=0;i<30;i++)await change('scan',i%2===0);await q('#settingsreset').click();assert.equal(await q('#setting-theme').inputValue(),'light');await q('#setting-theme').selectOption(theme);for(const key of keys)assert(await q('#setting-visible-'+key).isChecked());
    await q('#settingspanel .settingsgroup').filter({hasText:/^Customize controls$/}).evaluate(e=>{const panel=e.parentElement;panel.scrollTop+=e.getBoundingClientRect().top-panel.getBoundingClientRect().top;});await q('#toast').waitFor({state:'hidden'});
    if(output)await q('#settingspanel').screenshot({path:path.join(output,'personalize-settings-'+theme+'.png')});
-   await settings();for(const id of ['scan','copy','save','minimize','maximize','sourcestab'])assert(await q('#'+id).isVisible());assert.deepEqual(stableEntries((await exportData()).entries),stableEntries(reopened.entries));checks++;
+   await settings();for(const id of ['scan','copy','save','basecamp','minimize','maximize','sourcestab'])assert(await q('#'+id).isVisible());assert.deepEqual(stableEntries((await exportData()).entries),stableEntries(reopened.entries));checks++;
    assert.deepEqual(errors,[]);await page.close();
   }
   // Older or malformed preferences preserve original defaults; storage can also be unavailable.

@@ -1,39 +1,58 @@
 function createNousContent(options={}){
   const C=['Primary page content','User-generated content','Navigation','Metadata','Media','External references','Advertisements','Interface elements','Background application resources','Authenticated-session infrastructure','Unknown or unattributed resources'];
+  let sanitizeWarnings=new Set();
   const TECH=new Set(C.slice(8)), KEY='__nous_content_captures_v2';
   const MAX={nodes:15000,records:3000,chars:600000,text:20000,frames:20,roots:64};
-  const secret=/^_*(?:requestverificationtoken|cf[_-]?(?:clearance|authorization)|gclid|fbclid|msclkid|dclid|twclid|yclid|mc_eid|ga|gid|x[-_]?(?:csrf|xsrf).*|access[_-]?token|refresh[_-]?token|id[_-]?token|token|auth|auth[_-]?token|oauth[_-]?token|authenticity[_-]?token|authorization|nonce|api[_-]?key|csrf.*|xsrf.*|session.*|.*sessionid|sid|phpsessid|jsessionid|cookie|password|passwd|secret|signature|sig|policy|key-pair-id|x-amz-.+|x-goog-.+|chat[_-]?id|conversation[_-]?id|sync[_-]?(?:id|token)|private[_-]?chat.*)$/i;
+  const secret=/^_*(?:awsaccesskeyid|googleaccessid|hdnts|hdntl|clientsecret|client_secret|jwt(?:token)?|samlresponse|sso[_-]?token|code[_-]?verifier|requestverificationtoken|cf[_-]?(?:clearance|authorization)|gclid|fbclid|msclkid|dclid|twclid|yclid|mc_eid|ga|gid|x[-_]?(?:csrf|xsrf).*|access[_-]?token|refresh[_-]?token|id[_-]?token|token|auth|auth[_-]?token|oauth[_-]?token|authenticity[_-]?token|authorization|nonce|api[_-]?key|csrf.*|xsrf.*|session.*|.*sessionid|sid|phpsessid|jsessionid|cookie|password|passwd|secret|signature|sig|policy|key-pair-id|x-amz-.+|x-goog-.+|chat[_-]?id|conversation[_-]?id|sync[_-]?(?:id|token|guid)|sse[_-]?token|private[_-]?chat.*)$/i;
   const sessionURL=/^(?:https?:\/\/[^/]+)?\/(?:api\/(?:v\d+\/)?|backend-api\/)?(?:chats?|conversations?|messages?|sync|sessions?|oauth|auth|login|logout|modmail|inbox|account|settings)(?:[/?#]|$)|[?&#](?:access_token|sessionid|csrf|sync_token|conversation_id)=/i;
   const normalize=value=>String(value??'').replace(/\s+/g,' ').trim();
   const hash=value=>{let n=2166136261;for(const char of String(value)){n^=char.charCodeAt(0);n=Math.imul(n,16777619);}return (n>>>0).toString(36);};
   const technical=record=>TECH.has(record.category)||record.kind==='resource';
   function safeURL(value,base){if(typeof value!=='string'||!value.trim())return '';try{const url=new URL(value,base);return /^https?:$/.test(url.protocol)?url.href:'';}catch{return '';}}
   function publicLink(value,base){try{if(typeof value!=='string'||!value.trim())return '';const url=new URL(value,base);return /^(https?:|mailto:|tel:|ftp:)$/i.test(url.protocol)?url.href:'';}catch{return '';}}
+  function decodedKey(value){let key=String(value);for(let pass=0;pass<4;pass++){try{const next=decodeURIComponent(key.replace(/\+/g,' '));if(next===key)break;key=next;}catch{break;}}return key;}
+  const sensitiveKey=key=>secret.test(decodedKey(key))||/(?:^|[._-])(?:session[-_]?token|csrf[-_]?token|auth[-_]?token)(?:$|[._-])/i.test(decodedKey(key));
+  function encodedValue(value,clean,depth=0){
+    let decoded=value,layers=0;
+    for(;layers<5;layers++){
+      if(/^(?:https?|ftp):\/\/|^\/[^/]/i.test(decoded)||/^[{[]/.test(decoded)){
+        let result=decoded;
+        if(/^[{[]/.test(decoded)){if(decoded.length>200000)return '[REDACTED oversized nested value]';try{const data=JSON.parse(decoded),safe=sanitize(data);if(JSON.stringify(safe)!==JSON.stringify(data))result=JSON.stringify(safe);}catch{return value;}}
+        else result=clean(decoded,depth+1);
+        if(result===decoded)return value;for(let pass=0;pass<layers;pass++)result=encodeURIComponent(result);return result;
+      }
+      try{const next=decodeURIComponent(decoded);if(next===decoded)return value;decoded=next;}catch{return value;}
+    }
+    return /(?:token|secret|signature|session|authorization)/i.test(decoded)?'[REDACTED nested value]':value;
+  }
   function redactURL(value,session=false,depth=0){
-    if(depth>4)return '[REDACTED nested value]';
+    if(depth>6)return '[REDACTED nested value]';
     let text=String(value).replace(/^((?:https?|ftp):\/\/)[^/@\s]+@/i,'$1');
-    text=text.replace(/([?&#;])([^=&#;\s]+)=([^&#;\s]*)/g,(all,separator,key,part)=>{
-      let decoded=key;for(let pass=0;pass<3;pass++){try{const next=decodeURIComponent(decoded.replace(/\+/g,' '));if(next===decoded)break;decoded=next;}catch{break;}}
-      if(secret.test(decoded)||(session&&/^(?:id|thread|thread_id|uuid|device|client|conversation|chat|sync|sync_id|user|user_id|username|email|uid|client_id|code|state|_id)$/i.test(decoded)))return separator+key+'=[REDACTED]';
-      let inner;try{inner=decodeURIComponent(part);}catch{return all;}
-      if(/^(https?:\/\/|\/[^/])/.test(inner)&&/[?#]/.test(inner)){const cleaned=redactURL(inner,session||sessionURL.test(inner),depth+1);if(cleaned!==inner)return separator+key+'='+encodeURIComponent(cleaned);}
-      if(/^[{[]/.test(inner)&&inner.length<20000){try{const data=JSON.parse(inner),cleaned=JSON.stringify(sanitize(data));if(cleaned!==JSON.stringify(data))return separator+key+'='+encodeURIComponent(cleaned);}catch{return all;}}
-      return all;
+    const privateContext=session||sessionURL.test(text);
+    text=text.replace(/([?&#;])([^=&#;\s]+)=([^&#;\s"'<>]*)/g,(all,separator,key,part)=>{
+      const decoded=decodedKey(key);
+      if(sensitiveKey(decoded)||(privateContext&&/^(?:id|thread|thread_id|uuid|device|device_id|client|conversation|chat|channel|channel_id|room_id|sync|user|user_id|username|email|uid|client_id|code|state|_id)$/i.test(decoded)))return separator+key+'=[REDACTED]';
+      const inner=encodedValue(part,(value,nested)=>redactURL(value,privateContext,nested),depth);
+      return inner===part?all:separator+key+'='+inner;
     });
-    if(session||sessionURL.test(text))text=text.replace(/(\/(?:chats?|conversations?|sessions?|messages?|inbox|modmail|sync|tokens?|account|settings|oauth|auth|login|logout))(?:\/[^?#]*)?/gi,'$1/[REDACTED]');
+    if(privateContext)text=text.replace(/(\/(?:chats?|conversations?|sessions?|messages?|inbox|modmail|sync|tokens?|account|settings|oauth|auth|login|logout))(?:\/[^?#]*)?/gi,'$1/[REDACTED]');
     return text;
   }
   function redactText(value,session=false){
-    return redactURL(String(value).replace(/(?:https?|ftp):\/\/[^\s<>"']+/gi,url=>redactURL(url,session))
-      .replace(/\bBearer\s+[A-Za-z0-9._~+\/-]{8,}/gi,'Bearer [REDACTED]')
+    let text=String(value);
+    if(/^[{[]/.test(text)&&text.length<=200000){try{const data=JSON.parse(text),clean=sanitize(data);if(JSON.stringify(clean)!==JSON.stringify(data))text=JSON.stringify(clean);}catch{}}
+    text=text.replace(/\b(?:https?|ftp)%[^\s<>"']+/gi,value=>encodedValue(value,(url,depth)=>redactURL(url,session,depth)));
+    return redactURL(text.replace(/(?:https?|ftp):\/\/[^\s<>"']+/gi,url=>redactURL(url,session))
+      .replace(/\bBearer\s+[A-Za-z0-9._~+\/-]+/gi,'Bearer [REDACTED]')
+      .replace(/\b(?:Authorization|Proxy-Authorization)\s*:\s*(?:Basic|Token)\s+[A-Za-z0-9+/=._-]+/gi,'Authorization: [REDACTED]')
       .replace(/\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]+\b/g,'[REDACTED]')
       .replace(/\b(access[_ -]?token|refresh[_ -]?token|api[_ -]?key|csrf[_ -]?token|session[_ -]?id)(\s*[:=]\s*)["']?[^\s"'<>&]+/gi,(_,name,separator)=>name+separator+'[REDACTED]'),session);
   }
   function sanitize(value,key='',session=false,depth=0){
-    if(depth>24)return '[Depth limit]';
-    if(secret.test(key))return '[REDACTED]';
+    if(depth>64){sanitizeWarnings.add('structured-depth-limit');return '[Depth limit]';}
+    if(sensitiveKey(key)||session&&depth>1&&/^(?:id|thread_id|device_id|channel_id|room_id|client_id|user_id|username|email|uid)$/i.test(decodedKey(key)))return '[REDACTED]';
     if(typeof value==='string')return redactText(value,session);
-    if(Array.isArray(value))return value.slice(0,20000).map(item=>sanitize(item,'',session,depth+1));
+    if(Array.isArray(value)){if(value.length>20000)sanitizeWarnings.add('structured-array-limit');return value.slice(0,20000).map(item=>sanitize(item,'',session,depth+1));}
     if(value&&typeof value==='object'){
       const result={};
       for(const [name,item] of Object.entries(value))if(!['__proto__','constructor','prototype'].includes(name))result[name]=sanitize(item,name,session,depth+1);
@@ -52,7 +71,12 @@ function createNousContent(options={}){
   const win=options.window||window, adapters=options.adapters||[];
   let entries=new Map(),nodeIds=new WeakMap(),siblingCache=new WeakMap(),indexedNodes=0,nextNode=0,context=null,pageKey='',active=false,live=true,destroyed=false;
   let observers=[],listeners=[],restores=[],timer=0,idle=0,dirty=new Set(),roots=new Set(),frameSeen=new Set(),frameWatching=new Set(),frameRemovers=new Map(),documentFrames=new WeakMap(),pass=0;
-  let visibleCache=new WeakMap(),privateCache=new WeakMap(),styleCache=new WeakMap(),exclusionReason=new WeakMap(),depthCache=new WeakMap(),permalinkCache=new WeakMap(),canonicalCache=new WeakMap(),loaded=false;
+  let visibleCache=new WeakMap(),privateCache=new WeakMap(),styleCache=new WeakMap(),exclusionReason=new WeakMap(),depthCache=new WeakMap(),permalinkCache=new WeakMap(),canonicalCache=new WeakMap(),categoryCache=new WeakMap(),assistiveCache=new WeakMap(),loaded=false;
+  let reservedIds=new Map(),ownerSlots=new WeakMap(),elementSlots=new WeakMap(),emittedFields=new WeakMap();
+  let jobs=[],continuation=0,waiters=[],visited=new WeakSet(),nodeRecords=new WeakMap(),frameRecords=new WeakMap(),recordLimit=MAX.records,needsPrune=false,lastPublished=0;
+  let resourceCache=null,resourceVersion=0,resourceIdentities=new Map(),resourceSerial=0,rowOrigins=new WeakMap(),exportRestrictions=new WeakMap();
+  let truncations=new WeakMap();
+  const clock=()=>win.performance?.now?.()??Date.now();
   let historyRevision=0,captureSerial=0,captures=[],limits={pages:10,records:5000,bytes:1500000},storageError='',lastStats={},lastUpdate={};
   const now=()=>new Date().toISOString();
   const parent=el=>el?.parentElement||el?.getRootNode?.().host||null;
@@ -62,7 +86,10 @@ function createNousContent(options={}){
     for(let depth=0;node?.nodeType===1&&depth<6;depth++,node=parent(node)){
       const tag=node.localName||'element';let part=tag;
       if(node.id&&/^[\w-]{1,80}$/.test(node.id)){parts.unshift(tag+'#'+node.id);break;}
-      const owner=node.parentElement||(node.parentNode?.nodeType===11?node.parentNode:null);if(owner){if(!siblingCache.has(owner)){const indices=new Map(),counts=new Map();for(const child of owner.children){if(indexedNodes++>=MAX.nodes){lastStats.limited=true;break;}const count=(counts.get(child.localName)||0)+1;counts.set(child.localName,count);indices.set(child,count);}siblingCache.set(owner,indices);}const index=siblingCache.get(owner).get(node);if(index)part+=':nth-of-type('+index+')';else lastStats.selectorWarning='Some selectors omit sibling positions because indexing reached its bound.';}
+      const owner=node.parentElement||(node.parentNode?.nodeType===11?node.parentNode:null);if(owner){if(!siblingCache.has(owner))siblingCache.set(owner,{indices:new WeakMap(),counts:new Map(),next:owner.firstElementChild});
+        const cache=siblingCache.get(owner);
+        while(cache.next&&!cache.indices.has(node)){if(indexedNodes++>=MAX.nodes){lastStats.limited=true;break;}const child=cache.next,count=(cache.counts.get(child.localName)||0)+1;cache.counts.set(child.localName,count);cache.indices.set(child,count);cache.next=child.nextElementSibling;}
+        const index=siblingCache.get(owner).indices.get(node);if(index)part+=':nth-of-type('+index+')';else lastStats.selectorWarning='Some selectors omit sibling positions because indexing reached its bound.';}
       if(node.getRootNode?.().host)part='::shadow '+part;
       parts.unshift(part);
     }
@@ -98,13 +125,13 @@ function createNousContent(options={}){
     visibleCache.set(el,value);return value;
   }
   function text(el){
-    const walker=el.ownerDocument.createTreeWalker(el,4);let value='',visited=0,previousBlock=null;
+    const walker=el.ownerDocument.createTreeWalker(el,4);let value='',visited=0,previousBlock=null;const includeAssistive=assistive(el),blocks='p,li,blockquote,pre,dt,dd,h1,h2,h3,h4,h5,h6,figcaption';
     for(let node=walker.nextNode();node&&visited++<2000;node=walker.nextNode()){
       const owner=node.parentElement;
-      if(owner&&!ours(owner)&&!privateRegion(owner)&&visible(owner)&&!owner.closest('script,style,noscript,template')){const block=owner.closest('p,li,h1,h2,h3,h4,h5,h6,blockquote,pre,div,section');if(value&&block!==previousBlock&&!/\s$/.test(value))value+=' ';value+=node.nodeValue;previousBlock=block;}
+      if(owner&&!ours(owner)&&!privateRegion(owner)&&visible(owner)&&(includeAssistive||!assistive(owner))&&!owner.closest('script,style,noscript,template')&&(!el.matches(blocks)||owner.closest(blocks)===el)){const block=owner.closest('p,li,h1,h2,h3,h4,h5,h6,blockquote,pre,div,section');if(value&&block!==previousBlock&&!/\s$/.test(value))value+=' ';value+=node.nodeValue;previousBlock=block;}
       if(value.length>=MAX.text)break;
     }
-    if(value.length>=MAX.text||visited>=2000){lastStats.limited=true;lastStats.textTruncated=(lastStats.textTruncated||0)+1;}
+    if(value.length>=MAX.text||visited>=2000){truncations.set(el,'Text limited to 20,000 characters or 2,000 text nodes');lastStats.limited=true;lastStats.textTruncated=(lastStats.textTruncated||0)+1;}
     return (el.localName==='pre'?value.trimEnd():normalize(value)).slice(0,MAX.text);
   }
   function adapterFor(doc){return adapters.find(adapter=>adapter.matches(doc))||null;}
@@ -126,29 +153,70 @@ function createNousContent(options={}){
     if(el.matches('section,[role="region"]'))return {kind:'section',category:C[0]};
     return null;
   }
-  function categoryOf(el,adapter){
-    let category=C[0];
-    for(let node=el;node;node=parent(node)){
-      if(node.matches?.('[data-ad],[data-ad-slot],[aria-label="Advertisement" i],.advertisement,[class~="sponsored"]'))return C[6];
-      if(category===C[0]){
-        const kind=semantic(node,adapter);if(kind?.category===C[1]||kind?.category===C[2])category=kind.category;
-        else if(node.matches?.('header,footer,aside,[role="banner"],[role="contentinfo"],[role="dialog"],button,[role="button"],label,form'))category=C[7];
-      }
+  function assistive(el){
+    if(!assistiveCache.has(el)){
+      const css=styleOf(el),label=String(el.className||'');
+      assistiveCache.set(el,/\b(?:sr-only|screen-reader-text|visually-hidden|mw-visually-hidden)\b/i.test(label)||!!(css&&(css.clipPath==='inset(50%)'||/^rect\(0(?:px)?[, ]+0(?:px)?[, ]+0(?:px)?[, ]+0(?:px)?\)$/.test(css.clip||''))));
     }
-    return category;
+    return assistiveCache.get(el);
   }
-  function canonical(doc){
-    if(!canonicalCache.has(doc))canonicalCache.set(doc,safeURL(doc.querySelector('link[rel~="canonical"]')?.getAttribute('href'),doc.baseURI));
-    return canonicalCache.get(doc)||'';
+  function categoryOf(el,adapter){
+    if(categoryCache.has(el))return categoryCache.get(el).category;
+    const chain=[];let node=el,flags={ad:false,nav:false,ui:false,primary:false,ugc:false};
+    while(node&&!categoryCache.has(node)&&chain.length<64){chain.push(node);node=parent(node);}
+    if(node&&categoryCache.has(node))flags={...categoryCache.get(node)};
+    for(const item of chain.reverse()){
+      flags={...flags};const kind=semantic(item,adapter);
+      if(item.matches('[data-ad],[data-ad-slot],[aria-label="Advertisement" i],.advertisement,.sponsored,.promotedlink,shreddit-ad-post,[data-promoted="true"],[is-promoted="true"]'))flags.ad=true;
+      if(item.matches('nav,[role="navigation"],.navbox,.vector-toc,.toc'))flags.nav=true;
+      if(item.matches('button,[role="button"],label,form,[role="dialog"],.mw-editsection,.vector-page-tools,.avatar,.profile-avatar')||assistive(item))flags.ui=true;
+      if(kind&&['main','article','post','comment'].includes(kind.kind)){flags.primary=true;if(kind.category===C[1])flags.ugc=true;}
+      if(!flags.primary&&item.matches('header,footer,aside,[role="banner"],[role="contentinfo"]'))flags.shell=true;
+      flags.category=flags.ad?C[6]:flags.nav?C[2]:flags.ui?C[7]:flags.ugc?C[1]:flags.primary?C[0]:flags.shell?C[7]:C[0];categoryCache.set(item,flags);
+    }
+    return categoryCache.get(el)?.category||C[10];
   }
-  function token(el){if(!nodeIds.has(el))nodeIds.set(el,++nextNode);return nodeIds.get(el);}
-  const idFor=(el,kind)=>'n-'+hash(pageKey)+'-'+token(el)+'-'+kind;
+  function firstParty(host,doc){
+    try{const site=new URL(doc.URL).hostname;return host===site||!!adapterFor(doc)?.firstParty?.(host)||/(^|\.)wikipedia\.org$/i.test(site)&&/(^|\.)(?:wikipedia\.org|wikimedia\.org|wikimediafoundation\.org)$/i.test(host);}catch{return false;}
+  }
+  function canonicalInfo(doc){
+    if(!canonicalCache.has(doc)){
+      const declared=safeURL(doc.querySelector('link[rel~="canonical"]')?.getAttribute('href'),doc.baseURI);
+      canonicalCache.set(doc,adapterFor(doc)?.canonical?.(doc,declared)||{url:declared,declared,confidence:'medium',explanation:'Document-declared canonical; not independently verified.'});
+    }
+    const evidence=canonicalCache.get(doc);if(evidence.declared&&evidence.url!==evidence.declared)lastStats.reasons?.add('canonical-declaration-rejected');return evidence;
+  }
+  function canonical(doc){return canonicalInfo(doc).url||'';}
+  function token(el){if(!nodeIds.has(el))nodeIds.set(el,new Map());return nodeIds.get(el);}
+  function pageIdentity(value){try{const url=new URL(redactURL(value));url.hash='';return url.href;}catch{return redactURL(value);}}
+  function idFor(el,kind){
+    const ids=token(el),cached=ids.get(kind);
+    const adapter=adapterFor(el.ownerDocument),frames=documentFrames.get(el.ownerDocument)||[];
+    const evidence=adapter?canonicalInfo(el.ownerDocument):null,frameScope=frames.map(frame=>selector(frame)).join('|');
+    const documentKey=evidence?.postIdentity?adapter.name+':post:'+evidence.postIdentity+'|'+frameScope:el.ownerDocument===context?.doc?pageKey:pageIdentity(el.ownerDocument.URL)+'|'+frameScope;
+    let owner=el,scope='';
+    while(owner){scope=adapter?.identity?.(owner)||owner.getAttribute?.('data-comment-id')||owner.getAttribute?.('data-post-id')||'';if(scope)break;owner=parent(owner);}
+    const identity=scope+'|'+(adapter?.identity?.(el)||el.getAttribute?.('data-comment-id')||el.getAttribute?.('data-post-id')||el.id||selector(el)),identityKey=documentKey+'|'+identity+'|'+kind;
+    if(cached?.key===identityKey&&(!reservedIds.has(cached.id)||reservedIds.get(cached.id)===el)){reservedIds.set(cached.id,el);return cached.id;}
+    const key=documentKey+'|'+identity+'|'+kind,base='n-'+hash(key)+'-'+hash(key.split('').reverse().join(''));let id=base,suffix=0;
+    while(reservedIds.has(id)&&reservedIds.get(id)!==el)id=base+'~'+(++suffix);
+    if(suffix){lastStats.identityWarning='Ambiguous repeated DOM identifiers were disambiguated; identity across replacement is uncertain.';lastStats.reasons?.add('ambiguous-dom-identity');}
+    reservedIds.set(id,el);ids.set(kind,{id,key:identityKey});return id;
+  }
+  function duplicateKey(el,kind,adapter,record){
+    if(record.semanticIdentity)return '';
+    let owner=parent(el);while(owner&&!adapter?.identity?.(owner))owner=parent(owner);if(!owner)return '';
+    if(!elementSlots.has(el))elementSlots.set(el,new Map());const slots=elementSlots.get(el);
+    if(!slots.has(kind)){if(!ownerSlots.has(owner))ownerSlots.set(owner,new Map());const counts=ownerSlots.get(owner),index=(counts.get(kind)||0)+1;counts.set(kind,index);slots.set(kind,index);}
+    return JSON.stringify([record.sourceDocumentUrl,record.framePath,adapter.identity(owner),kind,slots.get(kind),record.category,record.value,record.permalink,record.href||'',record.property||'']);
+  }
   function permalink(el){
     const doc=el.ownerDocument,adapter=adapterFor(doc),pending=[];let depth=0;
     if(el.matches?.('a[href]'))return safeURL(el.getAttribute('href'),doc.baseURI)||canonical(doc)||safeURL(doc.URL);
     for(let node=el;node&&depth++<32;node=parent(node)){
       if(permalinkCache.has(node)){const address=permalinkCache.get(node);for(const item of pending)permalinkCache.set(item,address);return address;}
       const info=semantic(node,adapter);if(!info)continue;pending.push(node);
+      const platform=adapter?.permalink?.(node,info.kind);if(platform){for(const item of pending)permalinkCache.set(item,platform);return platform;}
       const links=node.querySelectorAll('a[rel~="bookmark"],a.bylink,a[slot="permalink"],a[data-testid="comment_timestamp"],a[itemprop="url"]');let address='';
       for(const link of Array.from(links).slice(0,40)){let owner=parent(link),steps=0;while(owner&&!semantic(owner,adapter)&&steps++<32)owner=parent(owner);if(owner===node){address=safeURL(link.getAttribute('href'),doc.baseURI);if(address)break;}}
       if(!address&&info.kind==='comment'&&node.id&&/^[\w-]{1,100}$/.test(node.id))address=safeURL('#'+node.id,doc.URL);
@@ -161,15 +229,32 @@ function createNousContent(options={}){
     return '';
   }
   function make(el,kind,value,category,frames=[],extra={}){
-    const adapter=adapterFor(el.ownerDocument), capturedAt=now();
+    const adapter=adapterFor(el.ownerDocument), capturedAt=lastStats.capturedAt||now();documentFrames.set(el.ownerDocument,frames);
     const record={id:idFor(el,kind),parentId:parentId(el,adapter),kind,category,value:String(value||'').slice(0,MAX.text),sourcePageUrl:context.url,canonicalUrl:canonical(el.ownerDocument),capturedAt,
       sourceDocumentUrl:el.ownerDocument.URL||context.url,framePath:frames.map(frame=>({sourceElement:selector(frame),sourceDocumentUrl:frame.ownerDocument.URL,href:safeURL(frame.getAttribute('src'),frame.ownerDocument.baseURI)})),sourceElement:selector(el),permalink:permalink(el),availability:'visible',
       attribution:{classification:'Rendered document content',confidence:'high',explanation:'Read from this rendered element; public availability and authorship are not independently verified.',evidence:[selector(el)],subject:null},...extra};
     if(!record.value&&kind!=='resource')return;
+    if(truncations.has(el)||String(value||'').length>MAX.text){record.truncation=truncations.get(el)||'Value limited to 20,000 characters';lastStats.limited=true;lastStats.reasons.add('text-limit');}
+    if(record.availability==='visible'&&assistive(el)){record.contextRole='accessibility';record.availability='assistive';}
     const previous=entries.get(record.id);
     const payload=record.value.length+(record.structured?JSON.stringify(record.structured).length:0),size=payload-(previous?.size||0);
-    if(!previous&&entries.size>=MAX.records||lastStats.characters+size>MAX.chars){lastStats.omitted++;lastStats.limited=true;return;}
-    lastStats.characters+=size;entries.set(record.id,{record,element:el,frames,size:payload});
+    if(!previous&&entries.size>=recordLimit||lastStats.characters+size>MAX.chars){lastStats.omitted++;lastStats.limited=true;lastStats.reasons.add(entries.size>=recordLimit?'record-budget':'character-budget');return;}
+    lastStats.characters+=size;entries.set(record.id,{record,element:el,frames,size:payload,duplicateKey:duplicateKey(el,kind,adapter,record)});
+    if(!nodeRecords.has(el))nodeRecords.set(el,new Set());nodeRecords.get(el).add(record.id);
+    for(const frame of frames){if(!frameRecords.has(frame))frameRecords.set(frame,new Set());frameRecords.get(frame).add(record.id);}return record;
+  }
+  function hasFieldOwner(el,adapter){for(let node=parent(el);node;node=parent(node)){if(emittedFields.has(node))return true;if(semantic(node,adapter))break;}return false;}
+  const textKinds=new Set(['text','text-fragment','heading','post-title','author','body','community','score','engagement','timestamp','caption','interface','link','microdata']);
+  function hasRecordedText(el,metadata=true){for(const id of nodeRecords.get(el)||[]){const kind=entries.get(id)?.record.kind;if(textKinds.has(kind)&&(metadata||kind!=='microdata'))return true;}return false;}
+  function hasBlockOwner(el){
+    if(assistive(el))return false;
+    for(let node=parent(el);node;node=parent(node)){if(hasRecordedText(node,false))return true;if(semantic(node,adapterFor(el.ownerDocument)))break;}
+    return false;
+  }
+  function changedTextScope(el){
+    const adapter=adapterFor(el.ownerDocument);let scope=el;
+    for(let node=el;node;node=parent(node)){if(node!==el&&semantic(node,adapter))break;if(hasRecordedText(node))scope=node;}
+    return scope;
   }
   function inspect(el,frames,adapter){
     if(ours(el))return false;
@@ -186,14 +271,19 @@ function createNousContent(options={}){
       return !el.hasAttribute('hidden')&&el.getAttribute('aria-hidden')!=='true'&&!!css&&css.display!=='none'&&Number(css.opacity)!==0&&css.contentVisibility!=='hidden';
     }
     const category=categoryOf(el,adapter), tag=el.localName;
-    if(info)make(el,info.kind,el.getAttribute('aria-label')||info.kind,info.category===C[0]?category:info.category,frames,{adapter:adapter?.name||'Generic'});
+    if(info)make(el,info.kind,el.getAttribute('aria-label')||info.kind,category,frames,{adapter:adapter?.name||'Generic',semanticIdentity:adapter?.identity?.(el)||'',declaredParent:adapter?.parentIdentity?.(el)||''});
     let field=adapter?.field(el)||'';
-    if(!field&&adapter)for(let node=parent(el);node;node=parent(node)){const inherited=adapter.field(node);if(['author','community','score','post-title','profile-description'].includes(inherited)){field=inherited;break;}if(semantic(node,adapter))break;}
     if(!field&&el.matches('[itemprop="author"],.author,a[rel="author"]'))field='author';
     if(!field&&el.matches('[itemprop="interactionCount"],.engagement-count,[data-public-metric]'))field='engagement';
     if(!field&&el.matches('[itemprop="about"],.community-name,.category-name'))field='community';
-    if(field){const value=text(el)||el.getAttribute('aria-label')||'';let fieldCategory=category;for(let node=parent(el);node;node=parent(node))if(semantic(node,adapter)?.category===C[1]){fieldCategory=C[1];break;}if(value){const profile=field==='author'&&el.localName==='a'?safeURL(el.getAttribute('href'),el.ownerDocument.baseURI):'';let username='';if(profile){try{const match=new URL(profile).pathname.match(/^\/(?:user|users|u)\/([^/]+)\/?$/);if(match)username=decodeURIComponent(match[1]);}catch{username='';}}make(el,field,value,fieldCategory,frames,field==='author'?{username,displayName:value,profileUrl:profile}:{});}}
-    if(/^h[1-6]$/.test(tag))make(el,'heading',text(el),category,frames,{level:Number(tag[1])});
+    if(field){for(let ancestor=parent(el);ancestor;ancestor=parent(ancestor)){if(emittedFields.get(ancestor)===field||adapter?.field(ancestor)===field){field='';break;}if(semantic(ancestor,adapter))break;}}
+    const authorContext=field!=='author'||category!==C[2]&&category!==C[7]&&!!parentId(el,adapter)&&!el.matches('button,[role="button"],img')&&!el.closest('.avatar,.profile-avatar,[slot*="avatar"]')&&!!text(el);
+    if(field==='author'&&!authorContext)field='';
+    if(field==='body'&&el.querySelector('p,li,blockquote,pre,h1,h2,h3,h4,h5,h6'))field='';
+    if(field==='score'&&!/\d/.test(text(el)))field='';
+    if(field){const value=text(el)||el.getAttribute('aria-label')||'';let fieldCategory=category;if(value){const profile=field==='author'&&el.localName==='a'?safeURL(el.getAttribute('href'),el.ownerDocument.baseURI):'';let username='';if(profile){try{const match=new URL(profile).pathname.match(/^\/(?:user|users|u)\/([^/]+)\/?$/);if(match)username=decodeURIComponent(match[1]);}catch{username='';}}if(make(el,field,value,fieldCategory,frames,field==='author'?{username,displayName:value,profileUrl:profile,href:profile}:{}))emittedFields.set(el,field);}}
+    if(field){}
+    else if(/^h[1-6]$/.test(tag))make(el,'heading',text(el),category,frames,{level:Number(tag[1])});
     else if(tag==='time')make(el,'timestamp',text(el)||el.getAttribute('datetime')||'',category,frames,{datetime:el.getAttribute('datetime')||''});
     else if(tag==='a'&&el.hasAttribute('href')){
       const href=publicLink(el.getAttribute('href'),el.ownerDocument.baseURI);
@@ -202,13 +292,13 @@ function createNousContent(options={}){
       const raw=el.currentSrc||el.getAttribute('src')||el.getAttribute('data-src')||el.querySelector?.('source[src]')?.getAttribute('src')||'';
       const href=safeURL(raw,el.ownerDocument.baseURI),caption=el.getAttribute('alt')||el.getAttribute('aria-label')||'';
       let availability='visible';if(tag==='img'&&!el.naturalWidth)availability=!el.currentSrc&&!el.getAttribute('src')&&el.getAttribute('data-src')?'unloaded':el.complete?'unavailable':'unloaded';
-      make(el,'media',caption||href||tag,category===C[6]?C[6]:C[4],frames,{href,availability,mediaType:tag,caption,attribution:{classification:'Embedded media reference',confidence:'high',explanation:'The element references this URL; availability does not prove playback, rendering, identity or ownership.',evidence:[selector(el)],subject:null}});
+      make(el,'media',caption||href||tag,[C[6],C[7],C[2]].includes(category)?category:C[4],frames,{href,availability,mediaType:tag,caption,attribution:{classification:'Embedded media reference',confidence:'high',explanation:'The element references this URL; availability does not prove playback, rendering, identity or ownership.',evidence:[selector(el)],subject:null}});
     }else if(tag==='figcaption')make(el,'caption',text(el),C[4],frames);
     else if(/^(p|li|blockquote|pre|dt|dd)$/.test(tag))make(el,'text',text(el),category,frames);
     else if(/^(button|label)$/.test(tag)||el.getAttribute('role')==='button')make(el,'interface',text(el)||el.getAttribute('aria-label')||'',C[7],frames);
-    else if(!field&&!info&&/^(div|span|section)$/.test(tag)&&!Array.from(el.children).some(child=>/^(div|section|article|p|ul|ol|li|h[1-6]|blockquote|pre|table|button)$/.test(child.localName))){
-      const value=text(el);if(value&&el.parentElement?.children.length!==1)make(el,'text',value,category,frames);
-      else if(value&&!el.children.length)make(el,'text',value,category,frames);
+    else if(!field&&!info&&!hasFieldOwner(el,adapter)&&/^(div|span|section)$/.test(tag)&&!Array.from(el.children).some(child=>/^(div|section|article|p|ul|ol|li|h[1-6]|blockquote|pre|table|button)$/.test(child.localName))){
+      const value=text(el);if(value&&!hasBlockOwner(el)&&el.parentElement?.children.length!==1)make(el,'text',value,category,frames);
+      else if(value&&!el.children.length&&!hasBlockOwner(el))make(el,'text',value,category,frames);
     }
     if(/^(article|main|section|div)$/.test(tag)&&Array.from(el.children).some(child=>/^(p|div|section|article|ul|ol|h[1-6])$/.test(child.localName))){const direct=normalize(Array.from(el.childNodes).filter(node=>node.nodeType===3).map(node=>node.nodeValue).join(' '));if(direct)make(el,'text-fragment',direct,category,frames);}
     if(el.hasAttribute('itemprop')&&!field){const value=el.getAttribute('content')||text(el);if(value)make(el,'microdata',value,C[3],frames,{property:el.getAttribute('itemprop'),schemaType:el.closest('[itemscope]')?.getAttribute('itemtype')||''});}
@@ -217,21 +307,25 @@ function createNousContent(options={}){
   function metadata(doc,frames){
     const root=doc.documentElement;if(!root)return;
     make(doc.querySelector('title')||root,'page-title',doc.title||'No page title declared',C[3],frames,{availability:doc.title?'declared':'unavailable',attribution:{classification:'Page-declared title',confidence:'high',explanation:'Read from the document title; its claims are not independently verified.',evidence:['title'],subject:null}});
-    const address=canonical(doc);if(address)make(doc.querySelector('link[rel~="canonical"]')||root,'canonical',address,C[3],frames,{availability:'declared',href:address,attribution:{classification:'Page-declared canonical URL',confidence:'medium',explanation:'Declared by this page; no remote verification or ownership inference.',evidence:['link[rel=canonical]'],subject:null}});
+    const address=canonical(doc),canonicalEvidence=canonicalInfo(doc);if(address)make(doc.querySelector('link[rel~="canonical"]')||root,'canonical',address,C[3],frames,{availability:'declared',href:address,declaredCanonicalUrl:canonicalEvidence.declared,attribution:{classification:'Canonical URL evidence',confidence:canonicalEvidence.confidence,explanation:canonicalEvidence.explanation,evidence:['link[rel=canonical]'],subject:null}});
     let count=0;
     for(const el of doc.querySelectorAll('meta[name],meta[property],meta[itemprop],script[type="application/ld+json"]')){
-      if(++count>200){lastStats.limited=true;break;}
+      if(++count>200){lastStats.limited=true;lastStats.reasons.add('metadata-declaration-limit');break;}
       if(privateRegion(el))continue;
       if(el.localName==='meta'){
         const name=el.getAttribute('property')||el.getAttribute('name')||el.getAttribute('itemprop')||'';
-        if(secret.test(name))continue;
+        if(sensitiveKey(name))continue;
         const value=el.getAttribute('content')||'';if(value)make(el,'metadata',value,C[3],frames,{property:name,availability:'declared',attribution:{classification:'Page-declared metadata',confidence:'medium',explanation:'Declared by this document, not independently verified or assumed to be rendered.',evidence:[selector(el)],subject:null}});
-      }else{
-        const raw=el.textContent||'';if(raw.length>200000){lastStats.limited=true;continue;}
-        let data;try{data=JSON.parse(raw);}catch{lastStats.malformed++;continue;}
-        make(el,'json-ld',JSON.stringify(sanitize(data)),C[3],frames,{availability:'declared',structured:sanitize(data),attribution:{classification:'Page-declared JSON-LD',confidence:'medium',explanation:'Parsed as data without execution; claims are not independently verified.',evidence:[selector(el)],subject:null}});
-      }
+      }else jobs.unshift({root:el,doc,frames,metadata:el});
     }
+  }
+  function readMetadata(el,frames){
+    if(privateRegion(el))return;
+    const raw=el.textContent||'';if(raw.length>200000){lastStats.limited=true;lastStats.reasons.add('metadata-size-limit');make(el,'availability','JSON-LD exceeds the metadata input limit',C[3],frames,{availability:'unavailable'});return;}
+    let data;try{data=JSON.parse(raw);}catch{lastStats.malformed++;lastStats.limited=true;lastStats.reasons.add('malformed-metadata');make(el,'availability','Malformed JSON-LD; structured content unavailable',C[3],frames,{availability:'unavailable'});return;}
+    const previous=sanitizeWarnings;sanitizeWarnings=new Set();const safe=sanitize(data,'',false,40),warnings=[...sanitizeWarnings];sanitizeWarnings=previous;
+    if(warnings.length){lastStats.limited=true;for(const warning of warnings)lastStats.reasons.add(warning);}
+    make(el,'json-ld',normalize(data?.headline||data?.name||'Page-declared JSON-LD'),C[3],frames,{availability:'declared',structured:safe,...(warnings.length?{truncation:warnings.join(', ')}:{}),attribution:{classification:'Page-declared JSON-LD',confidence:'medium',explanation:'Parsed as bounded data without execution; claims are not independently verified.',evidence:[selector(el)],subject:null}});
   }
   function inside(scope,entry){
     if(scope.nodeType===9&&entry.element.ownerDocument===scope)return true;
@@ -247,60 +341,138 @@ function createNousContent(options={}){
     if(!active||!live||observers.some(item=>item.root===root)||observers.length>=MAX.roots)return;
     if(!win.MutationObserver){lastStats.watchWarning='Live DOM observation unavailable; use Rescan.';return;}
     const observer=new win.MutationObserver(changes=>{
-      for(const change of changes){if(ours(change.target))continue;if(/^(?:data-private(?:-page)?|data-privacy|data-requires-auth|data-authenticated-content|data-community-type|subreddit-type)$/.test(change.attributeName||'')){dirty.clear();dirty.add(context.doc);break;}let node=change.target.nodeType===1?change.target:change.target.parentElement;if(!node)continue;
+      for(const change of changes)if(change.type==='childList'&&Array.from(change.addedNodes).concat(Array.from(change.removedNodes)).some(node=>node.nodeType===1)){siblingCache.delete(change.target);if(change.removedNodes.length)needsPrune=true;}
+      for(const change of changes){if(ours(change.target))continue;resourceVersion++;if(/^(?:data-private(?:-page)?|data-privacy|data-requires-auth|data-authenticated-content|data-community-type|subreddit-type)$/.test(change.attributeName||'')){cancelWork();dirty.clear();dirty.add(context.doc);break;}let node=change.target.nodeType===1?change.target:change.target.parentElement;if(!node)continue;
         while(parent(node)&&!node.matches('article,section,div,span,p,li,blockquote,figure,img,video,audio,a,time,button,h1,h2,h3,shreddit-comment,shreddit-post,.comment,[data-comment-id]'))node=parent(node);
-        dirty.add(node);if(dirty.size>32){dirty.clear();dirty.add(context.doc);break;}
+        node=changedTextScope(node);dirty.add(node);if(dirty.size>32){dirty.clear();dirty.add(context.doc);break;}
       }
       if(dirty.size)schedule();
     });
-    observer.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style','hidden','aria-hidden','src','srcset','href','loading','datetime','content','slot','data-testid','data-private','data-private-page','data-privacy','data-requires-auth','data-authenticated-content','data-community-type','subreddit-type']});
+    observer.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style','hidden','aria-hidden','src','srcset','href','loading','datetime','content','slot','data-testid','data-private','data-private-page','data-privacy','data-requires-auth','data-authenticated-content','data-community-type','subreddit-type','name','property','itemprop','rel','role','aria-label','alt','title','thingid','data-fullname','parentid','data-parent-id','permalink','data-permalink','data-comment-id','data-post-id','post-id']});
     const loaded=event=>{const target=event.target;if(target?.matches?.('img,video,audio,source')&&!ours(target)&&!privateRegion(target)){dirty.add(target);schedule();}};
     root.addEventListener('load',loaded,true);root.addEventListener('error',loaded,true);
     observers.push({root,observer,removeLoad:()=>{root.removeEventListener('load',loaded,true);root.removeEventListener('error',loaded,true);}});
   }
   function walk(root,frames=[],depth=0){
-    if(depth>6||lastStats.nodes>=MAX.nodes){lastStats.limited=true;return;}
-    const doc=root.ownerDocument||root,adapter=adapterFor(doc),walker=doc.createTreeWalker(root,1);documentFrames.set(doc,frames);
+    if(depth>6){lastStats.limited=true;lastStats.reasons.add('depth-limit');return;}
+    const doc=root.ownerDocument||root,walker=doc.createTreeWalker(root,1);documentFrames.set(doc,frames);
     watchRoot(root.nodeType===9?root.documentElement:root);
-    function visit(el){
-      if(++lastStats.nodes>MAX.nodes){lastStats.limited=true;return false;}
-      const allowed=inspect(el,frames,adapter);
-      if(allowed&&el.shadowRoot&&!roots.has(el.shadowRoot)&&roots.size<MAX.roots){roots.add(el.shadowRoot);walk(el.shadowRoot,frames,depth+1);}
-      if(allowed&&visible(el)&&el.matches('iframe,frame')&&!frameSeen.has(el)&&frameSeen.size<MAX.frames&&frames.length<3){
-        frameSeen.add(el);let child;try{child=el.contentDocument;}catch{child=null;}
-        if(child?.documentElement&&(sessionURL.test(child.URL)||restrictedDocument(child,child.URL)))make(el,'availability','Session/private frame excluded',C[9],frames,{availability:'restricted'});
-        else if(child?.documentElement){metadata(child,[...frames,el]);walk(child,[...frames,el],depth+1);}
-        else make(el,'availability','Frame unavailable or restricted; no content read',C[10],frames,{availability:'restricted'});
-        if(active&&live&&!frameWatching.has(el)&&frameWatching.size<MAX.frames){frameWatching.add(el);const handler=()=>{dirty.add(el);schedule();};el.addEventListener('load',handler);frameRemovers.set(el,()=>el.removeEventListener('load',handler));}
-      }else if(allowed&&el.matches('iframe,frame')&&!visible(el)){make(el,'availability','Hidden embedded document; no content read',C[10],frames,{availability:'hidden'});}
-      else if(allowed&&el.matches('iframe,frame')&&!frameSeen.has(el)){lastStats.limited=true;make(el,'availability','Frame inspection limit reached; no content read',C[10],frames,{availability:'unavailable'});}
-      if(allowed&&el.shadowRoot&&roots.size>=MAX.roots)lastStats.limited=true;
-      return allowed;
+    const cursor=root.nodeType===1?root:walker.nextNode();if(cursor)jobs.unshift({root,doc,walker,cursor,frames,depth,adapter:adapterFor(doc)});
+  }
+  function removeEntry(id){
+    const item=entries.get(id);if(!item)return;entries.delete(id);lastStats.characters-=item.size||0;
+    nodeRecords.get(item.element)?.delete(id);for(const frame of item.frames)frameRecords.get(frame)?.delete(id);
+  }
+  function invalidateScope(scope){
+    const stack=[scope];let count=0;
+    while(stack.length){
+      const root=stack.pop(),doc=root.ownerDocument||root,walker=doc.createTreeWalker(root,1);let el=root.nodeType===1?root:walker.nextNode();
+      while(el&&count++<MAX.nodes){
+        emittedFields.delete(el);for(const id of nodeRecords.get(el)||[])removeEntry(id);
+        if(el.shadowRoot)stack.push(el.shadowRoot);
+        for(const id of frameRecords.get(el)||[])removeEntry(id);
+        el=walker.nextNode();
+      }
+      if(count>=MAX.nodes){entries.clear();nodeRecords=new WeakMap();frameRecords=new WeakMap();lastStats.characters=0;lastStats.limited=true;lastStats.reasons.add('invalidation-limit');break;}
     }
-    let el=walker.currentNode;if(el.nodeType!==1)el=walker.nextNode();
-    while(el&&lastStats.nodes<MAX.nodes&&entries.size<MAX.records){
-      if(visit(el)){el=walker.nextNode();continue;}
-      let next=walker.nextSibling();while(!next&&walker.parentNode())next=walker.nextSibling();el=next;
+  }
+  function visit(el,job){
+    if(visited.has(el))return false;visited.add(el);lastStats.nodes++;
+    const allowed=inspect(el,job.frames,job.adapter);
+    if(allowed&&el.shadowRoot&&!roots.has(el.shadowRoot)){
+      if(roots.size<MAX.roots){roots.add(el.shadowRoot);walk(el.shadowRoot,job.frames,job.depth+1);}
+      else{lastStats.limited=true;lastStats.reasons.add('shadow-root-limit');}
     }
-    if(lastStats.nodes>=MAX.nodes||el&&entries.size>=MAX.records){lastStats.limited=true;lastStats.omitted++;}
+    if(allowed&&el.matches('iframe,frame')&&!frameSeen.has(el)){
+      frameSeen.add(el);
+      if(!visible(el)){make(el,'availability','Hidden embedded document; no content read',C[10],job.frames,{availability:'hidden'});return allowed;}
+      if(frameSeen.size>MAX.frames||job.frames.length>=3){lastStats.limited=true;lastStats.reasons.add('frame-limit');make(el,'availability','Frame inspection limit reached; no content read',C[10],job.frames,{availability:'unavailable'});return allowed;}
+      let child;try{child=el.contentDocument;}catch{}
+      if(child?.documentElement&&(sessionURL.test(child.URL)||restrictedDocument(child,child.URL)))make(el,'availability','Session/private frame excluded',C[9],job.frames,{availability:'restricted'});
+      else if(child?.documentElement){documentFrames.set(child,[...job.frames,el]);metadata(child,[...job.frames,el]);walk(child,[...job.frames,el],job.depth+1);}
+      else{lastStats.limited=true;lastStats.reasons.add('inaccessible-frame');make(el,'availability','Frame unavailable or restricted; no content read',C[10],job.frames,{availability:'restricted'});}
+      if(active&&live&&!frameWatching.has(el)){frameWatching.add(el);const handler=()=>{dirty.add(el);needsPrune=true;schedule();};el.addEventListener('load',handler);frameRemovers.set(el,()=>el.removeEventListener('load',handler));}
+    }
+    return allowed;
+  }
+  function cancelWork(settle=false){
+    if(continuation)win.clearTimeout(continuation);continuation=0;
+    lastStats.pending=false;if(jobs.length){lastStats.limited=true;lastStats.complete=false;lastStats.status='paused';lastStats.reasons?.add('interrupted');}jobs=[];
+    if(lastUpdate.stats)Object.assign(lastUpdate.stats,{pending:false,complete:!!lastStats.complete,status:lastStats.status,reasons:Array.from(lastStats.reasons||[])});
+    if(settle){const pending=waiters;waiters=[];for(const resolve of pending)resolve(lastUpdate);}
+  }
+  function processJobs(){
+    continuation=0;if(destroyed)return;
+    const current=options.getContext();if(!current?.doc||current.doc!==context.doc||current.url!==context.url){scan(true);return;}
+    privateCache=new WeakMap();styleCache=new WeakMap();visibleCache=new WeakMap();const checkedDocs=new Map();
+    const start=clock();let count=0;
+    while(jobs.length&&count<256&&(count===0||clock()-start<8)){
+      if(lastStats.nodes>=MAX.nodes||entries.size>=recordLimit||lastStats.characters>=MAX.chars){
+        lastStats.limited=true;lastStats.omitted++;lastStats.reasons.add(lastStats.nodes>=MAX.nodes?'node-budget':entries.size>=recordLimit?'record-budget':'character-budget');jobs=[];break;
+      }
+      const job=jobs[0];if(!currentFrameContext(job.frames,job.doc)||job.root.nodeType!==9&&!job.root.isConnected){jobs.shift();continue;}
+      if(!checkedDocs.has(job.doc))checkedDocs.set(job.doc,restrictedDocument(job.doc,job.doc.URL));
+      if(checkedDocs.get(job.doc)){if(job.doc===context.doc){scan(true);return;}for(const id of frameRecords.get(job.frames[job.frames.length-1])||[])removeEntry(id);jobs=jobs.filter(item=>item.doc!==job.doc);lastStats.limited=true;lastStats.reasons.add('restricted-frame');continue;}
+      if(job.metadata){jobs.shift();readMetadata(job.metadata,job.frames);count++;continue;}
+      const el=job.cursor;if(!el){jobs.shift();continue;}
+      const allowed=visit(el,job);count++;
+      if(allowed)job.cursor=job.walker.nextNode();
+      else{let next=job.walker.nextSibling();while(!next&&job.walker.parentNode())next=job.walker.nextSibling();job.cursor=next;}
+      if(!job.cursor){const index=jobs.indexOf(job);if(index>=0)jobs.splice(index,1);}
+    }
+    lastStats.batches++;if(!jobs.length)lastStats.completedAt=now();lastStats.pending=jobs.length>0;lastStats.complete=!jobs.length&&!lastStats.limited&&!lastStats.incomplete;lastStats.status=jobs.length?'extracting':lastStats.complete?'complete':'partial';
+    lastStats.maxSliceMs=Math.max(lastStats.maxSliceMs,clock()-start);
+    if(lastStats.batches===1||!jobs.length||!lastUpdate.records?.length||clock()-lastPublished>=100){publish();lastPublished=clock();}
+    lastStats.maxSliceMs=Math.max(lastStats.maxSliceMs,clock()-start);if(lastUpdate.stats)lastUpdate.stats.maxSliceMs=lastStats.maxSliceMs;
+    if(jobs.length)continuation=win.setTimeout(processJobs,0);
+    else{reservedIds=new Map(Array.from(entries,([id,item])=>[id,item.element]));const pending=waiters;waiters=[];for(const resolve of pending)resolve(lastUpdate);if(dirty.size)schedule();}
+    return lastUpdate;
+  }
+  function whenIdle(){return jobs.length?new Promise(resolve=>waiters.push(resolve)):Promise.resolve(lastUpdate);}
+  function graphCycles(rows,repair=false){
+    const byId=new Map(rows.map(row=>[row.id,row])),done=new Set();let warnings=0;
+    for(const row of rows){
+      if(done.has(row.id))continue;const path=[],local=new Set();let node=row;
+      while(node&&!done.has(node.id)){
+        if(local.has(node.id)){
+          if(!repair)return true;
+          node.unresolvedParent=node.parentId;node.parentId='';node.parentStatus='cyclic-declaration';warnings++;break;
+        }
+        local.add(node.id);path.push(node.id);node=byId.get(node.parentId);
+      }
+      for(const id of path)done.add(id);
+    }
+    return repair?warnings:false;
   }
   function records(){
     const result=[],seen=new Map(),aliases=new Map();let duplicates=0;
-    for(const {record} of entries.values()){
-      const key=JSON.stringify([record.kind,record.category,record.value,record.permalink,aliases.get(record.parentId)||record.parentId,record.href||'',record.property||'',record.structured||null]);
+    for(const {record,duplicateKey,element} of entries.values()){
+      const key=record.semanticIdentity?JSON.stringify([record.kind,record.semanticIdentity,record.sourceDocumentUrl,record.framePath,record.value,record.permalink]):duplicateKey||record.id;
       const previous=seen.get(key);
       if(previous){duplicates++;previous.duplicateCount++;if(previous.observations.length<8)previous.observations.push({sourceElement:record.sourceElement,sourceDocumentUrl:record.sourceDocumentUrl});aliases.set(record.id,previous.id);}
-      else{const copy={...record,duplicateCount:0,observations:[{sourceElement:record.sourceElement,sourceDocumentUrl:record.sourceDocumentUrl}]};seen.set(key,copy);result.push(copy);}
+      else{const copy={...record,duplicateCount:0,observations:[{sourceElement:record.sourceElement,sourceDocumentUrl:record.sourceDocumentUrl}]};rowOrigins.set(copy,element);seen.set(key,copy);result.push(copy);}
     }
-    for(const record of result)if(aliases.has(record.parentId))record.parentId=aliases.get(record.parentId);
+    const identities=new Map(result.filter(row=>row.semanticIdentity).map(row=>[row.sourceDocumentUrl+'|'+row.semanticIdentity,row.id])),available=new Set(result.map(row=>row.id));
+    for(const record of result){
+      if(aliases.has(record.parentId))record.parentId=aliases.get(record.parentId);
+      if(record.declaredParent){const declared=identities.get(record.sourceDocumentUrl+'|'+record.declaredParent);if(declared&&declared!==record.id){record.parentId=declared;record.parentStatus='resolved';}else{record.parentStatus='unavailable';record.unresolvedParent=record.declaredParent;}}
+      if(record.parentId&&!available.has(record.parentId)){record.unresolvedParent=record.parentId;record.parentId='';record.parentStatus='unavailable';}
+    }
+    const cycles=graphCycles(result,true);
+    lastStats.reasons?.delete('cyclic-parent-declaration');lastStats.reasons?.delete('unavailable-parent');
+    lastStats.relationshipWarnings=result.filter(row=>row.parentStatus==='unavailable').length+cycles;
+    lastStats.incomplete=lastStats.relationshipWarnings>0;
+    if(cycles)lastStats.reasons?.add('cyclic-parent-declaration');
+    if(lastStats.relationshipWarnings>cycles)lastStats.reasons?.add('unavailable-parent');
     lastStats.duplicates=duplicates;return result;
   }
   function disconnect(){
+    cancelWork();
     for(const item of observers){item.observer.disconnect();item.removeLoad();}observers=[];
     for(const remove of frameRemovers.values())remove();frameRemovers.clear();
     for(const remove of listeners)remove();listeners=[];frameWatching.clear();
     for(const restore of restores)restore();restores=[];
-    clearTimeout(timer);timer=0;if(idle&&win.cancelIdleCallback)win.cancelIdleCallback(idle);idle=0;dirty.clear();
+    if(timer)win.clearTimeout(timer);timer=0;if(idle&&win.cancelIdleCallback)win.cancelIdleCallback(idle);idle=0;dirty.clear();
   }
   function bindNavigation(){
     if(!active||!live||!context?.doc)return;
@@ -311,41 +483,55 @@ function createNousContent(options={}){
       const original=page.history[name];function wrapped(...args){const result=Reflect.apply(original,this,args);if(active&&live&&!destroyed)change();return result;}
       try{page.history[name]=wrapped;restores.push(()=>{if(page.history[name]===wrapped)page.history[name]=original;});}catch{lastStats.watchWarning='History API observation unavailable; DOM events and Rescan remain available.';}
     }
-    const visibility=()=>{if(page.document.hidden){for(const item of observers)item.observer.disconnect();clearTimeout(timer);timer=0;if(idle&&win.cancelIdleCallback)win.cancelIdleCallback(idle);idle=0;}else{dirty.add(page.document);schedule();}};page.document.addEventListener('visibilitychange',visibility);listeners.push(()=>page.document.removeEventListener('visibilitychange',visibility));
+    const visibility=()=>{if(page.document.hidden){cancelWork(true);for(const item of observers)item.observer.disconnect();if(timer)win.clearTimeout(timer);timer=0;if(idle&&win.cancelIdleCallback)win.cancelIdleCallback(idle);idle=0;}else{dirty.add(page.document);schedule();}};page.document.addEventListener('visibilitychange',visibility);listeners.push(()=>page.document.removeEventListener('visibilitychange',visibility));
   }
-  function publish(){const extracted=records();lastStats.restricted=extracted.reduce((count,record)=>count+(record.kind==='availability'&&record.category===C[9]&&record.availability==='restricted'?1+record.duplicateCount:0),0);lastUpdate={records:extracted,stats:{...lastStats,records:extracted.length,live:active&&live&&observers.length>0},url:context?.url||'',canonicalUrl:context?.doc?canonical(context.doc):'',capturedAt:now()};options.onUpdate?.(lastUpdate);return lastUpdate;}
+  function publish(){const extracted=records();lastStats.complete=!lastStats.pending&&!lastStats.limited&&!lastStats.incomplete&&!lastStats.unavailable&&!lastStats.restrictedPage;lastStats.status=lastStats.restrictedPage?'restricted':lastStats.unavailable?'unavailable':lastStats.pending?'extracting':lastStats.complete?'complete':'partial';lastStats.restricted=extracted.reduce((count,record)=>count+(record.kind==='availability'&&record.category===C[9]&&record.availability==='restricted'?1+record.duplicateCount:0),0);lastUpdate={records:extracted,stats:{...lastStats,reasons:Array.from(lastStats.reasons||[]),records:extracted.length,live:active&&live&&observers.length>0&&!context?.doc?.hidden},url:context?.url||'',canonicalUrl:context?.doc?canonical(context.doc):'',capturedAt:now()};options.onUpdate?.(lastUpdate);return lastUpdate;}
   function scan(full=true){
     if(destroyed)return lastUpdate;
-    const next=options.getContext();
-    if(!next?.doc){disconnect();context=next;entries.clear();lastStats={nodes:0,characters:0,omitted:0,malformed:0,hidden:0,unavailable:true};return publish();}
-    if(!context||context.doc!==next.doc||context.url!==next.url||Array.from(dirty).some(scope=>scope===next.doc||scope===next.doc.documentElement||scope===next.doc.head))full=true;
-    context=next;
-    if(full){disconnect();entries.clear();documentFrames=new WeakMap();nodeIds=new WeakMap();nextNode=0;pageKey=publicPageURL(next.url,next.doc);}
-    const scopes=full?[next.doc]:Array.from(dirty);dirty.clear();
+    resourceCache=null;const start=clock(),next=options.getContext();
+    if(!next?.doc){disconnect();context=next;entries.clear();nodeRecords=new WeakMap();frameRecords=new WeakMap();lastStats={nodes:0,characters:0,omitted:0,malformed:0,hidden:0,unavailable:true,complete:false,status:'unavailable',reasons:new Set(['no-live-document'])};publish();cancelWork(true);return lastUpdate;}
+    const changedPage=!context||context.doc!==next.doc||pageIdentity(context.url)!==pageIdentity(next.url);
+    if(changedPage||context?.url!==next.url||Array.from(dirty).some(scope=>scope===next.doc||scope===next.doc.documentElement||scope===next.doc.head)||jobs.length)full=true;
+    const previousIds=new Map(Array.from(entries,([id,item])=>[id,item.element]).filter(([,el])=>el.isConnected));
+    let scopes=full?[next.doc]:Array.from(dirty);
+    context=next;if(changedPage){nodeIds=new WeakMap();nextNode=0;resourceIdentities.clear();resourceSerial=0;}
+    if(full){disconnect();entries.clear();nodeRecords=new WeakMap();frameRecords=new WeakMap();documentFrames=new WeakMap();siblingCache=new WeakMap();indexedNodes=0;pageKey=pageIdentity(publicPageURL(next.url,next.doc));ownerSlots=new WeakMap();elementSlots=new WeakMap();emittedFields=new WeakMap();}
+    dirty.clear();cancelWork();reservedIds=changedPage?new Map():previousIds;
     observers=observers.filter(item=>{const doc=item.root.ownerDocument;const keep=(!item.root.host||item.root.host.isConnected)&&currentFrameContext(documentFrames.get(doc),doc);if(!keep){item.observer.disconnect();item.removeLoad();}return keep;});
-    for(const [frame,remove] of frameRemovers)if(!frame.isConnected||!currentFrameContext(documentFrames.get(frame.ownerDocument),frame.ownerDocument)){remove();frameRemovers.delete(frame);frameWatching.delete(frame);}
-    siblingCache=new WeakMap();indexedNodes=0;visibleCache=new WeakMap();privateCache=new WeakMap();styleCache=new WeakMap();exclusionReason=new WeakMap();depthCache=new WeakMap();permalinkCache=new WeakMap();canonicalCache=new WeakMap();roots=new Set();frameSeen=new Set();
-    lastStats={nodes:0,characters:Array.from(entries.values()).reduce((sum,item)=>sum+(item.size||item.record.value.length),0),omitted:0,malformed:0,hidden:0,limited:!full&&!!lastStats.limited,incremental:!full,revision:++pass};
+    for(const [frame,remove] of frameRemovers)if(!frame.isConnected||!currentFrameContext(documentFrames.get(frame.ownerDocument),frame.ownerDocument)){for(const id of frameRecords.get(frame)||[])removeEntry(id);remove();frameRemovers.delete(frame);frameWatching.delete(frame);}
+    if(needsPrune){for(const [id,entry] of entries)if(!entry.element.isConnected||!currentFrameContext(entry.frames,entry.element.ownerDocument))removeEntry(id);needsPrune=false;}
+    visibleCache=new WeakMap();privateCache=new WeakMap();styleCache=new WeakMap();exclusionReason=new WeakMap();depthCache=new WeakMap();permalinkCache=new WeakMap();canonicalCache=new WeakMap();categoryCache=new WeakMap();assistiveCache=new WeakMap();truncations=new WeakMap();roots=new Set();frameSeen=new Set();visited=new WeakSet();
+    const previous=lastStats;lastStats={capturedAt:now(),nodes:0,characters:Array.from(entries.values()).reduce((sum,item)=>sum+item.size,0),omitted:0,malformed:full?0:previous.malformed||0,hidden:0,limited:!full&&!!previous.limited,incremental:!full,revision:++pass,batches:0,maxSliceMs:0,pending:true,complete:false,status:'extracting',reasons:new Set(full?[]:previous.reasons||[])};
+    loadHistory();recordLimit=Math.max(MAX.records,limits.records);
     if(restrictedDocument(next.doc,next.url)){
-      entries.clear();lastStats.characters=0;lastStats.restrictedPage=true;make(next.doc.documentElement,'availability','Session/private page excluded from content capture',C[9],[],{availability:'restricted',privatePage:true});return publish();
+      entries.clear();nodeRecords=new WeakMap();frameRecords=new WeakMap();lastStats.characters=0;lastStats.restrictedPage=true;lastStats.pending=false;lastStats.status='restricted';lastStats.reasons.add('restricted-page');make(next.doc.documentElement,'availability','Session/private page excluded from content capture',C[9],[],{availability:'restricted',privatePage:true});publish();cancelWork(true);return lastUpdate;
     }
-    for(const scope of scopes){
-      for(const [id,entry] of entries)if(inside(scope,entry)||!entry.element.isConnected||!currentFrameContext(entry.frames,entry.element.ownerDocument)){lastStats.characters-=entry.size||entry.record.value.length;entries.delete(id);}
+    /* Coalesce overlapping dirty scopes before invalidation. */
+    scopes=scopes.filter((scope,index)=>!scopes.some((other,otherIndex)=>otherIndex!==index&&other!==scope&&inside(other,{element:scope,frames:documentFrames.get(scope.ownerDocument)||[]})));
+    if(!full)for(const scope of scopes)invalidateScope(scope);
+    for(const scope of scopes.slice().reverse()){
       const doc=scope.ownerDocument||scope,frames=documentFrames.get(doc)||[];if(!currentFrameContext(frames,doc))continue;
       if(scope.nodeType===9||scope===doc.documentElement||scope===doc.head)metadata(doc,frames);
       if(scope.isConnected||scope.nodeType===9)walk(scope,frames,0);
     }
-    if(full)bindNavigation();
-    return publish();
+    if(full){const main=next.doc.querySelector('main,[role="main"],article,.mw-parser-output');if(main)walk(main,[],0);bindNavigation();}
+    const result=processJobs();lastStats.maxSliceMs=Math.max(lastStats.maxSliceMs,clock()-start);if(result?.stats)result.stats.maxSliceMs=lastStats.maxSliceMs;return result;
   }
   function schedule(){
-    if(!active||!live||destroyed||timer||idle||context?.doc?.hidden)return;
+    if(!active||!live||destroyed||timer||idle||context?.doc?.hidden||jobs.length)return;
     timer=win.setTimeout(()=>{timer=0;const run=()=>{idle=0;if(active&&live&&!destroyed)scan(false);};if(win.requestIdleCallback)idle=win.requestIdleCallback(run,{timeout:600});else run();},250);
   }
-  function setActive(value){active=!!value;if(!active){disconnect();return;}scan(true);}
+  function setActive(value){active=!!value;if(!active){disconnect();cancelWork(true);if(lastUpdate.stats)lastUpdate.stats.live=false;return;}scan(true);}
   function setLive(value){live=!!value;if(active){disconnect();scan(true);}return live;}
+  function trackerResource(entry,value,nodes){
+    if(!['Network','Scripts','Images'].includes(entry.type))return false;
+    if(nodes.some(node=>node.localName==='a'&&visible(node)))return false;
+    try{const url=new URL(value);return /(^|\.)(?:google-analytics\.com|doubleclick\.net|googletagmanager\.com)$|^(?:analytics|tracking|telemetry)\./i.test(url.hostname)||/^\/(?:(?:api|g)\/)?(?:collect|beacon|tracking|pixel)(?:[./_-]|$)/i.test(url.pathname);}catch{return false;}
+  }
   function resourceRecords(resources,sourceContext=options.getContext()){
-    const doc=sourceContext?.doc,url=sourceContext?.url||'',capturedAt=now(),refs=new Map();let visited=0;
+    const doc=sourceContext?.doc,url=sourceContext?.url||'',sourceURL=sourceContext?.resourceSourceUrl||url,capturedAt=now(),refs=new Map();let visited=0;
+    if(active&&live&&resourceCache?.resources===resources&&resourceCache.doc===doc&&resourceCache.url===url&&resourceCache.sourceURL===sourceURL&&resourceCache.version===resourceVersion)return resourceCache.rows;
+    visibleCache=new WeakMap();styleCache=new WeakMap();privateCache=new WeakMap();categoryCache=new WeakMap();assistiveCache=new WeakMap();
     if(url&&restrictedDocument(doc,url))return [];
     for(const {record,element} of entries.values())if(record.href&&element.isConnected){if(!refs.has(record.href))refs.set(record.href,[]);if(!refs.get(record.href).includes(element)&&refs.get(record.href).length<4)refs.get(record.href).push(element);}
     if(doc?.documentElement&&doc.createTreeWalker){
@@ -358,26 +544,31 @@ function createNousContent(options={}){
         }
       }
     }
-    return resources.map((entry,index)=>{
-      const value=entry.value||'',nodes=refs.get(value)||[],el=nodes[0],selectorValue=el?selector(el):entry.source||'',a=adapterFor(doc||{URL:url||'https://unknown.invalid'});
+    const rows=resources.map((entry,index)=>{
+      const value=entry.value||'',nodes=refs.get(value)||[],el=nodes.find(node=>visible(node)&&!privateRegion(node)&&![C[7],C[2]].includes(categoryOf(node,adapterFor(doc))))||nodes.find(node=>visible(node))||nodes[0],selectorValue=el?selector(el):entry.source||'',a=adapterFor(doc||{URL:url||'https://unknown.invalid'});
       let category=C[10],classification='Unknown ownership',confidence='low',explanation='No reliable content or ownership evidence; a URL or filename is not an identity.';
-      if(/^blob:/i.test(value)||sessionURL.test(url)||el&&privateRegion(el)||sessionURL.test(value)||secret.test(entry.label||'')||/[?&#](?:[^=&#]*(?:token|signature|session|api[_-]?key)[^=&#]*)=/i.test(value)){category=C[9];classification='Session-shaped infrastructure';confidence='medium';explanation='Session/authentication-shaped endpoint or parameters; this does not establish a signed-in user or a page subject.';}
-      else if(/(?:google-analytics|doubleclick|googletagmanager|analytics|\/beacon|\/tracking|\/pixel)(?:[./?_-]|$)/i.test(value)||nodes.some(node=>categoryOf(node,a)===C[6])){category=C[6];classification='Advertising or analytics infrastructure';confidence='medium';explanation='Advertising markers or analytics-shaped URL; heuristic relationship, not subject attribution.';}
+      if(/^blob:/i.test(value)||sessionURL.test(url)||el&&privateRegion(el)||sessionURL.test(value)||sensitiveKey(entry.label||'')||redactURL(value)!==value||/[?&#](?:[^=&#]*(?:token|signature|session|api[_-]?key)[^=&#]*)=/i.test(value)){category=C[9];classification='Session-shaped infrastructure';confidence='medium';explanation='Session/authentication-shaped endpoint or parameters; this does not establish a signed-in user or a page subject.';}
+      else if(trackerResource(entry,value,nodes)||nodes.some(node=>categoryOf(node,a)===C[6])){category=C[6];classification='Advertising or analytics infrastructure';confidence='medium';explanation='Advertising markers or analytics-shaped URL; heuristic relationship, not subject attribution.';}
       else if(el){
         const group=categoryOf(el,a),interfaceMedia=/avatar|icon|community|logo/i.test([el.className,el.getAttribute('alt'),el.getAttribute('src')].join(' '));
-        if(/^(script|link|style|meta)$/.test(el.localName)){const external=new URL(value,doc.baseURI).origin!==new URL(url).origin;category=external?C[5]:C[8];classification=external?'Third-party dependency':'Website-associated resource';confidence='medium';explanation='A technical DOM declaration; hosting origin is not subject identity or authorship.';}
+        if(/^(script|link|style|meta)$/.test(el.localName)){const external=!firstParty(new URL(value,doc.baseURI).hostname,doc);category=external?C[5]:C[8];classification=external?'Third-party dependency':'First-party infrastructure';confidence='medium';explanation='A technical DOM declaration; hosting origin is not subject identity or authorship.';}
         else if(!visible(el)){category=C[10];classification='DOM declaration';confidence='high';explanation='Declared in the DOM, but its element is hidden or has no rendered box.';}
         else if(interfaceMedia||group===C[7]||group===C[2]){category=group===C[2]?C[2]:C[7];classification='Website/interface reference';confidence='medium';explanation='Interface, navigation, avatar or icon context; no subject identity or ownership is inferred.';}
         else if(!/^(script|link|meta)$/.test(el.localName)){category=el.localName==='a'?C[5]:C[4];classification='Directly embedded in page content';confidence='high';explanation='A rendered page element explicitly references the URL. Embedding does not establish authorship, ownership or identity.';}
       }
       if(category===C[10]&&classification==='Unknown ownership'&&/^https?:/i.test(value)){
-        const external=new URL(value).origin!==new URL(url).origin;
-        if(entry.type==='Network'){category=C[8];classification='Background network observation';explanation='Recorded by the browser timing API; no rendered content association or ownership is established.';}
-        else if(/^(Scripts|Styles|Frames)$/.test(entry.type)){category=external?C[5]:C[8];classification=external?'Third-party dependency':'Website-associated resource';confidence='medium';explanation=external?'Different-origin dependency; hostname does not establish identity or ownership.':'Same-origin technical declaration; not evidence of the page subject or author.';}
+        const external=!firstParty(new URL(value).hostname,doc||{URL:url});
+        if(entry.type==='Network'||/Performance API/i.test(entry.source||'')){category=C[8];classification='Background network observation';explanation='Recorded by the browser timing API; no rendered content association or ownership is established.';}
+        else if(/^(Scripts|Styles|Frames)$/.test(entry.type)){category=external?C[5]:C[8];classification=external?'Third-party dependency':'First-party infrastructure';confidence='medium';explanation=external?'Different-origin dependency; hostname does not establish identity or ownership.':'Website-associated declaration or known platform host; ownership and page-subject relevance are unverified.';}
       }
       if(entry.type==='Metadata'&&category!==C[9]){category=C[3];classification='Page-declared metadata';confidence='medium';explanation='Document metadata, not independently verified.';}
-      return cleanRecord({...entry,id:'resource-'+hash(publicPageURL(url,doc)+'|'+entry.type+'|'+redactURL(value,category===C[9])),parentId:'',kind:'resource',category,value,sourcePageUrl:url,canonicalUrl:doc?canonical(doc):'',capturedAt,sourceDocumentUrl:el?.ownerDocument.URL||url,sourceElement:selectorValue,permalink:'',availability:'recorded',attribution:{classification,confidence,explanation,evidence:nodes.map(selector),subject:null}});
+      if(sourceURL!==url)explanation+=' Resource snapshot belongs to a prior inspection URL; current references do not establish when it was requested.';
+      const redacted=category===C[9]&&!/^https?:/i.test(value)?'[REDACTED]':redactURL(value,category===C[9]),urlRedacted=redacted!==value;
+      const publicKey=publicPageURL(sourceURL,doc)+'|'+entry.type+'|'+redacted,base='resource-'+hash(publicKey)+'-'+hash(publicKey.split('').reverse().join(''));
+      let id=base;if(urlRedacted){const originalKey=sourceURL+'|'+entry.type+'|'+value;if(!resourceIdentities.has(originalKey)){if(resourceIdentities.size>=20000)resourceIdentities.clear();resourceIdentities.set(originalKey,base+'~'+(++resourceSerial));}id=resourceIdentities.get(originalKey);}
+      return cleanRecord({...entry,id,urlRedacted: urlRedacted||undefined,identityScope:urlRedacted?'inspection':undefined,parentId:'',kind:'resource',category,value,sourcePageUrl:sourceURL,referencePageUrl:sourceURL!==url?url:undefined,canonicalUrl:doc&&sourceURL===url?canonical(doc):'',capturedAt,sourceDocumentUrl:el?.ownerDocument.URL||url,sourceElement:selectorValue,permalink:'',availability:'recorded',attribution:{classification,confidence,explanation,evidence:nodes.map(selector),subject:null}});
     });
+    if(active&&live)resourceCache={resources,doc,url,sourceURL,version:resourceVersion,rows};return rows;
   }
   function validLimits(input={}){
     const number=(key,fallback,min,max)=>Number.isFinite(Number(input[key]))?Math.round(Math.max(min,Math.min(max,Number(input[key])))):fallback;
@@ -387,20 +578,46 @@ function createNousContent(options={}){
     while(captures.length>limits.pages)captures.shift();
     while(captures.reduce((sum,capture)=>sum+capture.records.length,0)>limits.records&&captures.length>1)captures.shift();
     if(captures[0]?.records.length>limits.records){captures[0].omitted=(captures[0].omitted||0)+captures[0].records.length-limits.records;captures[0].records=captures[0].records.slice(0,limits.records);}
-    while(JSON.stringify({captures,limits}).length*2>limits.bytes&&captures.length>1)captures.shift();
-    if(captures.length&&JSON.stringify({captures,limits}).length*2>limits.bytes){
+    while(JSON.stringify(packedHistory()).length*2>limits.bytes&&captures.length>1)captures.shift();
+    if(captures.length&&JSON.stringify(packedHistory()).length*2>limits.bytes){
       const capture=captures[0],all=capture.records,originalOmitted=capture.omitted||0;let low=0,high=all.length;
-      while(low<high){const middle=Math.ceil((low+high)/2);capture.records=all.slice(0,middle);capture.omitted=originalOmitted+all.length-middle;if(JSON.stringify({captures,limits}).length*2<=limits.bytes)low=middle;else high=middle-1;}
+      while(low<high){const middle=Math.ceil((low+high)/2);capture.records=all.slice(0,middle);capture.omitted=originalOmitted+all.length-middle;if(JSON.stringify(packedHistory()).length*2<=limits.bytes)low=middle;else high=middle-1;}
       capture.records=all.slice(0,low);capture.omitted=originalOmitted+all.length-low;
-      if(JSON.stringify({captures,limits}).length*2>limits.bytes)captures=[];
+      if(JSON.stringify(packedHistory()).length*2>limits.bytes)captures=[];
     }
+    for(const capture of captures)if(capture.omitted){capture.stats={...capture.stats,complete:false,limited:true,status:'partial',reasons:[...new Set([...(capture.stats?.reasons||[]),'capture-retention'])]};}
   }
+  function packCaptures(input){
+    return input.map(capture=>{
+      const defaults={sourcePageUrl:capture.sourcePageUrl,canonicalUrl:capture.canonicalUrl,capturedAt:capture.capturedAt,sourceDocumentUrl:capture.sourcePageUrl},attributions=[],seen=new Map(),contexts=[],contextKeys=new Map();
+      const rows=capture.records.map(record=>{
+        const row={...record};for(const [key,value] of Object.entries(defaults))if(row[key]===value)delete row[key];
+        if(row.attribution){const {evidence,...attribution}=row.attribution;if(!(evidence?.length===1&&evidence[0]===record.sourceElement))row.attributionEvidence=evidence||[];const value=JSON.stringify(attribution),key=seen.get(value)??attributions.length;if(!seen.has(value)){seen.set(value,key);attributions.push(attribution);}delete row.attribution;row.attributionRef=key;}
+        if(primaryObservationOnly(record))delete row.observations;
+        if(row.framePath?.length===0)delete row.framePath;if(row.duplicateCount===0)delete row.duplicateCount;
+        const context={};for(const key of ['parentId','kind','category','availability','framePath','attributionRef','contextRole','observedAt'])if(row[key]!==undefined){context[key]=row[key];delete row[key];}
+        const contextKey=JSON.stringify(context),contextRef=contextKeys.get(contextKey)??contexts.length;if(!contextKeys.has(contextKey)){contextKeys.set(contextKey,contextRef);contexts.push(context);}row.contextRef=contextRef;return row;
+      });
+      return {...capture,defaults,contexts,attributions,records:rows};
+    });
+  }
+  function unpackCaptures(data){
+    if(data.version===2)return data.captures;
+    if(data.version!==3)throw Error('Unsupported collection format');
+    return data.captures.map(capture=>({...capture,records:capture.records.map(packed=>{
+      if(packed.contextRef!==undefined&&(!Number.isInteger(packed.contextRef)||!capture.contexts?.[packed.contextRef]))throw Error('Invalid context reference');
+      const {contextRef,...fields}=packed,row={...(capture.contexts?.[contextRef]||{}),...fields};
+      if(!Number.isInteger(row.attributionRef)||!capture.attributions?.[row.attributionRef])throw Error('Invalid attribution reference');
+      const {attributionRef,attributionEvidence,...record}=row;return {...capture.defaults,...record,attribution:{...capture.attributions[attributionRef],evidence:attributionEvidence||[record.sourceElement]}};
+    })}));
+  }
+  function packedHistory(){return {version:3,limits,captures:packCaptures(captures)};}
   function loadHistory(){
     if(loaded)return;loaded=true;
-    try{const raw=win.localStorage.getItem(KEY);if(!raw)return;if(raw.length>4000000)throw Error('Stored collection exceeds safety limit');const data=JSON.parse(raw);if(data.version!==2||!Array.isArray(data.captures))throw Error('Unsupported collection');limits=validLimits(data.limits);captures=validateCaptures(data.captures);trimHistory();}
+    try{const raw=win.localStorage.getItem(KEY);if(!raw)return;if(raw.length>4000000)throw Error('Stored collection exceeds safety limit');const data=JSON.parse(raw);if(![2,3].includes(data.version)||!Array.isArray(data.captures))throw Error('Unsupported collection');limits=validLimits(data.limits);captures=validateCaptures(unpackCaptures(data));trimHistory();}
     catch(error){storageError='Saved captures could not be read: '+error.message;}
   }
-  function persist(){historyRevision++;trimHistory();try{win.localStorage.setItem(KEY,JSON.stringify({version:2,limits,captures}));storageError='';}catch(error){storageError='Capture storage unavailable; export the collection before navigating: '+error.message;}}
+  function persist(){historyRevision++;trimHistory();try{win.localStorage.setItem(KEY,JSON.stringify(packedHistory()));storageError='';}catch(error){storageError='Capture storage unavailable; export the collection before navigating: '+error.message;}}
   function validateCaptures(input){
     const result=[];
     for(const item of input.slice(-50)){
@@ -408,53 +625,154 @@ function createNousContent(options={}){
       const rows=[],ids=new Set();
       for(const record of item.records.slice(0,20000)){
         if(!record||!C.includes(record.category)||typeof record.value!=='string'||!safeURL(record.sourcePageUrl)||!Number.isFinite(Date.parse(record.capturedAt||item.capturedAt)))throw Error('Invalid capture record');
-        const recordId=String(record.id||'import-'+rows.length).slice(0,150);if(ids.has(recordId))throw Error('Duplicate record IDs in collection');ids.add(recordId);
-        rows.push(cleanRecord({id:String(record.id||'import-'+rows.length).slice(0,150),parentId:String(record.parentId||'').slice(0,150),kind:String(record.kind||'imported').slice(0,80),type:record.kind==='resource'?String(record.type||'Resource').slice(0,50):undefined,source:String(record.source||'').slice(0,300),structured:record.kind==='json-ld'&&record.structured&&JSON.stringify(record.structured).length<=200000?sanitize(record.structured):undefined,username:String(record.username||'').slice(0,200),displayName:String(record.displayName||'').slice(0,300),profileUrl:safeURL(record.profileUrl)||'',property:String(record.property||'').slice(0,100),datetime:String(record.datetime||'').slice(0,100),category:record.category,value:record.value.slice(0,MAX.text),sourcePageUrl:record.sourcePageUrl,canonicalUrl:safeURL(record.canonicalUrl)||'',capturedAt:String(record.capturedAt||item.capturedAt||'').slice(0,50),sourceDocumentUrl:safeURL(record.sourceDocumentUrl)||record.sourcePageUrl,framePath:Array.isArray(record.framePath)?sanitize(record.framePath.slice(0,3)):[],sourceElement:String(record.sourceElement||'').slice(0,800),permalink:safeURL(record.permalink)||'',availability:String(record.availability||'imported').slice(0,50),href:publicLink(record.href)||'',attribution:{classification:String(record.attribution?.classification||'Imported; unverified').slice(0,200),confidence:['high','medium','low'].includes(record.attribution?.confidence)?record.attribution.confidence:'low',explanation:String(record.attribution?.explanation||'Imported capture; provenance not independently verified.').slice(0,2000),evidence:[],subject:null}}));
+        if(String(record.id||'').length>150||String(record.parentId||'').length>150||String(record.kind||'').length>80||String(record.sourceElement||'').length>2000)throw Error('Record identifier or selector exceeds its safety limit');
+        const recordId=String(record.id||'import-'+rows.length);if(ids.has(recordId))throw Error('Duplicate record IDs in collection');ids.add(recordId);
+        if(record.structured){if(JSON.stringify(record.structured).length>200000)throw Error('Structured record exceeds its safety limit');const previousWarnings=sanitizeWarnings;sanitizeWarnings=new Set();sanitize(record.structured,'',false,40);const invalid=sanitizeWarnings.size;sanitizeWarnings=previousWarnings;if(invalid)throw Error('Structured metadata exceeds its nesting or array limit');}
+        const bounded=sanitize(record);
+        rows.push(cleanRecord({...bounded,id:recordId,parentId:String(record.parentId||'').slice(0,150),kind:String(record.kind||'imported'),truncation:record.value.length>MAX.text?'Imported value limited to 20,000 characters':record.truncation,category:record.category,value:record.value.slice(0,MAX.text),sourcePageUrl:record.sourcePageUrl,canonicalUrl:safeURL(record.canonicalUrl)||'',capturedAt:String(record.capturedAt||item.capturedAt).slice(0,50),sourceDocumentUrl:typeof record.sourceDocumentUrl==='string'?record.sourceDocumentUrl:record.sourcePageUrl,framePath:Array.isArray(record.framePath)?sanitize(record.framePath.slice(0,3)):[],sourceElement:String(record.sourceElement||''),permalink:safeURL(record.permalink)||'',href:publicLink(record.href)||'',attribution:{classification:String(record.attribution?.classification||'Imported; unverified').slice(0,200),confidence:['high','medium','low'].includes(record.attribution?.confidence)?record.attribution.confidence:'low',explanation:String(record.attribution?.explanation||'Imported observation; provenance not verified.').slice(0,2000),evidence:Array.isArray(record.attribution?.evidence)?sanitize(record.attribution.evidence.slice(0,20000)):[],subject:null},observations:Array.isArray(record.observations)?sanitize(record.observations.slice(0,20000)):[{sourceElement:record.sourceElement||'',sourceDocumentUrl:record.sourceDocumentUrl||record.sourcePageUrl}]}));
       }
-      result.push({id:String(item.id||'capture-'+hash(item.sourcePageUrl+item.capturedAt)).slice(0,150),sourcePageUrl:redactURL(item.sourcePageUrl),canonicalUrl:redactURL(safeURL(item.canonicalUrl)||''),capturedAt:String(item.capturedAt||'').slice(0,50),records:rows,omitted:Number(item.omitted)||0});
+      if(graphCycles(rows))throw Error('Cyclic parent relationships in collection');
+      result.push({id:String(item.id||'capture-'+hash(item.sourcePageUrl+item.capturedAt)).slice(0,150),sourcePageUrl:redactURL(item.sourcePageUrl),canonicalUrl:redactURL(safeURL(item.canonicalUrl)||''),capturedAt:String(item.capturedAt||'').slice(0,50),stats:sanitize(item.stats||{complete:false,status:'unknown',reasons:['legacy-capture']}),records:rows,omitted:Number(item.omitted)||0});
     }
     return result;
   }
   function capture(resources=[]){
-    loadHistory();const snapshot=lastUpdate.records?lastUpdate:scan(true),capturedAt=now();
+    if(destroyed)throw Error('Inspector is closed');
+    loadHistory();const snapshot=lastUpdate.records?lastUpdate:scan(true),capturedAt=now();privateCache=new WeakMap();styleCache=new WeakMap();visibleCache=new WeakMap();exportRestrictions=new WeakMap();
+    if(jobs.length)throw Error('Extraction is still progressing; wait for its bounded batches to finish.');
     if(!safeURL(snapshot.url))throw Error('Capture collections require an HTTP or HTTPS source page.');
     if(snapshot.records?.length&&snapshot.records.every(record=>record.category===C[9]))throw Error('Session/private pages cannot be captured.');
     if(snapshot.stats?.unavailable)throw Error('A live document is required to capture content.');
     const captureId='capture-'+hash(redactURL(snapshot.url)+capturedAt+'|'+captures.length+'|'+(++captureSerial));
-    const record={id:captureId,sourcePageUrl:redactURL(snapshot.url),canonicalUrl:redactURL(snapshot.canonicalUrl),capturedAt,records:[...snapshot.records,...resourceRecords(resources)].map(row=>cleanRecord({...row,id:captureId+':'+row.id,parentId:row.parentId?captureId+':'+row.parentId:'',observedAt:row.capturedAt,capturedAt})),omitted:snapshot.stats.omitted||0};
+    const record={id:captureId,sourcePageUrl:redactURL(snapshot.url),canonicalUrl:redactURL(snapshot.canonicalUrl),capturedAt,stats:{...snapshot.stats},records:[...snapshot.records.map(currentExportRecord),...resourceRecords(resources)].map(row=>cleanRecord({...row,id:row.id,parentId:row.parentId,observedAt:row.capturedAt,capturedAt})),omitted:snapshot.stats.omitted||0};
+    if(record.records.some(row=>row.currentSourceChanged))record.stats={...record.stats,complete:false,status:'partial',reasons:[...new Set([...(record.stats.reasons||[]),'changed-source-boundary'])]};
     captures.push(record);persist();return record;
   }
   function combined(selected=captures){
-    const result=[],seen=new Map(),aliases=new Map();let duplicates=0;
-    for(const capture of selected){const parents=new Map(capture.records.map(record=>[record.id,record]));for(const record of capture.records){
-      const parentRecord=parents.get(record.parentId);
-      const parentIdentity=parentRecord?(parentRecord.permalink&&parentRecord.permalink!==parentRecord.canonicalUrl&&parentRecord.permalink!==parentRecord.sourcePageUrl?parentRecord.permalink:parentRecord.sourceElement):'';
-      const key=record.kind==='resource'?JSON.stringify([record.kind,record.type,record.category,record.value,record.attribution?.classification]):JSON.stringify([record.kind,record.category,record.value,record.permalink||record.canonicalUrl||record.sourcePageUrl,parentIdentity,record.href||'',record.property||'',record.structured||null]);
-      if(seen.has(key)){duplicates++;const row=seen.get(key);aliases.set(record.id,row.id);if(row.captures.length<50)row.captures.push({sourcePageUrl:record.sourcePageUrl,capturedAt:record.capturedAt,sourceElement:record.sourceElement});}
-      else{const row={...record,captures:[{sourcePageUrl:record.sourcePageUrl,capturedAt:record.capturedAt,sourceElement:record.sourceElement}]};seen.set(key,row);result.push(row);}
+    const variants=new Map(),shapeKeys=new Map(),bundles=[];
+    const sourceId=row=>row.sourceId||row.id.replace(/^capture-[^:]+:/,'');
+    function digest(tuple){
+      const base=hash(tuple)+'-'+hash(tuple.split('').reverse().join(''));let key=base,index=0;
+      while(shapeKeys.has(key)&&shapeKeys.get(key)!==tuple)key=base+'~'+(++index);
+      shapeKeys.set(key,tuple);return key;
     }
+    for(const capture of selected){
+      const parents=new Map(capture.records.map(row=>[row.id,row])),fingerprints=new Map();
+      for(const row of capture.records){
+        const chain=[],local=new Set();let current=row;
+        while(current&&!fingerprints.has(current.id)&&!local.has(current.id)){local.add(current.id);chain.push(current);current=parents.get(current.parentId);}
+        for(const record of chain.reverse()){
+          const tuple=JSON.stringify([record.kind,record.category,record.value,record.permalink||'',record.href||'',record.structured||null,record.parentId.replace(/^capture-[^:]+:/,''),fingerprints.get(record.parentId)||'unavailable']);
+          fingerprints.set(record.id,digest(tuple));
+        }
+      }
+      for(const record of capture.records){const id=sourceId(record);if(!variants.has(id))variants.set(id,new Set());variants.get(id).add(fingerprints.get(record.id));}
+      bundles.push({capture,parents,fingerprints});
     }
-    for(const row of result)if(aliases.has(row.parentId))row.parentId=aliases.get(row.parentId);
+    const result=[],seen=new Map(),relations=[];let duplicates=0;
+    for(const {capture,parents,fingerprints} of bundles){
+      const mapping=new Map();
+      for(const record of capture.records){
+        const identity=sourceId(record),fingerprint=fingerprints.get(record.id);
+        const key=record.kind==='resource'?JSON.stringify([record.kind,record.type,record.category,record.value,record.attribution?.classification,record.urlRedacted?identity:'']):JSON.stringify([identity,record.permalink||record.canonicalUrl||record.sourcePageUrl,fingerprint]);
+        let row=seen.get(key);const observation={captureId:capture.id,recordId:record.id,sourcePageUrl:record.sourcePageUrl,capturedAt:record.capturedAt,sourceElement:record.sourceElement,...(record.sourceDocumentUrl!==record.sourcePageUrl?{sourceDocumentUrl:record.sourceDocumentUrl}:{}),...(record.framePath?.length?{framePath:record.framePath}:{})};
+        if(row){
+          const changes={},absent=[],contextFields=new Set(['id','parentId','sourceId','captures','sourcePageUrl','sourceDocumentUrl','sourceElement','framePath','capturedAt']);
+          for(const key of new Set([...Object.keys(row),...Object.keys(record)])){
+            if(contextFields.has(key)||JSON.stringify(stableData(row[key]))===JSON.stringify(stableData(record[key])))continue;
+            if(record[key]===undefined)absent.push(key);else changes[key]=record[key];
+          }
+          if(Object.keys(changes).length)observation.recordChanges=changes;
+          if(absent.length)observation.absentRecordFields=absent;
+          duplicates++;mapping.set(record.id,row.id);row.captures.push(observation);
+        }
+        else{
+          row={...record,id:variants.get(identity).size>1?identity+'@'+fingerprint:identity,sourceId:identity,captures:[observation]};
+          seen.set(key,row);result.push(row);mapping.set(record.id,row.id);relations.push({row,parent:record.parentId,mapping});
+        }
+      }
+    }
+    for(const item of relations)if(item.parent)item.row.parentId=item.mapping.get(item.parent)||item.parent;
+    const ids=new Set(result.map(row=>row.id));for(const row of result)if(row.parentId&&!ids.has(row.parentId)){row.parentStatus='unavailable';row.unresolvedParent=row.parentId;}
     return {records:result,duplicates};
   }
-  function collection(){loadHistory();return {version:2,limits:{...limits},captures:sanitize(captures)};}
-  function importCollection(raw){loadHistory();if(typeof raw!=='string'||raw.length>4000000)throw Error('Collection exceeds 4 MB limit');const data=JSON.parse(raw);if(data.version!==2||!Array.isArray(data.captures))throw Error('Unsupported collection format');const incoming=validateCaptures(data.captures);const ids=new Set(captures.map(capture=>capture.id));for(const item of incoming)if(!ids.has(item.id)){captures.push(item);ids.add(item.id);}persist();return captures.length;}
-  const columns=['sourcePageUrl','canonicalUrl','capturedAt','category','value','sourceElement','permalink','attributionClassification','confidence','id','parentId','kind','type','label','availability','sourceDocumentUrl','framePath','href','username','displayName','datetime','property','structured','observations'];
+  function selectionStats(selected){
+    const reasons=new Set();let complete=selected.length>0,limited=false;
+    for(const capture of selected){if(!capture.stats?.complete||capture.omitted)complete=false;if(capture.omitted){limited=true;reasons.add('capture-retention');}for(const reason of capture.stats?.reasons||['legacy-capture'])reasons.add(reason);limited=limited||!!capture.stats?.limited;}
+    if(!selected.length)reasons.add('no-captures');
+    return {complete,status:complete?'complete':'partial',limited,pending:false,reasons:Array.from(reasons),captures:selected.length,records:selected.reduce((n,capture)=>n+capture.records.length,0)};
+  }
+  function collection(){loadHistory();return sanitize(packedHistory());}
+  function stableData(value){if(Array.isArray(value))return value.map(stableData);if(value&&typeof value==='object'){const out={};for(const key of Object.keys(value).sort())if(value[key]!==undefined)out[key]=stableData(value[key]);return out;}return value;}
+  function importCollection(raw){
+    loadHistory();if(typeof raw!=='string'||raw.length>4000000)throw Error('Collection exceeds 4 MB limit');
+    const data=JSON.parse(raw);if(![2,3].includes(data.version)||!Array.isArray(data.captures))throw Error('Unsupported collection format');
+    const incoming=validateCaptures(unpackCaptures(data)),existing=new Map(captures.map(capture=>[capture.id,capture])),pending=[];
+    for(const item of incoming){
+      const previous=existing.get(item.id);
+      if(previous){if(JSON.stringify(stableData(validateCaptures([previous])[0]))!==JSON.stringify(stableData(item)))throw Error('Capture ID conflict; existing history was not changed.');}
+      else{pending.push(item);existing.set(item.id,item);}
+    }
+    captures.push(...pending);persist();return captures.length;
+  }
+  const columns=['sourcePageUrl','canonicalUrl','capturedAt','category','value','sourceElement','permalink','attributionClassification','confidence','id','parentId','kind','type','label','availability','sourceDocumentUrl','framePath','href','username','displayName','datetime','property','structured','observations','attributionExplanation','details'];
+  function primaryObservationOnly(row){
+    const observation=row.observations?.[0];
+    return row.observations?.length===1&&observation&&Object.keys(observation).every(key=>key==='sourceElement'||key==='sourceDocumentUrl')&&observation.sourceElement===row.sourceElement&&observation.sourceDocumentUrl===row.sourceDocumentUrl;
+  }
+  function leanRecord(row){
+    const copy={...row};
+    if(primaryObservationOnly(row))delete copy.observations;
+    if(copy.framePath?.length===0)delete copy.framePath;if(copy.duplicateCount===0)delete copy.duplicateCount;
+    return copy;
+  }
+  function currentExportRecord(record){
+    const el=rowOrigins.get(record);if(!el||record.kind==='availability')return record;
+    const metadata=record.availability==='declared',name=el.getAttribute?.('property')||el.getAttribute?.('name')||'',doc=el.ownerDocument;
+    if(!exportRestrictions.has(doc)){const frames=documentFrames.get(doc)||[];exportRestrictions.set(doc,restrictedDocument(doc,doc.URL)||!currentFrameContext(frames,doc)||frames.some(frame=>!visible(frame)||privateRegion(frame)));}
+    if(privateRegion(el)||exportRestrictions.get(doc)||el.localName==='meta'&&sensitiveKey(name)||!metadata&&!visible(el)){
+      return {id:record.id,parentId:record.parentId,kind:'availability',category:C[9],value:'Current source became hidden, restricted or session-related; content omitted',sourcePageUrl:record.sourcePageUrl,canonicalUrl:'',sourceDocumentUrl:record.sourceDocumentUrl,capturedAt:record.capturedAt,sourceElement:'[REDACTED]',permalink:'',availability:'restricted',currentSourceChanged:true,attribution:{classification:'Changed source boundary',confidence:'high',explanation:'The current DOM no longer supports exporting the previous rendered value; saved historical captures are separate observations.',evidence:[],subject:null}};
+    }
+    return record;
+  }
   function exportData(input,format='json',config={}){
     if(!['json','text','markdown','csv','tsv'].includes(format))throw Error('Unsupported export format');
-    const selected=new Set(config.categories||C);
-    const rows=input.filter(record=>selected.has(record.category)&&(config.includeTechnical||!technical(record))).map(cleanRecord);
-    if(format==='json'){const sourcePages=[...new Set(rows.map(row=>row.sourcePageUrl).filter(Boolean))],canonicalPages=[...new Set(rows.map(row=>row.canonicalUrl).filter(Boolean))];return JSON.stringify({app:'Nous',version:'2.0',capturedAt:now(),sourcePageUrl:config.sourcePageUrl?redactURL(config.sourcePageUrl):sourcePages.length===1?sourcePages[0]:rows.length?'':publicPageURL(),canonicalUrl:canonicalPages.length===1?canonicalPages[0]:'',sourcePages,canonicalPages,stats:{...lastStats},entries:rows},null,2);}
-    if(format==='csv'||format==='tsv'){
-      const separator=format==='csv'?',':'\t',cell=value=>{let text=typeof value==='object'&&value!==null?JSON.stringify(value):String(value??'');if(/^[=+\-@\t\r]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';};
-      return [columns,...rows.map(row=>columns.map(key=>key==='attributionClassification'?row.attribution?.classification:key==='confidence'?row.attribution?.confidence:key==='observations'?JSON.stringify({observations:row.observations||[],captures:row.captures||[]}):row[key]))].map(row=>row.map(cell).join(separator)).join('\r\n');
+    privateCache=new WeakMap();styleCache=new WeakMap();visibleCache=new WeakMap();exportRestrictions=new WeakMap();
+    const selected=new Set(config.categories||C),rows=input.filter(record=>selected.has(record.category)&&(config.includeTechnical||!technical(record))).map(currentExportRecord).map(cleanRecord);
+    const stats={...(config.stats||{...lastStats,reasons:Array.from(lastStats.reasons||[])})};if(rows.some(row=>row.currentSourceChanged)){stats.complete=false;stats.reasons=[...new Set([...(stats.reasons||[]),'changed-source-boundary'])];}const ids=new Set(rows.map(row=>row.id)),references=[...new Set(rows.filter(row=>row.parentId&&!ids.has(row.parentId)).map(row=>row.parentId))].map(id=>({id,status:'not-in-selection-or-unavailable'}));
+    if(format==='json'){
+      const sourcePages=[...new Set(rows.map(row=>row.sourcePageUrl).filter(Boolean))],canonicalPages=[...new Set(rows.map(row=>row.canonicalUrl).filter(Boolean))];
+      return JSON.stringify({app:'Nous',version:'2.1',schema:'nous-records-v2.1',capturedAt:now(),sourcePageUrl:config.sourcePageUrl?redactURL(config.sourcePageUrl):sourcePages.length===1?sourcePages[0]:rows.length?'':publicPageURL(),canonicalUrl:canonicalPages.length===1?canonicalPages[0]:'',sourcePages,canonicalPages,stats:sanitize(stats),references,entries:rows.map(leanRecord)});
     }
-    const markdown=format==='markdown',escape=value=>String(value||'').replace(/[\\`*_\[\]<>]/g,'\\$&');
-    return rows.map(row=>{
-      const fields=[['Record',row.id],['Source',row.sourcePageUrl],['Canonical',row.canonicalUrl],['Captured',row.capturedAt],['Category',row.category],['Element',row.sourceElement],['Permalink',row.permalink],['Attribution',row.attribution?.classification],['Confidence',row.attribution?.confidence],['Parent',row.parentId],['Availability',row.availability],['Username',row.username],['Display name',row.displayName],['Profile',row.profileUrl],['Resource URL',row.href],['Declared time',row.datetime]];
-      const value=row.structured?JSON.stringify(row.structured,null,2):row.value;return (markdown?'## '+escape(row.kind)+'\n\n'+escape(value):row.kind.toUpperCase()+'\n'+value)+'\n\n'+fields.filter(([,value])=>value).map(([key,value])=>markdown?'- **'+key+':** '+escape(value):key+': '+value).join('\n');
-    }).join('\n\n'+(markdown?'---\n\n':''));
+    if(format==='csv'||format==='tsv'){
+      const separator=format==='csv'?',':'\t',cell=value=>{
+        let text=typeof value==='object'&&value!==null?JSON.stringify(value):String(value??'');
+        if(/^\s*[=+\-@]|^[\t\r]/.test(text))text="'"+text;
+        return text.includes(separator)||/["\r\n]/.test(text)?'"'+text.replace(/"/g,'""')+'"':text;
+      };
+      const output=rows.map(original=>{
+        const row=leanRecord(original),details={};for(const [key,value] of Object.entries(row))if(!columns.includes(key)&&!['attribution','captures'].includes(key))details[key]=value;
+        if(row.attribution?.evidence?.length&&!(row.attribution.evidence.length===1&&row.attribution.evidence[0]===row.sourceElement))details.attributionEvidence=row.attribution.evidence;
+        if(row.parentId&&!ids.has(row.parentId))details.parentStatus='not-in-selection-or-unavailable';
+        if(!stats.complete||stats.pending)details.extraction={complete:!!stats.complete,pending:!!stats.pending,reasons:stats.reasons||[]};
+        return columns.map(key=>key==='attributionClassification'?row.attribution?.classification:key==='confidence'?row.attribution?.confidence:key==='attributionExplanation'?row.attribution?.explanation:key==='observations'?row.observations?.length||row.captures?.length?{observations:row.observations||[],captures:row.captures||[]}:undefined:key==='details'?Object.keys(details).length?details:undefined:row[key]);
+      });
+      return [columns,...output].map(row=>row.map(cell).join(separator)).join('\r\n');
+    }
+    const markdown=format==='markdown',escape=value=>String(value??'').replace(/[\\\u0060*_\[\]<>]/g,'\\$&'),contexts=[],contextKeys=new Map();
+    const recordsText=rows.map(original=>{
+      const row=leanRecord(original),context={sourcePageUrl:row.sourcePageUrl,canonicalUrl:row.canonicalUrl,capturedAt:row.capturedAt,sourceDocumentUrl:row.sourceDocumentUrl,attribution:row.attribution?.classification,confidence:row.attribution?.confidence,explanation:row.attribution?.explanation,framePath:row.framePath||[]},key=JSON.stringify(context);
+      let index=contextKeys.get(key);if(index===undefined){index=contexts.length;contextKeys.set(key,index);contexts.push(context);}
+      const fields=[['Record',row.id],['Context','S'+(index+1)],['Category',row.category],['Element',row.sourceElement],['Permalink',row.permalink],['Parent',row.parentId],['Availability',row.availability],['Username',row.username],['Display name',row.displayName],['Profile',row.profileUrl],['Resource URL',row.href],['Declared time',row.datetime]];
+      const extras={};for(const [key,value] of Object.entries(row))if(!['id','kind','value','structured','sourcePageUrl','sourceDocumentUrl','canonicalUrl','capturedAt','category','sourceElement','permalink','parentId','availability','username','displayName','profileUrl','href','datetime','attribution','framePath'].includes(key))extras[key]=value;
+      if(row.attribution?.evidence?.length&&!(row.attribution.evidence.length===1&&row.attribution.evidence[0]===row.sourceElement))extras.attributionEvidence=row.attribution.evidence;
+      if(Object.keys(extras).length)fields.push(['Details',JSON.stringify(extras)]);
+      const value=row.structured?JSON.stringify(row.structured,null,2):row.value;
+      return (markdown?'## '+escape(row.kind)+'\n\n'+escape(value):row.kind.toUpperCase()+'\n'+value)+'\n\n'+fields.filter(([,value])=>value!==undefined&&value!=='').map(([key,value])=>markdown?'- **'+key+':** '+escape(value):key+': '+value).join('\n');
+    });
+    const contextText=contexts.map((row,index)=>'S'+(index+1)+'\n'+[['Source',row.sourcePageUrl],['Canonical',row.canonicalUrl],['Captured',row.capturedAt],['Document',row.sourceDocumentUrl],['Attribution',row.attribution],['Confidence',row.confidence],['Explanation',row.explanation],['Frame path',row.framePath.length?JSON.stringify(row.framePath):'']].filter(([,value])=>value).map(([key,value])=>key+': '+(markdown?escape(value):value)).join('\n')).join('\n\n');
+    return 'Nous 2.1\nExtraction: '+(stats.pending?'in progress':stats.complete?'complete within accessible scope':'incomplete or unverified')+'\nReasons: '+(stats.reasons?.join(', ')||'none recorded')+'\n'+(references.length?'Unavailable/omitted parent references: '+references.map(item=>item.id).join(', ')+'\n':'')+'\n'+contextText+'\n\n'+recordsText.join('\n\n'+(markdown?'---\n\n':''));
   }
-  return {categories:C,technical,scan,records:()=>lastUpdate.records||[],state:()=>lastUpdate,setActive,setLive,resourceRecords,publicPageURL,redactURL,redactText,sanitize,exportData,capture,collection,combined,importCollection,
-    history:()=>{loadHistory();return {captures,limits:{...limits},revision:historyRevision,error:storageError};},setLimits:value=>{loadHistory();limits=validLimits(value);persist();return limits;},clearHistory:()=>{loadHistory();captures=[];persist();},destroy:()=>{destroyed=true;active=false;disconnect();entries.clear();lastUpdate={};context=null;captures=[];nodeIds=new WeakMap();siblingCache=new WeakMap();styleCache=new WeakMap();privateCache=new WeakMap();permalinkCache=new WeakMap();options.onUpdate=null;options.host=null;options.getContext=()=>null;}};
+  return {categories:C,technical,scan,records:()=>lastUpdate.records||[],state:()=>lastUpdate,setActive,setLive,whenIdle,resourceRecords,canonicalURL:doc=>doc?canonical(doc):'',publicPageURL,redactURL,redactText,sanitize,exportData,capture,collection,combined,selectionStats,importCollection,
+    history:()=>{loadHistory();return {captures,limits:{...limits},revision:historyRevision,error:storageError};},setLimits:value=>{loadHistory();limits=validLimits(value);persist();return limits;},clearHistory:()=>{loadHistory();captures=[];persist();},destroy:()=>{destroyed=true;active=false;disconnect();cancelWork(true);entries.clear();nodeRecords=new WeakMap();frameRecords=new WeakMap();lastUpdate={};context=null;captures=[];nodeIds=new WeakMap();siblingCache=new WeakMap();styleCache=new WeakMap();privateCache=new WeakMap();permalinkCache=new WeakMap();resourceCache=null;rowOrigins=new WeakMap();exportRestrictions=new WeakMap();resourceIdentities.clear();reservedIds.clear();ownerSlots=new WeakMap();elementSlots=new WeakMap();emittedFields=new WeakMap();waiters=[];dirty.clear();roots.clear();frameSeen.clear();jobs=[];lastStats={};options.onUpdate=null;options.host=null;options.getContext=()=>null;}};
 }

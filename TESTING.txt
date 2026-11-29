@@ -1,3 +1,30 @@
+NOUS 2.1 — ACCURACY AND INTEGRITY
+
+Current evidence, baseline reproductions, before/after measurements and device
+limitations: docs/accuracy/REPORT.md. Existing 2.0 results below are historical.
+
+  node build.cjs
+  node tests/accuracy-repro.cjs
+  node tests/accuracy-integrity.cjs
+  node tests/accuracy-live-browser.cjs
+  node tests/accuracy-exports-browser.cjs
+  node tests/content-engine-browser.cjs
+  node tests/content-ui-browser.cjs
+  NOUS_ENTRY=bookmarklet node tests/content-ui-browser.cjs
+  NOUS_ENTRY=preview node tests/content-ui-browser.cjs
+  NOUS_ENTRY=chrome node tests/content-ui-browser.cjs
+  node tests/accuracy-benchmark.cjs
+  NOUS_MEASURE_ROOT=/path/to/0d3d29c node tests/accuracy-benchmark.cjs
+  NOUS_CONTENT_ROOT=/path/to/0d3d29c NOUS_REPRO=1 node tests/accuracy-repro.cjs
+  NOUS_BASELINE=/path/to/e8cdb7b/Nous_Source.js node tests/accuracy-launch-benchmark.cjs
+  python3 chrome-extension/package.py
+  python3 chrome-extension/package.py --check
+
+The realistic fixtures use invented public text with Wikipedia/Reddit structural
+patterns. Browser checks use local/intercepted pages, not private account data.
+Physical iPhone success was reported by the user for 2.0; automated 2.1 emulation
+does not establish a new physical Safari result.
+
 NOUS 2.0 — CONTENT AND PROVENANCE
 
 Current executed results, fixture coverage, commands, baseline comparison,

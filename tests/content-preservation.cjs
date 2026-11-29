@@ -11,4 +11,4 @@ for(const count of [1000,2600]){
  assert.equal(JSON.stringify(results[0].records.map(project)),JSON.stringify(results[1].records.map(project)));
  assert.equal(results[0].skipped,results[1].skipped);assert(results[1].records.every(record=>record.attribution&&record.attribution.subject===null));
 }
-console.log('Passed pre-2.0 resource URL/order/category/copy-value/cap preservation with new provenance added.');
+console.log('Passed baseline resource URL/order/category/copy-value/cap preservation with new provenance added.');

@@ -1,7 +1,7 @@
-# Desktop package notes — Nous 2.0.0
+# Desktop package notes — Nous 2.1.0
 
 `Nous-Chrome.zip` is a self-contained Manifest V3 extension using the complete
-Nous 2.0 source, including Content, provenance, collections and the existing
+Nous 2.1 source, including Content, provenance, collections and the existing
 resource/Video/font/Peek/Sources/Reveal features. It downloads no runtime code.
 The source, bookmarklet, preview and Chrome engine are generated together.
 
@@ -22,7 +22,7 @@ entry points. `package.py` packages a fixed allowlist with sorted paths, fixed
 timestamps and permissions. `manifest.json` is at the ZIP root, ready to extract
 for Load unpacked. The package check verifies ZIP integrity, checksum and source
 provenance. Exact sizes and repeated-build evidence are in the
-[2.0 report](../docs/content/REPORT.md).
+[2.1 report](../docs/accuracy/REPORT.md).
 
 `nous.js` wraps the complete `Nous_Source.js` in a small launcher boundary,
 returning success or a concrete initialization error to the popup. `source.json`

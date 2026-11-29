@@ -1,0 +1,323 @@
+{
+  "initialBeforeEdits": {
+    "mode": "reproduction",
+    "viewport": "390x844 desktop Chromium, not physical Safari",
+    "findings": [
+      {
+        "name": "Reddit canonical must not be the homepage",
+        "pass": false,
+        "detail": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'https://www.reddit.com/'\n- 'https://www.reddit.com/r/browserengineering/comments/p21/rendered_threads/'\n"
+      },
+      {
+        "name": "Comment text resolves its own permalink",
+        "pass": false,
+        "detail": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'https://www.reddit.com/r/browserengineering/comments/p21/rendered_threads/#t1_c1'\n- 'https://www.reddit.com/r/browserengineering/comments/p21/rendered_threads/c1/'\n"
+      },
+      {
+        "name": "Navigation/profile avatars are not authors",
+        "pass": false,
+        "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'Open profile',\n+   'Navigation account',\n+   'View profile'\n+ ]\n- []"
+      },
+      {
+        "name": "One body observation instead of wrapper/paragraph/span copies",
+        "pass": false,
+        "detail": "Expected values to be strictly equal:\n\n2 !== 1\n"
+      },
+      {
+        "name": "Flat Reddit replies preserve parent identity",
+        "pass": false,
+        "detail": "The expression evaluated to a falsy value:\n\n  assert(await page.evaluate(()=>core.records().find(row=>row.sourceElement.endsWith('#t1_c2')&&row.kind==='comment').parentId===core.records().find(row=>row.sourceElement.endsWith('#t1_c1')&&row.kind==='comment').id))\n"
+      },
+      {
+        "name": "Promoted posts are advertisements",
+        "pass": false,
+        "detail": "The expression evaluated to a falsy value:\n\n  assert(await page.evaluate(()=>core.records().filter(row=>row.value.includes('Promoted public placement')).every(row=>row.category==='Advertisements')))\n"
+      },
+      {
+        "name": "Record identifiers survive an inserted sibling plus full Rescan",
+        "pass": false,
+        "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'n-1evyq6f-30-text'\n-   'n-1evyq6f-29-text'\n  ]\n"
+      },
+      {
+        "name": "Unknown reply parents are explicitly unresolved",
+        "pass": false,
+        "detail": "The expression evaluated to a falsy value:\n\n  assert(await page.evaluate(()=>core.records().find(row=>row.sourceElement.endsWith('#t1_c3')&&row.kind==='comment').parentStatus==='unavailable'))\n"
+      },
+      {
+        "name": "Wikipedia article headings remain primary content",
+        "pass": false,
+        "detail": "The expression evaluated to a falsy value:\n\n  assert(await page.evaluate(()=>core.records().find(row=>row.kind==='heading'&&row.value==='Browser preservation').category==='Primary page content'))\n"
+      },
+      {
+        "name": "Equal paragraphs with distinct elements remain distinct",
+        "pass": false,
+        "detail": "Expected values to be strictly equal:\n\n1 !== 2\n"
+      },
+      {
+        "name": "Accessibility helpers are interface content",
+        "pass": false,
+        "detail": "The expression evaluated to a falsy value:\n\n  assert(await page.evaluate(()=>core.records().find(row=>row.value==='Jump to content').category==='Interface elements'))\n"
+      },
+      {
+        "name": "Nested block text is not repeated in ancestor list/quote records",
+        "pass": true
+      },
+      {
+        "name": "Known Wikimedia infrastructure is not called an unrelated dependency",
+        "pass": false,
+        "detail": "The expression evaluated to a falsy value:\n\n  assert(await page.evaluate(()=>core.resourceRecords([{type:'Styles',value:'https://meta.wikimedia.org/static/site.css',source:'link[rel]',label:'stylesheet'}])[0].attribution.classification==='First-party infrastructure'))\n"
+      },
+      {
+        "name": "All exports redact AWS keys, signed envelopes and encoded redirects",
+        "pass": false,
+        "detail": "The expression evaluated to a falsy value:\n\n  assert(!/LEAK_(AWS|HMAC|NESTED)/.test(text))\n"
+      },
+      {
+        "name": "Capture IDs preserve source record identity",
+        "pass": false,
+        "detail": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'n-bfsxrl-10-text'\n- 'capture-f3d1br:n-bfsxrl-10-text'\n"
+      },
+      {
+        "name": "Collection import retains structured provenance/observations",
+        "pass": false,
+        "detail": "The expression evaluated to a falsy value:\n\n  assert(result.observations?.length>0)\n"
+      },
+      {
+        "name": "Large articles continue incrementally past an initial batch",
+        "pass": false,
+        "detail": "{\"initial\":2998,\"total\":2998,\"last\":false,\"milliseconds\":211}"
+      },
+      {
+        "name": "Current main launches all original controls and Content",
+        "pass": false,
+        "detail": "page.evaluate: TypeError: Failed to execute 'insertBefore' on 'Node': parameter 1 is not of type 'Node'.\n    at eval (eval at evaluate (:311:30), <anonymous>:1776:14)\n    at eval (eval at evaluate (:311:30), <anonymous>:2004:3)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:311:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+      }
+    ],
+    "passed": 1,
+    "failed": 17,
+    "sourceReference": "0d3d29c"
+  },
+  "finalMatrixBaseline": {
+    "mode": "reproduction",
+    "viewport": "390x844 desktop Chromium, not physical Safari",
+    "findings": [
+      {
+        "name": "Reddit canonical must not be the homepage",
+        "pass": false,
+        "detail": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'https://www.reddit.com/'\n- 'https://www.reddit.com/r/browserengineering/comments/p21/rendered_threads/'\n"
+      },
+      {
+        "name": "Comment text resolves its own permalink",
+        "pass": false,
+        "detail": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'https://www.reddit.com/r/browserengineering/comments/p21/rendered_threads/#t1_c1'\n- 'https://www.reddit.com/r/browserengineering/comments/p21/rendered_threads/c1/'\n"
+      },
+      {
+        "name": "Navigation/profile avatars are not authors",
+        "pass": false,
+        "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'Open profile',\n+   'Navigation account',\n+   'View profile'\n+ ]\n- []"
+      },
+      {
+        "name": "One body observation instead of wrapper/paragraph/span copies",
+        "pass": false,
+        "detail": "Expected values to be strictly equal:\n\n2 !== 1\n"
+      },
+      {
+        "name": "Flat Reddit replies preserve parent identity",
+        "pass": false,
+        "detail": "The expression evaluated to a falsy value:\n\n  assert(await page.evaluate(()=>core.records().find(row=>row.sourceElement.endsWith('#t1_c2')&&row.kind==='comment').parentId===core.records().find(row=>row.sourceElement.endsWith('#t1_c1')&&row.kind==='comment').id))\n"
+      },
+      {
+        "name": "Promoted posts are advertisements",
+        "pass": false,
+        "detail": "The expression evaluated to a falsy value:\n\n  assert(await page.evaluate(()=>core.records().filter(row=>row.value.includes('Promoted public placement')).every(row=>row.category==='Advertisements')))\n"
+      },
+      {
+        "name": "Record identifiers survive an inserted sibling plus full Rescan",
+        "pass": false,
+        "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'n-1evyq6f-30-text'\n-   'n-1evyq6f-29-text'\n  ]\n"
+      },
+      {
+        "name": "Reddit record IDs survive sorting the same post",
+        "pass": false,
+        "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'n-k84y0r-24-comment',\n+   'n-k84y0r-30-text',\n+   'n-k84y0r-33-comment',\n+   'n-k84y0r-38-comment',\n+   'n-k84y0r-42-comment'"
+      },
+      {
+        "name": "Mirrored Reddit comments merge observations without collapsing distinct replies",
+        "pass": false,
+        "detail": "Expected values to be strictly equal:\n\n3 !== 2\n"
+      },
+      {
+        "name": "Unknown reply parents are explicitly unresolved",
+        "pass": false,
+        "detail": "The expression evaluated to a falsy value:\n\n  assert(await page.evaluate(()=>core.records().find(row=>row.sourceElement.endsWith('#t1_c3')&&row.kind==='comment').parentStatus==='unavailable'))\n"
+      },
+      {
+        "name": "Wikipedia article headings remain primary content",
+        "pass": false,
+        "detail": "The expression evaluated to a falsy value:\n\n  assert(await page.evaluate(()=>core.records().find(row=>row.kind==='heading'&&row.value==='Browser preservation').category==='Primary page content'))\n"
+      },
+      {
+        "name": "Equal paragraphs with distinct elements remain distinct",
+        "pass": false,
+        "detail": "Expected values to be strictly equal:\n\n1 !== 2\n"
+      },
+      {
+        "name": "Accessibility helpers are interface content",
+        "pass": false,
+        "detail": "The expression evaluated to a falsy value:\n\n  assert(await page.evaluate(()=>core.records().find(row=>row.value==='Jump to content').category==='Interface elements'))\n"
+      },
+      {
+        "name": "Nested block text is not repeated in ancestor list/quote records",
+        "pass": true
+      },
+      {
+        "name": "Transparent inline wrappers contribute one rendered text record",
+        "pass": true
+      },
+      {
+        "name": "Known Wikimedia infrastructure is not called an unrelated dependency",
+        "pass": false,
+        "detail": "The expression evaluated to a falsy value:\n\n  assert(await page.evaluate(()=>core.resourceRecords([{type:'Styles',value:'https://meta.wikimedia.org/static/site.css',source:'link[rel]',label:'stylesheet'}])[0].attribution.classification==='First-party infrastructure'))\n"
+      },
+      {
+        "name": "A public Analytics article reference is not advertising infrastructure",
+        "pass": false,
+        "detail": "Expected \"actual\" to be strictly unequal to:\n\n'Advertisements'"
+      },
+      {
+        "name": "All exports redact AWS keys, signed envelopes and encoded redirects",
+        "pass": false,
+        "detail": "The expression evaluated to a falsy value:\n\n  assert(!/LEAK_(AWS|HMAC|NESTED)/.test(text.replaceAll('\\\\_','_')))\n"
+      },
+      {
+        "name": "Capture IDs preserve source record identity",
+        "pass": false,
+        "detail": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'n-bfsxrl-10-text'\n- 'capture-1xenoc7:n-bfsxrl-10-text'\n"
+      },
+      {
+        "name": "Collection import retains structured provenance/observations",
+        "pass": false,
+        "detail": "The expression evaluated to a falsy value:\n\n  assert(result.observations?.length>0)\n"
+      },
+      {
+        "name": "Large articles continue incrementally past an initial batch",
+        "pass": false,
+        "detail": "{\"initial\":2997,\"total\":2997,\"last\":false,\"milliseconds\":177.89999999850988}"
+      },
+      {
+        "name": "Current main launches all original controls and Content",
+        "pass": false,
+        "detail": "page.evaluate: TypeError: Failed to execute 'insertBefore' on 'Node': parameter 1 is not of type 'Node'.\n    at eval (eval at evaluate (:311:30), <anonymous>:1776:14)\n    at eval (eval at evaluate (:311:30), <anonymous>:2004:3)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:311:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+      }
+    ],
+    "passed": 2,
+    "failed": 20,
+    "sourceReference": "0d3d29c"
+  },
+  "finalMatrixRefined": {
+    "mode": "regression",
+    "viewport": "390x844 desktop Chromium, not physical Safari",
+    "findings": [
+      {
+        "name": "Reddit canonical must not be the homepage",
+        "pass": true
+      },
+      {
+        "name": "Comment text resolves its own permalink",
+        "pass": true
+      },
+      {
+        "name": "Navigation/profile avatars are not authors",
+        "pass": true
+      },
+      {
+        "name": "One body observation instead of wrapper/paragraph/span copies",
+        "pass": true
+      },
+      {
+        "name": "Flat Reddit replies preserve parent identity",
+        "pass": true
+      },
+      {
+        "name": "Promoted posts are advertisements",
+        "pass": true
+      },
+      {
+        "name": "Record identifiers survive an inserted sibling plus full Rescan",
+        "pass": true
+      },
+      {
+        "name": "Reddit record IDs survive sorting the same post",
+        "pass": true
+      },
+      {
+        "name": "Mirrored Reddit comments merge observations without collapsing distinct replies",
+        "pass": true
+      },
+      {
+        "name": "Unknown reply parents are explicitly unresolved",
+        "pass": true
+      },
+      {
+        "name": "Wikipedia article headings remain primary content",
+        "pass": true
+      },
+      {
+        "name": "Equal paragraphs with distinct elements remain distinct",
+        "pass": true
+      },
+      {
+        "name": "Accessibility helpers are interface content",
+        "pass": true
+      },
+      {
+        "name": "Nested block text is not repeated in ancestor list/quote records",
+        "pass": true
+      },
+      {
+        "name": "Transparent inline wrappers contribute one rendered text record",
+        "pass": true
+      },
+      {
+        "name": "Known Wikimedia infrastructure is not called an unrelated dependency",
+        "pass": true
+      },
+      {
+        "name": "A public Analytics article reference is not advertising infrastructure",
+        "pass": true
+      },
+      {
+        "name": "All exports redact AWS keys, signed envelopes and encoded redirects",
+        "pass": true
+      },
+      {
+        "name": "Capture IDs preserve source record identity",
+        "pass": true
+      },
+      {
+        "name": "Collection import retains structured provenance/observations",
+        "pass": true
+      },
+      {
+        "name": "Large articles continue incrementally past an initial batch",
+        "pass": true
+      },
+      {
+        "name": "Current main launches all original controls and Content",
+        "pass": true
+      }
+    ],
+    "passed": 22,
+    "failed": 0,
+    "sourceReference": "Nous 2.1 source SHA-256 03903a075fe375cd970aed937955391d2bd668a77a61e79095b0aa42d9105c84"
+  },
+  "baselineDistributionIntegrity": {
+    "reference": "0d3d29c",
+    "sourceSha256": "2c6a9039608765f8257ff64e3eee2847d484769dd262592de68efb145fb9cfeb",
+    "archivedBookmarkletBytes": 84501,
+    "sourceGeneratedBookmarkletBytes": 173580,
+    "archivedBookmarkletMatchesSource": false,
+    "archivedChromeZipSourceSha256": "4562e885be077f94d0d569a857c7b4f72ded7093f186a279d51ecbfc852cb216",
+    "chromeZipSourceReference": "e8cdb7b"
+  }
+}

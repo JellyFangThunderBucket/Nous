@@ -1,6 +1,8 @@
   let contentController=null,contentOpen=false,contentLimit=60,contentSelection='current',contentTechnical=false;
   let contentSearchQuery='',contentResourceQuery='',contentResourceScroll=0,contentReturnHeight=0,contentReturnFull=false,contentReturnPreviewHeight=0;
   let contentCombinedKey='',contentCombinedCache=null;
+  let contentRenderTimer=0;
+  function queueContentRender(){if(contentRenderTimer)return;contentRenderTimer=later(()=>{contentRenderTimer=0;if(!closed&&contentOpen)renderContent();},50);}
   let contentRows=[],contentRendered=[],contentExportDialog=null,contentFocus=null;
   function contentContext(){
     if(currentScan?.mode==='host')return {doc:document,url:location.href,resources:records,resourceSourceUrl:currentScan?.url};
@@ -8,7 +10,7 @@
     return {doc:page&&frame.getClientRects().length?page.doc:null,url:page?.url||currentScan?.url||location.href,resources:records,resourceSourceUrl:currentScan?.url};
   }
   function contentCore(){
-    if(!contentController)contentController=createNousContent({window,host,adapters:[nousRedditAdapter()],getContext:contentContext,onUpdate:()=>{if(contentOpen)renderContent();}});
+    if(!contentController)contentController=createNousContent({window,host,adapters:[nousRedditAdapter()],getContext:contentContext,onUpdate:()=>{if(contentOpen)queueContentRender();}});
     return contentController;
   }
   function refreshContentHistory(){
@@ -45,18 +47,19 @@
     }
     contentRows=rows;
     const category=$('#content-category').value,query=$('#find').value.trim().toLowerCase();
-    return {duplicates,rows:rows.filter(row=>(contentTechnical||!core.technical(row))&&(category==='all'||row.category===category)&&(!query||[row.id,row.parentId,row.value,row.sourcePageUrl,row.sourceElement,row.permalink,row.kind,row.category,row.attribution?.classification,row.property,row.structured?JSON.stringify(row.structured):''].join(' ').toLowerCase().includes(query)))};
+    const selectedStats=contentSelection==='current'?core.state().stats:core.selectionStats(contentSelection==='combined'?core.history().captures:core.history().captures.filter(capture=>capture.id===contentSelection));
+    return {duplicates,stats:selectedStats,rows:rows.filter(row=>(contentTechnical||!core.technical(row))&&(category==='all'||row.category===category)&&(!query||[row.id,row.parentId,row.value,row.sourcePageUrl,row.sourceElement,row.permalink,row.kind,row.category,row.attribution?.classification,row.property,row.structured?JSON.stringify(row.structured):''].join(' ').toLowerCase().includes(query)))};
   }
   function renderContent(){
     if(!contentController)return;
     const core=contentController,result=chosenContentRows(),state=core.state(),history=core.history();contentRendered=result.rows;
     const displayed=contentSelection==='current'?state.url:history.captures.find(capture=>capture.id===contentSelection)?.sourcePageUrl;if(contentSelection==='combined'){$('#site').textContent='Combined saved captures · '+history.captures.length+' pages';$('#site').title=history.captures.map(capture=>capture.sourcePageUrl).join('\n');}else if(displayed){const address=new URL(displayed);$('#site').textContent=address.host+address.pathname+address.search+address.hash;$('#site').title=displayed;}
-    const stats=state.stats||{},list=$('#content-records'),scroll=list.scrollTop,expanded=new Set(Array.from(list.querySelectorAll('details[open]'),node=>node.dataset.recordId));list.replaceChildren();
+    const stats=result.stats||{},list=$('#content-records'),scroll=list.scrollTop,expanded=new Set(Array.from(list.querySelectorAll('details[open]'),node=>node.dataset.recordId));list.replaceChildren();
     $('#contentcount').textContent=String(core.records().length);$('#total').textContent=result.rows.length.toLocaleString()+' records';
-    $('#content-stats').textContent=result.rows.length+' records · '+result.duplicates+' duplicates · '+(contentSelection==='current'?(stats.live?'live':'paused'):'saved capture')+(stats.limited?' · limit reached':'')+(stats.malformed?' · '+stats.malformed+' malformed metadata':'');
-    $('#content-health').textContent=history.error||stats.watchWarning||stats.selectorWarning||(contentSelection==='current'&&stats.restrictedPage?'Session/private page content is excluded from capture.':null)||(contentSelection==='current'&&stats.unavailable?'This inspection has no accessible live document. Open the page and run Nous there.':contentSelection==='current'?'Rendered/declared content; public availability and authorship are unverified. '+(stats.restricted||0)+' private/session regions excluded; editable fields are never read.':'Saved capture; no page was fetched. Import a collection to combine other websites.');
+    $('#content-stats').textContent=result.rows.length+' records · '+result.duplicates+' duplicates · '+(contentSelection==='current'?(stats.live?'live':'paused'):'saved capture')+(stats.pending?' · extracting':stats.complete?' · accessible scope complete':' · incomplete')+(stats.limited?' · partial coverage':'')+(stats.malformed?' · '+stats.malformed+' malformed metadata':'');
+    $('#content-health').textContent=history.error||(stats.pending?'Extraction is progressing in bounded batches. Copies/exports describe the records available so far.':null)||(stats.reasons?.length?'Incomplete/uncertain: '+stats.reasons.join(', ')+'. Rescan or adjust capture limits where appropriate.':null)||stats.watchWarning||stats.selectorWarning||(contentSelection==='current'&&stats.restrictedPage?'Session/private page content is excluded from capture.':null)||(contentSelection==='current'&&stats.unavailable?'This inspection has no accessible live document. Open the page and run Nous there.':contentSelection==='current'?'Rendered/declared content; public availability and authorship are unverified. '+(stats.restricted||0)+' private/session regions excluded; editable fields are never read.':'Saved capture; no page was fetched. Import a collection to combine other websites.');
     $('#content-copy').textContent=$('#content-category').value==='all'?'Copy results':'Copy category';
-    $('#content-capture').disabled=!!stats.unavailable||!!stats.restrictedPage;
+    $('#content-capture').disabled=!!state.stats?.pending||!!state.stats?.unavailable||!!state.stats?.restrictedPage;
     if(!result.rows.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='No matching content. Rescan after the page changes, or choose another category or capture.';list.append(empty);return;}
     for(const row of result.rows.slice(0,contentLimit)){
       const detail=document.createElement('details');detail.className='contentrecord';detail.dataset.recordId=row.id;
@@ -65,9 +68,9 @@
         if(!detail.open||detail.dataset.loaded)return;detail.dataset.loaded='true';
         const value=document.createElement('pre');value.className='contentvalue';value.textContent=row.structured?JSON.stringify(row.structured,null,2):row.value;detail.append(value);
         const dl=document.createElement('dl');
-        for(const [key,item] of [['Record',row.id],['Parent',row.parentId],['Source page',row.sourcePageUrl],['Document',row.sourceDocumentUrl],['Canonical',row.canonicalUrl],['Captured',row.capturedAt],['Element',row.sourceElement],['Username',row.username],['Display name',row.displayName],['Declared time',row.datetime],['Permalink',row.permalink],['Attribution',row.attribution?.classification],['Explanation',row.attribution?.explanation],['Observations',JSON.stringify({observations:row.observations||[],captures:row.captures||[]})]])if(item){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=item;dl.append(dt,dd);}
+        for(const [key,item] of [['Record',row.id],['Parent',row.parentId],['Parent status',row.parentStatus],['Unresolved parent',row.unresolvedParent],['Truncation',row.truncation],['Declared canonical',row.declaredCanonicalUrl],['Source page',row.sourcePageUrl],['Document',row.sourceDocumentUrl],['Canonical',row.canonicalUrl],['Captured',row.capturedAt],['Element',row.sourceElement],['Username',row.username],['Display name',row.displayName],['Declared time',row.datetime],['Permalink',row.permalink],['Attribution',row.attribution?.classification],['Explanation',row.attribution?.explanation],['Observations',JSON.stringify({observations:row.observations||[],captures:row.captures||[]})]])if(item){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=item;dl.append(dt,dd);}
         detail.append(dl);const actions=document.createElement('div');actions.className='contentactions';
-        const copy=document.createElement('button');copy.className='actionpill';copy.textContent='Copy record';copy.onclick=()=>copyText(core.exportData([row],'json',{includeTechnical:true}));actions.append(copy);
+        const copy=document.createElement('button');copy.className='actionpill';copy.textContent='Copy record';copy.onclick=()=>copyText(core.exportData([row],'json',{includeTechnical:true,stats}));actions.append(copy);
         let address=core.redactURL(row.permalink||row.href||row.sourcePageUrl||'');
         if(/^https?:\/\//i.test(address)&&!address.includes('[REDACTED]')){const open=document.createElement('a');open.className='actionpill';open.textContent='Open source';open.href=address;open.target='_blank';open.rel='noopener noreferrer';actions.append(open);}
         detail.append(actions);
@@ -97,7 +100,7 @@
       const categorySelection=boxes.filter(box=>box.checked).map(box=>box.value);if(!categorySelection.length){note('Select at least one export category.');return;}
       let rows=contentSelection==='current'?core.records():contentRows;
       if(tech.checked&&contentSelection==='current')rows=[...rows,...core.resourceRecords(records,contentContext())];
-      const text=core.exportData(rows,format.value,{categories:categorySelection,includeTechnical:tech.checked});contentDownload(text,format.value);closeContentExport();
+      const text=core.exportData(rows,format.value,{categories:categorySelection,includeTechnical:tech.checked,stats:chosenContentRows().stats});contentDownload(text,format.value);closeContentExport();
     };card.append(save);dialog.append(card);$('.dock').append(dialog);contentExportDialog=dialog;on(dialog,'keydown',event=>{if(event.key!=='Tab')return;const controls=Array.from(dialog.querySelectorAll('button,select,input')).filter(control=>!control.disabled);const first=controls[0],last=controls[controls.length-1];if(event.shiftKey&&root.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&root.activeElement===last){event.preventDefault();first.focus();}});format.focus({preventScroll:true});
   }
   function contentAction(action){try{action();}catch(error){note(error.message||String(error));}}
@@ -113,9 +116,9 @@
     on($('#content-technical'),'change',()=>{contentTechnical=$('#content-technical').checked;renderContent();});
     on($('#content-rescan'),'click',rescanContent);
     on($('#content-live'),'change',()=>contentCore().setLive($('#content-live').checked));
-    on($('#content-copy'),'click',()=>copyText(contentCore().exportData(contentRendered,'text',{includeTechnical:contentTechnical})));
+    on($('#content-copy'),'click',()=>copyText(contentCore().exportData(contentRendered,'text',{includeTechnical:contentTechnical,stats:chosenContentRows().stats})));
     on($('#content-export'),'click',openContentExport);
-    on($('#content-capture'),'click',()=>contentAction(()=>{const core=contentCore();core.scan(true);core.capture(records);refreshContentHistory();renderContent();note(core.history().error||'Page captured locally.');}));
+    on($('#content-capture'),'click',async()=>{try{const core=contentCore();core.scan(true);await core.whenIdle();if(closed)return;core.capture(records);refreshContentHistory();renderContent();note(core.history().error||'Page captured locally.');}catch(error){if(!closed)note(error.message);}});
     on($('#content-collection'),'click',()=>contentDownload(JSON.stringify(contentCore().collection(),null,2),'json','nous-captures'));
     on($('#content-clear'),'click',()=>{contentCore().clearHistory();contentSelection='current';refreshContentHistory();renderContent();note('Saved captures cleared for this website.');});
     on($('#content-import'),'click',()=>$('#content-file').click());
