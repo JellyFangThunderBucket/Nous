@@ -27,6 +27,7 @@ const state=vm.createContext({preferences:{visibility:{inspectpage:true}},previe
  canvas:node('canvas'),vh:()=>844,document:{createElement:node},icon:()=>'',layout(){},updateSelected(){},
  releaseMedia(){state.previewToken++;state.canvas.children=[];state.peekFrame=null;},
  readablePreview(){},updatePreviewAddress(){},previewUrl:()=>state.previewEntry.value,
+ showMediaResolution(resource,token,status){state.mediaCall={resource,token,status};},
  $:s=>nodes[s]||(nodes[s]={})});
 vm.runInContext(source.slice(source.indexOf('function showPreview('),source.indexOf('function openExternal(')),state);
 let checks=0;
@@ -38,7 +39,7 @@ for(const [suffix,method] of [
  ['/code.js','script[src]'],['/style.css','link[rel]'],['/frame','iframe[src]'],['/fetched','Performance API'],
  ['/preload-large.jpg','link[imagesrcset]']]){
  const resource=records.find(r=>r.value.endsWith(suffix));assert(resource,suffix);assert.equal(resource.source,method);
- open(resource);assert(foot().includes('Discovered via '+method),foot());checks++;
+ open(resource);if(resource.mediaKind)assert.equal(state.mediaCall.resource.source,method,'Trace provenance is delegated to the media renderer');else assert(foot().includes('Discovered via '+method),foot());checks++;
 }
 assert.equal(records.filter(r=>r.value.endsWith('/duplicate.jpg')).length,1);checks++;
 for(const method of ['meta','document.title','location']){

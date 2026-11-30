@@ -5,6 +5,11 @@ const modules=['content/adapters/reddit.js','content/engine.js','content/ui.js']
 source=source.replace(/  \/\* NOUS_CONTENT_MODULE_START \*\/[\s\S]*?  \/\* NOUS_CONTENT_MODULE_END \*\//,()=> '  /* NOUS_CONTENT_MODULE_START */\n'+modules+'  /* NOUS_CONTENT_MODULE_END */');
 source=source.replace(/    \/\* NOUS_CONTENT_STYLE_START \*\/[\s\S]*?    \/\* NOUS_CONTENT_STYLE_END \*\//,()=>fs.readFileSync(__dirname+'/content/panel.css','utf8').trimEnd());
 source=source.replace(/      <!-- NOUS_CONTENT_PANEL_START -->[\s\S]*?      <!-- NOUS_CONTENT_PANEL_END -->/,()=>fs.readFileSync(__dirname+'/content/panel.html','utf8').trimEnd());
+for(const [marker,file] of [['CORE','resolver'],['UI','ui']]){
+  const pattern=new RegExp('  /\\* NOUS_MEDIA_'+marker+'_START \\*/[\\s\\S]*?  /\\* NOUS_MEDIA_'+marker+'_END \\*/');
+  if(!pattern.test(source))throw Error('Missing media build marker: '+marker);
+  source=source.replace(pattern,()=> '  /* NOUS_MEDIA_'+marker+'_START */\n'+fs.readFileSync(__dirname+'/media/'+file+'.js','utf8')+'  /* NOUS_MEDIA_'+marker+'_END */');
+}
 fs.writeFileSync(__dirname+'/Nous_Source.js',source);
 const bookmarklet='javascript:'+source.split('\n').map(line=>line.trim()).join(' ').trim();
 new (require('node:vm').Script)(bookmarklet.slice(11),{filename:'Nous_Bookmarklet.txt'});

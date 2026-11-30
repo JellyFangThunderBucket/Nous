@@ -1,0 +1,15 @@
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-TARGETDURATION:2
+#EXT-X-MEDIA-SEQUENCE:10
+#EXT-X-KEY:METHOD=AES-128,URI="../keys/key.bin?sig=PRIVATE_KEY_TOKEN",IV=0x00000000000000000000000000000010
+#EXT-X-MAP:URI="../media/clear/init-stream0.m4s",BYTERANGE="500@0"
+#EXTINF:1.0,
+../media/clear/chunk-stream0-00001.m4s
+#EXT-X-BYTERANGE:1200@500
+#EXTINF:1.0,
+../media/clear/index0.ts?range=1#segment
+#EXTINF:1.0,
+../media/opaque-fragment
+#EXT-X-KEY:METHOD=NONE
+#EXT-X-ENDLIST

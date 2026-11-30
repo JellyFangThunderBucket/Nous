@@ -1,0 +1,332 @@
+{
+  "baselineCommit": "e5408b4",
+  "sourceSha256": "4b153dff977c7eb460ede38fe466ce2ef72a849d2c3fe9c1d9dae91f5b7a00d6",
+  "regression": {
+    "scriptFiles": 30,
+    "invocations": 42,
+    "passed": 37,
+    "skipped": 5,
+    "failed": 0,
+    "mediaCasesPerEntryPoint": 30,
+    "entryPoints": [
+      "source",
+      "bookmarklet",
+      "preview",
+      "chrome"
+    ]
+  },
+  "packages": [
+    {
+      "file": "Nous_Source.js",
+      "beforeBytes": 221112,
+      "afterBytes": 268463,
+      "deltaBytes": 47351,
+      "deltaPercent": 21.41,
+      "sha256": "4b153dff977c7eb460ede38fe466ce2ef72a849d2c3fe9c1d9dae91f5b7a00d6"
+    },
+    {
+      "file": "Nous_Bookmarklet.txt",
+      "beforeBytes": 210269,
+      "afterBytes": 255694,
+      "deltaBytes": 45425,
+      "deltaPercent": 21.6,
+      "sha256": "ee48d9873fcbfc9a3c183e96d0dcbc85ea1bf25576b8dc7b842dda475aa321d5"
+    },
+    {
+      "file": "Nous_Preview.html",
+      "beforeBytes": 444353,
+      "afterBytes": 537732,
+      "deltaBytes": 93379,
+      "deltaPercent": 21.01,
+      "sha256": "a4e06cb4eb6e8a11882b02015df010e50bb764dd4387cd56010d3cc367e61ecd"
+    },
+    {
+      "file": "chrome-extension/nous.js",
+      "beforeBytes": 221763,
+      "afterBytes": 269114,
+      "deltaBytes": 47351,
+      "deltaPercent": 21.35,
+      "sha256": "019fefeab5a83804af1e359d167d7988ceeaa389c8b049d5305b8b057f9d605d"
+    },
+    {
+      "file": "chrome-extension/Nous-Chrome.zip",
+      "beforeBytes": 74027,
+      "afterBytes": 88073,
+      "deltaBytes": 14046,
+      "deltaPercent": 18.97,
+      "sha256": "71d52b3d7a14b210bb208d7e6ff436c225f9677d49daff624a667b86bf716542"
+    }
+  ],
+  "runs": [
+    {
+      "name": "core",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "discovery",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "media-fonts",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "settings-touch",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "inspection-history",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "refinement",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "personalize",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "reveal",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "content",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "chrome-extension",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "accuracy-integrity",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "entrypoints",
+      "mode": "source",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "entrypoints",
+      "mode": "bookmarklet",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "entrypoints",
+      "mode": "preview",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "trace",
+      "mode": "source",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "trace",
+      "mode": "bookmarklet",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "trace",
+      "mode": "preview",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "content-preservation",
+      "status": 0,
+      "skipped": false,
+      "group": "node",
+      "baseline": "pre-media/Nous_Source.js"
+    },
+    {
+      "name": "preservation",
+      "status": 0,
+      "skipped": true,
+      "group": "node"
+    },
+    {
+      "name": "trace-preservation",
+      "status": 0,
+      "skipped": true,
+      "group": "node"
+    },
+    {
+      "name": "sources-preservation",
+      "status": 0,
+      "skipped": true,
+      "group": "node"
+    },
+    {
+      "name": "personalize-preservation",
+      "status": 0,
+      "skipped": true,
+      "group": "node"
+    },
+    {
+      "name": "accuracy-repro",
+      "status": 0,
+      "skipped": false,
+      "group": "focus"
+    },
+    {
+      "name": "accuracy-live-browser",
+      "status": 0,
+      "skipped": false,
+      "group": "focus"
+    },
+    {
+      "name": "content-engine-browser",
+      "status": 0,
+      "skipped": false,
+      "group": "focus"
+    },
+    {
+      "name": "accuracy-exports-browser",
+      "status": 0,
+      "skipped": false,
+      "group": "focus"
+    },
+    {
+      "name": "content-ui-browser",
+      "mode": "source",
+      "status": 0,
+      "skipped": false,
+      "group": "ui"
+    },
+    {
+      "name": "content-ui-browser",
+      "mode": "bookmarklet",
+      "status": 0,
+      "skipped": false,
+      "group": "ui"
+    },
+    {
+      "name": "content-ui-browser",
+      "mode": "preview",
+      "status": 0,
+      "skipped": false,
+      "group": "ui"
+    },
+    {
+      "name": "content-ui-browser",
+      "mode": "chrome",
+      "status": 0,
+      "skipped": false,
+      "group": "ui"
+    },
+    {
+      "name": "trace-browser",
+      "status": 0,
+      "skipped": false,
+      "group": "legacy"
+    },
+    {
+      "name": "sources-preview-browser",
+      "status": 0,
+      "skipped": false,
+      "group": "legacy"
+    },
+    {
+      "name": "personalize-browser",
+      "status": 0,
+      "skipped": false,
+      "group": "legacy"
+    },
+    {
+      "name": "reveal-browser",
+      "mode": "source",
+      "status": 0,
+      "skipped": false,
+      "group": "legacy"
+    },
+    {
+      "name": "reveal-browser",
+      "mode": "bookmarklet",
+      "status": 0,
+      "skipped": false,
+      "group": "legacy"
+    },
+    {
+      "name": "reveal-browser",
+      "mode": "preview",
+      "status": 0,
+      "skipped": false,
+      "group": "legacy"
+    },
+    {
+      "name": "chrome-extension-browser",
+      "status": 0,
+      "skipped": false,
+      "group": "legacy"
+    },
+    {
+      "name": "chrome-extension-install",
+      "status": 0,
+      "skipped": true,
+      "group": "legacy"
+    },
+    {
+      "name": "media-resolution-browser",
+      "mode": "source",
+      "status": 0,
+      "skipped": false,
+      "group": "media"
+    },
+    {
+      "name": "media-resolution-browser",
+      "mode": "bookmarklet",
+      "status": 0,
+      "skipped": false,
+      "group": "media"
+    },
+    {
+      "name": "media-resolution-browser",
+      "mode": "preview",
+      "status": 0,
+      "skipped": false,
+      "group": "media"
+    },
+    {
+      "name": "media-resolution-browser",
+      "mode": "chrome",
+      "status": 0,
+      "skipped": false,
+      "group": "media"
+    }
+  ]
+}

@@ -1,3 +1,13 @@
+# Nous 2.2 — Media resolution
+
+- Extend existing Video discovery with deferred attributes, inert configuration literals, declared metadata, accessible players, open roots, bounded base64/data references and session-local Blob evidence; preserve exact URLs and discovery provenance.
+- Add explicit Peek native playback/metadata, bounded HLS/DASH inspection, variants/tracks/segments/encryption declarations, selected-manifest Sources and sanitized Copy details. Keep segments distinct from complete videos and gate manifest playback on native capabilities.
+- Respect CORS, private/session boundaries and existing access controls. No discovery reads, autoplay, extracted-code execution, key/license reads, page-owned buffer manipulation, new dependencies or extension permissions.
+- Cancel stale work and revoke only inspector-owned preview URLs; bound parsing/decoding and report partial results. Keep native Content collections, imports, exports and the existing export schema compatible.
+- Regenerate bookmarklet, HTML preview and Chrome 2.2.0; add generated media fixtures, four-entry-point regressions and measured package/performance costs.
+
+[Media workflow, executed checks, costs and limitations](docs/media/REPORT.md) · [installation](docs/content/USAGE.md). Earlier entries retain their historical wording.
+
 # Unreleased — Remove Base Camp
 
 - Remove the toolbar action, visibility setting, handoff/share logic, companion application, installation guide and dedicated tests.

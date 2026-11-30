@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="icon" href="data:,"><base href="/media/base/"><title>Public media preservation</title>
+<meta property="og:video" content="/media/clip.mp4?og=1"><meta property="og:video:type" content="video/mp4">
+<meta name="twitter:player" content="/player"><style>body{font:16px sans-serif}video{width:160px;height:100px}.inactive{display:none}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Public field recording","encodingFormat":"video/mp4","contentUrl":"/media/extensionless","embedUrl":"/player"}</script></head><body>
+<main><h1>Public media fixture</h1>
+<video id="direct" preload="none" src="/media/clip.mp4?sig=a%2Bb&amp;quality=1#t=0.1"></video>
+<section class="inactive"><video id="hidden" preload="none"><source src="../clip.webm" type="video/webm"></video><video preload="none" data-src="../clip.mov"></video></section>
+<div class="inactive" data-video-url="/media/lazy-endpoint"></div><video preload="none" data-lazy-src="/media/deferred?format=mp4" type="video/mp4"></video>
+<div data-video-base64="aHR0cHM6Ly9jZG4uZXhhbXBsZS9lbmNvZGVkLm1wND9zaWc9YSUyQmIjZnJhZw=="></div>
+<div data-player='{"sources":[{"src":"/manifests/master.m3u8?sig=a%2Bb#playlist","type":"application/vnd.apple.mpegurl"},{"file":"/manifests/presentation.mpd","type":"application/dash+xml"},{"file":"/media/audio-only","type":"audio/mp4"}],"poster":"/media/poster.mp4","subtitles":"/media/captions.vtt"}'></div>
+<script type="application/x-player-config">const player = {sources: [{file: "\/media\/clip.mp4?literal=a%2Bb\u0026q=2#t=0.1"}]}; window.extractedScriptExecuted = true;</script>
+<video preload="none" src="/media/clear/chunk-stream0-00001.m4s"></video>
+<video preload="none" data-src="/media/opaque-fragment" type="video/mp4"></video>
+<a href="/media/clear/index0.ts">Transport segment</a><a href="/media/chunk-2.mp4">Fragment candidate</a><a href="/media/clear/index.m3u8">Clear native HLS fixture</a>
+<a href="/manifests/media.m3u8">Declared media playlist</a><a href="/manifests/malformed.m3u8">Malformed playlist</a><a href="/manifests/broken.mpd">Malformed XML</a>
+<a href="/manifests/expired.m3u8?sig=expired">Expired signed manifest</a><a href="/media/unsupported.avi">Unsupported media</a>
+<iframe id="player" src="/player" title="Public video player"></iframe><iframe id="blocked" src="http://localhost:__PORT__/blocked-player" title="Cross-origin video player"></iframe>
+<iframe srcdoc="<video preload='none' data-src='/media/srcdoc.mp4'></video>" title="Existing inline player"></iframe>
+<div id="shadow"></div><video id="blob" preload="none"></video><video id="mse" preload="none"></video><video id="revoked" preload="none"></video>
+<video id="inline" preload="none"></video><div id="object-player" data-player></div>
+<section data-private><video preload="none" data-src="/media/PRIVATE_VIDEO.mp4"></video><script type="application/json">{"video":{"src":"/media/PRIVATE_JSON.mp4"}}</script></section>
+</main></body></html>

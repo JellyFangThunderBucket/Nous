@@ -1,3 +1,23 @@
+NOUS 2.2 — MEDIA RESOLUTION
+
+Current executed regression results, exact package sizes, benchmark methodology,
+remaining device checks and raw test output: docs/media/REPORT.md.
+Installation: docs/content/USAGE.md. Media workflow/bounds: docs/media/USAGE.md.
+The versioned evidence below is historical.
+
+  node build.cjs
+  python3 chrome-extension/package.py
+  python3 chrome-extension/package.py --check
+  node tests/media-resolution-browser.cjs
+  NOUS_ENTRY=bookmarklet node tests/media-resolution-browser.cjs
+  NOUS_ENTRY=preview node tests/media-resolution-browser.cjs
+  NOUS_ENTRY=chrome node tests/media-resolution-browser.cjs
+  NOUS_BASELINE_ROOT=/path/to/pre-media-checkout node tests/media-resolution-benchmark.cjs
+
+The media benchmark baseline is e5408b4 (after removal of the old companion).
+Development checks use installed Playwright and Chromium; these are not runtime
+or distribution dependencies. Mobile/touch emulation is not physical Safari.
+
 NOUS 2.1 — ACCURACY AND INTEGRITY
 
 Current package sizes, remaining regression results and device limitations:

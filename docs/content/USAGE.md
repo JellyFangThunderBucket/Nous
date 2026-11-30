@@ -1,4 +1,4 @@
-# Nous 2.1 usage
+# Nous 2.2 usage
 
 ## Install or update
 
@@ -8,7 +8,7 @@
 2. Bookmark any page in Safari, edit that bookmark, name it **Nous**, and replace its URL with the copied line. To update, replace the existing Nous bookmark's URL with this version.
 3. Visit a page normally, let its public content render, then open the Nous bookmark. Run the bookmark again to close it, or use Close.
 
-The physical iPhone installation and the 2.1 bookmarklet still need a device check. Sites and Safari can restrict bookmarklets, frames, clipboard access or downloads; Nous does not change those restrictions.
+The physical iPhone installation and the 2.2 bookmarklet still need a device check. Sites and Safari can restrict bookmarklets, frames, clipboard access or downloads; Nous does not change those restrictions.
 
 **Desktop Chrome extension**
 
@@ -17,6 +17,10 @@ The physical iPhone installation and the 2.1 bookmarklet still need a device che
 3. Pin Nous, visit an HTTP(S) webpage, and click its toolbar icon. Click again to close. The shortcut is `Alt+Shift+N` (`Ctrl+Shift+N` on macOS); Chrome can reassign it at `chrome://extensions/shortcuts`.
 
 To update an unpacked installation, replace the extracted files with the new ZIP's files and press **Reload** on its extension card. Nous requests only `activeTab` and `scripting`. It has no background crawler or remote runtime. Protected Chrome pages, the Web Store, file URLs, built-in viewers and administrator policy can prevent injection. Actual unpacked installation was blocked by policy in the test environment; the bundled engine and launcher were tested separately.
+
+## Resolve media
+
+Choose **Video**, then a result to open Peek. **Preview** explicitly creates a native player; **Inspect manifest** reads only that selected HLS/DASH declaration, exposing qualities, tracks and supporting segments. **Sources** shows a readable manifest; URL Copy stays exact, while **Copy details** uses sanitized exports. Discovery and selection make no media requests. See [media usage, bounds and browser limitations](../media/USAGE.md).
 
 ## Inspect content
 

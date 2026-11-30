@@ -1,3 +1,7 @@
+# Nous 2.2 media audit
+
+Current media decisions, executed checks and measured costs are in [docs/media/REPORT.md](docs/media/REPORT.md); [usage](docs/media/USAGE.md) documents explicit actions, bounds and native playback limitations. Discovery remains local and read-only. Only an explicit Inspect or Preview reads selected media; no external runtime, new permissions, key/license reads or access-control changes are introduced. Exact individual URL Copy and raw Sources Copy remain inspection controls; structured/shared exports redact inline media and session-shaped values. Content's stable IDs, collection format and compatibility remain unchanged. Earlier audits below are historical.
+
 # Nous 2.1 refinement audit
 
 Current evidence is in [docs/accuracy/REPORT.md](docs/accuracy/REPORT.md); architectural decisions and data-integrity limits are in [docs/accuracy/ARCHITECTURE.md](docs/accuracy/ARCHITECTURE.md). Earlier audits below remain historical. The refinement retains local read-only discovery, existing deployment/permissions and exact individual resource/Sources Copy controls; sanitized Content and resource exports share the expanded redaction policy.
