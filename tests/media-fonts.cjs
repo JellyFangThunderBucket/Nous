@@ -15,8 +15,10 @@ const timing={getEntriesByType:()=>[{name:'https://cdn.test/fonts/main.woff2?sig
 const entries=context.scanDocument(doc,doc.URL,timing).records;
 const video=entries.filter(x=>x.type==='Video'),fonts=entries.filter(x=>x.font);
 for(const url of ['https://page.test/hidden.mp4?sig=a%2Bb&x=1#t=2','https://page.test/extensionless','https://page.test/alternate.mov','https://page.test/stream.m3u8','https://page.test/stream.mpd','https://page.test/path/player-endpoint','https://page.test/timed.webm','https://page.test/mime-video','blob:live'])assert(video.some(x=>x.value===url),url);
-for(const url of ['blob:dead','/part.m4s','/seg.ts','/chunk-1.mp4','/sound.mp3','/thumb.jpg','/audio','/poster.mp4'])assert(!video.some(x=>x.value.endsWith(url)),url);
+for(const url of ['/sound.mp3','/thumb.jpg','/audio','/poster.mp4'])assert(!video.some(x=>x.value.endsWith(url)),url);
 assert(video.find(x=>x.value==='blob:live').label.includes('Session only'));
+assert(video.find(x=>x.value==='blob:dead').observed===false);
+for(const suffix of ['/part.m4s','/seg.ts','/chunk-1.mp4'])assert(video.find(x=>x.value.endsWith(suffix)).mediaKind==='segment');
 assert(video.find(x=>x.value.endsWith('.mpd')).manifest);
 for(const url of ['https://cdn.test/fonts/main.woff2?sig=a%2Bb#subset','https://cdn.test/fonts/endpoint','https://cdn.test/fonts/subset.woff2','https://page.test/font-endpoint','https://cdn.test/only.ttf','https://page.test/mime-font'])assert(fonts.some(x=>x.value===url),url);
 assert.equal(fonts.length,6);

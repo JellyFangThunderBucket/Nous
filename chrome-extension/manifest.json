@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Nous",
-  "version": "2.1.0",
-  "version_name": "2.1 - Accuracy and integrity",
+  "version": "2.2.0",
+  "version_name": "2.2 - Media resolution",
   "description": "Local resource and rendered-content inspector with provenance, capture collections, redacted exports and Reveal.",
   "minimum_chrome_version": "111",
   "permissions": [
