@@ -1,0 +1,13 @@
+{
+  "readyState": "complete",
+  "renderedText": "Visible public help added after hydration.\nVisible bare page text.",
+  "records": [
+    {
+      "kind": "page-title",
+      "value": "Public lookup help — dynamic fixture",
+      "sourceDocumentUrl": "https://dynamic.test/",
+      "sourceElement": "html > head:nth-of-type(1) > title:nth-of-type(1)"
+    }
+  ],
+  "captures": []
+}

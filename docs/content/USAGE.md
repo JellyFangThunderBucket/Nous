@@ -1,4 +1,4 @@
-# Nous 2.2 usage
+# Nous 2.2.1 usage
 
 ## Install or update
 
@@ -8,7 +8,7 @@
 2. Bookmark any page in Safari, edit that bookmark, name it **Nous**, and replace its URL with the copied line. To update, replace the existing Nous bookmark's URL with this version.
 3. Visit a page normally, let its public content render, then open the Nous bookmark. Run the bookmark again to close it, or use Close.
 
-The physical iPhone installation and the 2.2 bookmarklet still need a device check. Sites and Safari can restrict bookmarklets, frames, clipboard access or downloads; Nous does not change those restrictions.
+The physical iPhone installation and the 2.2.1 bookmarklet still need a device check. Sites and Safari can restrict bookmarklets, frames, clipboard access or downloads; Nous does not change those restrictions.
 
 **Desktop Chrome extension**
 
@@ -39,6 +39,10 @@ Hidden post/comment placeholders, blocked frames, unloaded or failed media and e
 The generic extractor runs everywhere. Reddit adds recognition of public rendered posts, comments, nesting, authors, communities, scores, timestamps, permalinks and displayed profile descriptions. It does not expand collapsed threads, retrieve profiles, scroll to load more, or call Reddit APIs.
 
 ## Copy and export
+
+If Content shows only the page title, expand **Extraction diagnostics**. Title provenance proves a declared title was read; it does not establish that the body rendered or was saved. Diagnostics show readiness, evaluated/rejected elements and reasons, retained rendered characters, extraction method, access limits and capture failures. Uncovered accessible text in custom elements, table cells or bare body text uses a labeled rendered-text fallback with source selectors; it does not read hidden/private text or pixels.
+
+**Capture page** saves the current observation; **Save collection** exports saved captures. A live record has no saved capture links until it is saved, and `captures: []` can mean that no pages have been saved for this origin. Collection exports now explain an empty array. Loading, inaccessible/protected documents, failed persistence and retention failures have separate diagnostics. If storage fails, export the in-memory collection before leaving. See [pipeline findings, reproduction and checks](../capture-diagnostics/REPORT.md).
 
 - **Copy results** copies the currently searched/filtered content as plain text with provenance. Selecting a category changes it to **Copy category**; the search still applies.
 - **Export…** offers plain text, Markdown, JSON, CSV and TSV, with explicit category selection and an **Include technical resources** switch. Export uses the selected current page, saved capture or combined captures and the dialog's categories, independent of the search text. Technical resources are off by default.
@@ -71,4 +75,4 @@ Only the current rendered document, accessible open Shadow DOM, accessible same-
 
 Public availability cannot be proven by a generic DOM inspector. Known session/private routes and regions, editable controls and explicit private markers are excluded conservatively, but arbitrary site-specific access rules are not detectable. Run capture on public pages you intend to preserve. Closed Shadow DOM, inaccessible frames, canvas-only text, virtualized/unloaded comments and CSS-only text are unavailable. An open shadow root attached without an observable DOM change may require Rescan. Performance entries describe what the browser recorded, not what rendered or who owns it.
 
-Extraction is bounded; the inspector reports limits rather than claiming complete coverage. See [2.1 architecture and limits](../accuracy/ARCHITECTURE.md) and [actual checks, measurements and unresolved device work](../accuracy/REPORT.md). Physical iPhone Safari still needs bookmark installation, long-page responsiveness, real touch/short-landscape layout, clipboard/download/file import, background/resume, SPA transitions and site-specific rendering/security checks.
+Extraction is bounded; the inspector reports limits rather than claiming complete coverage. See [graph architecture and limits](../accuracy/ARCHITECTURE.md) and [current capture-pipeline checks, measurements and unresolved device work](../capture-diagnostics/REPORT.md). Physical iPhone Safari still needs bookmark installation, long-page responsiveness, real touch/short-landscape layout, clipboard/download/file import, background/resume, SPA transitions and site-specific rendering/security checks.

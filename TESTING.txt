@@ -1,3 +1,22 @@
+NOUS 2.2.1 — CONTENT CAPTURE DIAGNOSTICS
+
+Current reproduction, pipeline audit, exact executed results and limitations:
+docs/capture-diagnostics/REPORT.md. Earlier evidence below is historical.
+
+  node build.cjs
+  python3 chrome-extension/package.py
+  python3 chrome-extension/package.py --check
+  node tests/capture-diagnostics-browser.cjs
+  NOUS_ENTRY=bookmarklet node tests/capture-diagnostics-browser.cjs
+  NOUS_ENTRY=preview node tests/capture-diagnostics-browser.cjs
+  NOUS_ENTRY=chrome node tests/capture-diagnostics-browser.cjs
+  NOUS_CAPTURE_BASELINE=/path/to/pre-fix/content/engine.js node tests/capture-diagnostics-benchmark.cjs
+  NOUS_LIVE_SPOKEO=1 node scripts/probe-spokeo.cjs
+
+The optional live probe visits only Spokeo's public homepage/about pages and
+reports aggregates; it does not search people, log in or interact with challenges.
+Network-denied navigation is not a successful live extraction reproduction.
+
 NOUS 2.2 — MEDIA RESOLUTION
 
 Current executed regression results, exact package sizes, benchmark methodology,

@@ -1,0 +1,367 @@
+{
+  "validatedAt": "2026-12-01T00:54:24.403Z",
+  "baselineCommit": "a5a779c59d526043a978950f823817251f1d2754",
+  "sourceSha256": "7344f84555d658bb4f644f3b5d324af4f39fbbdfb5d6e48eff1194fb4ad03f16",
+  "engineSha256": "2090dc3e57712c80835836e1395938f90756105d245942feef01a852eecef628",
+  "regressions": {
+    "scriptFiles": 31,
+    "invocations": 46,
+    "passed": 41,
+    "skipped": 5,
+    "failed": 0,
+    "newCasesPerEntryPoint": 16,
+    "entryPoints": [
+      "source",
+      "bookmarklet",
+      "preview",
+      "chrome"
+    ]
+  },
+  "packages": [
+    {
+      "file": "Nous_Source.js",
+      "beforeBytes": 268463,
+      "afterBytes": 285373,
+      "deltaBytes": 16910,
+      "deltaPercent": 6.3,
+      "sha256": "7344f84555d658bb4f644f3b5d324af4f39fbbdfb5d6e48eff1194fb4ad03f16"
+    },
+    {
+      "file": "Nous_Bookmarklet.txt",
+      "beforeBytes": 255694,
+      "afterBytes": 272290,
+      "deltaBytes": 16596,
+      "deltaPercent": 6.49,
+      "sha256": "512f7558b1f2723384beabaea42f2484fd371905a16aacaf6442ed2dd08f5566"
+    },
+    {
+      "file": "Nous_Preview.html",
+      "beforeBytes": 537732,
+      "afterBytes": 571353,
+      "deltaBytes": 33621,
+      "deltaPercent": 6.25,
+      "sha256": "79054997c9e10597a372f95b4e05f457650291f89472b49484c33547c8049499"
+    },
+    {
+      "file": "chrome-extension/nous.js",
+      "beforeBytes": 269114,
+      "afterBytes": 286024,
+      "deltaBytes": 16910,
+      "deltaPercent": 6.28,
+      "sha256": "b89921c78ce1950ccc766aacdea4bb4ab2969dab157bdc246045717851380b12"
+    },
+    {
+      "file": "chrome-extension/Nous-Chrome.zip",
+      "beforeBytes": 88073,
+      "afterBytes": 92531,
+      "deltaBytes": 4458,
+      "deltaPercent": 5.06,
+      "sha256": "9a8d40bfc02c010e7f00f4b99c5569b0191bc308a81cf88cab0743e3e82e52e7"
+    }
+  ],
+  "liveSpokeo": {
+    "outcome": "unverified-network-unavailable",
+    "publicNavigationsAttempted": 2,
+    "reason": "ERR_TUNNEL_CONNECTION_FAILED; observed enforced environment HTTP policy grants GitHub only. No applied Spokeo grant was observed."
+  },
+  "runs": [
+    {
+      "name": "core",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "discovery",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "media-fonts",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "settings-touch",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "inspection-history",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "refinement",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "personalize",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "reveal",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "content",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "chrome-extension",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "accuracy-integrity",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "entrypoints",
+      "mode": "source",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "entrypoints",
+      "mode": "bookmarklet",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "entrypoints",
+      "mode": "preview",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "trace",
+      "mode": "source",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "trace",
+      "mode": "bookmarklet",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "trace",
+      "mode": "preview",
+      "status": 0,
+      "skipped": false,
+      "group": "node"
+    },
+    {
+      "name": "content-preservation",
+      "status": 0,
+      "skipped": false,
+      "group": "node",
+      "baseline": "pre-fix/Nous_Source.js"
+    },
+    {
+      "name": "preservation",
+      "status": 0,
+      "skipped": true,
+      "group": "node"
+    },
+    {
+      "name": "trace-preservation",
+      "status": 0,
+      "skipped": true,
+      "group": "node"
+    },
+    {
+      "name": "sources-preservation",
+      "status": 0,
+      "skipped": true,
+      "group": "node"
+    },
+    {
+      "name": "personalize-preservation",
+      "status": 0,
+      "skipped": true,
+      "group": "node"
+    },
+    {
+      "name": "accuracy-repro",
+      "status": 0,
+      "skipped": false,
+      "group": "focus"
+    },
+    {
+      "name": "accuracy-live-browser",
+      "status": 0,
+      "skipped": false,
+      "group": "focus"
+    },
+    {
+      "name": "content-engine-browser",
+      "status": 0,
+      "skipped": false,
+      "group": "focus"
+    },
+    {
+      "name": "accuracy-exports-browser",
+      "status": 0,
+      "skipped": false,
+      "group": "focus"
+    },
+    {
+      "name": "content-ui-browser",
+      "mode": "source",
+      "status": 0,
+      "skipped": false,
+      "group": "ui"
+    },
+    {
+      "name": "content-ui-browser",
+      "mode": "bookmarklet",
+      "status": 0,
+      "skipped": false,
+      "group": "ui"
+    },
+    {
+      "name": "content-ui-browser",
+      "mode": "preview",
+      "status": 0,
+      "skipped": false,
+      "group": "ui"
+    },
+    {
+      "name": "content-ui-browser",
+      "mode": "chrome",
+      "status": 0,
+      "skipped": false,
+      "group": "ui"
+    },
+    {
+      "name": "trace-browser",
+      "status": 0,
+      "skipped": false,
+      "group": "legacy"
+    },
+    {
+      "name": "sources-preview-browser",
+      "status": 0,
+      "skipped": false,
+      "group": "legacy"
+    },
+    {
+      "name": "personalize-browser",
+      "status": 0,
+      "skipped": false,
+      "group": "legacy"
+    },
+    {
+      "name": "reveal-browser",
+      "mode": "source",
+      "status": 0,
+      "skipped": false,
+      "group": "legacy"
+    },
+    {
+      "name": "reveal-browser",
+      "mode": "bookmarklet",
+      "status": 0,
+      "skipped": false,
+      "group": "legacy"
+    },
+    {
+      "name": "reveal-browser",
+      "mode": "preview",
+      "status": 0,
+      "skipped": false,
+      "group": "legacy"
+    },
+    {
+      "name": "chrome-extension-browser",
+      "status": 0,
+      "skipped": false,
+      "group": "legacy"
+    },
+    {
+      "name": "chrome-extension-install",
+      "status": 0,
+      "skipped": true,
+      "group": "legacy"
+    },
+    {
+      "name": "media-resolution-browser",
+      "mode": "source",
+      "status": 0,
+      "skipped": false,
+      "group": "media"
+    },
+    {
+      "name": "media-resolution-browser",
+      "mode": "bookmarklet",
+      "status": 0,
+      "skipped": false,
+      "group": "media"
+    },
+    {
+      "name": "media-resolution-browser",
+      "mode": "preview",
+      "status": 0,
+      "skipped": false,
+      "group": "media"
+    },
+    {
+      "name": "media-resolution-browser",
+      "mode": "chrome",
+      "status": 0,
+      "skipped": false,
+      "group": "media"
+    },
+    {
+      "name": "capture-diagnostics-browser",
+      "mode": "source",
+      "status": 0,
+      "skipped": false,
+      "group": "capture"
+    },
+    {
+      "name": "capture-diagnostics-browser",
+      "mode": "bookmarklet",
+      "status": 0,
+      "skipped": false,
+      "group": "capture"
+    },
+    {
+      "name": "capture-diagnostics-browser",
+      "mode": "preview",
+      "status": 0,
+      "skipped": false,
+      "group": "capture"
+    },
+    {
+      "name": "capture-diagnostics-browser",
+      "mode": "chrome",
+      "status": 0,
+      "skipped": false,
+      "group": "capture"
+    }
+  ]
+}

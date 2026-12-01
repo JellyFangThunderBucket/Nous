@@ -1,0 +1,247 @@
+{
+  "readyState": "complete",
+  "renderedText": "Visible public help added after hydration.\nVisible bare page text.",
+  "records": [
+    {
+      "kind": "page-title",
+      "value": "Public lookup help — dynamic fixture",
+      "sourceDocumentUrl": "https://dynamic.test/",
+      "sourceElement": "html > head:nth-of-type(1) > title:nth-of-type(1)"
+    },
+    {
+      "kind": "rendered-text",
+      "value": "Visible bare page text.",
+      "sourceDocumentUrl": "https://dynamic.test/",
+      "sourceElement": "html > body:nth-of-type(1)"
+    },
+    {
+      "kind": "rendered-text",
+      "value": "Visible public help added after hydration.",
+      "sourceDocumentUrl": "https://dynamic.test/",
+      "sourceElement": "app-root#app > public-card:nth-of-type(1) > public-copy:nth-of-type(1)"
+    }
+  ],
+  "diagnostics": {
+    "state": "rendered",
+    "message": "65 rendered characters extracted. Rendered-text fallback preserved 2 uncovered text elements.",
+    "documentReadiness": {
+      "readyState": "complete",
+      "documentElement": true,
+      "body": true,
+      "renderingContext": true,
+      "hidden": false
+    },
+    "elementsDiscovered": 6,
+    "elementsAccepted": 2,
+    "elementsRejected": 4,
+    "rejectionReasons": {
+      "no-owned-text-or-semantic-record": 3,
+      "hidden-or-no-rendered-range": 1
+    },
+    "charactersExtracted": 65,
+    "primaryCharactersExtracted": 65,
+    "method": "rendered-text-fallback",
+    "fallbackTextNodes": 2,
+    "errors": 0,
+    "errorSamples": [],
+    "countsScope": "Current extraction pass; pruned descendants are not counted. Character totals describe retained rendered records.",
+    "capture": {
+      "status": "not-saved",
+      "attempts": 0,
+      "failures": 0,
+      "code": "no-saved-captures",
+      "message": "Live observations are not saved automatically. Use Capture page to save this page.",
+      "savedCaptures": 0
+    },
+    "storageError": ""
+  },
+  "capturesBeforeSave": [],
+  "savedCollection": {
+    "version": 3,
+    "limits": {
+      "pages": 10,
+      "records": 5000,
+      "bytes": 1500000
+    },
+    "captures": [
+      {
+        "id": "capture-mgx7y8",
+        "sourcePageUrl": "https://dynamic.test/",
+        "canonicalUrl": "",
+        "capturedAt": "2026-12-01T00:53:13.957Z",
+        "stats": {
+          "capturedAt": "2026-12-01T00:53:13.680Z",
+          "nodes": 6,
+          "characters": 101,
+          "omitted": 0,
+          "malformed": 0,
+          "hidden": 1,
+          "limited": false,
+          "incremental": false,
+          "revision": 2,
+          "batches": 1,
+          "maxSliceMs": 1.300000000745058,
+          "pending": false,
+          "complete": true,
+          "status": "complete",
+          "reasons": [],
+          "elementsRejected": 4,
+          "rejections": {
+            "no-owned-text-or-semantic-record": 3,
+            "hidden-or-no-rendered-range": 1
+          },
+          "fallbackTextNodes": 2,
+          "elementsAccepted": 2,
+          "completedAt": "2026-12-01T00:53:13.681Z",
+          "relationshipWarnings": 0,
+          "incomplete": false,
+          "duplicates": 0,
+          "restricted": 0,
+          "diagnostics": {
+            "state": "rendered",
+            "message": "65 rendered characters extracted. Rendered-text fallback preserved 2 uncovered text elements.",
+            "documentReadiness": {
+              "readyState": "complete",
+              "documentElement": true,
+              "body": true,
+              "renderingContext": true,
+              "hidden": false
+            },
+            "elementsDiscovered": 6,
+            "elementsAccepted": 2,
+            "elementsRejected": 4,
+            "rejectionReasons": {
+              "no-owned-text-or-semantic-record": 3,
+              "hidden-or-no-rendered-range": 1
+            },
+            "charactersExtracted": 65,
+            "primaryCharactersExtracted": 65,
+            "method": "rendered-text-fallback",
+            "fallbackTextNodes": 2,
+            "errors": 0,
+            "errorSamples": [],
+            "countsScope": "Current extraction pass; pruned descendants are not counted. Character totals describe retained rendered records.",
+            "capture": {
+              "status": "saved",
+              "at": "2026-12-01T00:53:13.957Z"
+            },
+            "storageError": ""
+          },
+          "records": 3,
+          "live": true
+        },
+        "records": [
+          {
+            "id": "n-aknsyz-dzaz3f",
+            "value": "Public lookup help — dynamic fixture",
+            "sourceElement": "html > head:nth-of-type(1) > title:nth-of-type(1)",
+            "permalink": "https://dynamic.test/",
+            "extractionMethod": "declared-metadata",
+            "attributionEvidence": [
+              "title"
+            ],
+            "contextRef": 0
+          },
+          {
+            "id": "n-1ns0kwt-1pn273p",
+            "value": "Visible bare page text.",
+            "sourceElement": "html > body:nth-of-type(1)",
+            "permalink": "https://dynamic.test/",
+            "extractionMethod": "rendered-text-fallback",
+            "sourceTextNodes": [
+              2
+            ],
+            "contextRef": 1
+          },
+          {
+            "id": "n-9bvx2y-tp6dqm",
+            "value": "Visible public help added after hydration.",
+            "sourceElement": "app-root#app > public-card:nth-of-type(1) > public-copy:nth-of-type(1)",
+            "permalink": "https://dynamic.test/",
+            "extractionMethod": "rendered-text-fallback",
+            "sourceTextNodes": [
+              0
+            ],
+            "contextRef": 1
+          }
+        ],
+        "omitted": 0,
+        "defaults": {
+          "sourcePageUrl": "https://dynamic.test/",
+          "canonicalUrl": "",
+          "capturedAt": "2026-12-01T00:53:13.957Z",
+          "sourceDocumentUrl": "https://dynamic.test/"
+        },
+        "contexts": [
+          {
+            "parentId": "",
+            "kind": "page-title",
+            "category": "Metadata",
+            "availability": "declared",
+            "attributionRef": 0,
+            "observedAt": "2026-12-01T00:53:13.680Z"
+          },
+          {
+            "parentId": "",
+            "kind": "rendered-text",
+            "category": "Primary page content",
+            "availability": "visible",
+            "attributionRef": 1,
+            "observedAt": "2026-12-01T00:53:13.680Z"
+          }
+        ],
+        "attributions": [
+          {
+            "classification": "Page-declared title",
+            "confidence": "high",
+            "explanation": "Read from the document title; its claims are not independently verified.",
+            "subject": null
+          },
+          {
+            "classification": "Rendered text fallback",
+            "confidence": "medium",
+            "explanation": "Visible text-node ranges not covered by structured extraction. DOM provenance is retained; semantic meaning and authorship are unverified.",
+            "subject": null
+          }
+        ]
+      }
+    ],
+    "diagnostics": {
+      "state": "rendered",
+      "message": "65 rendered characters extracted. Rendered-text fallback preserved 2 uncovered text elements.",
+      "documentReadiness": {
+        "readyState": "complete",
+        "documentElement": true,
+        "body": true,
+        "renderingContext": true,
+        "hidden": false
+      },
+      "elementsDiscovered": 6,
+      "elementsAccepted": 2,
+      "elementsRejected": 4,
+      "rejectionReasons": {
+        "no-owned-text-or-semantic-record": 3,
+        "hidden-or-no-rendered-range": 1
+      },
+      "charactersExtracted": 65,
+      "primaryCharactersExtracted": 65,
+      "method": "rendered-text-fallback",
+      "fallbackTextNodes": 2,
+      "errors": 0,
+      "errorSamples": [],
+      "countsScope": "Current extraction pass; pruned descendants are not counted. Character totals describe retained rendered records.",
+      "capture": {
+        "status": "saved",
+        "attempts": 1,
+        "failures": 0,
+        "code": "saved",
+        "message": "Page captured locally.",
+        "at": "2026-12-01T00:53:13.957Z",
+        "savedCaptures": 1
+      },
+      "storageError": "",
+      "collectionMessage": "1 saved captures."
+    }
+  },
+  "savedCaptureCount": 1
+}

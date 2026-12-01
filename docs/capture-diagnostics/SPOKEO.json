@@ -1,0 +1,29 @@
+{
+  "scope": "Ordinary public homepage/about navigation; no login, people searches, profiles, challenge interaction, user-agent spoofing or access-control changes. Aggregate counts/provenance only, no webpage text exported.",
+  "browser": "Chromium mobile/touch emulation; not physical Safari",
+  "observations": [
+    {
+      "requestedUrl": "https://www.spokeo.com/",
+      "capturedAt": "2026-12-01T00:41:39.984Z",
+      "outcome": "navigation-unavailable",
+      "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.spokeo.com/"
+    },
+    {
+      "requestedUrl": "https://www.spokeo.com/about",
+      "capturedAt": "2026-12-01T00:41:40.201Z",
+      "outcome": "navigation-unavailable",
+      "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.spokeo.com/about"
+    }
+  ],
+  "environmentPolicyObservation": {
+    "observedAt": "2026-12-01 00:53:25 UTC",
+    "current": true,
+    "mode": "restricted",
+    "state": "enforced",
+    "allowedHosts": [
+      "api.github.com",
+      "github.com",
+      "www.github.com"
+    ]
+  }
+}

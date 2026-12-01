@@ -1,4 +1,4 @@
-/* Nous 2.2 — Media resolution. Follow the thread. Standalone, local resource inspector. */
+/* Nous 2.2.1 — Content capture diagnostics. Follow the thread. Standalone, local resource inspector. */
 (() => {
   'use strict';
   const ID = 'nous-bookmarklet';
@@ -281,6 +281,7 @@
     .contentstats{padding:5px 10px;font-size:10px;background:var(--accent-soft);color:var(--accent-ink);flex:none}
     .contentnote{font-size:10px;color:var(--muted);margin:5px 10px;line-height:1.5;flex:none}
     .contentrecords{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+    .contentdiagnostics{flex:none;font-size:10px;padding:3px 10px;color:var(--muted)}.contentdiagnostics .contentvalue{max-height:160px;font-size:10px;margin:4px 0}
     .contentrecord{border-bottom:1px solid var(--line);padding:8px 10px;font-size:11px}
     .contentrecord:nth-child(even){background:#f7faf8}
     .contentrecord summary{cursor:pointer;color:var(--text);overflow-wrap:anywhere}
@@ -320,6 +321,7 @@
         <div class="contenttools"><select id="content-history" aria-label="Capture to inspect"><option value="current">Current page</option></select><button class="actionpill" id="content-copy">Copy results</button><button class="actionpill" id="content-export">Export...</button></div>
         <div id="content-stats" class="contentstats" role="status" aria-live="polite"></div>
         <p id="content-health" class="contentnote"></p>
+        <details id="content-diagnostics" class="contentdiagnostics"><summary>Extraction diagnostics</summary><pre id="content-diagnostic-data" class="contentvalue"></pre></details>
         <div id="content-records" class="contentrecords" aria-label="Extracted content"></div>
         <details class="contentcollection"><summary>Captures and options</summary><label class="contentlive"><input id="content-technical" type="checkbox"> Include technical resources</label><p class="contentnote">Stored in this site's local storage, readable by its scripts. Collection files combine manually captured pages across websites.</p><div class="contenttools"><button class="actionpill" id="content-collection">Save collection</button><button class="actionpill" id="content-import">Import collection</button><button class="actionpill" id="content-clear">Clear captures</button><input type="file" id="content-file" accept="application/json,.json" hidden></div><div class="contenttools"><label>Pages <input id="content-pages" type="number" min="1" max="50" value="10"></label><label>Records <input id="content-limit" type="number" min="10" max="20000" value="5000"></label><label>MB <input id="content-bytes" type="number" min="0.01" max="4" step="0.1" value="1.5"></label><button class="actionpill" id="content-limits-save">Save limits</button></div></details>
       </section>
@@ -728,6 +730,7 @@ function createNousContent(options={}){
   let truncations=new WeakMap();
   const clock=()=>win.performance?.now?.()??Date.now();
   let historyRevision=0,captureSerial=0,captures=[],limits={pages:10,records:5000,bytes:1500000},storageError='',lastStats={},lastUpdate={};
+  let recordWrites=0,captureStatus={status:'not-saved',attempts:0,failures:0,code:'no-saved-captures',message:'Live observations are not saved automatically. Use Capture page to save this page.'};
   const now=()=>new Date().toISOString();
   const parent=el=>el?.parentElement||el?.getRootNode?.().host||null;
   const ours=el=>{for(let node=el;node;node=parent(node))if(node===options.host||node.id==='nous-bookmarklet')return true;return false;};
@@ -783,6 +786,50 @@ function createNousContent(options={}){
     }
     if(value.length>=MAX.text||visited>=2000){truncations.set(el,'Text limited to 20,000 characters or 2,000 text nodes');lastStats.limited=true;lastStats.textTruncated=(lastStats.textTruncated||0)+1;}
     return (el.localName==='pre'?value.trimEnd():normalize(value)).slice(0,MAX.text);
+  }
+  function protectedDocument(doc){
+    return !!doc?.querySelector('main[data-access-blocked="true"],body[data-access-blocked="true"]')||/^(?:just a moment|access denied|attention required|verify (?:that )?you are human|security check|request blocked|robot check)(?:\b|\s*[.!…])/i.test(doc?.title?.trim()||'')&&!!doc?.querySelector('#challenge-form,#cf-challenge-running,#cf-challenge-stage');
+  }
+  function rejection(reason){lastStats.elementsRejected=(lastStats.elementsRejected||0)+1;const reasons=lastStats.rejections||(lastStats.rejections={});reasons[reason]=(reasons[reason]||0)+1;}
+  function extractionError(error){lastStats.errors=(lastStats.errors||0)+1;lastStats.limited=true;lastStats.reasons?.add('extraction-error');const samples=lastStats.errorSamples||(lastStats.errorSamples=[]);if(samples.length<3)samples.push(redactText(String(error?.message||error)).slice(0,180));}
+  function renderedFallback(el,frames,adapter){
+    if(hasRecordedText(el)||el.childNodes.length===el.children.length)return;
+    if(ours(el)||privateRegion(el)||assistive(el)||el.closest('head,script,style,noscript,template,canvas,iframe,object,svg title,svg desc'))return;
+    for(let owner=parent(el);owner;owner=parent(owner))for(const id of nodeRecords.get(owner)||[]){const record=entries.get(id)?.record;if(record&&textKinds.has(record.kind)&&record.kind!=='text-fragment'&&record.extractionMethod!=='rendered-text-fallback')return;}
+    const css=styleOf(el);if(css?.visibility==='hidden'||css?.visibility==='collapse')return;
+    for(let owner=el;owner;owner=parent(owner)){const style=styleOf(owner);if(owner.hasAttribute('hidden')||owner.getAttribute('aria-hidden')==='true'||style&&(style.display==='none'||Number(style.opacity)===0||style.contentVisibility==='hidden'))return;}
+    const parts=[],positions=[];let chars=0,index=0;
+    for(const node of el.childNodes){
+      if(index>=MAX.nodes||chars>=MAX.text){lastStats.limited=true;lastStats.reasons.add('fallback-text-limit');break;}
+      const position=index++;if(node.nodeType!==3||!normalize(node.nodeValue.slice(0,MAX.text)))continue;
+      lastStats.fallbackTextNodes=(lastStats.fallbackTextNodes||0)+1;
+      const range=el.ownerDocument.createRange();let rendered=false;
+      try{range.setStart(node,0);range.setEnd(node,Math.min(node.length,MAX.text));rendered=Array.from(range.getClientRects()).some(rect=>rect.width>0&&rect.height>0);}finally{range.detach?.();}
+      if(!rendered)continue;if(node.nodeValue.length>MAX.text-chars){lastStats.limited=true;lastStats.reasons.add('fallback-text-limit');truncations.set(el,'Rendered text limited to 20,000 characters');}const value=node.nodeValue.slice(0,MAX.text-chars);parts.push(value);positions.push(position);chars+=value.length;
+    }
+    const value=normalize(parts.join(' '));if(value)make(el,'rendered-text',value,categoryOf(el,adapter),frames,{extractionMethod:'rendered-text-fallback',sourceTextNodes:positions,attribution:{classification:'Rendered text fallback',confidence:'medium',explanation:'Visible text-node ranges not covered by structured extraction. DOM provenance is retained; semantic meaning and authorship are unverified.',evidence:[selector(el)],subject:null}});
+  }
+  function fallbackVisible(el,positions){
+    if(privateRegion(el)||ours(el)||assistive(el))return false;
+    const css=styleOf(el);if(css?.visibility==='hidden'||css?.visibility==='collapse')return false;
+    for(let owner=el;owner;owner=parent(owner)){const style=styleOf(owner);if(owner.hasAttribute('hidden')||owner.getAttribute('aria-hidden')==='true'||style&&(style.display==='none'||Number(style.opacity)===0||style.contentVisibility==='hidden'))return false;}
+    for(let index=0;index<Math.min(positions?.length||0,MAX.nodes);index++){const node=el.childNodes[positions[index]];if(node?.nodeType===3&&normalize(node.nodeValue.slice(0,MAX.text))){const range=el.ownerDocument.createRange();try{range.setStart(node,0);range.setEnd(node,Math.min(node.length,MAX.text));if(Array.from(range.getClientRects()).some(rect=>rect.width>0&&rect.height>0))return true;}finally{range.detach?.();}}}return false;
+  }
+  function bodyHasContent(body){let count=0;for(let node=body.firstChild;node;node=node.nextSibling){if(++count>128)return true;if(node.nodeType===3?normalize(node.nodeValue.slice(0,MAX.text)):node.nodeType===1&&!ours(node)&&!node.matches('script,style,template,noscript'))return true;}return false;}
+  function extractionDiagnostics(rows=[]){
+    let characters=0,primaryCharacters=0,fallback=0,structured=0;
+    for(const row of rows)if(textKinds.has(row.kind)&&row.category!==C[3]&&(row.availability==='visible'||row.availability==='assistive')){characters+=row.value.length;if(row.category!==C[2]&&row.category!==C[6]&&row.category!==C[7]&&row.availability==='visible')primaryCharacters+=row.value.length;if(row.extractionMethod==='rendered-text-fallback')fallback++;else structured++;}
+    const doc=context?.doc,readiness={readyState:doc?.readyState||'unavailable',documentElement:!!doc?.documentElement,body:!!doc?.body,renderingContext:!!doc?.defaultView,hidden:!!doc?.hidden};
+    const waiting=!!doc&&(!readiness.documentElement||!readiness.body||readiness.readyState==='loading');
+    let state='rendered',message=characters+' rendered characters extracted.';
+    if(lastStats.protectedPage){state='protected';message='An access challenge or blocked-page marker is present. Protected content was not read; use the website normally.';}
+    else if(lastStats.restrictedPage){state='restricted';message='Private/session document excluded. No protected text was read.';}
+    else if(!doc||!readiness.renderingContext){state='inaccessible';message='No accessible rendered document is available. Metadata or HTML source alone does not establish rendered content.';}
+    else if(waiting){state='waiting-for-document';message='The document is still loading or has no body. Live observes readiness and inserted content; rescan after it renders.';}
+    else if(!characters){const excluded=lastStats.hiddenContent||lastStats.restricted||lastStats.reasons?.has('inaccessible-frame');const body=doc.body,empty=body&&!bodyHasContent(body);state=empty?'empty-rendered-body':excluded?'excluded-content':'no-rendered-text';message=excluded&&!empty?'No rendered text passed the filters. Hidden/private regions or inaccessible frames were excluded.':empty?'The accessible body is empty at this observation. Dynamic content may arrive later; keep Live on or Rescan.':'Only metadata, structural elements or non-text media were found. No accessible rendered text was extracted; content may be unloaded or drawn outside the text DOM.';}
+    else if(!primaryCharacters){state='interface-only';message='Rendered navigation/interface text was found, but no primary page text. Content may still be unloaded.';}
+    if(fallback)message+=' Rendered-text fallback preserved '+fallback+' uncovered text element'+(fallback===1?'':'s')+'.';
+    return {state,message,documentReadiness:readiness,elementsDiscovered:lastStats.nodes||0,elementsAccepted:lastStats.elementsAccepted||0,elementsRejected:lastStats.elementsRejected||0,rejectionReasons:{...lastStats.rejections},charactersExtracted:characters,primaryCharactersExtracted:primaryCharacters,method:fallback?(structured?'structured-dom + rendered-text-fallback':'rendered-text-fallback'):structured?'structured-dom':rows.some(row=>row.availability==='declared')?'declared-metadata-only':'none',fallbackTextNodes:lastStats.fallbackTextNodes||0,errors:lastStats.errors||0,errorSamples:lastStats.errorSamples||[],countsScope:'Current extraction pass; pruned descendants are not counted. Character totals describe retained rendered records.',capture:{...captureStatus,savedCaptures:captures.length},storageError};
   }
   function adapterFor(doc){return adapters.find(adapter=>adapter.matches(doc))||null;}
   function restrictedDocument(doc,url){
@@ -883,18 +930,19 @@ function createNousContent(options={}){
     const record={id:idFor(el,kind),parentId:parentId(el,adapter),kind,category,value:String(value||'').slice(0,MAX.text),sourcePageUrl:context.url,canonicalUrl:canonical(el.ownerDocument),capturedAt,
       sourceDocumentUrl:el.ownerDocument.URL||context.url,framePath:frames.map(frame=>({sourceElement:selector(frame),sourceDocumentUrl:frame.ownerDocument.URL,href:safeURL(frame.getAttribute('src'),frame.ownerDocument.baseURI)})),sourceElement:selector(el),permalink:permalink(el),availability:'visible',
       attribution:{classification:'Rendered document content',confidence:'high',explanation:'Read from this rendered element; public availability and authorship are not independently verified.',evidence:[selector(el)],subject:null},...extra};
+    record.extractionMethod=extra.extractionMethod||(kind==='availability'?'availability-diagnostic':record.availability==='declared'||kind==='page-title'?'declared-metadata':'structured-dom');
     if(!record.value&&kind!=='resource')return;
     if(truncations.has(el)||String(value||'').length>MAX.text){record.truncation=truncations.get(el)||'Value limited to 20,000 characters';lastStats.limited=true;lastStats.reasons.add('text-limit');}
     if(record.availability==='visible'&&assistive(el)){record.contextRole='accessibility';record.availability='assistive';}
     const previous=entries.get(record.id);
     const payload=record.value.length+(record.structured?JSON.stringify(record.structured).length:0),size=payload-(previous?.size||0);
     if(!previous&&entries.size>=recordLimit||lastStats.characters+size>MAX.chars){lastStats.omitted++;lastStats.limited=true;lastStats.reasons.add(entries.size>=recordLimit?'record-budget':'character-budget');return;}
-    lastStats.characters+=size;entries.set(record.id,{record,element:el,frames,size:payload,duplicateKey:duplicateKey(el,kind,adapter,record)});
+    recordWrites++;lastStats.characters+=size;entries.set(record.id,{record,element:el,frames,size:payload,duplicateKey:duplicateKey(el,kind,adapter,record)});
     if(!nodeRecords.has(el))nodeRecords.set(el,new Set());nodeRecords.get(el).add(record.id);
     for(const frame of frames){if(!frameRecords.has(frame))frameRecords.set(frame,new Set());frameRecords.get(frame).add(record.id);}return record;
   }
   function hasFieldOwner(el,adapter){for(let node=parent(el);node;node=parent(node)){if(emittedFields.has(node))return true;if(semantic(node,adapter))break;}return false;}
-  const textKinds=new Set(['text','text-fragment','heading','post-title','author','body','community','score','engagement','timestamp','caption','interface','link','microdata']);
+  const textKinds=new Set(['text','text-fragment','rendered-text','heading','post-title','author','body','community','score','engagement','timestamp','caption','interface','link','microdata','profile-description']);
   function hasRecordedText(el,metadata=true){for(const id of nodeRecords.get(el)||[]){const kind=entries.get(id)?.record.kind;if(textKinds.has(kind)&&(metadata||kind!=='microdata'))return true;}return false;}
   function hasBlockOwner(el){
     if(assistive(el))return false;
@@ -915,7 +963,8 @@ function createNousContent(options={}){
       return false;
     }
     if(!visible(el)){
-      lastStats.hidden++;
+      const before=recordWrites;renderedFallback(el,frames,adapter);if(recordWrites>before)return true;
+      lastStats.hidden++;if(!el.matches('html,head,body,meta,link,script,style,title,template,noscript'))lastStats.hiddenContent=(lastStats.hiddenContent||0)+1;
       if(info?.kind==='comment'||info?.kind==='post')make(el,info.kind,'Hidden '+info.kind+'; text not extracted',info.category,frames,{availability:'hidden'});
       const css=styleOf(el);
       return !el.hasAttribute('hidden')&&el.getAttribute('aria-hidden')!=='true'&&!!css&&css.display!=='none'&&Number(css.opacity)!==0&&css.contentVisibility!=='hidden';
@@ -952,6 +1001,7 @@ function createNousContent(options={}){
     }
     if(/^(article|main|section|div)$/.test(tag)&&Array.from(el.children).some(child=>/^(p|div|section|article|ul|ol|h[1-6])$/.test(child.localName))){const direct=normalize(Array.from(el.childNodes).filter(node=>node.nodeType===3).map(node=>node.nodeValue).join(' '));if(direct)make(el,'text-fragment',direct,category,frames);}
     if(el.hasAttribute('itemprop')&&!field){const value=el.getAttribute('content')||text(el);if(value)make(el,'microdata',value,C[3],frames,{property:el.getAttribute('itemprop'),schemaType:el.closest('[itemscope]')?.getAttribute('itemtype')||''});}
+    renderedFallback(el,frames,adapter);
     return true;
   }
   function metadata(doc,frames){
@@ -987,6 +1037,7 @@ function createNousContent(options={}){
     try{return frames.every(frame=>frame.isConnected)&&frames[frames.length-1].contentDocument===doc;}catch{return false;}
   }
   function watchRoot(root){
+    if(!root)return;
     const tree=root.nodeType===9?root:root.getRootNode();root=tree.nodeType===9?tree.documentElement:tree;
     if(!active||!live||observers.some(item=>item.root===root)||observers.length>=MAX.roots)return;
     if(!win.MutationObserver){lastStats.watchWarning='Live DOM observation unavailable; use Rescan.';return;}
@@ -999,7 +1050,7 @@ function createNousContent(options={}){
       if(dirty.size)schedule();
     });
     observer.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style','hidden','aria-hidden','src','srcset','href','loading','datetime','content','slot','data-testid','data-private','data-private-page','data-privacy','data-requires-auth','data-authenticated-content','data-community-type','subreddit-type','name','property','itemprop','rel','role','aria-label','alt','title','thingid','data-fullname','parentid','data-parent-id','permalink','data-permalink','data-comment-id','data-post-id','post-id']});
-    const loaded=event=>{const target=event.target;if(target?.matches?.('img,video,audio,source')&&!ours(target)&&!privateRegion(target)){dirty.add(target);schedule();}};
+    const loaded=event=>{const target=event.target;if(target?.matches?.('link[rel~="stylesheet"]')){dirty.add(target.ownerDocument);schedule();}else if(target?.matches?.('img,video,audio,source')&&!ours(target)&&!privateRegion(target)){dirty.add(target);schedule();}};
     root.addEventListener('load',loaded,true);root.addEventListener('error',loaded,true);
     observers.push({root,observer,removeLoad:()=>{root.removeEventListener('load',loaded,true);root.removeEventListener('error',loaded,true);}});
   }
@@ -1028,7 +1079,10 @@ function createNousContent(options={}){
   }
   function visit(el,job){
     if(visited.has(el))return false;visited.add(el);lastStats.nodes++;
-    const allowed=inspect(el,job.frames,job.adapter);
+    const before=recordWrites;let allowed=true;
+    try{allowed=inspect(el,job.frames,job.adapter);}catch(error){extractionError(error);try{renderedFallback(el,job.frames,job.adapter);}catch{}}
+    let reason='';if(!allowed||recordWrites===before)try{reason=ours(el)?'inspector':privateRegion(el)?exclusionReason.get(el)==='ancestry'?'ancestry-limit':'private-or-editable':!visible(el)&&recordWrites===before?'hidden-or-no-rendered-range':recordWrites===before?el.matches('script,style,template,noscript,head,meta,link,title')?'non-content-element':'no-owned-text-or-semantic-record':'';}catch{reason='element-inspection-error';}
+    if(reason)rejection(reason);else lastStats.elementsAccepted=(lastStats.elementsAccepted||0)+1;
     if(allowed&&el.shadowRoot&&!roots.has(el.shadowRoot)){
       if(roots.size<MAX.roots){roots.add(el.shadowRoot);walk(el.shadowRoot,job.frames,job.depth+1);}
       else{lastStats.limited=true;lastStats.reasons.add('shadow-root-limit');}
@@ -1038,7 +1092,7 @@ function createNousContent(options={}){
       if(!visible(el)){make(el,'availability','Hidden embedded document; no content read',C[10],job.frames,{availability:'hidden'});return allowed;}
       if(frameSeen.size>MAX.frames||job.frames.length>=3){lastStats.limited=true;lastStats.reasons.add('frame-limit');make(el,'availability','Frame inspection limit reached; no content read',C[10],job.frames,{availability:'unavailable'});return allowed;}
       let child;try{child=el.contentDocument;}catch{}
-      if(child?.documentElement&&(sessionURL.test(child.URL)||restrictedDocument(child,child.URL)))make(el,'availability','Session/private frame excluded',C[9],job.frames,{availability:'restricted'});
+      if(child?.documentElement&&(sessionURL.test(child.URL)||restrictedDocument(child,child.URL)||protectedDocument(child)))make(el,'availability','Session/private or protected frame excluded',C[9],job.frames,{availability:'restricted'});
       else if(child?.documentElement){documentFrames.set(child,[...job.frames,el]);metadata(child,[...job.frames,el]);walk(child,[...job.frames,el],job.depth+1);}
       else{lastStats.limited=true;lastStats.reasons.add('inaccessible-frame');make(el,'availability','Frame unavailable or restricted; no content read',C[10],job.frames,{availability:'restricted'});}
       if(active&&live&&!frameWatching.has(el)){frameWatching.add(el);const handler=()=>{dirty.add(el);needsPrune=true;schedule();};el.addEventListener('load',handler);frameRemovers.set(el,()=>el.removeEventListener('load',handler));}
@@ -1053,7 +1107,7 @@ function createNousContent(options={}){
   }
   function processJobs(){
     continuation=0;if(destroyed)return;
-    const current=options.getContext();if(!current?.doc||current.doc!==context.doc||current.url!==context.url){scan(true);return;}
+    let current;try{current=options.getContext();}catch{scan(true);return;}if(!current?.doc||current.doc!==context.doc||current.url!==context.url){scan(true);return;}
     privateCache=new WeakMap();styleCache=new WeakMap();visibleCache=new WeakMap();const checkedDocs=new Map();
     const start=clock();let count=0;
     while(jobs.length&&count<256&&(count===0||clock()-start<8)){
@@ -1061,9 +1115,9 @@ function createNousContent(options={}){
         lastStats.limited=true;lastStats.omitted++;lastStats.reasons.add(lastStats.nodes>=MAX.nodes?'node-budget':entries.size>=recordLimit?'record-budget':'character-budget');jobs=[];break;
       }
       const job=jobs[0];if(!currentFrameContext(job.frames,job.doc)||job.root.nodeType!==9&&!job.root.isConnected){jobs.shift();continue;}
-      if(!checkedDocs.has(job.doc))checkedDocs.set(job.doc,restrictedDocument(job.doc,job.doc.URL));
+      if(!checkedDocs.has(job.doc))checkedDocs.set(job.doc,restrictedDocument(job.doc,job.doc.URL)||protectedDocument(job.doc));
       if(checkedDocs.get(job.doc)){if(job.doc===context.doc){scan(true);return;}for(const id of frameRecords.get(job.frames[job.frames.length-1])||[])removeEntry(id);jobs=jobs.filter(item=>item.doc!==job.doc);lastStats.limited=true;lastStats.reasons.add('restricted-frame');continue;}
-      if(job.metadata){jobs.shift();readMetadata(job.metadata,job.frames);count++;continue;}
+      if(job.metadata){jobs.shift();try{readMetadata(job.metadata,job.frames);}catch(error){extractionError(error);}count++;continue;}
       const el=job.cursor;if(!el){jobs.shift();continue;}
       const allowed=visit(el,job);count++;
       if(allowed)job.cursor=job.walker.nextNode();
@@ -1075,10 +1129,11 @@ function createNousContent(options={}){
     if(lastStats.batches===1||!jobs.length||!lastUpdate.records?.length||clock()-lastPublished>=100){publish();lastPublished=clock();}
     lastStats.maxSliceMs=Math.max(lastStats.maxSliceMs,clock()-start);if(lastUpdate.stats)lastUpdate.stats.maxSliceMs=lastStats.maxSliceMs;
     if(jobs.length)continuation=win.setTimeout(processJobs,0);
-    else{reservedIds=new Map(Array.from(entries,([id,item])=>[id,item.element]));const pending=waiters;waiters=[];for(const resolve of pending)resolve(lastUpdate);if(dirty.size)schedule();}
+    else{reservedIds=new Map(Array.from(entries,([id,item])=>[id,item.element]));if(dirty.size)schedule();else settleWaiters();}
     return lastUpdate;
   }
-  function whenIdle(){return jobs.length?new Promise(resolve=>waiters.push(resolve)):Promise.resolve(lastUpdate);}
+  function settleWaiters(){const pending=waiters;waiters=[];for(const resolve of pending)resolve(lastUpdate);}
+  function whenIdle(){return jobs.length||dirty.size||timer||idle?new Promise(resolve=>waiters.push(resolve)):Promise.resolve(lastUpdate);}
   function graphCycles(rows,repair=false){
     const byId=new Map(rows.map(row=>[row.id,row])),done=new Set();let warnings=0;
     for(const row of rows){
@@ -1129,17 +1184,27 @@ function createNousContent(options={}){
     const page=context.doc.defaultView;if(!page)return;
     const change=()=>{dirty.add(context.doc);schedule();};
     for(const event of ['popstate','hashchange']){page.addEventListener(event,change);listeners.push(()=>page.removeEventListener(event,change));}
+    for(const event of ['DOMContentLoaded','readystatechange']){page.document.addEventListener(event,change);listeners.push(()=>page.document.removeEventListener(event,change));}
+    for(const event of ['load','pageshow','resize']){page.addEventListener(event,change);listeners.push(()=>page.removeEventListener(event,change));}
     for(const name of ['pushState','replaceState']){
       const original=page.history[name];function wrapped(...args){const result=Reflect.apply(original,this,args);if(active&&live&&!destroyed)change();return result;}
       try{page.history[name]=wrapped;restores.push(()=>{if(page.history[name]===wrapped)page.history[name]=original;});}catch{lastStats.watchWarning='History API observation unavailable; DOM events and Rescan remain available.';}
     }
     const visibility=()=>{if(page.document.hidden){cancelWork(true);for(const item of observers)item.observer.disconnect();if(timer)win.clearTimeout(timer);timer=0;if(idle&&win.cancelIdleCallback)win.cancelIdleCallback(idle);idle=0;}else{dirty.add(page.document);schedule();}};page.document.addEventListener('visibilitychange',visibility);listeners.push(()=>page.document.removeEventListener('visibilitychange',visibility));
   }
-  function publish(){const extracted=records();lastStats.complete=!lastStats.pending&&!lastStats.limited&&!lastStats.incomplete&&!lastStats.unavailable&&!lastStats.restrictedPage;lastStats.status=lastStats.restrictedPage?'restricted':lastStats.unavailable?'unavailable':lastStats.pending?'extracting':lastStats.complete?'complete':'partial';lastStats.restricted=extracted.reduce((count,record)=>count+(record.kind==='availability'&&record.category===C[9]&&record.availability==='restricted'?1+record.duplicateCount:0),0);lastUpdate={records:extracted,stats:{...lastStats,reasons:Array.from(lastStats.reasons||[]),records:extracted.length,live:active&&live&&observers.length>0&&!context?.doc?.hidden},url:context?.url||'',canonicalUrl:context?.doc?canonical(context.doc):'',capturedAt:now()};options.onUpdate?.(lastUpdate);return lastUpdate;}
+  function publish(){
+    const extracted=records();lastStats.restricted=extracted.reduce((count,record)=>count+(record.kind==='availability'&&record.category===C[9]&&record.availability==='restricted'?1+record.duplicateCount:0),0);
+    const diagnostics=extractionDiagnostics(extracted);for(const reason of ['document-loading','no-rendered-text'])lastStats.reasons?.delete(reason);
+    if(diagnostics.state==='waiting-for-document')lastStats.reasons?.add('document-loading');
+    if(['no-rendered-text','excluded-content','interface-only'].includes(diagnostics.state))lastStats.reasons?.add('no-rendered-text');
+    lastStats.complete=!lastStats.pending&&!lastStats.limited&&!lastStats.incomplete&&!lastStats.unavailable&&!lastStats.restrictedPage&&!lastStats.protectedPage&&!lastStats.reasons?.has('document-loading')&&!lastStats.reasons?.has('no-rendered-text');
+    lastStats.status=lastStats.protectedPage?'protected':lastStats.restrictedPage?'restricted':lastStats.unavailable?'unavailable':lastStats.pending?'extracting':lastStats.complete?'complete':'partial';
+    lastUpdate={records:extracted,stats:{...lastStats,diagnostics,reasons:Array.from(lastStats.reasons||[]),records:extracted.length,live:active&&live&&observers.length>0&&!context?.doc?.hidden},url:context?.url||'',canonicalUrl:context?.doc?canonical(context.doc):'',capturedAt:now()};options.onUpdate?.(lastUpdate);return lastUpdate;
+  }
   function scan(full=true){
     if(destroyed)return lastUpdate;
-    resourceCache=null;const start=clock(),next=options.getContext();
-    if(!next?.doc){disconnect();context=next;entries.clear();nodeRecords=new WeakMap();frameRecords=new WeakMap();lastStats={nodes:0,characters:0,omitted:0,malformed:0,hidden:0,unavailable:true,complete:false,status:'unavailable',reasons:new Set(['no-live-document'])};publish();cancelWork(true);return lastUpdate;}
+    resourceCache=null;const start=clock();let next,contextError='';try{next=options.getContext();}catch(error){contextError=redactText(String(error.message||error)).slice(0,180);}
+    if(!next?.doc){disconnect();context=next;entries.clear();nodeRecords=new WeakMap();frameRecords=new WeakMap();lastStats={nodes:0,characters:0,omitted:0,malformed:0,hidden:0,unavailable:true,complete:false,status:'unavailable',errorSamples:contextError?[contextError]:[],reasons:new Set([contextError?'context-access-error':'no-live-document'])};publish();cancelWork(true);return lastUpdate;}
     const changedPage=!context||context.doc!==next.doc||pageIdentity(context.url)!==pageIdentity(next.url);
     if(changedPage||context?.url!==next.url||Array.from(dirty).some(scope=>scope===next.doc||scope===next.doc.documentElement||scope===next.doc.head)||jobs.length)full=true;
     const previousIds=new Map(Array.from(entries,([id,item])=>[id,item.element]).filter(([,el])=>el.isConnected));
@@ -1153,8 +1218,8 @@ function createNousContent(options={}){
     visibleCache=new WeakMap();privateCache=new WeakMap();styleCache=new WeakMap();exclusionReason=new WeakMap();depthCache=new WeakMap();permalinkCache=new WeakMap();canonicalCache=new WeakMap();categoryCache=new WeakMap();assistiveCache=new WeakMap();truncations=new WeakMap();roots=new Set();frameSeen=new Set();visited=new WeakSet();
     const previous=lastStats;lastStats={capturedAt:now(),nodes:0,characters:Array.from(entries.values()).reduce((sum,item)=>sum+item.size,0),omitted:0,malformed:full?0:previous.malformed||0,hidden:0,limited:!full&&!!previous.limited,incremental:!full,revision:++pass,batches:0,maxSliceMs:0,pending:true,complete:false,status:'extracting',reasons:new Set(full?[]:previous.reasons||[])};
     loadHistory();recordLimit=Math.max(MAX.records,limits.records);
-    if(restrictedDocument(next.doc,next.url)){
-      entries.clear();nodeRecords=new WeakMap();frameRecords=new WeakMap();lastStats.characters=0;lastStats.restrictedPage=true;lastStats.pending=false;lastStats.status='restricted';lastStats.reasons.add('restricted-page');make(next.doc.documentElement,'availability','Session/private page excluded from content capture',C[9],[],{availability:'restricted',privatePage:true});publish();cancelWork(true);return lastUpdate;
+    if(restrictedDocument(next.doc,next.url)||protectedDocument(next.doc)){
+      entries.clear();nodeRecords=new WeakMap();frameRecords=new WeakMap();lastStats.characters=0;lastStats.protectedPage=protectedDocument(next.doc);lastStats.restrictedPage=!lastStats.protectedPage;lastStats.pending=false;lastStats.status=lastStats.protectedPage?'protected':'restricted';lastStats.reasons.add(lastStats.protectedPage?'access-challenge':'restricted-page');if(next.doc.documentElement)make(next.doc.documentElement,'availability',lastStats.protectedPage?'Access challenge/protected page; content not read':'Session/private page excluded from content capture',C[9],[],{availability:'restricted',privatePage:true});publish();cancelWork(true);return lastUpdate;
     }
     /* Coalesce overlapping dirty scopes before invalidation. */
     scopes=scopes.filter((scope,index)=>!scopes.some((other,otherIndex)=>otherIndex!==index&&other!==scope&&inside(other,{element:scope,frames:documentFrames.get(scope.ownerDocument)||[]})));
@@ -1286,17 +1351,34 @@ function createNousContent(options={}){
     }
     return result;
   }
+  function refreshCaptureDiagnostics(){if(lastUpdate.stats){lastUpdate.stats.diagnostics=extractionDiagnostics(lastUpdate.records);options.onUpdate?.(lastUpdate);}}
+  function captureFailure(code,message){captureStatus={...captureStatus,status:'failed',failures:captureStatus.failures+1,code,message:redactText(String(message)).slice(0,300),at:now()};refreshCaptureDiagnostics();return captureStatus;}
   function capture(resources=[]){
+    captureStatus={...captureStatus,attempts:captureStatus.attempts+1};
+    try{return saveCapture(resources);}catch(error){captureFailure(error.code||'capture-error',error.message||error);throw error;}
+  }
+  function saveCapture(resources=[]){
+    const fail=(code,message)=>{const error=Error(message);error.code=code;throw error;};
     if(destroyed)throw Error('Inspector is closed');
     loadHistory();const snapshot=lastUpdate.records?lastUpdate:scan(true),capturedAt=now();privateCache=new WeakMap();styleCache=new WeakMap();visibleCache=new WeakMap();exportRestrictions=new WeakMap();
-    if(jobs.length)throw Error('Extraction is still progressing; wait for its bounded batches to finish.');
-    if(!safeURL(snapshot.url))throw Error('Capture collections require an HTTP or HTTPS source page.');
-    if(snapshot.records?.length&&snapshot.records.every(record=>record.category===C[9]))throw Error('Session/private pages cannot be captured.');
-    if(snapshot.stats?.unavailable)throw Error('A live document is required to capture content.');
+    if(jobs.length||dirty.size||timer||idle)fail('extraction-pending','Extraction or queued DOM changes are still progressing; wait for the current pass.');
+    if(snapshot.stats?.unavailable||!context?.doc?.defaultView)fail('inaccessible-document','A live, accessible rendered document is required to capture content.');
+    if(!safeURL(snapshot.url))fail('unsupported-source','Capture collections require an HTTP or HTTPS source page.');
+    if(snapshot.stats?.protectedPage)fail('protected-document','An access challenge/protected page cannot be captured. Use the website normally; no restrictions are bypassed.');
+    if(snapshot.stats?.restrictedPage||snapshot.records?.length&&snapshot.records.every(record=>record.category===C[9]))fail('restricted-document','Session/private pages cannot be captured.');
+    if(snapshot.stats?.diagnostics?.state==='waiting-for-document'&&!snapshot.stats?.diagnostics?.charactersExtracted)fail('document-loading','The document has not rendered content yet. Keep Live on or rescan after it loads.');
+    let current;try{current=options.getContext();}catch{fail('inaccessible-document','The current document is no longer accessible.');}
+    if(current?.doc!==context.doc||current?.url!==snapshot.url)fail('source-changed','The source changed after extraction. Rescan the current page before capturing.');
     const captureId='capture-'+hash(redactURL(snapshot.url)+capturedAt+'|'+captures.length+'|'+(++captureSerial));
     const record={id:captureId,sourcePageUrl:redactURL(snapshot.url),canonicalUrl:redactURL(snapshot.canonicalUrl),capturedAt,stats:{...snapshot.stats},records:[...snapshot.records.map(currentExportRecord),...resourceRecords(resources)].map(row=>cleanRecord({...row,id:row.id,parentId:row.parentId,observedAt:row.capturedAt,capturedAt})),omitted:snapshot.stats.omitted||0};
+    record.stats.diagnostics={...extractionDiagnostics(record.records),capture:{status:'saved',at:capturedAt}};
     if(record.records.some(row=>row.currentSourceChanged))record.stats={...record.stats,complete:false,status:'partial',reasons:[...new Set([...(record.stats.reasons||[]),'changed-source-boundary'])]};
-    captures.push(record);persist();return record;
+    if(!record.records.some(row=>['visible','assistive','declared','recorded'].includes(row.availability)))fail('empty-document','No rendered content or declared metadata is available to save. See extraction diagnostics.');
+    const previous=captures.slice();captures.push(record);trimHistory();
+    if(!captures.some(item=>item.id===record.id&&item.records.length)){captures=previous;fail('retention-limit','Capture limits could not retain this page and its provenance. Previous captures were preserved; increase the storage limit.');}
+    captureStatus={...captureStatus,status:'saved',code:record.stats.diagnostics.charactersExtracted?'saved':'saved-metadata-only',message:record.stats.diagnostics.charactersExtracted?'Page captured locally.':'Saved declared metadata only; no rendered text was extracted. See extraction diagnostics.',at:capturedAt};
+    persist();if(storageError){captureStatus={...captureStatus,status:'memory-only',failures:captureStatus.failures+1,code:'storage-unavailable',message:storageError};}
+    publish();return record;
   }
   function combined(selected=captures){
     const variants=new Map(),shapeKeys=new Map(),bundles=[];
@@ -1350,9 +1432,9 @@ function createNousContent(options={}){
     const reasons=new Set();let complete=selected.length>0,limited=false;
     for(const capture of selected){if(!capture.stats?.complete||capture.omitted)complete=false;if(capture.omitted){limited=true;reasons.add('capture-retention');}for(const reason of capture.stats?.reasons||['legacy-capture'])reasons.add(reason);limited=limited||!!capture.stats?.limited;}
     if(!selected.length)reasons.add('no-captures');
-    return {complete,status:complete?'complete':'partial',limited,pending:false,reasons:Array.from(reasons),captures:selected.length,records:selected.reduce((n,capture)=>n+capture.records.length,0)};
+    return {complete,status:complete?'complete':'partial',limited,pending:false,reasons:Array.from(reasons),captures:selected.length,records:selected.reduce((n,capture)=>n+capture.records.length,0),diagnostics:selected.length===1?selected[0].stats?.diagnostics:{state:'saved-collection',message:selected.length?'Combined saved observations; no current page was fetched.':'No saved captures selected. Use Capture page to save live observations.',method:'saved observations',savedCaptures:selected.length}};
   }
-  function collection(){loadHistory();return sanitize(packedHistory());}
+  function collection(){loadHistory();return sanitize({...packedHistory(),diagnostics:{...extractionDiagnostics(lastUpdate.records),collectionMessage:captures.length?captures.length+' saved captures.':'No saved captures for this origin. Live observations are separate; use Capture page. Clear, retention or unavailable storage can also leave this collection empty.'}});}
   function stableData(value){if(Array.isArray(value))return value.map(stableData);if(value&&typeof value==='object'){const out={};for(const key of Object.keys(value).sort())if(value[key]!==undefined)out[key]=stableData(value[key]);return out;}return value;}
   function importCollection(raw){
     loadHistory();if(typeof raw!=='string'||raw.length>4000000)throw Error('Collection exceeds 4 MB limit');
@@ -1363,7 +1445,7 @@ function createNousContent(options={}){
       if(previous){if(JSON.stringify(stableData(validateCaptures([previous])[0]))!==JSON.stringify(stableData(item)))throw Error('Capture ID conflict; existing history was not changed.');}
       else{pending.push(item);existing.set(item.id,item);}
     }
-    captures.push(...pending);persist();return captures.length;
+    captures.push(...pending);persist();captureStatus={...captureStatus,status:storageError?'memory-only':'imported',code:storageError?'storage-unavailable':'collection-imported',message:storageError||captures.length+' saved captures available after import.'};refreshCaptureDiagnostics();return captures.length;
   }
   const columns=['sourcePageUrl','canonicalUrl','capturedAt','category','value','sourceElement','permalink','attributionClassification','confidence','id','parentId','kind','type','label','availability','sourceDocumentUrl','framePath','href','username','displayName','datetime','property','structured','observations','attributionExplanation','details'];
   function primaryObservationOnly(row){
@@ -1379,8 +1461,8 @@ function createNousContent(options={}){
   function currentExportRecord(record){
     const el=rowOrigins.get(record);if(!el||record.kind==='availability')return record;
     const metadata=record.availability==='declared',name=el.getAttribute?.('property')||el.getAttribute?.('name')||'',doc=el.ownerDocument;
-    if(!exportRestrictions.has(doc)){const frames=documentFrames.get(doc)||[];exportRestrictions.set(doc,restrictedDocument(doc,doc.URL)||!currentFrameContext(frames,doc)||frames.some(frame=>!visible(frame)||privateRegion(frame)));}
-    if(privateRegion(el)||exportRestrictions.get(doc)||el.localName==='meta'&&sensitiveKey(name)||!metadata&&!visible(el)){
+    if(!exportRestrictions.has(doc)){const frames=documentFrames.get(doc)||[];exportRestrictions.set(doc,restrictedDocument(doc,doc.URL)||protectedDocument(doc)||!currentFrameContext(frames,doc)||frames.some(frame=>!visible(frame)||privateRegion(frame)));}
+    if(privateRegion(el)||exportRestrictions.get(doc)||el.localName==='meta'&&sensitiveKey(name)||!metadata&&!visible(el)&&!(record.extractionMethod==='rendered-text-fallback'&&fallbackVisible(el,record.sourceTextNodes))){
       return {id:record.id,parentId:record.parentId,kind:'availability',category:C[9],value:'Current source became hidden, restricted or session-related; content omitted',sourcePageUrl:record.sourcePageUrl,canonicalUrl:'',sourceDocumentUrl:record.sourceDocumentUrl,capturedAt:record.capturedAt,sourceElement:'[REDACTED]',permalink:'',availability:'restricted',currentSourceChanged:true,attribution:{classification:'Changed source boundary',confidence:'high',explanation:'The current DOM no longer supports exporting the previous rendered value; saved historical captures are separate observations.',evidence:[],subject:null}};
     }
     return record;
@@ -1389,10 +1471,10 @@ function createNousContent(options={}){
     if(!['json','text','markdown','csv','tsv'].includes(format))throw Error('Unsupported export format');
     privateCache=new WeakMap();styleCache=new WeakMap();visibleCache=new WeakMap();exportRestrictions=new WeakMap();
     const selected=new Set(config.categories||C),rows=input.filter(record=>selected.has(record.category)&&(config.includeTechnical||!technical(record))).map(currentExportRecord).map(cleanRecord);
-    const stats={...(config.stats||{...lastStats,reasons:Array.from(lastStats.reasons||[])})};if(rows.some(row=>row.currentSourceChanged)){stats.complete=false;stats.reasons=[...new Set([...(stats.reasons||[]),'changed-source-boundary'])];}const ids=new Set(rows.map(row=>row.id)),references=[...new Set(rows.filter(row=>row.parentId&&!ids.has(row.parentId)).map(row=>row.parentId))].map(id=>({id,status:'not-in-selection-or-unavailable'}));
+    const stats={...(config.stats||{...lastStats,diagnostics:extractionDiagnostics(rows),reasons:Array.from(lastStats.reasons||[])})};if(rows.some(row=>row.currentSourceChanged)){stats.complete=false;stats.reasons=[...new Set([...(stats.reasons||[]),'changed-source-boundary'])];stats.diagnostics={...extractionDiagnostics(rows),state:'source-changed',message:'Current source boundaries changed; prior hidden/private values were omitted.'};}const ids=new Set(rows.map(row=>row.id)),references=[...new Set(rows.filter(row=>row.parentId&&!ids.has(row.parentId)).map(row=>row.parentId))].map(id=>({id,status:'not-in-selection-or-unavailable'}));
     if(format==='json'){
       const sourcePages=[...new Set(rows.map(row=>row.sourcePageUrl).filter(Boolean))],canonicalPages=[...new Set(rows.map(row=>row.canonicalUrl).filter(Boolean))];
-      return JSON.stringify({app:'Nous',version:'2.2',schema:'nous-records-v2.1',capturedAt:now(),sourcePageUrl:config.sourcePageUrl?redactURL(config.sourcePageUrl):sourcePages.length===1?sourcePages[0]:rows.length?'':publicPageURL(),canonicalUrl:canonicalPages.length===1?canonicalPages[0]:'',sourcePages,canonicalPages,stats:sanitize(stats),references,entries:rows.map(leanRecord)});
+      return JSON.stringify({app:'Nous',version:'2.2.1',schema:'nous-records-v2.1',capturedAt:now(),sourcePageUrl:config.sourcePageUrl?redactURL(config.sourcePageUrl):sourcePages.length===1?sourcePages[0]:rows.length?'':publicPageURL(),canonicalUrl:canonicalPages.length===1?canonicalPages[0]:'',sourcePages,canonicalPages,stats:sanitize(stats),references,entries:rows.map(leanRecord)});
     }
     if(format==='csv'||format==='tsv'){
       const separator=format==='csv'?',':'\t',cell=value=>{
@@ -1421,10 +1503,10 @@ function createNousContent(options={}){
       return (markdown?'## '+escape(row.kind)+'\n\n'+escape(value):row.kind.toUpperCase()+'\n'+value)+'\n\n'+fields.filter(([,value])=>value!==undefined&&value!=='').map(([key,value])=>markdown?'- **'+key+':** '+escape(value):key+': '+value).join('\n');
     });
     const contextText=contexts.map((row,index)=>'S'+(index+1)+'\n'+[['Source',row.sourcePageUrl],['Canonical',row.canonicalUrl],['Captured',row.capturedAt],['Document',row.sourceDocumentUrl],['Attribution',row.attribution],['Confidence',row.confidence],['Explanation',row.explanation],['Frame path',row.framePath.length?JSON.stringify(row.framePath):'']].filter(([,value])=>value).map(([key,value])=>key+': '+(markdown?escape(value):value)).join('\n')).join('\n\n');
-    return 'Nous 2.2\nExtraction: '+(stats.pending?'in progress':stats.complete?'complete within accessible scope':'incomplete or unverified')+'\nReasons: '+(stats.reasons?.join(', ')||'none recorded')+'\n'+(references.length?'Unavailable/omitted parent references: '+references.map(item=>item.id).join(', ')+'\n':'')+'\n'+contextText+'\n\n'+recordsText.join('\n\n'+(markdown?'---\n\n':''));
+    return 'Nous 2.2.1\nExtraction: '+(stats.pending?'in progress':stats.complete?'complete within accessible scope':'incomplete or unverified')+'\nReasons: '+(stats.reasons?.join(', ')||'none recorded')+'\n'+(references.length?'Unavailable/omitted parent references: '+references.map(item=>item.id).join(', ')+'\n':'')+'\n'+contextText+'\n\n'+recordsText.join('\n\n'+(markdown?'---\n\n':''));
   }
-  return {categories:C,technical,scan,records:()=>lastUpdate.records||[],state:()=>lastUpdate,setActive,setLive,whenIdle,resourceRecords,canonicalURL:doc=>doc?canonical(doc):'',publicPageURL,redactURL,redactText,sanitize,exportData,capture,collection,combined,selectionStats,importCollection,
-    history:()=>{loadHistory();return {captures,limits:{...limits},revision:historyRevision,error:storageError};},setLimits:value=>{loadHistory();limits=validLimits(value);persist();return limits;},clearHistory:()=>{loadHistory();captures=[];persist();},destroy:()=>{destroyed=true;active=false;disconnect();cancelWork(true);entries.clear();nodeRecords=new WeakMap();frameRecords=new WeakMap();lastUpdate={};context=null;captures=[];nodeIds=new WeakMap();siblingCache=new WeakMap();styleCache=new WeakMap();privateCache=new WeakMap();permalinkCache=new WeakMap();resourceCache=null;rowOrigins=new WeakMap();exportRestrictions=new WeakMap();resourceIdentities.clear();reservedIds.clear();ownerSlots=new WeakMap();elementSlots=new WeakMap();emittedFields=new WeakMap();waiters=[];dirty.clear();roots.clear();frameSeen.clear();jobs=[];lastStats={};options.onUpdate=null;options.host=null;options.getContext=()=>null;}};
+  return {categories:C,technical,scan,records:()=>lastUpdate.records||[],state:()=>lastUpdate,setActive,setLive,whenIdle,resourceRecords,canonicalURL:doc=>doc?canonical(doc):'',publicPageURL,redactURL,redactText,sanitize,exportData,capture,captureFailure,collection,combined,selectionStats,importCollection,
+    history:()=>{loadHistory();return {captures,limits:{...limits},revision:historyRevision,error:storageError,capture:{...captureStatus}};},setLimits:value=>{loadHistory();const previous=captures.length;limits=validLimits(value);persist();if(previous&&!captures.length)captureStatus={...captureStatus,status:'retention-cleared',code:'retention-limit',message:'Configured limits could not retain saved provenance; no saved captures remain.'};refreshCaptureDiagnostics();return limits;},clearHistory:()=>{loadHistory();captures=[];persist();captureStatus={...captureStatus,status:'cleared',code:'captures-cleared',message:'Saved captures cleared for this origin; live observations are separate.'};refreshCaptureDiagnostics();},destroy:()=>{destroyed=true;active=false;disconnect();cancelWork(true);entries.clear();nodeRecords=new WeakMap();frameRecords=new WeakMap();lastUpdate={};context=null;captures=[];nodeIds=new WeakMap();siblingCache=new WeakMap();styleCache=new WeakMap();privateCache=new WeakMap();permalinkCache=new WeakMap();resourceCache=null;rowOrigins=new WeakMap();exportRestrictions=new WeakMap();resourceIdentities.clear();reservedIds.clear();ownerSlots=new WeakMap();elementSlots=new WeakMap();emittedFields=new WeakMap();waiters=[];dirty.clear();roots.clear();frameSeen.clear();jobs=[];lastStats={};options.onUpdate=null;options.host=null;options.getContext=()=>null;}};
 }
 
   let contentController=null,contentOpen=false,contentLimit=60,contentSelection='current',contentTechnical=false;
@@ -1486,10 +1568,11 @@ function createNousContent(options={}){
     const stats=result.stats||{},list=$('#content-records'),scroll=list.scrollTop,expanded=new Set(Array.from(list.querySelectorAll('details[open]'),node=>node.dataset.recordId));list.replaceChildren();
     $('#contentcount').textContent=String(core.records().length);$('#total').textContent=result.rows.length.toLocaleString()+' records';
     $('#content-stats').textContent=result.rows.length+' records · '+result.duplicates+' duplicates · '+(contentSelection==='current'?(stats.live?'live':'paused'):'saved capture')+(stats.pending?' · extracting':stats.complete?' · accessible scope complete':' · incomplete')+(stats.limited?' · partial coverage':'')+(stats.malformed?' · '+stats.malformed+' malformed metadata':'');
-    $('#content-health').textContent=history.error||(stats.pending?'Extraction is progressing in bounded batches. Copies/exports describe the records available so far.':null)||(stats.reasons?.length?'Incomplete/uncertain: '+stats.reasons.join(', ')+'. Rescan or adjust capture limits where appropriate.':null)||stats.watchWarning||stats.selectorWarning||(contentSelection==='current'&&stats.restrictedPage?'Session/private page content is excluded from capture.':null)||(contentSelection==='current'&&stats.unavailable?'This inspection has no accessible live document. Open the page and run Nous there.':contentSelection==='current'?'Rendered/declared content; public availability and authorship are unverified. '+(stats.restricted||0)+' private/session regions excluded; editable fields are never read.':'Saved capture; no page was fetched. Import a collection to combine other websites.');
+    const diagnostics=stats.diagnostics||{state:'not-recorded',message:'Detailed extraction diagnostics were not recorded by this older capture.'};$('#content-diagnostic-data').textContent=JSON.stringify(diagnostics,null,2);
+    $('#content-health').textContent=history.error||(history.capture?.status==='failed'?history.capture.message:null)||(stats.pending?'Extraction is progressing in bounded batches. Copies/exports describe the records available so far.':null)||(stats.reasons?.length?'Incomplete/uncertain: '+stats.reasons.join(', ')+'. Rescan or adjust capture limits where appropriate.':null)||stats.watchWarning||stats.selectorWarning||diagnostics.message||(contentSelection==='current'&&stats.restrictedPage?'Session/private page content is excluded from capture.':null)||(contentSelection==='current'&&stats.unavailable?'This inspection has no accessible live document. Open the page and run Nous there.':contentSelection==='current'?'Rendered/declared content; public availability and authorship are unverified. '+(stats.restricted||0)+' private/session regions excluded; editable fields are never read.':'Saved capture; no page was fetched. Import a collection to combine other websites.');
     $('#content-copy').textContent=$('#content-category').value==='all'?'Copy results':'Copy category';
-    $('#content-capture').disabled=!!state.stats?.pending||!!state.stats?.unavailable||!!state.stats?.restrictedPage;
-    if(!result.rows.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='No matching content. Rescan after the page changes, or choose another category or capture.';list.append(empty);return;}
+    $('#content-capture').disabled=!!state.stats?.pending||!!state.stats?.unavailable||!!state.stats?.restrictedPage||!!state.stats?.protectedPage;
+    if(!result.rows.length){const empty=document.createElement('div');empty.className='empty';empty.textContent=contentRows.length?'No matching content. Choose another search or category.':contentSelection==='current'?diagnostics.message:'No saved captures selected. Live observations are separate; use Capture page or import a collection.';list.append(empty);return;}
     for(const row of result.rows.slice(0,contentLimit)){
       const detail=document.createElement('details');detail.className='contentrecord';detail.dataset.recordId=row.id;
       const summary=document.createElement('summary'),label=document.createElement('small');label.textContent=row.category+' · '+row.kind+' · '+(row.attribution?.confidence||'low')+' confidence · '+row.availability;summary.append(label,document.createTextNode(row.value.slice(0,180)));detail.append(summary);
@@ -1497,7 +1580,7 @@ function createNousContent(options={}){
         if(!detail.open||detail.dataset.loaded)return;detail.dataset.loaded='true';
         const value=document.createElement('pre');value.className='contentvalue';value.textContent=row.structured?JSON.stringify(row.structured,null,2):row.value;detail.append(value);
         const dl=document.createElement('dl');
-        for(const [key,item] of [['Record',row.id],['Parent',row.parentId],['Parent status',row.parentStatus],['Unresolved parent',row.unresolvedParent],['Truncation',row.truncation],['Declared canonical',row.declaredCanonicalUrl],['Source page',row.sourcePageUrl],['Document',row.sourceDocumentUrl],['Canonical',row.canonicalUrl],['Captured',row.capturedAt],['Element',row.sourceElement],['Username',row.username],['Display name',row.displayName],['Declared time',row.datetime],['Permalink',row.permalink],['Attribution',row.attribution?.classification],['Explanation',row.attribution?.explanation],['Observations',JSON.stringify({observations:row.observations||[],captures:row.captures||[]})]])if(item){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=item;dl.append(dt,dd);}
+        for(const [key,item] of [['Record',row.id],['Parent',row.parentId],['Parent status',row.parentStatus],['Unresolved parent',row.unresolvedParent],['Truncation',row.truncation],['Declared canonical',row.declaredCanonicalUrl],['Source page',row.sourcePageUrl],['Document',row.sourceDocumentUrl],['Canonical',row.canonicalUrl],['Captured',row.capturedAt],['Element',row.sourceElement],['Username',row.username],['Display name',row.displayName],['Declared time',row.datetime],['Permalink',row.permalink],['Attribution',row.attribution?.classification],['Explanation',row.attribution?.explanation],['Extraction method',row.extractionMethod],['Observations',JSON.stringify(row.observations||[])],['Saved capture links',row.captures?.length?JSON.stringify(row.captures):contentSelection==='current'?'Live observation; use Capture page to save it.':'Saved record; combined view retains capture links.']])if(item){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=item;dl.append(dt,dd);}
         detail.append(dl);const actions=document.createElement('div');actions.className='contentactions';
         const copy=document.createElement('button');copy.className='actionpill';copy.textContent='Copy record';copy.onclick=()=>copyText(core.exportData([row],'json',{includeTechnical:true,stats}));actions.append(copy);
         let address=core.redactURL(row.permalink||row.href||row.sourcePageUrl||'');
@@ -1547,7 +1630,7 @@ function createNousContent(options={}){
     on($('#content-live'),'change',()=>contentCore().setLive($('#content-live').checked));
     on($('#content-copy'),'click',()=>copyText(contentCore().exportData(contentRendered,'text',{includeTechnical:contentTechnical,stats:chosenContentRows().stats})));
     on($('#content-export'),'click',openContentExport);
-    on($('#content-capture'),'click',async()=>{try{const core=contentCore();core.scan(true);await core.whenIdle();if(closed)return;core.capture(records);refreshContentHistory();renderContent();note(core.history().error||'Page captured locally.');}catch(error){if(!closed)note(error.message);}});
+    on($('#content-capture'),'click',async()=>{const core=contentCore();let timeout=0;try{$('#content-capture').disabled=true;core.scan(true);await Promise.race([core.whenIdle(),new Promise((_,reject)=>{timeout=later(()=>{const error=Error('Capture timed out while page changes were still pending. Pause Live, then Rescan and retry.');core.captureFailure('capture-timeout',error.message);reject(error);},12000);})]);if(closed)return;core.capture(records);refreshContentHistory();renderContent();note(core.history().error||core.history().capture.message);}catch(error){if(!closed){renderContent();note(error.message);}}finally{if(timeout){window.clearTimeout(timeout);timers.delete(timeout);}if(!closed)$('#content-capture').disabled=!!core.state().stats?.pending||!!core.state().stats?.unavailable||!!core.state().stats?.restrictedPage||!!core.state().stats?.protectedPage;}});
     on($('#content-collection'),'click',()=>contentDownload(JSON.stringify(contentCore().collection(),null,2),'json','nous-captures'));
     on($('#content-clear'),'click',()=>{contentCore().clearHistory();contentSelection='current';refreshContentHistory();renderContent();note('Saved captures cleared for this website.');});
     on($('#content-import'),'click',()=>$('#content-file').click());
@@ -2702,7 +2785,7 @@ function createNousMedia(options={}){
   on($('#copy'),'click',()=>{const core=contentCore();copyText(contentOpen?core.exportData(contentRendered,'text',{includeTechnical:contentTechnical}):core.exportData(core.resourceRecords(filtered,contentContext()),'tsv',{includeTechnical:true}));});
   function resourceExportPayload(input){
     const core=contentCore(),context=contentContext(),source=currentScan.url,rows=core.resourceRecords(input,context),publicSource=core.publicPageURL(source,context.doc),restricted=publicSource.endsWith('/[REDACTED]');
-    return core.sanitize({app:'Nous',version:'2.2',page:core.publicPageURL(source,context.doc),sourcePageUrl:core.publicPageURL(source,context.doc),canonicalUrl:core.publicPageURL(core.canonicalURL(context.doc),context.doc),capturedAt:new Date().toISOString(),stats:{scope:'resources',complete:!skipped&&!currentScan.mediaLimited&&!restricted&&rows.length===input.length,limited:!!skipped||!!currentScan.mediaLimited,omitted:input.length-rows.length,reasons:[...(skipped?['resource-budget']:[]),...(currentScan.mediaLimited?['media-budget']:[]),...(restricted?['restricted-source']:[])]},entries:rows});
+    return core.sanitize({app:'Nous',version:'2.2.1',page:core.publicPageURL(source,context.doc),sourcePageUrl:core.publicPageURL(source,context.doc),canonicalUrl:core.publicPageURL(core.canonicalURL(context.doc),context.doc),capturedAt:new Date().toISOString(),stats:{scope:'resources',complete:!skipped&&!currentScan.mediaLimited&&!restricted&&rows.length===input.length,limited:!!skipped||!!currentScan.mediaLimited,omitted:input.length-rows.length,reasons:[...(skipped?['resource-budget']:[]),...(currentScan.mediaLimited?['media-budget']:[]),...(restricted?['restricted-source']:[])]},entries:rows});
   }
   function downloadExport(data,filename){
     const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));downloads.add(url);

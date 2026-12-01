@@ -1,4 +1,4 @@
-> Historical 2.0 architecture. Current behavior, schema changes and limits: [Nous 2.1](../accuracy/ARCHITECTURE.md).
+> Historical 2.0 architecture. Graph/schema changes and limits: [Nous 2.1](../accuracy/ARCHITECTURE.md). Current observation/capture diagnostics and rendered-text fallback: [Nous 2.2.1](../capture-diagnostics/REPORT.md).
 
 # Content and attribution implementation
 
