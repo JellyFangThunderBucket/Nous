@@ -1,3 +1,13 @@
+# Nous 2.3 — Programmable Extraction Workbench
+
+- Add the compact Extract view with unified regex, CSS, safe JSONPath and native XPath rules against explicit local source snapshots; inspect actual values, groups, offsets, paths, uncertainty and original provenance.
+- Ship editable URL/identifier/markup/media/metadata presets; validate, save, duplicate, rename, categorize, import and export personal rules and pipelines with version-1 interchange.
+- Add bounded transformation pipelines, intermediate counts/inspection, search/sort/selection, duplicate evidence, native Content capture saves and six redacted export formats, including safe static HTML and value-only options.
+- Isolate regex in cancellable, timed workers; support explicit restricted-browser degradation, inert HTML parsing, formula-safe CSV/TSV and existing sensitive-parameter redaction. Preserve resource discovery, media, Sources, Peek, Reveal, history, settings, collection compatibility and Chrome permissions.
+- Regenerate bookmarklet, preview and Chrome 2.3.0; include pinned MIT JSONPath-Plus path selection, license notices, regression fixtures, examples, performance measurements and documented iOS/Orion device checks.
+
+[Workflow and limits](docs/workbench/USAGE.md) · [architecture](docs/workbench/ARCHITECTURE.md) · [executed checks and package costs](docs/workbench/REPORT.md).
+
 # Nous 2.2.1 — Content capture diagnostics
 
 - Reproduce title-only extraction on a hydrated custom-element document with visible text and an empty saved collection; distinguish live observation provenance from explicit saved captures.

@@ -1,0 +1,72 @@
+{
+  "baselineCommit": "cf000ad1b8158398b18f2f91517fa9ffc2fee000",
+  "baselineVersion": "2.2.1",
+  "version": "2.3",
+  "chromeVersion": "2.3.0",
+  "method": "Two successive full packaging commands; SHA-256 of every artifact identical, ZIP check/provenance passed. Sizes are exact on-disk bytes including final line endings.",
+  "buildsIdentical": true,
+  "artifacts": [
+    {
+      "artifact": "Nous_Source.js",
+      "beforeBytes": 285373,
+      "afterBytes": 385679,
+      "differenceBytes": 100306,
+      "growthPercent": 35.15
+    },
+    {
+      "artifact": "Nous_Bookmarklet.txt",
+      "beforeBytes": 272290,
+      "afterBytes": 370072,
+      "differenceBytes": 97782,
+      "growthPercent": 35.91
+    },
+    {
+      "artifact": "Nous_Preview.html",
+      "beforeBytes": 571353,
+      "afterBytes": 771355,
+      "differenceBytes": 200002,
+      "growthPercent": 35.0
+    },
+    {
+      "artifact": "chrome-extension/Nous-Chrome.zip",
+      "beforeBytes": 92531,
+      "afterBytes": 122253,
+      "differenceBytes": 29722,
+      "growthPercent": 32.12
+    }
+  ],
+  "build1": {
+    "Nous_Source.js": "4bce5988c93e0fd171e33efef167754fc26d13b7ffe3a5972bea17cc3f3cc2d0",
+    "Nous_Bookmarklet.txt": "867e2564a68057e5f9a7bbd5d7a868ea672c676451216d0caefbca533798d3ed",
+    "Nous_Preview.html": "da1cd65ed53d20a5a27754a1f3e61be9d7502ecda9bab0def0f3a6b63292fdfd",
+    "chrome-extension/nous.js": "c4fa2b66f3664eab5b01cd4bd3c81106a961d79374fc0c53ac440e5130117272",
+    "chrome-extension/source.json": "707edf9555d8768b4a7d8c9083b8f0904ecef2efa13ecb933968c67f49708c32",
+    "chrome-extension/Nous-Chrome.zip": "813e571333e75c6b55aef1dab76daaee9a747aa1fa657d3937e07599b76e9a88",
+    "chrome-extension/Nous-Chrome.zip.sha256": "70f68348667e4072a34bf66b762b754ccdb748dce2441aaed99ded41c34d172e",
+    "chrome-extension/THIRD_PARTY_NOTICES.txt": "c789150f52c91a5601f1cf3cd71babcab76bd85bd96d407f802d902fbe37ef64"
+  },
+  "build2": {
+    "Nous_Source.js": "4bce5988c93e0fd171e33efef167754fc26d13b7ffe3a5972bea17cc3f3cc2d0",
+    "Nous_Bookmarklet.txt": "867e2564a68057e5f9a7bbd5d7a868ea672c676451216d0caefbca533798d3ed",
+    "Nous_Preview.html": "da1cd65ed53d20a5a27754a1f3e61be9d7502ecda9bab0def0f3a6b63292fdfd",
+    "chrome-extension/nous.js": "c4fa2b66f3664eab5b01cd4bd3c81106a961d79374fc0c53ac440e5130117272",
+    "chrome-extension/source.json": "707edf9555d8768b4a7d8c9083b8f0904ecef2efa13ecb933968c67f49708c32",
+    "chrome-extension/Nous-Chrome.zip": "813e571333e75c6b55aef1dab76daaee9a747aa1fa657d3937e07599b76e9a88",
+    "chrome-extension/Nous-Chrome.zip.sha256": "70f68348667e4072a34bf66b762b754ccdb748dce2441aaed99ded41c34d172e",
+    "chrome-extension/THIRD_PARTY_NOTICES.txt": "c789150f52c91a5601f1cf3cd71babcab76bd85bd96d407f802d902fbe37ef64"
+  },
+  "zipFiles": [
+    "README.md",
+    "THIRD_PARTY_NOTICES.txt",
+    "icons/128.png",
+    "icons/16.png",
+    "icons/32.png",
+    "icons/48.png",
+    "launcher.css",
+    "launcher.html",
+    "launcher.js",
+    "manifest.json",
+    "nous.js",
+    "source.json"
+  ]
+}

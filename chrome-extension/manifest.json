@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Nous",
-  "version": "2.2.1",
-  "version_name": "2.2.1 - Content capture diagnostics",
-  "description": "Local resource and rendered-content inspector with provenance, capture collections, redacted exports and Reveal.",
+  "version": "2.3.0",
+  "version_name": "2.3 - Extraction Workbench",
+  "description": "Local resource, content and extraction workbench with reusable rules, pipelines, provenance and redacted exports.",
   "minimum_chrome_version": "111",
   "permissions": [
     "activeTab",

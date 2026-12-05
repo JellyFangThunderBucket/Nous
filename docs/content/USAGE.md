@@ -1,4 +1,4 @@
-# Nous 2.2.1 usage
+# Nous 2.3 usage
 
 ## Install or update
 
@@ -8,7 +8,7 @@
 2. Bookmark any page in Safari, edit that bookmark, name it **Nous**, and replace its URL with the copied line. To update, replace the existing Nous bookmark's URL with this version.
 3. Visit a page normally, let its public content render, then open the Nous bookmark. Run the bookmark again to close it, or use Close.
 
-The physical iPhone installation and the 2.2.1 bookmarklet still need a device check. Sites and Safari can restrict bookmarklets, frames, clipboard access or downloads; Nous does not change those restrictions.
+The physical iPhone installation and the 2.3 bookmarklet still need a device check. Sites and Safari can restrict bookmarklets, frames, clipboard access or downloads; Nous does not change those restrictions.
 
 **Desktop Chrome extension**
 
@@ -37,6 +37,10 @@ The record hierarchy keeps articles, posts, comments, replies, figures, navigati
 Hidden post/comment placeholders, blocked frames, unloaded or failed media and excluded private/session regions have explicit availability records when detectable. Their hidden/private text is not read. Content requires an accessible live document: an inert HTML fallback from an existing Peek cannot establish rendered content. Open that page and run Nous there instead. A same-origin live page already being inspected in Peek can be used while its frame is visibly displayed.
 
 The generic extractor runs everywhere. Reddit adds recognition of public rendered posts, comments, nesting, authors, communities, scores, timestamps, permalinks and displayed profile descriptions. It does not expand collapsed threads, retrieve profiles, scroll to load more, or call Reddit APIs.
+
+## Programmable extraction
+
+Tap **Extract** to run Regex, CSS, JSONPath or XPath against a selected snapshot, inspect real results, apply pipelines and save into native Content captures. Rules/pipelines save per origin and transfer as validated configuration files; [workbench usage, sources, examples and safety limits](../workbench/USAGE.md) explain the controls. No API response body is inferred from a timing URL, and no rule executes arbitrary code.
 
 ## Copy and export
 

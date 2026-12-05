@@ -22,6 +22,7 @@
     $('#content-pages').value=history.limits.pages;$('#content-limit').value=history.limits.records;$('#content-bytes').value=history.limits.bytes/1000000;
   }
   function setContentView(open,redraw=true){
+    if(open&&workbenchOpen)setWorkbenchView(false,false);
     if(open){if(settingsOpen)setSettingsView(false,false);if(sourcesOpen)setSourcesView(false,false);if(previewActive&&(currentScan?.mode==='host'||peekFrame!==inspectedFrame))closePreview();if(revealSession)endReveal(false);}
     if(open&&!contentOpen){contentReturnHeight=mainHeight;contentReturnFull=full;contentReturnPreviewHeight=previewHeight;mainHeight=vh()-12;if(previewActive)previewHeight=Math.min(previewHeight,vh()*.18);contentResourceQuery=$('#find').value;contentResourceScroll=$('#items').scrollTop;$('#find').value=contentSearchQuery;}
     if(!open&&contentOpen){mainHeight=contentReturnHeight;full=contentReturnFull;previewHeight=contentReturnPreviewHeight;contentSearchQuery=$('#find').value;$('#find').value=contentResourceQuery;}

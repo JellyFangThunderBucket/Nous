@@ -1,0 +1,5 @@
+Repository: https://github.com/JellyFangThunderBucket
+API: https://api.github.com
+Protocol: SSH
+Website: https://chatgpt.com
+Status: 200 OK

@@ -29,5 +29,5 @@ return function(json,path,callback){
  JSONPath.clearCache();return JSONPath({path,json,eval:false,resultType:'all',callback:(value,type,detail)=>callback(detail.value,detail.path),wrap:true});
 };}'''
 
-Path('workbench/vendor/jsonpath.js').write_text('/*! JSONPath-Plus 11.3.0, MIT, 576a21df; path-only Nous adapter. See THIRD_PARTY_NOTICES.txt. */\n'+rjsmin.jsmin(s)+'\n')
+Path('workbench/vendor/jsonpath.js').write_text('/*! JSONPath-Plus 11.3.0, MIT, 576a21df; path-only Nous adapter.\n'+(root/'LICENSE').read_text().strip()+'\n*/\n'+rjsmin.jsmin(s)+'\n')
 Path('THIRD_PARTY_NOTICES.txt').write_text('JSONPath-Plus 11.3.0\nhttps://github.com/JSONPath-Plus/JSONPath\nPinned commit: 576a21dfe4785d5177e46ed63fd6bc41a90ac2b4\n\n'+(root/'LICENSE').read_text()+'\nNous modifications: remove all script evaluators and imports; force evaluation off; use Unicode regex syntax compatible with Safari 15.4+; local own-property helper; bounded path-only adapter.\n')

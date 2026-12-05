@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JellyFangThunderBucket/Nous/workbench/config.schema.json",
+  "title": "Nous extraction rules and pipelines",
+  "description": "Shareable local configuration. Runtime validation also checks unique IDs, semantic stage options, regex flags and the 512 KiB file bound. No executable expressions are accepted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "rules",
+    "pipelines"
+  ],
+  "properties": {
+    "schema": {
+      "const": "nous-extraction-config"
+    },
+    "version": {
+      "const": 1
+    },
+    "rules": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "pipelines": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "$ref": "#/$defs/pipeline"
+      }
+    }
+  },
+  "$defs": {
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "trim",
+            "lowercase",
+            "uppercase",
+            "urlDecode",
+            "base64Decode",
+            "replace",
+            "prefix",
+            "suffix",
+            "domain",
+            "dedupe",
+            "sort",
+            "group",
+            "urlNormalize",
+            "save",
+            "export",
+            "fieldFilter",
+            "jsonField"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "to": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "flags": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[dgimsuvy]*$"
+        },
+        "group": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "regex": {
+          "type": "boolean"
+        },
+        "descending": {
+          "type": "boolean"
+        },
+        "subdomains": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "prefix",
+                  "suffix",
+                  "domain",
+                  "replace",
+                  "export"
+                ]
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "value": {
+                "type": "string",
+                "maxLength": 4096,
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "export"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "enum": [
+                  "json",
+                  "text",
+                  "markdown",
+                  "csv",
+                  "tsv",
+                  "html"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "stages": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/$defs/stage"
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "method",
+        "source",
+        "pattern"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^user[.-][\\w.-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120,
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80,
+          "minLength": 1
+        },
+        "method": {
+          "enum": [
+            "regex",
+            "css",
+            "jsonpath",
+            "xpath"
+          ]
+        },
+        "source": {
+          "enum": [
+            "visible",
+            "html",
+            "selection",
+            "links",
+            "resources",
+            "content",
+            "json",
+            "metadata",
+            "collections",
+            "pasted",
+            "file"
+          ]
+        },
+        "pattern": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1
+        },
+        "flags": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[dgimsuvy]*$"
+        },
+        "output": {
+          "enum": [
+            "text",
+            "innerHTML",
+            "outerHTML",
+            "attribute",
+            "link",
+            "image",
+            "data",
+            "json"
+          ]
+        },
+        "attribute": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "group": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "stages": {
+          "$ref": "#/$defs/stages"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "enum": [
+                  "css",
+                  "jsonpath",
+                  "xpath"
+                ]
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          "then": {
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "output": {
+                "const": "attribute"
+              }
+            },
+            "required": [
+              "output"
+            ]
+          },
+          "then": {
+            "required": [
+              "attribute"
+            ],
+            "properties": {
+              "attribute": {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1,
+                "pattern": "^[A-Za-z_:][A-Za-z0-9_:.-]*$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "pipeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^user[.-][\\w.-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120,
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80,
+          "minLength": 1
+        },
+        "stages": {
+          "$ref": "#/$defs/stages"
+        }
+      }
+    }
+  }
+}

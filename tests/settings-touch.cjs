@@ -4,11 +4,11 @@ const psrc=src.slice(src.indexOf('  const DEFAULTS='),src.indexOf('  let mainHei
 const nodeMap={};
 function node(){return {value:'',checked:false,textContent:'',hidden:false,dataset:{},style:{setProperty(k,v){this[k]=v}},classList:{toggle(){}},setAttribute(){}}}
 const stored={data:null,writes:0,fail:false};
-const ctxt=vm.createContext({tabs:new Map(),category:'All',contentOpen:false,peekFrame:null,mini:false,
+const ctxt=vm.createContext({tabs:new Map(),category:'All',contentOpen:false,workbenchOpen:false,peekFrame:null,mini:false,
  window:{localStorage:{getItem(){if(stored.fail)throw Error('blocked');return stored.data;},setItem(k,v){if(stored.fail)throw Error('blocked');stored.data=v;stored.writes++;}}},
  $:s=>nodeMap[s]||(nodeMap[s]=node()),Number,Object,JSON,Math,
  mainHeight:500,previewHeight:280,rememberedHeight:500,previewReturnHeight:500,full:false,previewActive:false,closed:false,
- vh:()=>800,render(){},layout(){},closePreview(){ctxt.previewActive=false}
+ vh:()=>800,render(){},layout(){},setWorkbenchView(open){ctxt.workbenchOpen=open;},closePreview(){ctxt.previewActive=false}
 });
 vm.runInContext(psrc,ctxt);
 const run=s=>vm.runInContext(s,ctxt);
@@ -25,7 +25,8 @@ assert.equal(nodeMap['.dock'].style['--resource-size'],'15px');
 assert.equal(obj('preferences').wrapUrls,true);
 run("changePreference('inspectorHeight',50)");assert.equal(ctxt.mainHeight,400);
 run("changePreference('previewHeight',30)");assert.equal(ctxt.previewHeight,240);
-ctxt.previewActive=true;run("setSettingsView(true)");
+ctxt.previewActive=true;ctxt.workbenchOpen=true;run("setSettingsView(true)");
+assert(!ctxt.workbenchOpen,'Settings leaves the Workbench view through its lifecycle hook');
 assert(nodeMap['#items'].hidden);assert(!nodeMap['#settingspanel'].hidden);assert(!ctxt.previewActive);
 run("setSettingsView(false)");assert(!nodeMap['#items'].hidden);assert(nodeMap['#settingspanel'].hidden);
 stored.fail=true;run("changePreference('theme','light');savePreferences()");

@@ -21,3 +21,5 @@ const suffix=`
 `;
 fs.writeFileSync(path.join(__dirname,'nous.js'),prefix+source+suffix);
 fs.writeFileSync(path.join(__dirname,'source.json'),JSON.stringify({source:'Nous_Source.js',sha256:hash},null,2)+'\n');
+
+fs.copyFileSync(path.join(__dirname,'..','THIRD_PARTY_NOTICES.txt'),path.join(__dirname,'THIRD_PARTY_NOTICES.txt'));

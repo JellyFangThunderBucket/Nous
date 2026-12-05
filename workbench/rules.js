@@ -34,11 +34,12 @@ function nousWorkbenchDefinitions(){
     keys(value,['op','value','to','flags','regex','group','descending','subdomains'],'stage');
     if(!operations.includes(value.op))throw Error('Unsupported pipeline operation: '+value.op);
     const out={op:value.op};
-    for(const key of ['value','to','flags','group'])if(value[key]!==undefined)out[key]=bounded(String(value[key]),'Stage '+key,key==='flags'?10:4096);
+    for(const key of ['value','to','flags','group'])if(value[key]!==undefined)out[key]=bounded(key==='group'&&typeof value[key]==='number'&&Number.isFinite(value[key])?String(value[key]):value[key],'Stage '+key,key==='flags'?10:4096);
     for(const key of ['regex','descending','subdomains'])if(value[key]!==undefined){if(typeof value[key]!=='boolean')throw Error('Stage '+key+' must be boolean.');out[key]=value[key];}
     if(['prefix','suffix','domain'].includes(out.op)&&!out.value?.trim())throw Error(out.op+' needs a filter value.');
     if(out.op==='replace'&&!out.value)throw Error('Find/replace needs nonempty search text.');
     if(out.op==='export'&&!['json','text','markdown','csv','tsv','html'].includes(out.value))throw Error('Choose a supported export format.');
+    if(out.flags!==undefined&&(/[^dgimsuvy]/.test(out.flags)||new Set(out.flags).size!==out.flags.length))throw Error('Stage flags must be unique supported regex flag letters.');
     return out;
   }
   function stages(value){if(!Array.isArray(value)||value.length>limits.stages)throw Error('A pipeline supports at most '+limits.stages+' stages.');return value.map(stage);}
@@ -46,14 +47,14 @@ function nousWorkbenchDefinitions(){
     keys(value,['id','name','category','method','source','pattern','flags','output','attribute','group','stages','description'],'rule');
     if(!methods.includes(value.method))throw Error('Unsupported extraction method.');
     if(!sources.includes(value.source))throw Error('Unsupported source type.');
-    const out={id:bounded(value.id,'Rule ID',100,false),name:bounded(value.name,'Rule name',120,false),category:bounded(value.category||'Personal','Category',80,false),method:value.method,source:value.source,pattern:bounded(value.pattern,'Pattern',value.method==='regex'?limits.pattern:1024,false),flags:bounded(value.flags||'','Flags',10),output:value.output||'text',attribute:bounded(value.attribute||'','Attribute',120),group:bounded(String(value.group??''),'Group',80),stages:stages(value.stages||[])};
+    const out={id:bounded(value.id,'Rule ID',100,false),name:bounded(value.name,'Rule name',120,false),category:bounded(value.category===undefined?'Personal':value.category,'Category',80,false),method:value.method,source:value.source,pattern:bounded(value.pattern,'Pattern',value.method==='regex'?limits.pattern:1024,false),flags:bounded(value.flags===undefined?'':value.flags,'Flags',10),output:value.output===undefined?'text':value.output,attribute:bounded(value.attribute===undefined?'':value.attribute,'Attribute',120),group:bounded(value.group===undefined?'':typeof value.group==='number'&&Number.isFinite(value.group)?String(value.group):value.group,'Group',80),stages:stages(value.stages===undefined?[]:value.stages)};
     if(!['text','innerHTML','outerHTML','attribute','link','image','data','json'].includes(out.output))throw Error('Unsupported DOM output.');
     if(out.output==='attribute'&&!/^[a-z_:][\w:.-]*$/i.test(out.attribute))throw Error('Enter a valid attribute name.');
     if(/[^dgimsuvy]/.test(out.flags)||new Set(out.flags).size!==out.flags.length)throw Error('Flags must be unique supported JavaScript regex flag letters.');
     if(value.description!==undefined)out.description=bounded(value.description,'Description',500);
     return out;
   }
-  function pipeline(value){keys(value,['id','name','category','stages'],'pipeline');return {id:bounded(value.id,'Pipeline ID',100,false),name:bounded(value.name,'Pipeline name',120,false),category:bounded(value.category||'Personal','Category',80,false),stages:stages(value.stages||[])};}
+  function pipeline(value){keys(value,['id','name','category','stages'],'pipeline');return {id:bounded(value.id,'Pipeline ID',100,false),name:bounded(value.name,'Pipeline name',120,false),category:bounded(value.category===undefined?'Personal':value.category,'Category',80,false),stages:stages(value.stages===undefined?[]:value.stages)};}
   function configuration(input){
     const text=typeof input==='string'?input:JSON.stringify(input);if(text.length>limits.configBytes)throw Error('Configuration exceeds 512 KiB.');
     let value;try{value=JSON.parse(text);}catch{throw Error('Configuration is not valid JSON.');}
