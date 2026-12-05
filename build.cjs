@@ -16,8 +16,11 @@ source=source.replace(/  \/\* NOUS_WORKBENCH_MODULE_START \*\/[\s\S]*?  \/\* NOU
 source=source.replace(/    \/\* NOUS_WORKBENCH_STYLE_START \*\/[\s\S]*?    \/\* NOUS_WORKBENCH_STYLE_END \*\//,()=>fs.readFileSync(__dirname+'/workbench/panel.css','utf8').trimEnd());
 source=source.replace(/      <!-- NOUS_WORKBENCH_PANEL_START -->[\s\S]*?      <!-- NOUS_WORKBENCH_PANEL_END -->/,()=>fs.readFileSync(__dirname+'/workbench/panel.html','utf8').trimEnd());
 fs.writeFileSync(__dirname+'/Nous_Source.js',source);
-const bookmarklet='javascript:'+source.split('\n').map(line=>line.trim()).join(' ').trim();
-new (require('node:vm').Script)(bookmarklet.slice(11),{filename:'Nous_Bookmarklet.txt'});
+const compactSource=source.split('\n').map(line=>line.trim()).join(' ').trim();
+const bookmarklet='javascript:'+compactSource.replace(/%/g,'%25').replace(/#/g,'%23');
+const decodedSource=decodeURIComponent(new URL(bookmarklet).href.slice(11));
+if(decodedSource!==compactSource)throw Error('Bookmarklet URL normalization changed the source.');
+new (require('node:vm').Script)(decodedSource,{filename:'Nous_Bookmarklet.txt'});
 fs.writeFileSync(__dirname+'/Nous_Bookmarklet.txt',bookmarklet+'\n');
 let html=fs.readFileSync(__dirname+'/Nous_Preview.html','utf8');
 for(const [name,value] of [['code',source],['text',bookmarklet]]){

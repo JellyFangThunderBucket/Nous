@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {chromium}=require('playwright');
 const root=path.join(__dirname,'..'),mode=process.env.NOUS_ENTRY||'source';
 let code=fs.readFileSync(root+'/Nous_Source.js','utf8');
-if(mode==='bookmarklet')code=fs.readFileSync(root+'/Nous_Bookmarklet.txt','utf8').trim().slice(11);
+if(mode==='bookmarklet')code=decodeURIComponent(fs.readFileSync(root+'/Nous_Bookmarklet.txt','utf8').trim().slice(11));
 if(mode==='preview')code=JSON.parse(fs.readFileSync(root+'/Nous_Preview.html','utf8').match(/const code=("(?:\\.|[^"\\])*");/)[1]);
 if(mode==='chrome')code=fs.readFileSync(root+'/chrome-extension/nous.js','utf8');
 const requests=[];

@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const base=path.join(__dirname,'..');
 let source=fs.readFileSync(path.join(base,'Nous_Source.js'),'utf8');
 const entry=process.env.NOUS_ENTRY||'source';
-if(entry==='bookmarklet')source=fs.readFileSync(path.join(base,'Nous_Bookmarklet.txt'),'utf8').trim().slice(11);
+if(entry==='bookmarklet')source=decodeURIComponent(fs.readFileSync(path.join(base,'Nous_Bookmarklet.txt'),'utf8').trim().slice(11));
 if(entry==='preview')source=JSON.parse(fs.readFileSync(path.join(base,'Nous_Preview.html'),'utf8').match(/const code=("(?:\\.|[^"\\])*");/)[1]);
 const scanContext=vm.createContext({URL});
 vm.runInContext(source.slice(source.indexOf('function scanDocument('),source.indexOf('function livePage(')),scanContext);

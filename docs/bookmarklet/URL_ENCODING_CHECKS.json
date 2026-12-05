@@ -1,0 +1,119 @@
+{
+  "baseCommit": "62ccf69e82d9bd3b3a0733e3b3649bff4b8a524e",
+  "implementation": "Escape percent signs and fragment delimiters in the javascript URL; normalize and decode exactly once in the build guard. No engine change.",
+  "deterministicBuild": true,
+  "artifacts": [
+    {
+      "path": "Nous_Source.js",
+      "beforeBytes": 385679,
+      "afterBytes": 385679,
+      "beforeSha256": "4bce5988c93e0fd171e33efef167754fc26d13b7ffe3a5972bea17cc3f3cc2d0",
+      "afterSha256": "4bce5988c93e0fd171e33efef167754fc26d13b7ffe3a5972bea17cc3f3cc2d0",
+      "unchanged": true
+    },
+    {
+      "path": "Nous_Bookmarklet.txt",
+      "beforeBytes": 370072,
+      "afterBytes": 371258,
+      "beforeSha256": "867e2564a68057e5f9a7bbd5d7a868ea672c676451216d0caefbca533798d3ed",
+      "afterSha256": "6e7e489b18fff803c012ea23b54da359c47de9f9d40df1528ae3daf735adf92d",
+      "unchanged": false
+    },
+    {
+      "path": "Nous_Preview.html",
+      "beforeBytes": 771355,
+      "afterBytes": 772541,
+      "beforeSha256": "da1cd65ed53d20a5a27754a1f3e61be9d7502ecda9bab0def0f3a6b63292fdfd",
+      "afterSha256": "1515ced97013f204a2f7d6163053e6eb23fe7fe8bc4628cc1e0de1173f2b1211",
+      "unchanged": false
+    },
+    {
+      "path": "chrome-extension/nous.js",
+      "beforeBytes": 386330,
+      "afterBytes": 386330,
+      "beforeSha256": "c4fa2b66f3664eab5b01cd4bd3c81106a961d79374fc0c53ac440e5130117272",
+      "afterSha256": "c4fa2b66f3664eab5b01cd4bd3c81106a961d79374fc0c53ac440e5130117272",
+      "unchanged": true
+    },
+    {
+      "path": "chrome-extension/source.json",
+      "beforeBytes": 113,
+      "afterBytes": 113,
+      "beforeSha256": "707edf9555d8768b4a7d8c9083b8f0904ecef2efa13ecb933968c67f49708c32",
+      "afterSha256": "707edf9555d8768b4a7d8c9083b8f0904ecef2efa13ecb933968c67f49708c32",
+      "unchanged": true
+    },
+    {
+      "path": "chrome-extension/Nous-Chrome.zip",
+      "beforeBytes": 122253,
+      "afterBytes": 122253,
+      "beforeSha256": "813e571333e75c6b55aef1dab76daaee9a747aa1fa657d3937e07599b76e9a88",
+      "afterSha256": "813e571333e75c6b55aef1dab76daaee9a747aa1fa657d3937e07599b76e9a88",
+      "unchanged": true
+    }
+  ],
+  "checks": {
+    "runs": 9,
+    "passed": 9,
+    "failed": 0,
+    "realUrlScenarios": 11
+  },
+  "runs": [
+    {
+      "name": "core",
+      "entry": "bookmarklet",
+      "status": 0,
+      "file": "node-core.log"
+    },
+    {
+      "name": "entrypoints",
+      "entry": "bookmarklet",
+      "status": 0,
+      "file": "node-entrypoints.log"
+    },
+    {
+      "name": "trace",
+      "entry": "bookmarklet",
+      "status": 0,
+      "file": "node-trace.log"
+    },
+    {
+      "name": "bookmarklet-url-browser",
+      "entry": "bookmarklet",
+      "status": 0,
+      "file": "node-bookmarklet-url-browser.log"
+    },
+    {
+      "name": "content-ui-browser",
+      "entry": "bookmarklet",
+      "status": 0,
+      "file": "ui-content-ui-browser.log"
+    },
+    {
+      "name": "capture-diagnostics-browser",
+      "entry": "bookmarklet",
+      "status": 0,
+      "file": "ui-capture-diagnostics-browser.log"
+    },
+    {
+      "name": "workbench-browser",
+      "entry": "bookmarklet",
+      "status": 0,
+      "file": "ui-workbench-browser.log"
+    },
+    {
+      "name": "media-resolution-browser",
+      "entry": "bookmarklet",
+      "status": 0,
+      "file": "media-media-resolution-browser.log"
+    },
+    {
+      "name": "reveal-browser",
+      "entry": "bookmarklet",
+      "status": 0,
+      "file": "media-reveal-browser.log"
+    }
+  ],
+  "browser": "Chromium 156 mobile/touch emulation; actual javascript: URL activation, not physical Safari/Orion bookmark storage",
+  "deviceStatus": "Safari and Orion physical-device retest requested; not yet verified."
+}
