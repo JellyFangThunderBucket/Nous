@@ -4,7 +4,7 @@
 
 The standalone Nous IIFE owns scanner records, URL resolution/deduplication, resource tabs, Peek/Sources/Reveal, settings, inspection Back history and lifecycle. Content is a lazy module with incremental observation, adapters, attributed records, compact version-3 history, version-2 import and five redacted export formats. Media is a separate readable module embedded by the same no-install build. The Chrome launcher wraps the entire source in MAIN world using only activeTab/scripting. No framework or package-install workflow is present.
 
-The feature branch starts at cf000ad (the existing Content capture-diagnostics branch, PR #14), preserving those fixes rather than returning to older main a5a779c. It adds an Extract view beside Content. It does not replace scanner, Content, media, export or storage subsystems. The root README remains two sentences; operating details live here.
+The feature branch starts at cf000ad (Content capture diagnostics, PR #14), preserving those fixes. PR #14 subsequently merged; fetched main e2ff7f8 has the same file tree as that tested base, and the workbench review targets main. It adds an Extract view beside Content. It does not replace scanner, Content, media, export or storage subsystems. The root README remains two sentences; operating details live here.
 
 ## Module boundaries
 

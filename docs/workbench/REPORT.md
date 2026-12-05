@@ -2,7 +2,7 @@
 
 Extract is an integrated, local workbench beside Content. It runs reusable Regex, CSS, path-only JSONPath and native XPath rules against explicit source snapshots; displays selectable values with source/rule provenance; supports inspectable transformation pipelines and native Content collection saves; and exports text, JSON, CSV, TSV, Markdown or static HTML. Source, bookmarklet, preview and Chrome share the implementation. Nothing was merged into the primary branch or released.
 
-This branch builds on the existing cf000ad Content-diagnostics work (open PR #14), rather than dropping it to return to older main. The workbench PR is stacked on that branch. No service, tracking, automatic network capture, extra Chrome permission or companion application is introduced.
+This branch builds on cf000ad Content-diagnostics work from PR #14. That PR merged while this task was paused; current main e2ff7f8 has the same file tree as the tested base, so the workbench PR targets main directly. No service, tracking, automatic network capture, extra Chrome permission or companion application is introduced.
 
 ## Acceptance and implemented behavior
 
@@ -16,7 +16,7 @@ The existing Content graph, v3 collection persistence/v2 imports, scanner caps, 
 
 ## Executed verification
 
-See [actual command output](TEST_RESULTS.txt), [test reproduction](TESTING.md) and [fixtures](../../tests/fixtures/workbench/README.md). The final source SHA-256 is recorded in that log and [package proof](PACKAGES.json).
+See [actual command output](TEST_RESULTS.txt), [machine-readable run summary](TEST_RUNS.json), [recovery checkpoint](RECOVERY.md), [test reproduction](TESTING.md) and [fixtures](../../tests/fixtures/workbench/README.md). The final source SHA-256 is recorded in that log and [package proof](PACKAGES.json).
 
 - **34 non-benchmark regression scripts, 52 invocations: 47 passed, 5 skipped, 0 failed.**
 - New core coverage: **21 scenarios**; actual Extract UI: **25 scenarios in each of source/bookmarklet/preview/Chrome (100 executions)**; real browser safety/fallback: **17 scenarios**.
