@@ -1,3 +1,11 @@
+# Unreleased — Safari bookmarklet URL encoding
+
+- Preserve JavaScript through actual javascript: URL decoding by escaping percent signs and fragment delimiters; guard exact source round-trip during packaging.
+- Regenerate the bookmarklet and preview Copy payload. Preserve the byte-identical local engine and Chrome package.
+- Add actual URL-activation regressions and rerun every affected bookmarklet suite; physical Safari/Orion retesting remains necessary.
+
+[Reproduction, corrected installation and verification](docs/bookmarklet/URL_ENCODING.md).
+
 # Nous 2.3 — Programmable Extraction Workbench
 
 - Add the compact Extract view with unified regex, CSS, safe JSONPath and native XPath rules against explicit local source snapshots; inspect actual values, groups, offsets, paths, uncertainty and original provenance.

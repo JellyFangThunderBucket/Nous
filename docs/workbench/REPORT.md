@@ -1,5 +1,7 @@
 # Nous 2.3 — Extraction Workbench delivery
 
+This records the original 2.3 delivery. The subsequent [bookmarklet URL encoding fix](../bookmarklet/URL_ENCODING.md) updates bookmarklet/preview transport and their hashes while preserving the same engine and Chrome ZIP.
+
 Extract is an integrated, local workbench beside Content. It runs reusable Regex, CSS, path-only JSONPath and native XPath rules against explicit source snapshots; displays selectable values with source/rule provenance; supports inspectable transformation pipelines and native Content collection saves; and exports text, JSON, CSV, TSV, Markdown or static HTML. Source, bookmarklet, preview and Chrome share the implementation. Nothing was merged into the primary branch or released.
 
 This branch builds on cf000ad Content-diagnostics work from PR #14. That PR merged while this task was paused; current main e2ff7f8 has the same file tree as the tested base, so the workbench PR targets main directly. No service, tracking, automatic network capture, extra Chrome permission or companion application is introduced.

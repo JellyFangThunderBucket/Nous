@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const root=path.join(__dirname,'..');
 let source=fs.readFileSync(root+'/Nous_Source.js','utf8');
 const entry=process.env.NOUS_ENTRY||'source';
-if(entry==='bookmarklet')source=fs.readFileSync(root+'/Nous_Bookmarklet.txt','utf8').trim().slice(11);
+if(entry==='bookmarklet')source=decodeURIComponent(fs.readFileSync(root+'/Nous_Bookmarklet.txt','utf8').trim().slice(11));
 if(entry==='preview')source=JSON.parse(fs.readFileSync(root+'/Nous_Preview.html','utf8').match(/const code=("(?:\\.|[^"\\])*");/)[1]);
 const output=process.env.NOUS_ARTIFACT_DIR,requests=[];
 const fixture=`<!doctype html><html><head><base href="/assets/"><link rel="icon" href="data:,"><title>Reveal fixture</title><style>

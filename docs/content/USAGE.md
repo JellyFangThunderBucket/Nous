@@ -8,6 +8,8 @@
 2. Bookmark any page in Safari, edit that bookmark, name it **Nous**, and replace its URL with the copied line. To update, replace the existing Nous bookmark's URL with this version.
 3. Visit a page normally, let its public content render, then open the Nous bookmark. Run the bookmark again to close it, or use Close.
 
+The bookmarklet URL contains intentional %25/%23 escapes; keep them intact when copying into Safari. The [URL transport fix and launch checks](../bookmarklet/URL_ENCODING.md) explain the correction.
+
 The physical iPhone installation and the 2.3 bookmarklet still need a device check. Sites and Safari can restrict bookmarklets, frames, clipboard access or downloads; Nous does not change those restrictions.
 
 **Desktop Chrome extension**

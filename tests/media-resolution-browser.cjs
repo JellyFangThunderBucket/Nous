@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {chromium}=require('playwright'),root=path.join(__dirname,'..'),fixtures=root+'/tests/fixtures/media',mode=process.env.NOUS_ENTRY||'source';
 const source=fs.readFileSync(root+'/Nous_Source.js','utf8'),core=fs.readFileSync(root+'/media/resolver.js','utf8'),content=fs.readFileSync(root+'/content/engine.js','utf8');
 const scanner=source.slice(source.indexOf('  function scanDocument('),source.indexOf('  function livePage('));
-const entry=mode==='bookmarklet'?fs.readFileSync(root+'/Nous_Bookmarklet.txt','utf8').trim().slice(11):mode==='preview'?JSON.parse(fs.readFileSync(root+'/Nous_Preview.html','utf8').match(/const code=("(?:\\.|[^"\\])*");/)[1]):mode==='chrome'?fs.readFileSync(root+'/chrome-extension/nous.js','utf8'):source;
+const entry=mode==='bookmarklet'?decodeURIComponent(fs.readFileSync(root+'/Nous_Bookmarklet.txt','utf8').trim().slice(11)):mode==='preview'?JSON.parse(fs.readFileSync(root+'/Nous_Preview.html','utf8').match(/const code=("(?:\\.|[^"\\])*");/)[1]):mode==='chrome'?fs.readFileSync(root+'/chrome-extension/nous.js','utf8'):source;
 const requests=[],checks=[];let address;
 const contentType=name=>({mp4:'video/mp4',mov:'video/quicktime',webm:'video/webm',m3u8:'application/vnd.apple.mpegurl',mpd:'application/dash+xml',m4s:'video/iso.segment',ts:'video/mp2t'})[path.extname(name).slice(1)]||'application/octet-stream';
 const server=http.createServer((req,res)=>{

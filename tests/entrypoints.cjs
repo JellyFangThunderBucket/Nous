@@ -7,7 +7,7 @@ require('node:events').setMaxListeners(0);
 const base = path.join(__dirname,'..');
 const entry = process.env.NOUS_ENTRY || 'source';
 let source = fs.readFileSync(process.env.NOUS_SOURCE || path.join(base,'Nous_Source.js'),'utf8');
-if(entry==='bookmarklet')source=fs.readFileSync(path.join(base,'Nous_Bookmarklet.txt'),'utf8').trim().slice('javascript:'.length);
+if(entry==='bookmarklet')source=decodeURIComponent(fs.readFileSync(path.join(base,'Nous_Bookmarklet.txt'),'utf8').trim().slice('javascript:'.length));
 if(entry==='preview'){
   const html=fs.readFileSync(path.join(base,'Nous_Preview.html'),'utf8');
   source=JSON.parse(html.match(/const code=("(?:\\.|[^"\\])*");/)[1]);

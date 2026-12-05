@@ -1,0 +1,154 @@
+Bookmarklet URL transport fix — executed checks
+Base: 62ccf69e82d9bd3b3a0733e3b3649bff4b8a524e
+Source SHA-256: 4bce5988c93e0fd171e33efef167754fc26d13b7ffe3a5972bea17cc3f3cc2d0
+
+COMMAND: NOUS_ENTRY=bookmarklet node tests/core.cjs
+RESULT: PASS (exit 0)
+{
+  "passed": [
+    "Scanner: categories, URL resolution, deduplication, metadata, data URLs, srcset, rescan, cap",
+    "Layout logic: viewport bounds, adjoining panels, independent resize, minimize",
+    "Preview routing: images, video, audio, iframe, literal metadata and unsupported schemes"
+  ],
+  "bookmarkletBytes": 371257,
+  "visualBrowserTest": "Node fixtures only; rendered browser checks are separate; iOS unverified"
+}
+
+COMMAND: NOUS_ENTRY=bookmarklet node tests/entrypoints.cjs
+RESULT: PASS (exit 0)
+Passed synthetic bookmarklet entry-point interactions for filtering, copy fallback, JSON export, minimize, expand, settings, previews, both drag handles, short viewport, close and repeated launch.
+
+COMMAND: NOUS_ENTRY=bookmarklet node tests/trace.cjs
+RESULT: PASS (exit 0)
+Passed 32 Trace checks (bookmarklet): retained discovery metadata, duplicates, safe omission, preview warnings/errors, stale callbacks and reopen.
+
+COMMAND: NOUS_ENTRY=bookmarklet node tests/bookmarklet-url-browser.cjs
+RESULT: PASS (exit 0)
+{
+  "environment": "Chromium real javascript: URL navigation, 390 CSS-pixel touch/mobile viewport. This reproduces URL decoding, not physical Safari bookmark storage or Orion UI.",
+  "browser": "156.0.8078.79",
+  "passed": 11,
+  "checks": [
+    "URL normalization and exactly one decode preserve the complete executable source",
+    "Historical raw modulo payload reproduces an actual javascript URL syntax failure",
+    "Historical full unescaped bookmarklet fails before the inspector opens",
+    "installable file opens through actual javascript URL activation without discovery requests",
+    "installable file preserves exact signed video and font URLs for row Copy",
+    "installable file runs worker regex and CSS after URL decoding",
+    "installable file toggles and relaunches through javascript navigation",
+    "preview Copy payload opens through actual javascript URL activation without discovery requests",
+    "preview Copy payload preserves exact signed video and font URLs for row Copy",
+    "preview Copy payload runs worker regex and CSS after URL decoding",
+    "preview Copy payload toggles and relaunches through javascript navigation"
+  ]
+}
+
+COMMAND: NOUS_ENTRY=bookmarklet node tests/content-ui-browser.cjs
+RESULT: PASS (exit 0)
+Passed 54 Content UI checks (bookmarklet) at mobile/desktop sizes: lazy activation, search/category/record copy, stable live expansion, all exports/redaction, history/import/limits, rescan, filters/settings restoration and cleanup.
+
+COMMAND: NOUS_ENTRY=bookmarklet node tests/capture-diagnostics-browser.cjs
+RESULT: PASS (exit 0)
+{
+  "entry": "bookmarklet",
+  "environment": "Chromium 390x844 mobile/touch emulation, not physical Safari",
+  "passed": 16,
+  "checks": [
+    "Title provenance does not imply rendered extraction or a saved capture",
+    "Hydration, custom elements and bare body text use attributed fallback",
+    "whenIdle drains queued incremental mutations before capture",
+    "Fallback identity, diagnostics and text survive persistence/import/exports",
+    "Structured ownership prevents fallback duplication and excludes private/hidden/nonrendered text",
+    "Fallback display-contents exports stay visible and immediate privacy changes are redacted",
+    "Class changes and open Shadow DOM insertion are observed without polling",
+    "Loading document is diagnosed and readiness events resume extraction",
+    "Stylesheet readiness rediscovers text without changing its DOM",
+    "Access challenges are protected, not empty, and capture failures have causes",
+    "An accessible empty document differs from an inaccessible document",
+    "Storage failure preserves the in-memory capture and explains nonpersistence",
+    "Retention failure restores earlier captures instead of silently emptying the collection",
+    "Per-element failures are surfaced while unaffected rendered content continues",
+    "Large structured articles with whitespace do not acquire false fallback truncation",
+    "Actual UI distinguishes live observations, saved links and extraction diagnostics"
+  ]
+}
+
+COMMAND: NOUS_ENTRY=bookmarklet node tests/workbench-browser.cjs
+RESULT: PASS (exit 0)
+{
+  "entry": "bookmarklet",
+  "environment": "Chromium mobile/touch emulation 390x844; not physical Safari/Orion",
+  "passed": 25,
+  "checks": [
+    "Workbench opens without network, source interception or workers",
+    "Acceptance URL preset returns three selectable clickable values",
+    "GitHub, domain and numeric acceptance presets",
+    "Individual/bulk copy, selection, search and result inspector",
+    "Pipeline order, intermediate counts, inspection and original source preservation",
+    "Editable rule and pipeline libraries save, rename, duplicate and delete",
+    "Worker-isolated regex syntax errors do not erase last-run provenance",
+    "Live evaluation is debounced and cancellable",
+    "CSS and XPath query inert captured HTML with actual output modes",
+    "JSONPath queries already exposed JSON without requesting response bodies",
+    "Malformed JSON and selector syntax errors are clear",
+    "Visible sources exclude hidden/private/editable/inspector text and include open roots",
+    "Selected text uses rendered selection boundaries",
+    "Malicious imported HTML stays inert through CSS, inspection and HTML export",
+    "Pasted JSON numeric types and rule configuration import validation",
+    "Local files are bounded sources, not active HTML",
+    "Save integrates results into native Content captures and collection exports",
+    "Metadata, media and resource presets reuse captured DOM and scanner attribution",
+    "Links, metadata, Content and collection sources expose actual reconstructed values",
+    "Workbench preserves the accessible Peek inspection and Back source context",
+    "UI downloads all six result formats and value-only exports",
+    "Save and Export stages use their intermediate results only on explicit Run",
+    "Imported rule configurations survive closing and reinitializing Nous",
+    "Mobile layout, dark theme, density and short landscape remain usable",
+    "Presets/rules remain stored across reopen and original tabs still work"
+  ]
+}
+
+COMMAND: NOUS_ENTRY=bookmarklet node tests/media-resolution-browser.cjs
+RESULT: PASS (exit 0)
+{
+  "entry": "bookmarklet",
+  "environment": "Chromium mobile/touch emulation 390x844; not physical iPhone Safari",
+  "passed": 30,
+  "checks": [
+    "HLS quality, codec, audio/subtitle groups and relative signed URLs",
+    "HLS segments, init ranges, encryption declarations and no key reads",
+    "DASH inherited templates, timeline/number formatting, tracks, ranges, DRM and single files",
+    "Malformed manifests, DTD rejection and missing declarations are explicit",
+    "Segment MIME declarations remain supporting evidence without file extensions",
+    "Large/live manifests yield and bound reference expansion",
+    "Data decoding is exact, bounded, asynchronous and rejects active MIME types",
+    "Streaming reads cancel over-limit bodies and preserve browser credential rules",
+    "Blob range inspection reports total size without reading the complete object",
+    "All discovery sources merge exact URLs without executing configuration",
+    "Inline discovery and configuration samples have explicit aggregate limits",
+    "Only the active URL inherits page playback evidence",
+    "Player-object sampling bounds serialization before creating JSON text",
+    "Opening and selecting media do not fetch or initiate playback",
+    "MP4 native metadata and actual playback, without autoplay",
+    "WebM and MOV metadata and actual playback",
+    "Native HLS capability gating and real clear-stream playback when advertised",
+    "Manifest inspection fetches one manifest and no tracks, segments, keys or licenses",
+    "Sources displays/copies the selected raw manifest and returns to ordinary HTML",
+    "Segments associate only with exact inspected declarations and cannot preview as full videos",
+    "DASH representations are inspectable without pretending MSE supplies a DASH player",
+    "Readable Blob preview is local and page-owned URLs survive closing",
+    "MediaSource and revoked blobs are distinguished conservatively without detaching the page",
+    "Data preview preserves raw Copy, excludes embedded bytes from shared exports and revokes owned URLs",
+    "Local manifests expose declarations without exporting inline payloads or local identifiers",
+    "Existing accessible players inspect locally; cross-origin frames stay inaccessible",
+    "Cross-origin manifest reads respect CORS without credential escalation",
+    "Malformed, expired, oversized and unsupported sources have meaningful failures",
+    "Selection changes cancel reads and stale native events cannot change the next inspection",
+    "No keys/licenses, extracted scripts, getters or unselected assets were executed/read"
+  ]
+}
+
+COMMAND: NOUS_ENTRY=bookmarklet node tests/reveal-browser.cjs
+RESULT: PASS (exit 0)
+Passed 72 Reveal browser checks (bookmarklet) at 390/320/280 CSS pixels: on-demand DOM matching, exact signed URLs, shared/hidden/off-screen/declaration references, source mapping, frames, history, cleanup and zero discovery requests/playback.
+
