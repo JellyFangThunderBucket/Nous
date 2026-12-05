@@ -1,0 +1,58 @@
+{
+  "method": "Headless Chromium 390x844 mobile/touch emulation, 4x CPU throttle, two warmups/seven alternating measured passes per engine and fixture, 1200 paragraphs/custom elements with whitespace. New engines per pass, no asset reads or UI, not physical Safari or a heap measurement.",
+  "browser": "156.0.8078.79",
+  "baselineEngineSha256": "334da56846f2fc289dd70d261d1dc0f7d32f3dbff4e0d572547f96255e3c29db",
+  "currentEngineSha256": "2090dc3e57712c80835836e1395938f90756105d245942feef01a852eecef628",
+  "fixtures": [
+    {
+      "kind": "structured",
+      "medianElapsedMs": [
+        182.5,
+        145.80000000074506
+      ],
+      "medianMaximumSliceMs": [
+        12,
+        11.200000001117587
+      ],
+      "lastResult": [
+        {
+          "elapsed": 123.29999999888241,
+          "slice": 10.199999999254942,
+          "records": 1202,
+          "complete": true
+        },
+        {
+          "elapsed": 156.69999999925494,
+          "slice": 9.899999998509884,
+          "records": 1202,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "kind": "custom",
+      "medianElapsedMs": [
+        47.29999999888241,
+        212.90000000037253
+      ],
+      "medianMaximumSliceMs": [
+        10.199999999254942,
+        10.900000000372529
+      ],
+      "lastResult": [
+        {
+          "elapsed": 71.19999999925494,
+          "slice": 10.199999999254942,
+          "records": 2,
+          "complete": true
+        },
+        {
+          "elapsed": 211.60000000149012,
+          "slice": 10.900000000372529,
+          "records": 1202,
+          "complete": true
+        }
+      ]
+    }
+  ]
+}

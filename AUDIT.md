@@ -1,3 +1,7 @@
+# Nous 2.2.1 capture pipeline audit
+
+Current findings and reproduction evidence are in [docs/capture-diagnostics/REPORT.md](docs/capture-diagnostics/REPORT.md). The fallback reads visible, uncovered DOM text ranges through the existing bounded traversal; it does not read private/hidden regions, pixels, closed roots or inaccessible documents. Diagnostics distinguish title metadata, live observations, explicit saved captures, readiness, filtering, protected/inaccessible content, serialization and persistence failures. Existing access/privacy protections and media workflows remain in place. Earlier audits below are historical.
+
 # Nous 2.2 media audit
 
 Current media decisions, executed checks and measured costs are in [docs/media/REPORT.md](docs/media/REPORT.md); [usage](docs/media/USAGE.md) documents explicit actions, bounds and native playback limitations. Discovery remains local and read-only. Only an explicit Inspect or Preview reads selected media; no external runtime, new permissions, key/license reads or access-control changes are introduced. Exact individual URL Copy and raw Sources Copy remain inspection controls; structured/shared exports redact inline media and session-shaped values. Content's stable IDs, collection format and compatibility remain unchanged. Earlier audits below are historical.

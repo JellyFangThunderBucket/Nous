@@ -1,3 +1,13 @@
+# Nous 2.2.1 — Content capture diagnostics
+
+- Reproduce title-only extraction on a hydrated custom-element document with visible text and an empty saved collection; distinguish live observation provenance from explicit saved captures.
+- Recover uncovered rendered text-node ranges in the existing incremental traversal, with selectors, method labels, confidence and existing privacy filters. Preserve structured ownership and duplicate behavior.
+- Observe document/stylesheet readiness and drain queued mutations before capture. Report evaluated/rejected elements, rejection reasons, rendered character counts, methods, access boundaries and errors.
+- Explain empty collection exports and metadata-only captures. Retain captures in memory on storage failure and restore previous history when a new capture cannot fit its provenance limits.
+- Refresh bookmarklet, preview and Chrome 2.2.1 without changing collection/schema compatibility, media functionality or permissions.
+
+[Pipeline audit, actual test results and live-site limitations](docs/capture-diagnostics/REPORT.md).
+
 # Nous 2.2 — Media resolution
 
 - Extend existing Video discovery with deferred attributes, inert configuration literals, declared metadata, accessible players, open roots, bounded base64/data references and session-local Blob evidence; preserve exact URLs and discovery provenance.

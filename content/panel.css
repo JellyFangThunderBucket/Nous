@@ -12,6 +12,7 @@
     .contentstats{padding:5px 10px;font-size:10px;background:var(--accent-soft);color:var(--accent-ink);flex:none}
     .contentnote{font-size:10px;color:var(--muted);margin:5px 10px;line-height:1.5;flex:none}
     .contentrecords{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+    .contentdiagnostics{flex:none;font-size:10px;padding:3px 10px;color:var(--muted)}.contentdiagnostics .contentvalue{max-height:160px;font-size:10px;margin:4px 0}
     .contentrecord{border-bottom:1px solid var(--line);padding:8px 10px;font-size:11px}
     .contentrecord:nth-child(even){background:#f7faf8}
     .contentrecord summary{cursor:pointer;color:var(--text);overflow-wrap:anywhere}
