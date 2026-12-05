@@ -1,5 +1,14 @@
     /* NOUS_WORKBENCH_STYLE_START */
     .wb-panel{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;background:#fff;color:var(--text)}
+    .wb-status{--wb-status-fg:#40534b;--wb-status-bg:#eef2f0;display:flex;align-items:flex-start;gap:6px;line-height:1.4;border-left:3px solid currentColor;color:var(--wb-status-fg);background:var(--wb-status-bg)}
+    .wb-status[data-status="success"]{--wb-status-fg:#17603b;--wb-status-bg:#e6f4eb}
+    .wb-status[data-status="warning"]{--wb-status-fg:#734600;--wb-status-bg:#fff1cc}
+    .wb-status[data-status="error"]{--wb-status-fg:#9f202a;--wb-status-bg:#fdebed}
+    .wb-status-icon{width:14px;height:14px;flex:none}.wb-status-body{min-width:0;overflow-wrap:anywhere}
+    .dock[data-theme="dark"] .wb-status{--wb-status-fg:#cfdbd5;--wb-status-bg:#27332d}
+    .dock[data-theme="dark"] .wb-status[data-status="success"]{--wb-status-fg:#a9e4be;--wb-status-bg:#163b29}
+    .dock[data-theme="dark"] .wb-status[data-status="warning"]{--wb-status-fg:#ffd68a;--wb-status-bg:#49340d}
+    .dock[data-theme="dark"] .wb-status[data-status="error"]{--wb-status-fg:#ffb8bd;--wb-status-bg:#47232b}
     .wb-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:4px 8px;border-bottom:1px solid var(--line);flex:none;font-size:10px}
     .wb-tools select,.wb-tools input:not([type=checkbox]){min-width:60px;max-width:100%;flex:1;font:16px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;padding:4px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--text)}
     .wb-tools select option,.wb-tools select optgroup{background:var(--content-surface,#f0f5f2);color:var(--text)}

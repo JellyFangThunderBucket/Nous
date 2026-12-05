@@ -1,0 +1,111 @@
+{
+  "title": "Nous 2.3 — Physical Safari Validation",
+  "recordedOn": "2026-12-05",
+  "evidenceSource": "User-reported physical-device session; not independently rerun by the assistant",
+  "device": {
+    "model": "iPhone 17 Pro Max",
+    "os": "iOS 27.0",
+    "browser": "Native Safari"
+  },
+  "build": {
+    "name": "Nous 2.3",
+    "commit": "72e9000a9298dffa986c5aabaac54c36392aee3d",
+    "bookmarkletSha256": "6e7e489b18fff803c012ea23b54da359c47de9f9d40df1528ae3daf735adf92d"
+  },
+  "checks": [
+    {
+      "id": "installation-launch",
+      "status": "pass",
+      "description": "Corrected bookmarklet installation and launch"
+    },
+    {
+      "id": "mobile-navigation",
+      "status": "pass",
+      "description": "Mobile interface navigation"
+    },
+    {
+      "id": "presets",
+      "status": "pass",
+      "description": "URL, GitHub, domain and numeric extraction presets"
+    },
+    {
+      "id": "inspection-copy",
+      "status": "pass",
+      "description": "Result inspection, selection and clipboard copying"
+    },
+    {
+      "id": "live-errors",
+      "status": "pass",
+      "description": "Live evaluation and invalid regex handling without freezing"
+    },
+    {
+      "id": "css-xpath",
+      "status": "pass",
+      "description": "CSS and XPath extraction"
+    },
+    {
+      "id": "jsonpath",
+      "status": "pass",
+      "description": "JSONPath extraction with original paths"
+    },
+    {
+      "id": "pipeline-transforms",
+      "status": "pass",
+      "description": "URL normalization, deduplication and sorting"
+    },
+    {
+      "id": "pipeline-counts",
+      "status": "pass",
+      "description": "Pipeline intermediate counts: 3 → 3 → 2 → 2"
+    },
+    {
+      "id": "save-content",
+      "status": "pass",
+      "description": "Saving extraction results into Content"
+    },
+    {
+      "id": "json-exports",
+      "status": "pass",
+      "description": "JSON exports with and without attribution"
+    },
+    {
+      "id": "text-export",
+      "status": "pass",
+      "description": "Plain text export"
+    },
+    {
+      "id": "rule-persistence",
+      "status": "pass",
+      "description": "Custom rule persistence after reload"
+    },
+    {
+      "id": "capture-persistence",
+      "status": "pass",
+      "description": "Saved capture persistence after reload, confirmed on repeat testing"
+    },
+    {
+      "id": "video",
+      "status": "pass",
+      "description": "Video discovery, URL copying and native playback inside Peek"
+    },
+    {
+      "id": "fonts",
+      "status": "pass",
+      "description": "Font discovery and retrieval; downloaded TrueType font independently verified by the user as Source Sans Pro Bold"
+    }
+  ],
+  "functionalFailuresReported": 0,
+  "observedError": {
+    "message": "Regex syntax/flags: Invalid regular expression: missing terminating ] for character class",
+    "handling": "Handled correctly without freezing the interface",
+    "designIssue": "Error feedback shared the green success styling"
+  },
+  "exportsNotIndependentlyVerifiedOnDevice": [
+    "CSV",
+    "TSV",
+    "Markdown",
+    "HTML"
+  ],
+  "scope": "Only the listed completed checks on the reported build/device/session. Does not establish universal Safari, iOS, Orion or website compatibility. The assistant did not inspect the downloaded font file.",
+  "followup": "Semantic status styling is a subsequent build and has not yet been physically retested."
+}

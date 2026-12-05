@@ -1,0 +1,50 @@
+{
+  "baseCommit": "eb9e28d1d4dc046e507f1a4e65574ca47bf7ccfb",
+  "physicalValidatedBuild": "72e9000a9298dffa986c5aabaac54c36392aee3d",
+  "physicalValidationAppliesToNewStyling": false,
+  "deterministic": true,
+  "artifacts": [
+    {
+      "path": "Nous_Source.js",
+      "beforeBytes": 385679,
+      "afterBytes": 388688,
+      "differenceBytes": 3009
+    },
+    {
+      "path": "Nous_Bookmarklet.txt",
+      "beforeBytes": 371258,
+      "afterBytes": 374243,
+      "differenceBytes": 2985
+    },
+    {
+      "path": "Nous_Preview.html",
+      "beforeBytes": 772541,
+      "afterBytes": 778648,
+      "differenceBytes": 6107
+    },
+    {
+      "path": "chrome-extension/Nous-Chrome.zip",
+      "beforeBytes": 122253,
+      "afterBytes": 123005,
+      "differenceBytes": 752
+    }
+  ],
+  "build1": {
+    "Nous_Source.js": "0f0c99cb4d72f533e4c512b07a3c768e79b922e83b9c8542a5e91fce4a3d7c53",
+    "Nous_Bookmarklet.txt": "b1d59cccb9763fddc1c110ce6e95683c555fb5418e6b7c348781abbef00f1302",
+    "Nous_Preview.html": "6ad9875c42866f1479567753cc411cd68d17fcad233b36da1f820f990e7ef607",
+    "chrome-extension/nous.js": "0581953793a9a4b8eb14ba0ffd29f4a6725a8ec47f5d7aa1bea0d996d0a82a3b",
+    "chrome-extension/source.json": "57abf2f2d277c5f473bf936d2910851470e3f09b44512111264f683ba8f1a635",
+    "chrome-extension/Nous-Chrome.zip": "41bb387183d63edf9daf4a3a137298ffb841652bd8b3f7c3a1cbec4d4a6eceae",
+    "chrome-extension/Nous-Chrome.zip.sha256": "54bc2892b7ff41d2f4a3033a8259cce0961c8f5845379fb9b1d0cdd23d644a5f"
+  },
+  "build2": {
+    "Nous_Source.js": "0f0c99cb4d72f533e4c512b07a3c768e79b922e83b9c8542a5e91fce4a3d7c53",
+    "Nous_Bookmarklet.txt": "b1d59cccb9763fddc1c110ce6e95683c555fb5418e6b7c348781abbef00f1302",
+    "Nous_Preview.html": "6ad9875c42866f1479567753cc411cd68d17fcad233b36da1f820f990e7ef607",
+    "chrome-extension/nous.js": "0581953793a9a4b8eb14ba0ffd29f4a6725a8ec47f5d7aa1bea0d996d0a82a3b",
+    "chrome-extension/source.json": "57abf2f2d277c5f473bf936d2910851470e3f09b44512111264f683ba8f1a635",
+    "chrome-extension/Nous-Chrome.zip": "41bb387183d63edf9daf4a3a137298ffb841652bd8b3f7c3a1cbec4d4a6eceae",
+    "chrome-extension/Nous-Chrome.zip.sha256": "54bc2892b7ff41d2f4a3033a8259cce0961c8f5845379fb9b1d0cdd23d644a5f"
+  }
+}

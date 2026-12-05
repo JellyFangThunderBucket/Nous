@@ -1,5 +1,7 @@
 # Nous 2.3 — Extraction Workbench delivery
 
+A subsequent [user-reported physical Safari session](../safari/PHYSICAL_VALIDATION.md) passed the listed checks on build 72e9000; CSV/TSV/Markdown/HTML exports and later styling are outside that device evidence.
+
 This records the original 2.3 delivery. The subsequent [bookmarklet URL encoding fix](../bookmarklet/URL_ENCODING.md) updates bookmarklet/preview transport and their hashes while preserving the same engine and Chrome ZIP.
 
 Extract is an integrated, local workbench beside Content. It runs reusable Regex, CSS, path-only JSONPath and native XPath rules against explicit source snapshots; displays selectable values with source/rule provenance; supports inspectable transformation pipelines and native Content collection saves; and exports text, JSON, CSV, TSV, Markdown or static HTML. Source, bookmarklet, preview and Chrome share the implementation. Nothing was merged into the primary branch or released.

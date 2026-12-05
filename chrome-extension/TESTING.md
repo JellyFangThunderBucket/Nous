@@ -90,3 +90,5 @@ See the [media guide](../docs/media/USAGE.md) for native DASH/MSE limitations an
 the distinction between exact raw Sources/URL Copy and sanitized Copy details.
 
 Extract fixture checks cover every entry point, real Worker timeouts/cancellation, CSP fallback, inert imported HTML, shared redaction in all six formats, source attribution and native collection persistence. Physical Orion/iOS extension hosting is unverified; no additional APIs or permissions are assumed. See [workbench compatibility and limits](../docs/workbench/USAGE.md#bounds-and-compatibility).
+
+The separate [physical Safari bookmarklet report](../docs/safari/PHYSICAL_VALIDATION.md) records user passes on build 72e9000, iPhone 17 Pro Max / iOS 27.0. It is not an extension-installation pass; CSV/TSV/Markdown/HTML exports and subsequent status styling were outside that physical session.

@@ -10,7 +10,7 @@
 
 The bookmarklet URL contains intentional %25/%23 escapes; keep them intact when copying into Safari. The [URL transport fix and launch checks](../bookmarklet/URL_ENCODING.md) explain the correction.
 
-The physical iPhone installation and the 2.3 bookmarklet still need a device check. Sites and Safari can restrict bookmarklets, frames, clipboard access or downloads; Nous does not change those restrictions.
+The user [physically validated build 72e9000](../safari/PHYSICAL_VALIDATION.md) on iPhone 17 Pro Max / iOS 27.0 / native Safari, including installation, extraction, copying, JSON/text export, persistence and video/font workflows. That report covers those completed checks; later styling builds and other browser/page conditions need their own checks. Sites and Safari can restrict bookmarklets, frames, clipboard access or downloads.
 
 **Desktop Chrome extension**
 
@@ -81,4 +81,4 @@ Only the current rendered document, accessible open Shadow DOM, accessible same-
 
 Public availability cannot be proven by a generic DOM inspector. Known session/private routes and regions, editable controls and explicit private markers are excluded conservatively, but arbitrary site-specific access rules are not detectable. Run capture on public pages you intend to preserve. Closed Shadow DOM, inaccessible frames, canvas-only text, virtualized/unloaded comments and CSS-only text are unavailable. An open shadow root attached without an observable DOM change may require Rescan. Performance entries describe what the browser recorded, not what rendered or who owns it.
 
-Extraction is bounded; the inspector reports limits rather than claiming complete coverage. See [graph architecture and limits](../accuracy/ARCHITECTURE.md) and [current capture-pipeline checks, measurements and unresolved device work](../capture-diagnostics/REPORT.md). Physical iPhone Safari still needs bookmark installation, long-page responsiveness, real touch/short-landscape layout, clipboard/download/file import, background/resume, SPA transitions and site-specific rendering/security checks.
+Extraction is bounded; the inspector reports limits rather than claiming complete coverage. See [graph architecture and limits](../accuracy/ARCHITECTURE.md) and [current capture-pipeline checks, measurements and unresolved device work](../capture-diagnostics/REPORT.md). See the [scoped physical Safari report](../safari/PHYSICAL_VALIDATION.md) for completed checks. CSV/TSV/Markdown/HTML exports were not independently verified on-device; later status styling, large-page performance, file import, background/resume, SPA transitions and other site/security conditions remain separate device work.
