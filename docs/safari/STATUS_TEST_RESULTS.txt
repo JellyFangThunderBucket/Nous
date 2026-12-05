@@ -1,0 +1,1262 @@
+Semantic workbench status — executed regression output
+Physical Safari results are separately user-reported for build 72e9000. These automated checks cover the subsequent styling update.
+Source SHA-256: 0f0c99cb4d72f533e4c512b07a3c768e79b922e83b9c8542a5e91fce4a3d7c53
+
+COMMAND: NOUS_ENTRY=source node tests/workbench-status-browser.cjs
+RESULT: PASS (exit 0)
+{
+  "entry": "source",
+  "environment": "Chromium 390x844 mobile/touch emulation. Physical Safari report applies to build 72e9000; this updated styling needs a device recheck.",
+  "passed": 24,
+  "checks": [
+    "light: informational status has neutral styling and accessible text",
+    "light: completed extraction is green",
+    "light: regex error is red with an icon and preserves results, selection and inspector",
+    "light: CSS and JSON errors also retain the previous successful data",
+    "light: successful retry replaces the error state and empty matches are informational",
+    "light: bounded or partial extraction is amber",
+    "light: explicit cancellation is informational and keeps prior values",
+    "light: storage warnings and recovery use warning/success semantics",
+    "light: degraded worker-free extraction reports an amber warning",
+    "light: error messages remain text and cannot insert captured HTML",
+    "light: semantic colors and icons are distinguishable without relying on color alone",
+    "light: a saved-library read warning survives workbench initialization",
+    "dark: informational status has neutral styling and accessible text",
+    "dark: completed extraction is green",
+    "dark: regex error is red with an icon and preserves results, selection and inspector",
+    "dark: CSS and JSON errors also retain the previous successful data",
+    "dark: successful retry replaces the error state and empty matches are informational",
+    "dark: bounded or partial extraction is amber",
+    "dark: explicit cancellation is informational and keeps prior values",
+    "dark: storage warnings and recovery use warning/success semantics",
+    "dark: degraded worker-free extraction reports an amber warning",
+    "dark: error messages remain text and cannot insert captured HTML",
+    "dark: semantic colors and icons are distinguishable without relying on color alone",
+    "dark: a saved-library read warning survives workbench initialization"
+  ],
+  "minimumContrast": 6.67,
+  "contrast": [
+    {
+      "theme": "light",
+      "type": "info",
+      "foreground": "rgb(64, 83, 75)",
+      "background": "rgb(238, 242, 240)",
+      "ratio": 7.27
+    },
+    {
+      "theme": "light",
+      "type": "success",
+      "foreground": "rgb(23, 96, 59)",
+      "background": "rgb(230, 244, 235)",
+      "ratio": 6.67
+    },
+    {
+      "theme": "light",
+      "type": "error",
+      "foreground": "rgb(159, 32, 42)",
+      "background": "rgb(253, 235, 237)",
+      "ratio": 6.74
+    },
+    {
+      "theme": "light",
+      "type": "error",
+      "foreground": "rgb(159, 32, 42)",
+      "background": "rgb(253, 235, 237)",
+      "ratio": 6.74
+    },
+    {
+      "theme": "light",
+      "type": "error",
+      "foreground": "rgb(159, 32, 42)",
+      "background": "rgb(253, 235, 237)",
+      "ratio": 6.74
+    },
+    {
+      "theme": "light",
+      "type": "success",
+      "foreground": "rgb(23, 96, 59)",
+      "background": "rgb(230, 244, 235)",
+      "ratio": 6.67
+    },
+    {
+      "theme": "light",
+      "type": "info",
+      "foreground": "rgb(64, 83, 75)",
+      "background": "rgb(238, 242, 240)",
+      "ratio": 7.27
+    },
+    {
+      "theme": "light",
+      "type": "warning",
+      "foreground": "rgb(115, 70, 0)",
+      "background": "rgb(255, 241, 204)",
+      "ratio": 7.18
+    },
+    {
+      "theme": "light",
+      "type": "info",
+      "foreground": "rgb(64, 83, 75)",
+      "background": "rgb(238, 242, 240)",
+      "ratio": 7.27
+    },
+    {
+      "theme": "light",
+      "type": "warning",
+      "foreground": "rgb(115, 70, 0)",
+      "background": "rgb(255, 241, 204)",
+      "ratio": 7.18
+    },
+    {
+      "theme": "light",
+      "type": "success",
+      "foreground": "rgb(23, 96, 59)",
+      "background": "rgb(230, 244, 235)",
+      "ratio": 6.67
+    },
+    {
+      "theme": "light",
+      "type": "warning",
+      "foreground": "rgb(115, 70, 0)",
+      "background": "rgb(255, 241, 204)",
+      "ratio": 7.18
+    },
+    {
+      "theme": "light",
+      "type": "error",
+      "foreground": "rgb(159, 32, 42)",
+      "background": "rgb(253, 235, 237)",
+      "ratio": 6.74
+    },
+    {
+      "theme": "light",
+      "type": "warning",
+      "foreground": "rgb(115, 70, 0)",
+      "background": "rgb(255, 241, 204)",
+      "ratio": 7.18
+    },
+    {
+      "theme": "dark",
+      "type": "info",
+      "foreground": "rgb(207, 219, 213)",
+      "background": "rgb(39, 51, 45)",
+      "ratio": 9.23
+    },
+    {
+      "theme": "dark",
+      "type": "success",
+      "foreground": "rgb(169, 228, 190)",
+      "background": "rgb(22, 59, 41)",
+      "ratio": 8.59
+    },
+    {
+      "theme": "dark",
+      "type": "error",
+      "foreground": "rgb(255, 184, 189)",
+      "background": "rgb(71, 35, 43)",
+      "ratio": 8.32
+    },
+    {
+      "theme": "dark",
+      "type": "error",
+      "foreground": "rgb(255, 184, 189)",
+      "background": "rgb(71, 35, 43)",
+      "ratio": 8.32
+    },
+    {
+      "theme": "dark",
+      "type": "error",
+      "foreground": "rgb(255, 184, 189)",
+      "background": "rgb(71, 35, 43)",
+      "ratio": 8.32
+    },
+    {
+      "theme": "dark",
+      "type": "success",
+      "foreground": "rgb(169, 228, 190)",
+      "background": "rgb(22, 59, 41)",
+      "ratio": 8.59
+    },
+    {
+      "theme": "dark",
+      "type": "info",
+      "foreground": "rgb(207, 219, 213)",
+      "background": "rgb(39, 51, 45)",
+      "ratio": 9.23
+    },
+    {
+      "theme": "dark",
+      "type": "warning",
+      "foreground": "rgb(255, 214, 138)",
+      "background": "rgb(73, 52, 13)",
+      "ratio": 8.56
+    },
+    {
+      "theme": "dark",
+      "type": "info",
+      "foreground": "rgb(207, 219, 213)",
+      "background": "rgb(39, 51, 45)",
+      "ratio": 9.23
+    },
+    {
+      "theme": "dark",
+      "type": "warning",
+      "foreground": "rgb(255, 214, 138)",
+      "background": "rgb(73, 52, 13)",
+      "ratio": 8.56
+    },
+    {
+      "theme": "dark",
+      "type": "success",
+      "foreground": "rgb(169, 228, 190)",
+      "background": "rgb(22, 59, 41)",
+      "ratio": 8.59
+    },
+    {
+      "theme": "dark",
+      "type": "warning",
+      "foreground": "rgb(255, 214, 138)",
+      "background": "rgb(73, 52, 13)",
+      "ratio": 8.56
+    },
+    {
+      "theme": "dark",
+      "type": "error",
+      "foreground": "rgb(255, 184, 189)",
+      "background": "rgb(71, 35, 43)",
+      "ratio": 8.32
+    },
+    {
+      "theme": "dark",
+      "type": "warning",
+      "foreground": "rgb(255, 214, 138)",
+      "background": "rgb(73, 52, 13)",
+      "ratio": 8.56
+    }
+  ]
+}
+
+COMMAND: NOUS_ENTRY=bookmarklet node tests/workbench-status-browser.cjs
+RESULT: PASS (exit 0)
+{
+  "entry": "bookmarklet",
+  "environment": "Chromium 390x844 mobile/touch emulation. Physical Safari report applies to build 72e9000; this updated styling needs a device recheck.",
+  "passed": 24,
+  "checks": [
+    "light: informational status has neutral styling and accessible text",
+    "light: completed extraction is green",
+    "light: regex error is red with an icon and preserves results, selection and inspector",
+    "light: CSS and JSON errors also retain the previous successful data",
+    "light: successful retry replaces the error state and empty matches are informational",
+    "light: bounded or partial extraction is amber",
+    "light: explicit cancellation is informational and keeps prior values",
+    "light: storage warnings and recovery use warning/success semantics",
+    "light: degraded worker-free extraction reports an amber warning",
+    "light: error messages remain text and cannot insert captured HTML",
+    "light: semantic colors and icons are distinguishable without relying on color alone",
+    "light: a saved-library read warning survives workbench initialization",
+    "dark: informational status has neutral styling and accessible text",
+    "dark: completed extraction is green",
+    "dark: regex error is red with an icon and preserves results, selection and inspector",
+    "dark: CSS and JSON errors also retain the previous successful data",
+    "dark: successful retry replaces the error state and empty matches are informational",
+    "dark: bounded or partial extraction is amber",
+    "dark: explicit cancellation is informational and keeps prior values",
+    "dark: storage warnings and recovery use warning/success semantics",
+    "dark: degraded worker-free extraction reports an amber warning",
+    "dark: error messages remain text and cannot insert captured HTML",
+    "dark: semantic colors and icons are distinguishable without relying on color alone",
+    "dark: a saved-library read warning survives workbench initialization"
+  ],
+  "minimumContrast": 6.67,
+  "contrast": [
+    {
+      "theme": "light",
+      "type": "info",
+      "foreground": "rgb(64, 83, 75)",
+      "background": "rgb(238, 242, 240)",
+      "ratio": 7.27
+    },
+    {
+      "theme": "light",
+      "type": "success",
+      "foreground": "rgb(23, 96, 59)",
+      "background": "rgb(230, 244, 235)",
+      "ratio": 6.67
+    },
+    {
+      "theme": "light",
+      "type": "error",
+      "foreground": "rgb(159, 32, 42)",
+      "background": "rgb(253, 235, 237)",
+      "ratio": 6.74
+    },
+    {
+      "theme": "light",
+      "type": "error",
+      "foreground": "rgb(159, 32, 42)",
+      "background": "rgb(253, 235, 237)",
+      "ratio": 6.74
+    },
+    {
+      "theme": "light",
+      "type": "error",
+      "foreground": "rgb(159, 32, 42)",
+      "background": "rgb(253, 235, 237)",
+      "ratio": 6.74
+    },
+    {
+      "theme": "light",
+      "type": "success",
+      "foreground": "rgb(23, 96, 59)",
+      "background": "rgb(230, 244, 235)",
+      "ratio": 6.67
+    },
+    {
+      "theme": "light",
+      "type": "info",
+      "foreground": "rgb(64, 83, 75)",
+      "background": "rgb(238, 242, 240)",
+      "ratio": 7.27
+    },
+    {
+      "theme": "light",
+      "type": "warning",
+      "foreground": "rgb(115, 70, 0)",
+      "background": "rgb(255, 241, 204)",
+      "ratio": 7.18
+    },
+    {
+      "theme": "light",
+      "type": "info",
+      "foreground": "rgb(64, 83, 75)",
+      "background": "rgb(238, 242, 240)",
+      "ratio": 7.27
+    },
+    {
+      "theme": "light",
+      "type": "warning",
+      "foreground": "rgb(115, 70, 0)",
+      "background": "rgb(255, 241, 204)",
+      "ratio": 7.18
+    },
+    {
+      "theme": "light",
+      "type": "success",
+      "foreground": "rgb(23, 96, 59)",
+      "background": "rgb(230, 244, 235)",
+      "ratio": 6.67
+    },
+    {
+      "theme": "light",
+      "type": "warning",
+      "foreground": "rgb(115, 70, 0)",
+      "background": "rgb(255, 241, 204)",
+      "ratio": 7.18
+    },
+    {
+      "theme": "light",
+      "type": "error",
+      "foreground": "rgb(159, 32, 42)",
+      "background": "rgb(253, 235, 237)",
+      "ratio": 6.74
+    },
+    {
+      "theme": "light",
+      "type": "warning",
+      "foreground": "rgb(115, 70, 0)",
+      "background": "rgb(255, 241, 204)",
+      "ratio": 7.18
+    },
+    {
+      "theme": "dark",
+      "type": "info",
+      "foreground": "rgb(207, 219, 213)",
+      "background": "rgb(39, 51, 45)",
+      "ratio": 9.23
+    },
+    {
+      "theme": "dark",
+      "type": "success",
+      "foreground": "rgb(169, 228, 190)",
+      "background": "rgb(22, 59, 41)",
+      "ratio": 8.59
+    },
+    {
+      "theme": "dark",
+      "type": "error",
+      "foreground": "rgb(255, 184, 189)",
+      "background": "rgb(71, 35, 43)",
+      "ratio": 8.32
+    },
+    {
+      "theme": "dark",
+      "type": "error",
+      "foreground": "rgb(255, 184, 189)",
+      "background": "rgb(71, 35, 43)",
+      "ratio": 8.32
+    },
+    {
+      "theme": "dark",
+      "type": "error",
+      "foreground": "rgb(255, 184, 189)",
+      "background": "rgb(71, 35, 43)",
+      "ratio": 8.32
+    },
+    {
+      "theme": "dark",
+      "type": "success",
+      "foreground": "rgb(169, 228, 190)",
+      "background": "rgb(22, 59, 41)",
+      "ratio": 8.59
+    },
+    {
+      "theme": "dark",
+      "type": "info",
+      "foreground": "rgb(207, 219, 213)",
+      "background": "rgb(39, 51, 45)",
+      "ratio": 9.23
+    },
+    {
+      "theme": "dark",
+      "type": "warning",
+      "foreground": "rgb(255, 214, 138)",
+      "background": "rgb(73, 52, 13)",
+      "ratio": 8.56
+    },
+    {
+      "theme": "dark",
+      "type": "info",
+      "foreground": "rgb(207, 219, 213)",
+      "background": "rgb(39, 51, 45)",
+      "ratio": 9.23
+    },
+    {
+      "theme": "dark",
+      "type": "warning",
+      "foreground": "rgb(255, 214, 138)",
+      "background": "rgb(73, 52, 13)",
+      "ratio": 8.56
+    },
+    {
+      "theme": "dark",
+      "type": "success",
+      "foreground": "rgb(169, 228, 190)",
+      "background": "rgb(22, 59, 41)",
+      "ratio": 8.59
+    },
+    {
+      "theme": "dark",
+      "type": "warning",
+      "foreground": "rgb(255, 214, 138)",
+      "background": "rgb(73, 52, 13)",
+      "ratio": 8.56
+    },
+    {
+      "theme": "dark",
+      "type": "error",
+      "foreground": "rgb(255, 184, 189)",
+      "background": "rgb(71, 35, 43)",
+      "ratio": 8.32
+    },
+    {
+      "theme": "dark",
+      "type": "warning",
+      "foreground": "rgb(255, 214, 138)",
+      "background": "rgb(73, 52, 13)",
+      "ratio": 8.56
+    }
+  ]
+}
+
+COMMAND: NOUS_ENTRY=preview node tests/workbench-status-browser.cjs
+RESULT: PASS (exit 0)
+{
+  "entry": "preview",
+  "environment": "Chromium 390x844 mobile/touch emulation. Physical Safari report applies to build 72e9000; this updated styling needs a device recheck.",
+  "passed": 24,
+  "checks": [
+    "light: informational status has neutral styling and accessible text",
+    "light: completed extraction is green",
+    "light: regex error is red with an icon and preserves results, selection and inspector",
+    "light: CSS and JSON errors also retain the previous successful data",
+    "light: successful retry replaces the error state and empty matches are informational",
+    "light: bounded or partial extraction is amber",
+    "light: explicit cancellation is informational and keeps prior values",
+    "light: storage warnings and recovery use warning/success semantics",
+    "light: degraded worker-free extraction reports an amber warning",
+    "light: error messages remain text and cannot insert captured HTML",
+    "light: semantic colors and icons are distinguishable without relying on color alone",
+    "light: a saved-library read warning survives workbench initialization",
+    "dark: informational status has neutral styling and accessible text",
+    "dark: completed extraction is green",
+    "dark: regex error is red with an icon and preserves results, selection and inspector",
+    "dark: CSS and JSON errors also retain the previous successful data",
+    "dark: successful retry replaces the error state and empty matches are informational",
+    "dark: bounded or partial extraction is amber",
+    "dark: explicit cancellation is informational and keeps prior values",
+    "dark: storage warnings and recovery use warning/success semantics",
+    "dark: degraded worker-free extraction reports an amber warning",
+    "dark: error messages remain text and cannot insert captured HTML",
+    "dark: semantic colors and icons are distinguishable without relying on color alone",
+    "dark: a saved-library read warning survives workbench initialization"
+  ],
+  "minimumContrast": 6.67,
+  "contrast": [
+    {
+      "theme": "light",
+      "type": "info",
+      "foreground": "rgb(64, 83, 75)",
+      "background": "rgb(238, 242, 240)",
+      "ratio": 7.27
+    },
+    {
+      "theme": "light",
+      "type": "success",
+      "foreground": "rgb(23, 96, 59)",
+      "background": "rgb(230, 244, 235)",
+      "ratio": 6.67
+    },
+    {
+      "theme": "light",
+      "type": "error",
+      "foreground": "rgb(159, 32, 42)",
+      "background": "rgb(253, 235, 237)",
+      "ratio": 6.74
+    },
+    {
+      "theme": "light",
+      "type": "error",
+      "foreground": "rgb(159, 32, 42)",
+      "background": "rgb(253, 235, 237)",
+      "ratio": 6.74
+    },
+    {
+      "theme": "light",
+      "type": "error",
+      "foreground": "rgb(159, 32, 42)",
+      "background": "rgb(253, 235, 237)",
+      "ratio": 6.74
+    },
+    {
+      "theme": "light",
+      "type": "success",
+      "foreground": "rgb(23, 96, 59)",
+      "background": "rgb(230, 244, 235)",
+      "ratio": 6.67
+    },
+    {
+      "theme": "light",
+      "type": "info",
+      "foreground": "rgb(64, 83, 75)",
+      "background": "rgb(238, 242, 240)",
+      "ratio": 7.27
+    },
+    {
+      "theme": "light",
+      "type": "warning",
+      "foreground": "rgb(115, 70, 0)",
+      "background": "rgb(255, 241, 204)",
+      "ratio": 7.18
+    },
+    {
+      "theme": "light",
+      "type": "info",
+      "foreground": "rgb(64, 83, 75)",
+      "background": "rgb(238, 242, 240)",
+      "ratio": 7.27
+    },
+    {
+      "theme": "light",
+      "type": "warning",
+      "foreground": "rgb(115, 70, 0)",
+      "background": "rgb(255, 241, 204)",
+      "ratio": 7.18
+    },
+    {
+      "theme": "light",
+      "type": "success",
+      "foreground": "rgb(23, 96, 59)",
+      "background": "rgb(230, 244, 235)",
+      "ratio": 6.67
+    },
+    {
+      "theme": "light",
+      "type": "warning",
+      "foreground": "rgb(115, 70, 0)",
+      "background": "rgb(255, 241, 204)",
+      "ratio": 7.18
+    },
+    {
+      "theme": "light",
+      "type": "error",
+      "foreground": "rgb(159, 32, 42)",
+      "background": "rgb(253, 235, 237)",
+      "ratio": 6.74
+    },
+    {
+      "theme": "light",
+      "type": "warning",
+      "foreground": "rgb(115, 70, 0)",
+      "background": "rgb(255, 241, 204)",
+      "ratio": 7.18
+    },
+    {
+      "theme": "dark",
+      "type": "info",
+      "foreground": "rgb(207, 219, 213)",
+      "background": "rgb(39, 51, 45)",
+      "ratio": 9.23
+    },
+    {
+      "theme": "dark",
+      "type": "success",
+      "foreground": "rgb(169, 228, 190)",
+      "background": "rgb(22, 59, 41)",
+      "ratio": 8.59
+    },
+    {
+      "theme": "dark",
+      "type": "error",
+      "foreground": "rgb(255, 184, 189)",
+      "background": "rgb(71, 35, 43)",
+      "ratio": 8.32
+    },
+    {
+      "theme": "dark",
+      "type": "error",
+      "foreground": "rgb(255, 184, 189)",
+      "background": "rgb(71, 35, 43)",
+      "ratio": 8.32
+    },
+    {
+      "theme": "dark",
+      "type": "error",
+      "foreground": "rgb(255, 184, 189)",
+      "background": "rgb(71, 35, 43)",
+      "ratio": 8.32
+    },
+    {
+      "theme": "dark",
+      "type": "success",
+      "foreground": "rgb(169, 228, 190)",
+      "background": "rgb(22, 59, 41)",
+      "ratio": 8.59
+    },
+    {
+      "theme": "dark",
+      "type": "info",
+      "foreground": "rgb(207, 219, 213)",
+      "background": "rgb(39, 51, 45)",
+      "ratio": 9.23
+    },
+    {
+      "theme": "dark",
+      "type": "warning",
+      "foreground": "rgb(255, 214, 138)",
+      "background": "rgb(73, 52, 13)",
+      "ratio": 8.56
+    },
+    {
+      "theme": "dark",
+      "type": "info",
+      "foreground": "rgb(207, 219, 213)",
+      "background": "rgb(39, 51, 45)",
+      "ratio": 9.23
+    },
+    {
+      "theme": "dark",
+      "type": "warning",
+      "foreground": "rgb(255, 214, 138)",
+      "background": "rgb(73, 52, 13)",
+      "ratio": 8.56
+    },
+    {
+      "theme": "dark",
+      "type": "success",
+      "foreground": "rgb(169, 228, 190)",
+      "background": "rgb(22, 59, 41)",
+      "ratio": 8.59
+    },
+    {
+      "theme": "dark",
+      "type": "warning",
+      "foreground": "rgb(255, 214, 138)",
+      "background": "rgb(73, 52, 13)",
+      "ratio": 8.56
+    },
+    {
+      "theme": "dark",
+      "type": "error",
+      "foreground": "rgb(255, 184, 189)",
+      "background": "rgb(71, 35, 43)",
+      "ratio": 8.32
+    },
+    {
+      "theme": "dark",
+      "type": "warning",
+      "foreground": "rgb(255, 214, 138)",
+      "background": "rgb(73, 52, 13)",
+      "ratio": 8.56
+    }
+  ]
+}
+
+COMMAND: NOUS_ENTRY=chrome node tests/workbench-status-browser.cjs
+RESULT: PASS (exit 0)
+{
+  "entry": "chrome",
+  "environment": "Chromium 390x844 mobile/touch emulation. Physical Safari report applies to build 72e9000; this updated styling needs a device recheck.",
+  "passed": 24,
+  "checks": [
+    "light: informational status has neutral styling and accessible text",
+    "light: completed extraction is green",
+    "light: regex error is red with an icon and preserves results, selection and inspector",
+    "light: CSS and JSON errors also retain the previous successful data",
+    "light: successful retry replaces the error state and empty matches are informational",
+    "light: bounded or partial extraction is amber",
+    "light: explicit cancellation is informational and keeps prior values",
+    "light: storage warnings and recovery use warning/success semantics",
+    "light: degraded worker-free extraction reports an amber warning",
+    "light: error messages remain text and cannot insert captured HTML",
+    "light: semantic colors and icons are distinguishable without relying on color alone",
+    "light: a saved-library read warning survives workbench initialization",
+    "dark: informational status has neutral styling and accessible text",
+    "dark: completed extraction is green",
+    "dark: regex error is red with an icon and preserves results, selection and inspector",
+    "dark: CSS and JSON errors also retain the previous successful data",
+    "dark: successful retry replaces the error state and empty matches are informational",
+    "dark: bounded or partial extraction is amber",
+    "dark: explicit cancellation is informational and keeps prior values",
+    "dark: storage warnings and recovery use warning/success semantics",
+    "dark: degraded worker-free extraction reports an amber warning",
+    "dark: error messages remain text and cannot insert captured HTML",
+    "dark: semantic colors and icons are distinguishable without relying on color alone",
+    "dark: a saved-library read warning survives workbench initialization"
+  ],
+  "minimumContrast": 6.67,
+  "contrast": [
+    {
+      "theme": "light",
+      "type": "info",
+      "foreground": "rgb(64, 83, 75)",
+      "background": "rgb(238, 242, 240)",
+      "ratio": 7.27
+    },
+    {
+      "theme": "light",
+      "type": "success",
+      "foreground": "rgb(23, 96, 59)",
+      "background": "rgb(230, 244, 235)",
+      "ratio": 6.67
+    },
+    {
+      "theme": "light",
+      "type": "error",
+      "foreground": "rgb(159, 32, 42)",
+      "background": "rgb(253, 235, 237)",
+      "ratio": 6.74
+    },
+    {
+      "theme": "light",
+      "type": "error",
+      "foreground": "rgb(159, 32, 42)",
+      "background": "rgb(253, 235, 237)",
+      "ratio": 6.74
+    },
+    {
+      "theme": "light",
+      "type": "error",
+      "foreground": "rgb(159, 32, 42)",
+      "background": "rgb(253, 235, 237)",
+      "ratio": 6.74
+    },
+    {
+      "theme": "light",
+      "type": "success",
+      "foreground": "rgb(23, 96, 59)",
+      "background": "rgb(230, 244, 235)",
+      "ratio": 6.67
+    },
+    {
+      "theme": "light",
+      "type": "info",
+      "foreground": "rgb(64, 83, 75)",
+      "background": "rgb(238, 242, 240)",
+      "ratio": 7.27
+    },
+    {
+      "theme": "light",
+      "type": "warning",
+      "foreground": "rgb(115, 70, 0)",
+      "background": "rgb(255, 241, 204)",
+      "ratio": 7.18
+    },
+    {
+      "theme": "light",
+      "type": "info",
+      "foreground": "rgb(64, 83, 75)",
+      "background": "rgb(238, 242, 240)",
+      "ratio": 7.27
+    },
+    {
+      "theme": "light",
+      "type": "warning",
+      "foreground": "rgb(115, 70, 0)",
+      "background": "rgb(255, 241, 204)",
+      "ratio": 7.18
+    },
+    {
+      "theme": "light",
+      "type": "success",
+      "foreground": "rgb(23, 96, 59)",
+      "background": "rgb(230, 244, 235)",
+      "ratio": 6.67
+    },
+    {
+      "theme": "light",
+      "type": "warning",
+      "foreground": "rgb(115, 70, 0)",
+      "background": "rgb(255, 241, 204)",
+      "ratio": 7.18
+    },
+    {
+      "theme": "light",
+      "type": "error",
+      "foreground": "rgb(159, 32, 42)",
+      "background": "rgb(253, 235, 237)",
+      "ratio": 6.74
+    },
+    {
+      "theme": "light",
+      "type": "warning",
+      "foreground": "rgb(115, 70, 0)",
+      "background": "rgb(255, 241, 204)",
+      "ratio": 7.18
+    },
+    {
+      "theme": "dark",
+      "type": "info",
+      "foreground": "rgb(207, 219, 213)",
+      "background": "rgb(39, 51, 45)",
+      "ratio": 9.23
+    },
+    {
+      "theme": "dark",
+      "type": "success",
+      "foreground": "rgb(169, 228, 190)",
+      "background": "rgb(22, 59, 41)",
+      "ratio": 8.59
+    },
+    {
+      "theme": "dark",
+      "type": "error",
+      "foreground": "rgb(255, 184, 189)",
+      "background": "rgb(71, 35, 43)",
+      "ratio": 8.32
+    },
+    {
+      "theme": "dark",
+      "type": "error",
+      "foreground": "rgb(255, 184, 189)",
+      "background": "rgb(71, 35, 43)",
+      "ratio": 8.32
+    },
+    {
+      "theme": "dark",
+      "type": "error",
+      "foreground": "rgb(255, 184, 189)",
+      "background": "rgb(71, 35, 43)",
+      "ratio": 8.32
+    },
+    {
+      "theme": "dark",
+      "type": "success",
+      "foreground": "rgb(169, 228, 190)",
+      "background": "rgb(22, 59, 41)",
+      "ratio": 8.59
+    },
+    {
+      "theme": "dark",
+      "type": "info",
+      "foreground": "rgb(207, 219, 213)",
+      "background": "rgb(39, 51, 45)",
+      "ratio": 9.23
+    },
+    {
+      "theme": "dark",
+      "type": "warning",
+      "foreground": "rgb(255, 214, 138)",
+      "background": "rgb(73, 52, 13)",
+      "ratio": 8.56
+    },
+    {
+      "theme": "dark",
+      "type": "info",
+      "foreground": "rgb(207, 219, 213)",
+      "background": "rgb(39, 51, 45)",
+      "ratio": 9.23
+    },
+    {
+      "theme": "dark",
+      "type": "warning",
+      "foreground": "rgb(255, 214, 138)",
+      "background": "rgb(73, 52, 13)",
+      "ratio": 8.56
+    },
+    {
+      "theme": "dark",
+      "type": "success",
+      "foreground": "rgb(169, 228, 190)",
+      "background": "rgb(22, 59, 41)",
+      "ratio": 8.59
+    },
+    {
+      "theme": "dark",
+      "type": "warning",
+      "foreground": "rgb(255, 214, 138)",
+      "background": "rgb(73, 52, 13)",
+      "ratio": 8.56
+    },
+    {
+      "theme": "dark",
+      "type": "error",
+      "foreground": "rgb(255, 184, 189)",
+      "background": "rgb(71, 35, 43)",
+      "ratio": 8.32
+    },
+    {
+      "theme": "dark",
+      "type": "warning",
+      "foreground": "rgb(255, 214, 138)",
+      "background": "rgb(73, 52, 13)",
+      "ratio": 8.56
+    }
+  ]
+}
+
+COMMAND: NOUS_ENTRY=source node tests/workbench-browser.cjs
+RESULT: PASS (exit 0)
+{
+  "entry": "source",
+  "environment": "Chromium mobile/touch emulation 390x844; not physical Safari/Orion",
+  "passed": 25,
+  "checks": [
+    "Workbench opens without network, source interception or workers",
+    "Acceptance URL preset returns three selectable clickable values",
+    "GitHub, domain and numeric acceptance presets",
+    "Individual/bulk copy, selection, search and result inspector",
+    "Pipeline order, intermediate counts, inspection and original source preservation",
+    "Editable rule and pipeline libraries save, rename, duplicate and delete",
+    "Worker-isolated regex syntax errors do not erase last-run provenance",
+    "Live evaluation is debounced and cancellable",
+    "CSS and XPath query inert captured HTML with actual output modes",
+    "JSONPath queries already exposed JSON without requesting response bodies",
+    "Malformed JSON and selector syntax errors are clear",
+    "Visible sources exclude hidden/private/editable/inspector text and include open roots",
+    "Selected text uses rendered selection boundaries",
+    "Malicious imported HTML stays inert through CSS, inspection and HTML export",
+    "Pasted JSON numeric types and rule configuration import validation",
+    "Local files are bounded sources, not active HTML",
+    "Save integrates results into native Content captures and collection exports",
+    "Metadata, media and resource presets reuse captured DOM and scanner attribution",
+    "Links, metadata, Content and collection sources expose actual reconstructed values",
+    "Workbench preserves the accessible Peek inspection and Back source context",
+    "UI downloads all six result formats and value-only exports",
+    "Save and Export stages use their intermediate results only on explicit Run",
+    "Imported rule configurations survive closing and reinitializing Nous",
+    "Mobile layout, dark theme, density and short landscape remain usable",
+    "Presets/rules remain stored across reopen and original tabs still work"
+  ]
+}
+
+COMMAND: NOUS_ENTRY=bookmarklet node tests/workbench-browser.cjs
+RESULT: PASS (exit 0)
+{
+  "entry": "bookmarklet",
+  "environment": "Chromium mobile/touch emulation 390x844; not physical Safari/Orion",
+  "passed": 25,
+  "checks": [
+    "Workbench opens without network, source interception or workers",
+    "Acceptance URL preset returns three selectable clickable values",
+    "GitHub, domain and numeric acceptance presets",
+    "Individual/bulk copy, selection, search and result inspector",
+    "Pipeline order, intermediate counts, inspection and original source preservation",
+    "Editable rule and pipeline libraries save, rename, duplicate and delete",
+    "Worker-isolated regex syntax errors do not erase last-run provenance",
+    "Live evaluation is debounced and cancellable",
+    "CSS and XPath query inert captured HTML with actual output modes",
+    "JSONPath queries already exposed JSON without requesting response bodies",
+    "Malformed JSON and selector syntax errors are clear",
+    "Visible sources exclude hidden/private/editable/inspector text and include open roots",
+    "Selected text uses rendered selection boundaries",
+    "Malicious imported HTML stays inert through CSS, inspection and HTML export",
+    "Pasted JSON numeric types and rule configuration import validation",
+    "Local files are bounded sources, not active HTML",
+    "Save integrates results into native Content captures and collection exports",
+    "Metadata, media and resource presets reuse captured DOM and scanner attribution",
+    "Links, metadata, Content and collection sources expose actual reconstructed values",
+    "Workbench preserves the accessible Peek inspection and Back source context",
+    "UI downloads all six result formats and value-only exports",
+    "Save and Export stages use their intermediate results only on explicit Run",
+    "Imported rule configurations survive closing and reinitializing Nous",
+    "Mobile layout, dark theme, density and short landscape remain usable",
+    "Presets/rules remain stored across reopen and original tabs still work"
+  ]
+}
+
+COMMAND: NOUS_ENTRY=preview node tests/workbench-browser.cjs
+RESULT: PASS (exit 0)
+{
+  "entry": "preview",
+  "environment": "Chromium mobile/touch emulation 390x844; not physical Safari/Orion",
+  "passed": 25,
+  "checks": [
+    "Workbench opens without network, source interception or workers",
+    "Acceptance URL preset returns three selectable clickable values",
+    "GitHub, domain and numeric acceptance presets",
+    "Individual/bulk copy, selection, search and result inspector",
+    "Pipeline order, intermediate counts, inspection and original source preservation",
+    "Editable rule and pipeline libraries save, rename, duplicate and delete",
+    "Worker-isolated regex syntax errors do not erase last-run provenance",
+    "Live evaluation is debounced and cancellable",
+    "CSS and XPath query inert captured HTML with actual output modes",
+    "JSONPath queries already exposed JSON without requesting response bodies",
+    "Malformed JSON and selector syntax errors are clear",
+    "Visible sources exclude hidden/private/editable/inspector text and include open roots",
+    "Selected text uses rendered selection boundaries",
+    "Malicious imported HTML stays inert through CSS, inspection and HTML export",
+    "Pasted JSON numeric types and rule configuration import validation",
+    "Local files are bounded sources, not active HTML",
+    "Save integrates results into native Content captures and collection exports",
+    "Metadata, media and resource presets reuse captured DOM and scanner attribution",
+    "Links, metadata, Content and collection sources expose actual reconstructed values",
+    "Workbench preserves the accessible Peek inspection and Back source context",
+    "UI downloads all six result formats and value-only exports",
+    "Save and Export stages use their intermediate results only on explicit Run",
+    "Imported rule configurations survive closing and reinitializing Nous",
+    "Mobile layout, dark theme, density and short landscape remain usable",
+    "Presets/rules remain stored across reopen and original tabs still work"
+  ]
+}
+
+COMMAND: NOUS_ENTRY=chrome node tests/workbench-browser.cjs
+RESULT: PASS (exit 0)
+{
+  "entry": "chrome",
+  "environment": "Chromium mobile/touch emulation 390x844; not physical Safari/Orion",
+  "passed": 25,
+  "checks": [
+    "Workbench opens without network, source interception or workers",
+    "Acceptance URL preset returns three selectable clickable values",
+    "GitHub, domain and numeric acceptance presets",
+    "Individual/bulk copy, selection, search and result inspector",
+    "Pipeline order, intermediate counts, inspection and original source preservation",
+    "Editable rule and pipeline libraries save, rename, duplicate and delete",
+    "Worker-isolated regex syntax errors do not erase last-run provenance",
+    "Live evaluation is debounced and cancellable",
+    "CSS and XPath query inert captured HTML with actual output modes",
+    "JSONPath queries already exposed JSON without requesting response bodies",
+    "Malformed JSON and selector syntax errors are clear",
+    "Visible sources exclude hidden/private/editable/inspector text and include open roots",
+    "Selected text uses rendered selection boundaries",
+    "Malicious imported HTML stays inert through CSS, inspection and HTML export",
+    "Pasted JSON numeric types and rule configuration import validation",
+    "Local files are bounded sources, not active HTML",
+    "Save integrates results into native Content captures and collection exports",
+    "Metadata, media and resource presets reuse captured DOM and scanner attribution",
+    "Links, metadata, Content and collection sources expose actual reconstructed values",
+    "Workbench preserves the accessible Peek inspection and Back source context",
+    "UI downloads all six result formats and value-only exports",
+    "Save and Export stages use their intermediate results only on explicit Run",
+    "Imported rule configurations survive closing and reinitializing Nous",
+    "Mobile layout, dark theme, density and short landscape remain usable",
+    "Presets/rules remain stored across reopen and original tabs still work"
+  ]
+}
+
+COMMAND: node tests/core.cjs
+RESULT: PASS (exit 0)
+{
+  "passed": [
+    "Scanner: categories, URL resolution, deduplication, metadata, data URLs, srcset, rescan, cap",
+    "Layout logic: viewport bounds, adjoining panels, independent resize, minimize",
+    "Preview routing: images, video, audio, iframe, literal metadata and unsupported schemes"
+  ],
+  "bookmarkletBytes": 374242,
+  "visualBrowserTest": "Node fixtures only; rendered browser checks are separate; iOS unverified"
+}
+
+COMMAND: node tests/workbench.cjs
+RESULT: PASS (exit 0)
+PASS Acceptance URLs / GitHub / domains / numeric values
+PASS Numbered and named groups retain exact value offsets
+PASS Syntax / flags / group errors are explicit
+PASS Zero-width Unicode matches advance by codepoint
+PASS Unicode and multiline matching
+PASS Duplicates remain separate until a dedupe stage
+PASS Pipeline order, domain filtering, normalization and original source
+PASS Literal / regex replace and prefix/suffix filters
+PASS Decoders preserve errors and original values
+PASS JSONPath nested/arrays/wildcards/paths/types
+PASS JSONPath scripts and malformed JSON are rejected
+PASS Resource field filter/projection preserves paths
+PASS Bounded large output and safe replacement growth
+PASS Configuration validation rejects versions/code/prototype/unknown ops
+PASS Rule storage round-trip, conflicts, mutation and memory fallback
+PASS Replacement flags respect a single replacement and validate once
+PASS JSONPath slices, unions and quoted names never evaluate scripts
+PASS Worker action stages retain the intermediate values they operate on
+PASS Storage quota and denied access retain validated rules in memory
+PASS Shipped examples and schema track supported versioned capabilities
+PASS Malformed property types, flags and prototype fields are rejected atomically
+Passed 21 workbench core scenarios.
+
+COMMAND: node tests/workbench-safety-browser.cjs
+RESULT: PASS (exit 0)
+{
+  "environment": "Chromium mobile emulation, real Worker/CSP behavior; no physical Orion/iOS claim",
+  "passed": 17,
+  "checks": [
+    "Catastrophic regex times out in a terminable worker while UI stays responsive",
+    "Cancellation and destroy terminate workers and revoke owned URLs exactly once",
+    "DOM preparation can be cancelled before a worker starts",
+    "Input, result, DOM and JSON bounds are explicit",
+    "CSS text, inner/outer HTML, attribute, image, data and JSON outputs are values",
+    "XPath node, attribute and scalar results carry actual types",
+    "Every export format redacts sensitive parameters and preserves ordinary URL encoding",
+    "Attribution-free exports omit provenance, protect CSV formulas and escape HTML",
+    "Long group selection uses source offsets rather than sampled previews",
+    "Unavailable XPath is explained without interfering with CSS",
+    "Historical JSONPath and regex matches retain original record source, parent and confidence",
+    "Workbench captures round-trip in native collections without losing rule or original data",
+    "Source batches cache document checks and recheck changed privacy boundaries",
+    "Source adapters bound HTML cloning and embedded JSON before retaining oversized DOM data",
+    "JSON source explains unavailable response bodies instead of fetching them",
+    "Real CSP worker blocking refuses custom regex without UI-thread execution",
+    "CSP-degraded CSS/basic JSONPath/literal pipelines remain usable"
+  ]
+}
+
+COMMAND: node tests/bookmarklet-url-browser.cjs
+RESULT: PASS (exit 0)
+{
+  "environment": "Chromium real javascript: URL navigation, 390 CSS-pixel touch/mobile viewport. This reproduces URL decoding, not physical Safari bookmark storage or Orion UI.",
+  "browser": "156.0.8078.79",
+  "passed": 11,
+  "checks": [
+    "URL normalization and exactly one decode preserve the complete executable source",
+    "Historical raw modulo payload reproduces an actual javascript URL syntax failure",
+    "Historical full unescaped bookmarklet fails before the inspector opens",
+    "installable file opens through actual javascript URL activation without discovery requests",
+    "installable file preserves exact signed video and font URLs for row Copy",
+    "installable file runs worker regex and CSS after URL decoding",
+    "installable file toggles and relaunches through javascript navigation",
+    "preview Copy payload opens through actual javascript URL activation without discovery requests",
+    "preview Copy payload preserves exact signed video and font URLs for row Copy",
+    "preview Copy payload runs worker regex and CSS after URL decoding",
+    "preview Copy payload toggles and relaunches through javascript navigation"
+  ]
+}
+
+COMMAND: node tests/chrome-extension.cjs
+RESULT: PASS (exit 0)
+Passed MV3 permissions/assets, exact engine provenance, protected-page filtering, main-frame launch/toggle, explicit errors and retry checks.
+
+COMMAND: node tests/settings-touch.cjs
+RESULT: PASS (exit 0)
+{
+  "passed": [
+    "Preference validation and safe defaults",
+    "Live appearance and height changes",
+    "Per-site save and storage failures",
+    "Settings/list transitions",
+    "Title bar touch start and failed pointer capture",
+    "Tracking after capture loss; other fingers ignored",
+    "Independent Peek resizing; cancel and close cleanup",
+    "Touch-event fallback and keyboard resize"
+  ],
+  "visual_iPhone_test": "Not performed"
+}
+
+COMMAND: node tests/media-fonts.cjs
+RESULT: PASS (exit 0)
+Passed focused video/font discovery, CSS bases/imports, blocked CSSOM, signed URLs, MIME/context, deduplication, and exclusion checks.
+
+COMMAND: NOUS_ENTRY=bookmarklet node tests/entrypoints.cjs
+RESULT: PASS (exit 0)
+Passed synthetic bookmarklet entry-point interactions for filtering, copy fallback, JSON export, minimize, expand, settings, previews, both drag handles, short viewport, close and repeated launch.
+
+COMMAND: NOUS_ENTRY=bookmarklet node tests/trace.cjs
+RESULT: PASS (exit 0)
+Passed 32 Trace checks (bookmarklet): retained discovery metadata, duplicates, safe omission, preview warnings/errors, stale callbacks and reopen.
+
+COMMAND: NOUS_ENTRY=bookmarklet node tests/content-ui-browser.cjs
+RESULT: PASS (exit 0)
+Passed 54 Content UI checks (bookmarklet) at mobile/desktop sizes: lazy activation, search/category/record copy, stable live expansion, all exports/redaction, history/import/limits, rescan, filters/settings restoration and cleanup.
+
+COMMAND: NOUS_ENTRY=bookmarklet node tests/capture-diagnostics-browser.cjs
+RESULT: PASS (exit 0)
+{
+  "entry": "bookmarklet",
+  "environment": "Chromium 390x844 mobile/touch emulation, not physical Safari",
+  "passed": 16,
+  "checks": [
+    "Title provenance does not imply rendered extraction or a saved capture",
+    "Hydration, custom elements and bare body text use attributed fallback",
+    "whenIdle drains queued incremental mutations before capture",
+    "Fallback identity, diagnostics and text survive persistence/import/exports",
+    "Structured ownership prevents fallback duplication and excludes private/hidden/nonrendered text",
+    "Fallback display-contents exports stay visible and immediate privacy changes are redacted",
+    "Class changes and open Shadow DOM insertion are observed without polling",
+    "Loading document is diagnosed and readiness events resume extraction",
+    "Stylesheet readiness rediscovers text without changing its DOM",
+    "Access challenges are protected, not empty, and capture failures have causes",
+    "An accessible empty document differs from an inaccessible document",
+    "Storage failure preserves the in-memory capture and explains nonpersistence",
+    "Retention failure restores earlier captures instead of silently emptying the collection",
+    "Per-element failures are surfaced while unaffected rendered content continues",
+    "Large structured articles with whitespace do not acquire false fallback truncation",
+    "Actual UI distinguishes live observations, saved links and extraction diagnostics"
+  ]
+}
+
+COMMAND: NOUS_ENTRY=bookmarklet node tests/media-resolution-browser.cjs
+RESULT: PASS (exit 0)
+{
+  "entry": "bookmarklet",
+  "environment": "Chromium mobile/touch emulation 390x844; not physical iPhone Safari",
+  "passed": 30,
+  "checks": [
+    "HLS quality, codec, audio/subtitle groups and relative signed URLs",
+    "HLS segments, init ranges, encryption declarations and no key reads",
+    "DASH inherited templates, timeline/number formatting, tracks, ranges, DRM and single files",
+    "Malformed manifests, DTD rejection and missing declarations are explicit",
+    "Segment MIME declarations remain supporting evidence without file extensions",
+    "Large/live manifests yield and bound reference expansion",
+    "Data decoding is exact, bounded, asynchronous and rejects active MIME types",
+    "Streaming reads cancel over-limit bodies and preserve browser credential rules",
+    "Blob range inspection reports total size without reading the complete object",
+    "All discovery sources merge exact URLs without executing configuration",
+    "Inline discovery and configuration samples have explicit aggregate limits",
+    "Only the active URL inherits page playback evidence",
+    "Player-object sampling bounds serialization before creating JSON text",
+    "Opening and selecting media do not fetch or initiate playback",
+    "MP4 native metadata and actual playback, without autoplay",
+    "WebM and MOV metadata and actual playback",
+    "Native HLS capability gating and real clear-stream playback when advertised",
+    "Manifest inspection fetches one manifest and no tracks, segments, keys or licenses",
+    "Sources displays/copies the selected raw manifest and returns to ordinary HTML",
+    "Segments associate only with exact inspected declarations and cannot preview as full videos",
+    "DASH representations are inspectable without pretending MSE supplies a DASH player",
+    "Readable Blob preview is local and page-owned URLs survive closing",
+    "MediaSource and revoked blobs are distinguished conservatively without detaching the page",
+    "Data preview preserves raw Copy, excludes embedded bytes from shared exports and revokes owned URLs",
+    "Local manifests expose declarations without exporting inline payloads or local identifiers",
+    "Existing accessible players inspect locally; cross-origin frames stay inaccessible",
+    "Cross-origin manifest reads respect CORS without credential escalation",
+    "Malformed, expired, oversized and unsupported sources have meaningful failures",
+    "Selection changes cancel reads and stale native events cannot change the next inspection",
+    "No keys/licenses, extracted scripts, getters or unselected assets were executed/read"
+  ]
+}
+

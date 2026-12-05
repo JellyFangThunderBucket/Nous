@@ -1,0 +1,257 @@
+{
+  "sourceSha256": "0f0c99cb4d72f533e4c512b07a3c768e79b922e83b9c8542a5e91fce4a3d7c53",
+  "automatedEnvironment": "Chromium 390x844 CSS-pixel mobile/touch emulation; not a physical rerun",
+  "physicalReport": "PHYSICAL_VALIDATION.json",
+  "physicalStylingRetest": "not yet performed",
+  "runs": [
+    {
+      "name": "workbench-status-browser",
+      "mode": "source",
+      "status": 0,
+      "file": "status-workbench-status-browser-source.log",
+      "group": "status",
+      "command": "NOUS_ENTRY=source node tests/workbench-status-browser.cjs",
+      "logSha256": "b5b9430c93ef58405c3d01468bad814ab62757a3db6dceb8185716aaed81448a"
+    },
+    {
+      "name": "workbench-status-browser",
+      "mode": "bookmarklet",
+      "status": 0,
+      "file": "status-workbench-status-browser-bookmarklet.log",
+      "group": "status",
+      "command": "NOUS_ENTRY=bookmarklet node tests/workbench-status-browser.cjs",
+      "logSha256": "212f0179387417f0fcc4b7cf5b61d64b2dd04f46cc5b57acf7ebe56122ca34d1"
+    },
+    {
+      "name": "workbench-status-browser",
+      "mode": "preview",
+      "status": 0,
+      "file": "status-workbench-status-browser-preview.log",
+      "group": "status",
+      "command": "NOUS_ENTRY=preview node tests/workbench-status-browser.cjs",
+      "logSha256": "3fc9b78233836007cdb386f0931c2d0d301bf5f7ea7e18b9723fe82cdea33aa5"
+    },
+    {
+      "name": "workbench-status-browser",
+      "mode": "chrome",
+      "status": 0,
+      "file": "status-workbench-status-browser-chrome.log",
+      "group": "status",
+      "command": "NOUS_ENTRY=chrome node tests/workbench-status-browser.cjs",
+      "logSha256": "d202a9773a0acac113dbb0d6c9768b1635e2c95b7b104d8e58737e2ce56b74f0"
+    },
+    {
+      "name": "workbench-browser",
+      "mode": "source",
+      "status": 0,
+      "file": "workbench-workbench-browser-source.log",
+      "group": "workbench",
+      "command": "NOUS_ENTRY=source node tests/workbench-browser.cjs",
+      "logSha256": "5bb165db9694d25c04355ed76b991f970f7f742cace3b377ea097552ea7e1ab1"
+    },
+    {
+      "name": "workbench-browser",
+      "mode": "bookmarklet",
+      "status": 0,
+      "file": "workbench-workbench-browser-bookmarklet.log",
+      "group": "workbench",
+      "command": "NOUS_ENTRY=bookmarklet node tests/workbench-browser.cjs",
+      "logSha256": "11f522db75f57bf27e010d870b5f7a8a995adfa25b9ef3e250713fc8c6ada085"
+    },
+    {
+      "name": "workbench-browser",
+      "mode": "preview",
+      "status": 0,
+      "file": "workbench-workbench-browser-preview.log",
+      "group": "workbench",
+      "command": "NOUS_ENTRY=preview node tests/workbench-browser.cjs",
+      "logSha256": "f7f18dd2c88f8a4b468e054644dbd9e9ed1f81ea129fe7168d20b8792dcd0ed9"
+    },
+    {
+      "name": "workbench-browser",
+      "mode": "chrome",
+      "status": 0,
+      "file": "workbench-workbench-browser-chrome.log",
+      "group": "workbench",
+      "command": "NOUS_ENTRY=chrome node tests/workbench-browser.cjs",
+      "logSha256": "eef30037f4bca9c44877e7b0a550685b8942a0b870c83b29ab78c6d8b5a22f28"
+    },
+    {
+      "name": "core",
+      "status": 0,
+      "file": "support-core.log",
+      "group": "support",
+      "command": "node tests/core.cjs",
+      "logSha256": "2caaaf0f7b54dc3b0f6fd01e70bb1987c5eb94b9771b7a95f2532ca7681d9d43"
+    },
+    {
+      "name": "workbench",
+      "status": 0,
+      "file": "support-workbench.log",
+      "group": "support",
+      "command": "node tests/workbench.cjs",
+      "logSha256": "a7320f47e4ea122b995a6693a03d6fe27a1297d2838adb270fe7632b8e0d3368"
+    },
+    {
+      "name": "workbench-safety-browser",
+      "status": 0,
+      "file": "support-workbench-safety-browser.log",
+      "group": "support",
+      "command": "node tests/workbench-safety-browser.cjs",
+      "logSha256": "6e477d778a29441626059f2e7693d05cd6bf4c46aa46d728621eeb61aba3b775"
+    },
+    {
+      "name": "bookmarklet-url-browser",
+      "status": 0,
+      "file": "support-bookmarklet-url-browser.log",
+      "group": "support",
+      "command": "node tests/bookmarklet-url-browser.cjs",
+      "logSha256": "ad306fcb0994016649c86244053bf09605fefb3258a3e9d7dca487cde11964df"
+    },
+    {
+      "name": "chrome-extension",
+      "status": 0,
+      "file": "support-chrome-extension.log",
+      "group": "support",
+      "command": "node tests/chrome-extension.cjs",
+      "logSha256": "5cc5ac1a328389899a7cadbae8b5710304776350e0938254004aa596ea8784fd"
+    },
+    {
+      "name": "settings-touch",
+      "status": 0,
+      "file": "support-settings-touch.log",
+      "group": "support",
+      "command": "node tests/settings-touch.cjs",
+      "logSha256": "ca310b248c18d3b0c7da6a0ae7ce48590ec45fcaf5c208297098cecf2e4f2129"
+    },
+    {
+      "name": "media-fonts",
+      "status": 0,
+      "file": "support-media-fonts.log",
+      "group": "support",
+      "command": "node tests/media-fonts.cjs",
+      "logSha256": "b9c84e9bdeca0e57bcbc852d53524f0186a4d10b411907ca9205d9d0018ceab8"
+    },
+    {
+      "name": "entrypoints",
+      "mode": "bookmarklet",
+      "status": 0,
+      "file": "support-entrypoints-bookmarklet.log",
+      "group": "support",
+      "command": "NOUS_ENTRY=bookmarklet node tests/entrypoints.cjs",
+      "logSha256": "5c099850e6b18866e9b2679851fa5efccbd2fe19295ef855a32792abd4df26a4"
+    },
+    {
+      "name": "trace",
+      "mode": "bookmarklet",
+      "status": 0,
+      "file": "support-trace-bookmarklet.log",
+      "group": "support",
+      "command": "NOUS_ENTRY=bookmarklet node tests/trace.cjs",
+      "logSha256": "7423a776a2d3d71b9662ccc4568be463ddd5a7c11ce1e293005c6fd43d69c5db"
+    },
+    {
+      "name": "content-ui-browser",
+      "mode": "bookmarklet",
+      "status": 0,
+      "file": "support-content-ui-browser-bookmarklet.log",
+      "group": "support",
+      "command": "NOUS_ENTRY=bookmarklet node tests/content-ui-browser.cjs",
+      "logSha256": "c2b0d3fdd40d6deee8530fd54d6b887ae4136c27011cfe6ec5b1a5200ba5155f"
+    },
+    {
+      "name": "capture-diagnostics-browser",
+      "mode": "bookmarklet",
+      "status": 0,
+      "file": "support-capture-diagnostics-browser-bookmarklet.log",
+      "group": "support",
+      "command": "NOUS_ENTRY=bookmarklet node tests/capture-diagnostics-browser.cjs",
+      "logSha256": "87637800b4cac10c8cd7fc30487a8805314ee208109c2f7852fd023d15e59f09"
+    },
+    {
+      "name": "media-resolution-browser",
+      "mode": "bookmarklet",
+      "status": 0,
+      "file": "support-media-resolution-browser-bookmarklet.log",
+      "group": "support",
+      "command": "NOUS_ENTRY=bookmarklet node tests/media-resolution-browser.cjs",
+      "logSha256": "b9aace5dd7e14aaad0a5d633f56cf99a641b90de84dd0401cc9f7b94525d69f9"
+    }
+  ],
+  "invocations": 20,
+  "passed": 20,
+  "failed": 0,
+  "skipped": 0,
+  "statusScenariosPerEntry": {
+    "source": 24,
+    "bookmarklet": 24,
+    "preview": 24,
+    "chrome": 24
+  },
+  "workbenchScenariosPerEntry": {
+    "source": 25,
+    "bookmarklet": 25,
+    "preview": 25,
+    "chrome": 25
+  },
+  "contrast": [
+    {
+      "theme": "light",
+      "type": "info",
+      "foreground": "rgb(64, 83, 75)",
+      "background": "rgb(238, 242, 240)",
+      "ratio": 7.27
+    },
+    {
+      "theme": "light",
+      "type": "success",
+      "foreground": "rgb(23, 96, 59)",
+      "background": "rgb(230, 244, 235)",
+      "ratio": 6.67
+    },
+    {
+      "theme": "light",
+      "type": "error",
+      "foreground": "rgb(159, 32, 42)",
+      "background": "rgb(253, 235, 237)",
+      "ratio": 6.74
+    },
+    {
+      "theme": "light",
+      "type": "warning",
+      "foreground": "rgb(115, 70, 0)",
+      "background": "rgb(255, 241, 204)",
+      "ratio": 7.18
+    },
+    {
+      "theme": "dark",
+      "type": "info",
+      "foreground": "rgb(207, 219, 213)",
+      "background": "rgb(39, 51, 45)",
+      "ratio": 9.23
+    },
+    {
+      "theme": "dark",
+      "type": "success",
+      "foreground": "rgb(169, 228, 190)",
+      "background": "rgb(22, 59, 41)",
+      "ratio": 8.59
+    },
+    {
+      "theme": "dark",
+      "type": "error",
+      "foreground": "rgb(255, 184, 189)",
+      "background": "rgb(71, 35, 43)",
+      "ratio": 8.32
+    },
+    {
+      "theme": "dark",
+      "type": "warning",
+      "foreground": "rgb(255, 214, 138)",
+      "background": "rgb(73, 52, 13)",
+      "ratio": 8.56
+    }
+  ],
+  "minimumTextContrast": 6.67,
+  "minimumRequiredTextContrast": 4.5
+}

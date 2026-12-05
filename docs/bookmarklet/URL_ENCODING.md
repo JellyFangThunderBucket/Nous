@@ -10,7 +10,7 @@ The raw full payload fails with a syntax error under actual Chromium javascript:
 2. Edit the existing Nous bookmark in Safari and replace its entire URL with that line. Keep the %25/%23 escapes intact; do not decode the file or substitute Nous_Source.js.
 3. Visit an ordinary HTTP(S) webpage and tap the saved bookmark. If it still fails, test whether a separate short javascript:alert('Nous test') bookmark runs on that same page, and report the Safari/iOS version and page URL or domain.
 
-This remains a standalone local bookmarklet. No loader, network dependency, server, permission, app-engine change or access-control workaround is added. The existing working Orion bookmark is not automatically changed. Physical Safari/Orion bookmark handling must be checked on those devices; the confirmed desktop URL-decoding reproduction does not establish the final iPhone result or rule out page restrictions, disabled JavaScript or bookmark truncation.
+This remains a standalone local bookmarklet. No loader, network dependency, server, permission, app-engine change or access-control workaround is added. The existing working Orion bookmark is not automatically changed. The user subsequently confirmed corrected installation/launch and the listed workflows on native Safari, iPhone 17 Pro Max / iOS 27.0, using this build; see the [physical validation record](../safari/PHYSICAL_VALIDATION.md). That scoped report does not establish other devices/pages, Orion handling, untested export formats or later builds.
 
 ## Executed verification
 

@@ -1,3 +1,11 @@
+# Unreleased — Semantic workbench status feedback
+
+- Record the user's physical Safari validation of build 72e9000 on iPhone 17 Pro Max / iOS 27.0, including repeat-confirmed capture persistence and the retrieved Source Sans Pro Bold TrueType font. Scope the report to completed checks; CSV/TSV/Markdown/HTML exports remain unverified on that device.
+- Give workbench errors a red icon/label, warnings amber, successful operations green and informational messages neutral styling, with contrasting light/dark palettes and accessible text.
+- Preserve previous successful results, selection and expanded inspection after extraction failures. Regenerate shared source, bookmarklet, preview and Chrome distribution and add focused regression/contrast checks.
+
+[Physical-device record](docs/safari/PHYSICAL_VALIDATION.md) · [styling and verification](docs/safari/STATUS_STYLING.md).
+
 # Unreleased — Safari bookmarklet URL encoding
 
 - Preserve JavaScript through actual javascript: URL decoding by escaping percent signs and fragment delimiters; guard exact source round-trip during packaging.
