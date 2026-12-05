@@ -1,0 +1,394 @@
+{
+  "schema": "nous-extraction-config",
+  "version": 1,
+  "rules": [
+    {
+      "id": "user.example.urls",
+      "name": "HTTP / HTTPS URLs",
+      "category": "Examples · URLs",
+      "method": "regex",
+      "source": "pasted",
+      "pattern": "https?:\\/\\/[^\\s<>\"\\x60]+",
+      "flags": "gi",
+      "output": "text",
+      "attribute": "",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.github",
+      "name": "GitHub URLs (web and API)",
+      "category": "Examples · URLs",
+      "method": "regex",
+      "source": "pasted",
+      "pattern": "https?:\\/\\/(?:api\\.)?github\\.com(?:\\/[^\\s<>\"\\x60]*)?",
+      "flags": "gi",
+      "output": "text",
+      "attribute": "",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.github-repos",
+      "name": "GitHub repository URLs",
+      "category": "Examples · URLs",
+      "method": "regex",
+      "source": "pasted",
+      "pattern": "https?:\\/\\/github\\.com\\/[^\\s/?#]+\\/[^\\s/?#]+",
+      "flags": "gi",
+      "output": "text",
+      "attribute": "",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.domains",
+      "name": "Domain names from HTTP URLs",
+      "category": "Examples · URLs",
+      "method": "regex",
+      "source": "pasted",
+      "pattern": "https?:\\/\\/([^\\s/:?#]+)",
+      "flags": "gi",
+      "output": "text",
+      "attribute": "",
+      "group": "1",
+      "stages": []
+    },
+    {
+      "id": "user.example.email",
+      "name": "Email addresses",
+      "category": "Examples · Identifiers",
+      "method": "regex",
+      "source": "pasted",
+      "pattern": "[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,63}",
+      "flags": "gi",
+      "output": "text",
+      "attribute": "",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.ipv4",
+      "name": "IPv4 candidates",
+      "category": "Examples · Identifiers",
+      "method": "regex",
+      "source": "pasted",
+      "pattern": "\\b(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\b",
+      "flags": "g",
+      "output": "text",
+      "attribute": "",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.uuid",
+      "name": "UUIDs",
+      "category": "Examples · Identifiers",
+      "method": "regex",
+      "source": "pasted",
+      "pattern": "\\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\b",
+      "flags": "gi",
+      "output": "text",
+      "attribute": "",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.iso",
+      "name": "ISO timestamps",
+      "category": "Examples · Identifiers",
+      "method": "regex",
+      "source": "pasted",
+      "pattern": "\\b\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:?\\d{2})\\b",
+      "flags": "g",
+      "output": "text",
+      "attribute": "",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.numbers",
+      "name": "Numeric values",
+      "category": "Examples · Identifiers",
+      "method": "regex",
+      "source": "pasted",
+      "pattern": "\\b\\d+(?:\\.\\d+)?\\b",
+      "flags": "g",
+      "output": "text",
+      "attribute": "",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.jsonld",
+      "name": "JSON-LD blocks",
+      "category": "Examples · Metadata",
+      "method": "css",
+      "source": "html",
+      "pattern": "script[type=\"application/ld+json\"]",
+      "flags": "",
+      "output": "json",
+      "attribute": "",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.opengraph",
+      "name": "Open Graph metadata",
+      "category": "Examples · Metadata",
+      "method": "css",
+      "source": "html",
+      "pattern": "meta[property^=\"og:\"]",
+      "flags": "",
+      "output": "attribute",
+      "attribute": "content",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.canonical",
+      "name": "Canonical URLs",
+      "category": "Examples · Metadata",
+      "method": "css",
+      "source": "html",
+      "pattern": "link[rel~=\"canonical\"]",
+      "flags": "",
+      "output": "link",
+      "attribute": "",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.images",
+      "name": "Image URLs",
+      "category": "Examples · Media",
+      "method": "css",
+      "source": "html",
+      "pattern": "img[src],img[data-src],source[srcset]",
+      "flags": "",
+      "output": "image",
+      "attribute": "",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.video",
+      "name": "Video URLs (scanner)",
+      "category": "Examples · Media",
+      "method": "jsonpath",
+      "source": "resources",
+      "pattern": "$[*]",
+      "flags": "",
+      "output": "text",
+      "attribute": "",
+      "group": "",
+      "stages": [
+        {
+          "op": "fieldFilter",
+          "value": "type",
+          "to": "Video"
+        },
+        {
+          "op": "jsonField",
+          "value": "value"
+        }
+      ]
+    },
+    {
+      "id": "user.example.hls",
+      "name": "HLS manifest URLs",
+      "category": "Examples · Media",
+      "method": "regex",
+      "source": "resources",
+      "pattern": "https?:\\/\\/[^\\s<>\"\\x60]*\\.m3u8(?:[?#][^\\s<>\"\\x60]*)?",
+      "flags": "gi",
+      "output": "text",
+      "attribute": "",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.fonts",
+      "name": "Font file URLs (scanner)",
+      "category": "Examples · Media",
+      "method": "jsonpath",
+      "source": "resources",
+      "pattern": "$[*]",
+      "flags": "",
+      "output": "text",
+      "attribute": "",
+      "group": "",
+      "stages": [
+        {
+          "op": "fieldFilter",
+          "value": "font",
+          "to": "true"
+        },
+        {
+          "op": "jsonField",
+          "value": "value"
+        }
+      ]
+    },
+    {
+      "id": "user.example.markdown",
+      "name": "Markdown links",
+      "category": "Examples · Markup",
+      "method": "regex",
+      "source": "pasted",
+      "pattern": "\\[(?<label>[^\\]\\n]+)\\]\\((?<url>https?:\\/\\/[^\\s)]+)\\)",
+      "flags": "g",
+      "output": "text",
+      "attribute": "",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.headings",
+      "name": "HTML headings",
+      "category": "Examples · Markup",
+      "method": "css",
+      "source": "html",
+      "pattern": "h1,h2,h3,h4,h5,h6",
+      "flags": "",
+      "output": "text",
+      "attribute": "",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.scripts",
+      "name": "Script sources",
+      "category": "Examples · Markup",
+      "method": "css",
+      "source": "html",
+      "pattern": "script[src]",
+      "flags": "",
+      "output": "attribute",
+      "attribute": "src",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.stylesheets",
+      "name": "Stylesheet references",
+      "category": "Examples · Markup",
+      "method": "css",
+      "source": "html",
+      "pattern": "link[rel~=\"stylesheet\"]",
+      "flags": "",
+      "output": "link",
+      "attribute": "",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.data",
+      "name": "HTML data attributes",
+      "category": "Examples · Markup",
+      "method": "css",
+      "source": "html",
+      "pattern": "*",
+      "flags": "",
+      "output": "data",
+      "attribute": "",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.json-values",
+      "name": "JSON values and original paths",
+      "category": "Examples · Structured",
+      "method": "jsonpath",
+      "source": "json",
+      "pattern": "$.*",
+      "flags": "",
+      "output": "text",
+      "attribute": "",
+      "group": "",
+      "stages": []
+    },
+    {
+      "id": "user.example.xpath-headings",
+      "name": "XPath headings",
+      "category": "Examples · Markup",
+      "method": "xpath",
+      "source": "html",
+      "pattern": "//h1 | //h2 | //h3",
+      "flags": "",
+      "output": "text",
+      "attribute": "",
+      "group": "",
+      "stages": []
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "user.example.public-urls",
+      "name": "Normalize public URLs, filter GitHub, deduplicate and sort",
+      "category": "Examples",
+      "stages": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "urlNormalize"
+        },
+        {
+          "op": "domain",
+          "value": "github.com",
+          "subdomains": true
+        },
+        {
+          "op": "dedupe"
+        },
+        {
+          "op": "sort"
+        }
+      ]
+    },
+    {
+      "id": "user.example.save-export",
+      "name": "Save URL results and export JSON on Run",
+      "category": "Examples",
+      "stages": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "urlNormalize"
+        },
+        {
+          "op": "dedupe"
+        },
+        {
+          "op": "sort"
+        },
+        {
+          "op": "save"
+        },
+        {
+          "op": "export",
+          "value": "json"
+        }
+      ]
+    },
+    {
+      "id": "user.example.markdown-targets",
+      "name": "Select named Markdown URLs",
+      "category": "Examples",
+      "stages": [
+        {
+          "op": "group",
+          "value": "url"
+        },
+        {
+          "op": "urlNormalize"
+        },
+        {
+          "op": "dedupe"
+        }
+      ]
+    }
+  ]
+}

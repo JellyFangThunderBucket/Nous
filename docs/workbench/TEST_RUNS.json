@@ -1,0 +1,518 @@
+{
+  "sourceSha256": "4bce5988c93e0fd171e33efef167754fc26d13b7ffe3a5972bea17cc3f3cc2d0",
+  "baselineCommit": "cf000ad1b8158398b18f2f91517fa9ffc2fee000",
+  "currentMain": "e2ff7f8df8448fbdb44a964909775b221f35f3c8",
+  "mainTreeMatchesBaseline": true,
+  "checkpointCommit": "74df9108197a15a16695be2e1a782363582477e6",
+  "scripts": 34,
+  "invocations": 52,
+  "passed": 47,
+  "skipped": 5,
+  "failed": 0,
+  "workbench": {
+    "coreScenarios": 21,
+    "browserScenariosPerEntry": {
+      "source": 25,
+      "bookmarklet": 25,
+      "preview": 25,
+      "chrome": 25
+    },
+    "safetyScenarios": 17
+  },
+  "runs": [
+    {
+      "name": "core",
+      "status": 0,
+      "skipped": false,
+      "file": "node-core.log",
+      "group": "node",
+      "command": "node tests/core.cjs",
+      "logSha256": "a084390c6de3ea170a4e3f89f9cc64a9041858333c26be338a7905407595c1dc"
+    },
+    {
+      "name": "discovery",
+      "status": 0,
+      "skipped": false,
+      "file": "node-discovery.log",
+      "group": "node",
+      "command": "node tests/discovery.cjs",
+      "logSha256": "35bcf5f41d8c1ada43a652800b2eca618b3ee909acce1031e5d0a2ef687dd993"
+    },
+    {
+      "name": "media-fonts",
+      "status": 0,
+      "skipped": false,
+      "file": "node-media-fonts.log",
+      "group": "node",
+      "command": "node tests/media-fonts.cjs",
+      "logSha256": "b9c84e9bdeca0e57bcbc852d53524f0186a4d10b411907ca9205d9d0018ceab8"
+    },
+    {
+      "name": "settings-touch",
+      "status": 0,
+      "skipped": false,
+      "file": "node-settings-touch.log",
+      "group": "node",
+      "command": "node tests/settings-touch.cjs",
+      "logSha256": "ca310b248c18d3b0c7da6a0ae7ce48590ec45fcaf5c208297098cecf2e4f2129"
+    },
+    {
+      "name": "inspection-history",
+      "status": 0,
+      "skipped": false,
+      "file": "node-inspection-history.log",
+      "group": "node",
+      "command": "node tests/inspection-history.cjs",
+      "logSha256": "e635d77d82c8cd0a0716303c7683a6a11064b1a9f35b5ed376ffad2728ea8b69"
+    },
+    {
+      "name": "refinement",
+      "status": 0,
+      "skipped": false,
+      "file": "node-refinement.log",
+      "group": "node",
+      "command": "node tests/refinement.cjs",
+      "logSha256": "54ae0e77c04f2a6e6120599c7b63df0cedfc32c62d6d97fe10b511faed26162d"
+    },
+    {
+      "name": "personalize",
+      "status": 0,
+      "skipped": false,
+      "file": "node-personalize.log",
+      "group": "node",
+      "command": "node tests/personalize.cjs",
+      "logSha256": "7d08bae59cc3f420898a3fe513bdb14df371eef46f287e15ede7b6aeb1c647c3"
+    },
+    {
+      "name": "reveal",
+      "status": 0,
+      "skipped": false,
+      "file": "node-reveal.log",
+      "group": "node",
+      "command": "node tests/reveal.cjs",
+      "logSha256": "7895f007c031507ee0ad034fed11dd6a33fc144698e7b5a3362c9319b92c4c4c"
+    },
+    {
+      "name": "content",
+      "status": 0,
+      "skipped": false,
+      "file": "node-content.log",
+      "group": "node",
+      "command": "node tests/content.cjs",
+      "logSha256": "648a58af037dde69ccfaedf539e9682f70476faa317db8e787fa08987d6f4516"
+    },
+    {
+      "name": "chrome-extension",
+      "status": 0,
+      "skipped": false,
+      "file": "node-chrome-extension.log",
+      "group": "node",
+      "command": "node tests/chrome-extension.cjs",
+      "logSha256": "5cc5ac1a328389899a7cadbae8b5710304776350e0938254004aa596ea8784fd"
+    },
+    {
+      "name": "accuracy-integrity",
+      "status": 0,
+      "skipped": false,
+      "file": "node-accuracy-integrity.log",
+      "group": "node",
+      "command": "node tests/accuracy-integrity.cjs",
+      "logSha256": "8b6ce64952426acf8209788eded1b109a0b2e2683f0150eab57cd50f8b72de1f"
+    },
+    {
+      "name": "entrypoints",
+      "mode": "source",
+      "status": 0,
+      "skipped": false,
+      "file": "node-entrypoints-source.log",
+      "group": "node",
+      "command": "NOUS_ENTRY=source node tests/entrypoints.cjs",
+      "logSha256": "2b78d6094f9b82b0b6c72dd92c457bc5cd4d01bf356c6f20a94a5b2a99692ed0"
+    },
+    {
+      "name": "entrypoints",
+      "mode": "bookmarklet",
+      "status": 0,
+      "skipped": false,
+      "file": "node-entrypoints-bookmarklet.log",
+      "group": "node",
+      "command": "NOUS_ENTRY=bookmarklet node tests/entrypoints.cjs",
+      "logSha256": "5c099850e6b18866e9b2679851fa5efccbd2fe19295ef855a32792abd4df26a4"
+    },
+    {
+      "name": "entrypoints",
+      "mode": "preview",
+      "status": 0,
+      "skipped": false,
+      "file": "node-entrypoints-preview.log",
+      "group": "node",
+      "command": "NOUS_ENTRY=preview node tests/entrypoints.cjs",
+      "logSha256": "6df5a7bafd99afdc834841e5c7156ceb0c3717c2c5ebb608a28ddb7588c5a782"
+    },
+    {
+      "name": "trace",
+      "mode": "source",
+      "status": 0,
+      "skipped": false,
+      "file": "node-trace-source.log",
+      "group": "node",
+      "command": "NOUS_ENTRY=source node tests/trace.cjs",
+      "logSha256": "72df3617a76d4da76b692bcf99655bc1b9e7f5aa9aebd825c3865aa9d3e103b4"
+    },
+    {
+      "name": "trace",
+      "mode": "bookmarklet",
+      "status": 0,
+      "skipped": false,
+      "file": "node-trace-bookmarklet.log",
+      "group": "node",
+      "command": "NOUS_ENTRY=bookmarklet node tests/trace.cjs",
+      "logSha256": "7423a776a2d3d71b9662ccc4568be463ddd5a7c11ce1e293005c6fd43d69c5db"
+    },
+    {
+      "name": "trace",
+      "mode": "preview",
+      "status": 0,
+      "skipped": false,
+      "file": "node-trace-preview.log",
+      "group": "node",
+      "command": "NOUS_ENTRY=preview node tests/trace.cjs",
+      "logSha256": "25a03a32d16010359273085fa6c1648fbff98b501078200b64c71e85f5e79f0a"
+    },
+    {
+      "name": "content-preservation",
+      "baseline": "/workspace/work/nous-workbench/before/Nous_Source.js",
+      "status": 0,
+      "skipped": false,
+      "file": "node-content-preservation.log",
+      "group": "node",
+      "command": "NOUS_BASELINE=/workspace/work/nous-workbench/before/Nous_Source.js node tests/content-preservation.cjs",
+      "logSha256": "bdb9d3197b1153c37c3181761b7a4fb9ca6380658b1f9e8bab8285f9cd8b9ee5"
+    },
+    {
+      "name": "preservation",
+      "status": 0,
+      "skipped": true,
+      "file": "node-preservation.log",
+      "group": "node",
+      "command": "node tests/preservation.cjs",
+      "logSha256": "a24ef7e009dc72718753e7ac731e0c80c9caaf812ee2ab15e536878361634f9f"
+    },
+    {
+      "name": "trace-preservation",
+      "status": 0,
+      "skipped": true,
+      "file": "node-trace-preservation.log",
+      "group": "node",
+      "command": "node tests/trace-preservation.cjs",
+      "logSha256": "1cdcafb87f4d9154539ffc1d2a49ced4bafd29bd13b5148be7817dee5a7a0070"
+    },
+    {
+      "name": "sources-preservation",
+      "status": 0,
+      "skipped": true,
+      "file": "node-sources-preservation.log",
+      "group": "node",
+      "command": "node tests/sources-preservation.cjs",
+      "logSha256": "970ddf891eae4366b28957335b6951cbb4081113977a47b658a7ad6458071f9e"
+    },
+    {
+      "name": "personalize-preservation",
+      "status": 0,
+      "skipped": true,
+      "file": "node-personalize-preservation.log",
+      "group": "node",
+      "command": "node tests/personalize-preservation.cjs",
+      "logSha256": "23b924f6d5e31d078cdfc35dbec6c9b46a836aa0a27a0657dc18038398f32b8e"
+    },
+    {
+      "name": "accuracy-repro",
+      "status": 0,
+      "skipped": false,
+      "file": "focus-accuracy-repro.log",
+      "group": "focus",
+      "command": "node tests/accuracy-repro.cjs",
+      "logSha256": "d433de64fcac7efed90ea5d90176697eb2b6e3540204a117e4aa964aaff39482"
+    },
+    {
+      "name": "accuracy-live-browser",
+      "status": 0,
+      "skipped": false,
+      "file": "focus-accuracy-live-browser.log",
+      "group": "focus",
+      "command": "node tests/accuracy-live-browser.cjs",
+      "logSha256": "dd53a05b160c56d00fd71c4a1287326df41ae9db8c7a5f314ef7fd58cb643205"
+    },
+    {
+      "name": "content-engine-browser",
+      "status": 0,
+      "skipped": false,
+      "file": "focus-content-engine-browser.log",
+      "group": "focus",
+      "command": "node tests/content-engine-browser.cjs",
+      "logSha256": "0b0923afbb3bcc7f387392675f6954e6b51fd9bce8eababf659d7dbffefc3219"
+    },
+    {
+      "name": "accuracy-exports-browser",
+      "status": 0,
+      "skipped": false,
+      "file": "focus-accuracy-exports-browser.log",
+      "group": "focus",
+      "command": "node tests/accuracy-exports-browser.cjs",
+      "logSha256": "6a8af83e71a1d9618ea0f5b4939ea696ad5d5c178d8dc1835f4d15e1ec82d0aa"
+    },
+    {
+      "name": "content-ui-browser",
+      "mode": "source",
+      "status": 0,
+      "skipped": false,
+      "file": "ui-content-ui-browser-source.log",
+      "group": "ui",
+      "command": "NOUS_ENTRY=source node tests/content-ui-browser.cjs",
+      "logSha256": "e6a0b1a816452ba95e285ff4c4fd37ac64f60000838ab8a78e948cd0d8acebb4"
+    },
+    {
+      "name": "content-ui-browser",
+      "mode": "bookmarklet",
+      "status": 0,
+      "skipped": false,
+      "file": "ui-content-ui-browser-bookmarklet.log",
+      "group": "ui",
+      "command": "NOUS_ENTRY=bookmarklet node tests/content-ui-browser.cjs",
+      "logSha256": "c2b0d3fdd40d6deee8530fd54d6b887ae4136c27011cfe6ec5b1a5200ba5155f"
+    },
+    {
+      "name": "content-ui-browser",
+      "mode": "preview",
+      "status": 0,
+      "skipped": false,
+      "file": "ui-content-ui-browser-preview.log",
+      "group": "ui",
+      "command": "NOUS_ENTRY=preview node tests/content-ui-browser.cjs",
+      "logSha256": "5ddec477a558f7d648c0b0e7e99b0ce80133bd0fe9063d9b5586056c22f65cb9"
+    },
+    {
+      "name": "content-ui-browser",
+      "mode": "chrome",
+      "status": 0,
+      "skipped": false,
+      "file": "ui-content-ui-browser-chrome.log",
+      "group": "ui",
+      "command": "NOUS_ENTRY=chrome node tests/content-ui-browser.cjs",
+      "logSha256": "8108a47ab82b0a1c5b57fbc38ffb57db56ea65224ecdc36ebd4fee0e4a52af27"
+    },
+    {
+      "name": "media-resolution-browser",
+      "mode": "source",
+      "status": 0,
+      "skipped": false,
+      "file": "media-media-resolution-browser-source.log",
+      "group": "media",
+      "command": "NOUS_ENTRY=source node tests/media-resolution-browser.cjs",
+      "logSha256": "3dbac0beed22d97b5d5bd108e029596ff0aec53d7744eccae6bb47b53c000b27"
+    },
+    {
+      "name": "media-resolution-browser",
+      "mode": "bookmarklet",
+      "status": 0,
+      "skipped": false,
+      "file": "media-media-resolution-browser-bookmarklet.log",
+      "group": "media",
+      "command": "NOUS_ENTRY=bookmarklet node tests/media-resolution-browser.cjs",
+      "logSha256": "b9aace5dd7e14aaad0a5d633f56cf99a641b90de84dd0401cc9f7b94525d69f9"
+    },
+    {
+      "name": "media-resolution-browser",
+      "mode": "preview",
+      "status": 0,
+      "skipped": false,
+      "file": "media-media-resolution-browser-preview.log",
+      "group": "media",
+      "command": "NOUS_ENTRY=preview node tests/media-resolution-browser.cjs",
+      "logSha256": "967ebd9061538b7ba90761608303335976c36f60e403deceed03c9ca9364a800"
+    },
+    {
+      "name": "media-resolution-browser",
+      "mode": "chrome",
+      "status": 0,
+      "skipped": false,
+      "file": "media-media-resolution-browser-chrome.log",
+      "group": "media",
+      "command": "NOUS_ENTRY=chrome node tests/media-resolution-browser.cjs",
+      "logSha256": "c5da30b3e03ef5f0ed63a1f613ba1c464b24ad1371bc6d46270259e4530fbd7f"
+    },
+    {
+      "name": "trace-browser",
+      "status": 0,
+      "skipped": false,
+      "file": "legacy-trace-browser.log",
+      "group": "legacy",
+      "command": "node tests/trace-browser.cjs",
+      "logSha256": "b3f7a7d1791a652a86ec45465bc3fff20a6b709af19d74b5e096f854e3362925"
+    },
+    {
+      "name": "sources-preview-browser",
+      "status": 0,
+      "skipped": false,
+      "file": "legacy-sources-preview-browser.log",
+      "group": "legacy",
+      "command": "node tests/sources-preview-browser.cjs",
+      "logSha256": "b8834ef74977f7d2f285f55c274f7c2929128dce486e9e7bc717481482940d85"
+    },
+    {
+      "name": "personalize-browser",
+      "status": 0,
+      "skipped": false,
+      "file": "legacy-personalize-browser.log",
+      "group": "legacy",
+      "command": "node tests/personalize-browser.cjs",
+      "logSha256": "9ef258d0b15b02668f6aa24ef1c5eddc5a01c908480d69c093136fab95d850c0"
+    },
+    {
+      "name": "reveal-browser",
+      "mode": "source",
+      "status": 0,
+      "skipped": false,
+      "file": "legacy-reveal-browser-source.log",
+      "group": "legacy",
+      "command": "NOUS_ENTRY=source node tests/reveal-browser.cjs",
+      "logSha256": "5ccfa1836fc937c7fe9f6417d4e002ecc1aa8c4502048f5e4bdfbfbecb8d9fb5"
+    },
+    {
+      "name": "reveal-browser",
+      "mode": "bookmarklet",
+      "status": 0,
+      "skipped": false,
+      "file": "legacy-reveal-browser-bookmarklet.log",
+      "group": "legacy",
+      "command": "NOUS_ENTRY=bookmarklet node tests/reveal-browser.cjs",
+      "logSha256": "1a4ac6eddcc89d1de6cbbc9ce2ee9f6e175eeb9c34bd00478575d5dfb1ae932b"
+    },
+    {
+      "name": "reveal-browser",
+      "mode": "preview",
+      "status": 0,
+      "skipped": false,
+      "file": "legacy-reveal-browser-preview.log",
+      "group": "legacy",
+      "command": "NOUS_ENTRY=preview node tests/reveal-browser.cjs",
+      "logSha256": "d4434e51d38dfa985758c58e2284274602d75a7af82568cc1d3b0dd6380762e4"
+    },
+    {
+      "name": "chrome-extension-browser",
+      "status": 0,
+      "skipped": false,
+      "file": "legacy-chrome-extension-browser.log",
+      "group": "legacy",
+      "command": "node tests/chrome-extension-browser.cjs",
+      "logSha256": "30b140c5a84edcd6ad05966e30f7dd6e3fa4a9df5a323cf554f44aed70b3658f"
+    },
+    {
+      "name": "chrome-extension-install",
+      "status": 0,
+      "skipped": true,
+      "file": "legacy-chrome-extension-install.log",
+      "group": "legacy",
+      "command": "node tests/chrome-extension-install.cjs",
+      "logSha256": "4caa04b92e6ce360777f0d8bd75e54997e359d05ba31c35c8871fcede57692b0"
+    },
+    {
+      "name": "capture-diagnostics-browser",
+      "mode": "source",
+      "status": 0,
+      "skipped": false,
+      "file": "capture-capture-diagnostics-browser-source.log",
+      "group": "capture",
+      "command": "NOUS_ENTRY=source node tests/capture-diagnostics-browser.cjs",
+      "logSha256": "28383f658738a3e339d1abdd566de81cac105b4192bd7d547994a0bb8f7a03ae"
+    },
+    {
+      "name": "capture-diagnostics-browser",
+      "mode": "bookmarklet",
+      "status": 0,
+      "skipped": false,
+      "file": "capture-capture-diagnostics-browser-bookmarklet.log",
+      "group": "capture",
+      "command": "NOUS_ENTRY=bookmarklet node tests/capture-diagnostics-browser.cjs",
+      "logSha256": "87637800b4cac10c8cd7fc30487a8805314ee208109c2f7852fd023d15e59f09"
+    },
+    {
+      "name": "capture-diagnostics-browser",
+      "mode": "preview",
+      "status": 0,
+      "skipped": false,
+      "file": "capture-capture-diagnostics-browser-preview.log",
+      "group": "capture",
+      "command": "NOUS_ENTRY=preview node tests/capture-diagnostics-browser.cjs",
+      "logSha256": "7698f95f796dc2cd19743e6d6ec22f702d7cb5ae4136d663415138254726e7f6"
+    },
+    {
+      "name": "capture-diagnostics-browser",
+      "mode": "chrome",
+      "status": 0,
+      "skipped": false,
+      "file": "capture-capture-diagnostics-browser-chrome.log",
+      "group": "capture",
+      "command": "NOUS_ENTRY=chrome node tests/capture-diagnostics-browser.cjs",
+      "logSha256": "f0c38a9337b1f07d193b3e8bb99e7c3f7bc61853bd29e0fdc6699e589849ee68"
+    },
+    {
+      "name": "workbench",
+      "status": 0,
+      "skipped": false,
+      "file": "workbench-workbench.log",
+      "group": "workbench",
+      "command": "node tests/workbench.cjs",
+      "logSha256": "a7320f47e4ea122b995a6693a03d6fe27a1297d2838adb270fe7632b8e0d3368"
+    },
+    {
+      "name": "workbench-browser",
+      "mode": "source",
+      "status": 0,
+      "skipped": false,
+      "file": "workbench-workbench-browser-source.log",
+      "group": "workbench",
+      "command": "NOUS_ENTRY=source node tests/workbench-browser.cjs",
+      "logSha256": "5bb165db9694d25c04355ed76b991f970f7f742cace3b377ea097552ea7e1ab1"
+    },
+    {
+      "name": "workbench-browser",
+      "mode": "bookmarklet",
+      "status": 0,
+      "skipped": false,
+      "file": "workbench-workbench-browser-bookmarklet.log",
+      "group": "workbench",
+      "command": "NOUS_ENTRY=bookmarklet node tests/workbench-browser.cjs",
+      "logSha256": "11f522db75f57bf27e010d870b5f7a8a995adfa25b9ef3e250713fc8c6ada085"
+    },
+    {
+      "name": "workbench-browser",
+      "mode": "preview",
+      "status": 0,
+      "skipped": false,
+      "file": "workbench-workbench-browser-preview.log",
+      "group": "workbench",
+      "command": "NOUS_ENTRY=preview node tests/workbench-browser.cjs",
+      "logSha256": "f7f18dd2c88f8a4b468e054644dbd9e9ed1f81ea129fe7168d20b8792dcd0ed9"
+    },
+    {
+      "name": "workbench-browser",
+      "mode": "chrome",
+      "status": 0,
+      "skipped": false,
+      "file": "workbench-workbench-browser-chrome.log",
+      "group": "workbench",
+      "command": "NOUS_ENTRY=chrome node tests/workbench-browser.cjs",
+      "logSha256": "eef30037f4bca9c44877e7b0a550685b8942a0b870c83b29ab78c6d8b5a22f28"
+    },
+    {
+      "name": "workbench-safety-browser",
+      "status": 0,
+      "skipped": false,
+      "file": "workbench-workbench-safety-browser.log",
+      "group": "workbench",
+      "command": "node tests/workbench-safety-browser.cjs",
+      "logSha256": "6e477d778a29441626059f2e7693d05cd6bf4c46aa46d728621eeb61aba3b775"
+    }
+  ]
+}
