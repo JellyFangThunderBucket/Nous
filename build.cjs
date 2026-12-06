@@ -15,9 +15,6 @@ const workbenchFiles=['workbench/rules.js','workbench/vendor/jsonpath.js','workb
 source=source.replace(/  \/\* NOUS_WORKBENCH_MODULE_START \*\/[\s\S]*?  \/\* NOUS_WORKBENCH_MODULE_END \*\//,()=> '  /* NOUS_WORKBENCH_MODULE_START */\n'+workbenchFiles.map(name=>fs.readFileSync(__dirname+'/'+name,'utf8')).join('\n')+'  /* NOUS_WORKBENCH_MODULE_END */');
 source=source.replace(/    \/\* NOUS_WORKBENCH_STYLE_START \*\/[\s\S]*?    \/\* NOUS_WORKBENCH_STYLE_END \*\//,()=>fs.readFileSync(__dirname+'/workbench/panel.css','utf8').trimEnd());
 source=source.replace(/      <!-- NOUS_WORKBENCH_PANEL_START -->[\s\S]*?      <!-- NOUS_WORKBENCH_PANEL_END -->/,()=>fs.readFileSync(__dirname+'/workbench/panel.html','utf8').trimEnd());
-for(const marker of ['NOUS_XRAY_MODULE_START','NOUS_XRAY_MODULE_END'])if(!source.includes(marker))throw Error('Missing X-Ray build marker: '+marker);
-const xray=['xray/geometry.js'].map(name=>fs.readFileSync(__dirname+'/'+name,'utf8')).join('\n')+'\nconst NOUS_TAP_XRAY_STYLE='+JSON.stringify(fs.readFileSync(__dirname+'/xray/style.css','utf8'))+';\n'+['xray/controller.js','xray/ui.js'].map(name=>fs.readFileSync(__dirname+'/'+name,'utf8')).join('\n');
-source=source.replace(/  \/\* NOUS_XRAY_MODULE_START \*\/[\s\S]*?  \/\* NOUS_XRAY_MODULE_END \*\//,()=> '  /* NOUS_XRAY_MODULE_START */\n'+xray+'  /* NOUS_XRAY_MODULE_END */');
 fs.writeFileSync(__dirname+'/Nous_Source.js',source);
 const compactSource=source.split('\n').map(line=>line.trim()).join(' ').trim();
 const bookmarklet='javascript:'+compactSource.replace(/%/g,'%25').replace(/#/g,'%23');
