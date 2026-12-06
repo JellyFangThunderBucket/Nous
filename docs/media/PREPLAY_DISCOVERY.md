@@ -32,4 +32,26 @@ Physical iPhone Safari and Orion still need this specific pre-playback check. Ea
 
 ## Automated evidence
 
-Validation and package/performance measurements are recorded alongside this report as they finish. The focused suite covers unplayed/native/hidden videos, highlighted examples, shadow-root priority, templates, relative/extensionless/signed URLs, HTML entities, manifests/segments, duplicates, exact Copy, inert malicious markup, malformed input, privacy, caps, inaccessible frames and late-rendered content on entering Video. Full script logs and distribution checks will be retained in `preplay/`.
+The focused suite covers unplayed/native/hidden videos, highlighted examples, shadow-root priority, templates, relative/extensionless/signed URLs, HTML entities, manifests/segments, duplicates, exact Copy, inert malicious markup, malformed input, privacy, caps, inaccessible frames and late-rendered content on entering Video. Full script logs and distribution checks are retained in `preplay/`.
+
+
+## Results and distributions
+
+**56 passing invocations, 5 explicit skips, 37 unique scripts across 61 configured runs.** [Full results](preplay/REGRESSION_RESULTS.txt) and [run index/build parity](preplay/VERIFICATION.json). The focused 15-case suite passes against all four entry modes: [source](preplay/PREPLAY_SOURCE.json), [bookmarklet](preplay/PREPLAY_BOOKMARKLET.json), [preview](preplay/PREPLAY_PREVIEW.json), [Chrome engine](preplay/PREPLAY_CHROME.json). These are controlled Chromium checks, not four browser families.
+
+The broader runs cover original discovery/fonts, settings, touch/layout, inspection history, Trace/Sources/Reveal/Personalize, Content diagnostics/collections/exports, media resolution, workbench/status/safety, Chrome engine packaging and actual javascript: URL activation. Four historical frozen-baseline comparison scripts skip because their required baselines are unavailable. Actual unpacked-extension installation skips because managed Chromium policy disallows it; the embedded Chrome engine and package integrity tests pass. There are no failing configured invocations.
+
+| File | Before (`f93db70`) | After | Change |
+| --- | ---: | ---: | ---: |
+| Readable source | 388,688 B | 391,497 B | +2,809 B |
+| Bookmarklet | 374,243 B | 376,875 B | +2,632 B |
+| HTML preview | 778,648 B | 784,122 B | +5,474 B |
+| Chrome engine | 389,339 B | 392,148 B | +2,809 B |
+| Chrome ZIP | 123,005 B | 123,775 B | +770 B |
+| Bookmarklet gzip (Node default) | 106,358 B | 107,116 B | +758 B |
+
+[Exact SHA-256 checksums](preplay/SIZES_AND_CHECKSUMS.json). Source is `777291e8b55f8de97a3cca5f1dbf66e825a714b3f7f6b4c924ee37cefb85188b`; Chrome ZIP is `7e64bfc168c576654d308370af759cc2100fc00dc5e074076c4c2fc4d9d73cee`. Existing build and packaging checks verify one-decode bookmarklet round-trip, both embedded preview payloads, source/Chrome parity, deterministic ZIP contents and checksum. No permissions, dependencies or backend were added.
+
+The existing controlled benchmark uses Chromium mobile/touch emulation at 390×844 and 4× CPU throttling, 5 warmups and 11 alternating measured samples per version. Normal 1,000-link launch median: **311.2 → 308.2 ms**. The richer scan adds 100 deferred videos and 30 JSON configurations: **52.9 → 51.1 ms**, preserving 1,132 rows / 130 videos. The small timing differences are measurement variation, not evidence of an overall speed improvement. No background polling or observer was added. This benchmark excludes device/real-page costs, cold startup, heap use and the cost of arbitrary source examples. [Full measurement/methodology](preplay/BENCHMARK.json).
+
+Reproduce packaging with `node build.cjs`, `python3 chrome-extension/package.py` and `python3 chrome-extension/package.py --check`. Run the focused suite with `NOUS_ENTRY` set to source, bookmarklet, preview or chrome. The existing scanner benchmark accepts `NOUS_BASELINE_ROOT` pointing to a pre-fix checkout. Current evidence is an unreleased branch validation; no main merge or release is performed automatically.
