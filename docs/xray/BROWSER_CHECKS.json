@@ -1,0 +1,20 @@
+{
+  "environment": "Chromium 390x844 CSS-pixel mobile/touch emulation, controlled local frames and live DOM; not physical iPhone Safari",
+  "passed": 14,
+  "checks": [
+    "Single fixed isolated Shadow host contains canvases, controls and badges",
+    "48px boundary, fractional small dimensions, hidden nodes and clipped areas are correct",
+    "Inherited pointer glyphs are owned by the interactive wrapper",
+    "All declared interactive selectors are found without executing handlers",
+    "Proximity uses edge distance below 8px and excludes exact-8 and nested owners",
+    "Transparent/zero-opacity interceptors and large overlays are flagged, decorative layers excluded",
+    "Open shadow targets and scaled same-origin frames are audited; inaccessible frame scope is explicit",
+    "Page taps pass through and the observer never prevents clicks",
+    "Ghost tap shows actual interceptor, underlying target and exact event coordinates",
+    "Touches in scaled same-origin frames identify the actual child interceptor",
+    "Own controls are ignored and Tap X-Ray toggles its document listener",
+    "Resize/mutation and scroll update geometry via coalesced animation frames",
+    "Targets and Overlaps toggle independently with no page style changes",
+    "Destroy is idempotent and repeat entry toggles cleanly"
+  ]
+}
