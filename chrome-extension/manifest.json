@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Nous",
-  "version": "2.4.0",
-  "version_name": "2.4 - Tap target X-Ray",
+  "version": "2.3.0",
+  "version_name": "2.3 - Extraction Workbench",
   "description": "Local resource, content and extraction workbench with reusable rules, pipelines, provenance and redacted exports.",
   "minimum_chrome_version": "111",
   "permissions": [
