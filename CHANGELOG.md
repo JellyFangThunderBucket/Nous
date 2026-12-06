@@ -1,3 +1,12 @@
+# Unreleased — Video discovery before playback
+
+- Read video/source declarations from inert HTML code examples and deferred templates, including syntax-highlighted code in open Shadow DOM. Distinguish source declarations from loaded or played media.
+- Prioritize exposed media declarations within the existing Shadow DOM scan budget; refresh current-page resources when entering Video so newly rendered examples are included.
+- Preserve exact URL Copy, native sources, manifests/segments, privacy exclusions and existing Peek controls. Discovery initiates no media load, playback or fetch.
+- Add a local MDN-style pre-playback reproduction and regression fixtures. Direct live MDN access is blocked in the test environment; a physical Safari recheck remains necessary.
+
+[Reproduction, verification and bounds](docs/media/PREPLAY_DISCOVERY.md).
+
 # Unreleased — Semantic workbench status feedback
 
 - Record the user's physical Safari validation of build 72e9000 on iPhone 17 Pro Max / iOS 27.0, including repeat-confirmed capture persistence and the retrieved Source Sans Pro Bold TrueType font. Scope the report to completed checks; CSV/TSV/Markdown/HTML exports remain unverified on that device.

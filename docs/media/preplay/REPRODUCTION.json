@@ -1,0 +1,12 @@
+{
+  "mode": "baseline reproduction",
+  "source": "MDN published component structure reproduced locally; live MDN access blocked by environment configuration",
+  "beforeFlowerUrls": 0,
+  "afterRecordedMediaTimingUrls": 1,
+  "nativeSourceUrls": 2,
+  "mediaCalls": {
+    "play": 0,
+    "load": 0,
+    "fetch": 0
+  }
+}

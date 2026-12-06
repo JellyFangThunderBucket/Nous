@@ -46,7 +46,7 @@ function createNousMedia(options={}){
   }
   function label(info){
     const kind={file:'Direct video candidate',manifest:'Manifest · compatible player required',segment:'Media segment · not a complete video',player:'Embedded player address · not a media file'}[info.mediaKind];
-    return kind+(info.format?' · '+info.format.toUpperCase():'')+' · '+(info.session?'Session only':info.observed?'Observed in page':'Playback unverified');
+    return kind+(info.format?' · '+info.format.toUpperCase():'')+(info.declaration?' · '+info.declaration:'')+' · '+(info.session?'Session only':info.observed?'Observed in page':'Playback unverified');
   }
   async function data(url,signal){
     url=url.split('#',1)[0];
