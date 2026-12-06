@@ -1,0 +1,11 @@
+.nous-xray{position:absolute;pointer-events:none;overflow:hidden;isolation:isolate;font:11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e9fff3;text-align:left;letter-spacing:0}
+.nous-xray *, .nous-xray *::before,.nous-xray *::after{box-sizing:border-box}
+.nous-xray canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nous-xray-bar{position:absolute;pointer-events:auto;display:flex;gap:2px;right:max(8px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));padding:3px;border:1px solid #769c87;border-radius:28px;background:#183b30f5;box-shadow:0 3px 18px #0005;max-width:calc(100% - 16px)}
+.nous-xray-bar button{appearance:none;min-height:44px;min-width:44px;border:0;border-radius:23px;padding:0 9px;font:600 11px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e9fff3;background:transparent;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.nous-xray-bar button[aria-pressed="true"]{background:#38614e;color:#e7fff1}.nous-xray-bar button:focus-visible{outline:2px solid #c5f7db;outline-offset:-3px}.nous-xray-bar button:last-child{color:#ffd4d8}
+.nous-xray-summary{position:absolute;right:10px;bottom:calc(66px + env(safe-area-inset-bottom,0px));padding:3px 6px;border-radius:4px;background:#102d25ed;color:#e9fff3;font-size:10px;max-width:calc(100% - 20px);pointer-events:none}
+.nous-xray-toast{position:absolute;left:8px;top:8px;max-width:min(340px,calc(100% - 16px));padding:6px 8px;border:1px solid #a8cfb9;border-radius:6px;background:#102d25f5;color:#e9fff3;overflow-wrap:anywhere;pointer-events:none;opacity:0;transition:opacity .18s linear;white-space:pre-line}
+.nous-xray-toast[data-visible="true"]{opacity:1}.nous-xray-toast[data-trap="true"]{border-color:#ff8e96}
+@media(max-width:319px){.nous-xray-bar button{font-size:10px;padding:0 5px}.nous-xray-bar{right:4px;max-width:calc(100% - 8px)}}
+@media(prefers-reduced-motion:reduce){.nous-xray-toast{transition:none}}

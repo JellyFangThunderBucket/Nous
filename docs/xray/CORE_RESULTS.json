@@ -1,0 +1,9 @@
+{
+  "passed": [
+    "Scanner: categories, URL resolution, deduplication, metadata, data URLs, srcset, rescan, cap",
+    "Layout logic: viewport bounds, adjoining panels, independent resize, minimize",
+    "Preview routing: images, video, audio, iframe, literal metadata and unsupported schemes"
+  ],
+  "bookmarkletBytes": 403071,
+  "visualBrowserTest": "Node fixtures only; rendered browser checks are separate; iOS unverified"
+}

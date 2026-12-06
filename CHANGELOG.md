@@ -1,3 +1,11 @@
+# Nous 2.4 checkpoint — Hit-Box & Tap-Trap X-Ray
+
+- Add an on-demand target-icon inspection mode within the existing Shadow host, with target dimensions, proximity warnings, potential interceptors and passive tap hit-stack inspection.
+- Use incremental local indexing and coalesced animation frames; remove mode-specific observers, listeners, canvases and timers on exit.
+- Include source modules, realistic fixtures and tests; regenerate bookmarklet, HTML preview and Chrome package. This checkpoint is unfinished validation, not a release.
+
+[Current evidence and remaining checks](docs/xray/CHECKPOINT.md).
+
 # Unreleased — Semantic workbench status feedback
 
 - Record the user's physical Safari validation of build 72e9000 on iPhone 17 Pro Max / iOS 27.0, including repeat-confirmed capture persistence and the retrieved Source Sans Pro Bold TrueType font. Scope the report to completed checks; CSV/TSV/Markdown/HTML exports remain unverified on that device.

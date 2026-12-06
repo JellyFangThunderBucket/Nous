@@ -73,7 +73,7 @@ const style=()=>({setProperty(name,value){this[name]=value;}});
 const makeContext=H=>{
  const nodes={};
  const ctx=vm.createContext({
-  H,viewport:null,window:{innerWidth:390},host:{style:style()},sheet:{style:style(),classList},
+  H,tapXraySession:null,viewport:null,window:{innerWidth:390},host:{style:style()},sheet:{style:style(),classList},
   viewer:{style:style()},mainHeight:H*.72,previewHeight:H*.37,mini:false,full:false,previewActive:false,
   vh:()=>H,clamp:(n,min,max)=>Math.max(min,Math.min(n,max)),icon:()=>'', 
   $:s=>nodes[s]||(nodes[s]={setAttribute(name,value){this[name]=value;}})

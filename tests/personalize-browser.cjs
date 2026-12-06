@@ -50,7 +50,7 @@ const server=http.createServer((req,res)=>{
    const open=async text=>{await tab('All').click();await q('#find').fill(text);await q('#items .resource').first().click();};
    const exportData=async()=>{const wait=page.waitForEvent('download');await q('#save').click();return JSON.parse(fs.readFileSync(await (await wait).path(),'utf8'));};
    const stableEntries=entries=>entries.map(({capturedAt,...record})=>record);
-   const original=await exportData();assert.equal(original.version,'2.3');assert(original.entries.some(e=>e.type==='Frames'));assert(original.entries.every(e=>Number.isFinite(Date.parse(e.capturedAt))));checks++;
+   const original=await exportData();assert.equal(original.version,'2.4');assert(original.entries.some(e=>e.type==='Frames'));assert(original.entries.every(e=>Number.isFinite(Date.parse(e.capturedAt))));checks++;
    const before=requests;await settings();
    assert.equal(await q('#settingspanel #setting-visible-scan').getAttribute('role'),'switch');
    for(const key of keys)assert(await q('#setting-visible-'+key).isChecked());checks++;
