@@ -1,3 +1,20 @@
+VIDEO DISCOVERY BEFORE PLAYBACK — UNRELEASED
+
+Current regression evidence and physical-device limits:
+docs/media/PREPLAY_DISCOVERY.md. Local source/code/template and sandbox fixtures:
+
+  node tests/preplay-video-browser.cjs
+  NOUS_ENTRY=bookmarklet node tests/preplay-video-browser.cjs
+  NOUS_ENTRY=preview node tests/preplay-video-browser.cjs
+  NOUS_ENTRY=chrome node tests/preplay-video-browser.cjs
+
+To reproduce the missing pre-playback declarations on pre-fix source:
+
+  NOUS_PREPLAY_BASELINE=/path/to/pre-fix NOUS_REPRO=1 node tests/preplay-video-browser.cjs
+
+The optional baseline is a checkout with Nous_Source.js. Timing evidence in that
+controlled reproduction is synthetic, not a claim of live MDN playback.
+
 NOUS 2.2.1 — CONTENT CAPTURE DIAGNOSTICS
 
 Current reproduction, pipeline audit, exact executed results and limitations:

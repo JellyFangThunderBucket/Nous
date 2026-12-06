@@ -4,6 +4,14 @@ Open a page normally, launch Nous and choose **Video**. No media request is made
 by discovery or by selecting a result. Existing row Copy keeps the complete
 original resolved URL, including signed parameters and fragments.
 
+Video also reads declared media in HTML code examples and deferred templates,
+including highlighted source inside accessible open Shadow DOM. These rows say
+**Code example declaration** or **Template declaration** and remain playback
+unverified. Relative references use the declaring document's base URL, or an
+explicit base inside that source snippet; source markup alone does not prove
+which URL an inaccessible sandbox actually played. Entering Video refreshes the
+current host-page scan locally; Rescan remains available for later changes.
+
 Peek distinguishes direct candidates, HLS/DASH manifests, supporting segments,
 player addresses and session-local resources. Its initial explanation and
 discovery metadata describe available evidence, not a promise of playback.
@@ -53,7 +61,9 @@ base and are reported as unresolved; absolute references can be inspected.
 Discovery reuses the resource scanner and its 2,500-row cap. Enhanced DOM media
 attributes are bounded to 15,000 elements, 20 frames/two frame levels, 32 open
 shadow roots, 1,000,000 characters per configuration and 2,000,000 configuration
-characters per pass. Player objects are sampled through known own data properties;
+characters per pass. HTML source parsing is additionally bounded to 32 samples,
+128 KiB per sample, 512 KiB in aggregate and 128 media elements per sample.
+Oversized/omitted declarations mark media discovery partial. Player objects are sampled through known own data properties;
 getters/functions are not invoked. Embedded URL storage is limited to eight
 entries and 2,800,000 encoded characters per pass. Limits are reported explicitly.
 

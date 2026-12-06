@@ -1,0 +1,22 @@
+{
+  "entry": "chrome",
+  "environment": "Chromium 390x844 mobile/touch emulation. Local fixtures modeled on MDN public code-example and sandbox runner sources; not a live MDN or physical Safari reproduction.",
+  "passed": 15,
+  "checks": [
+    "Highlighted HTML in a hidden open-shadow code example yields both flower URLs before playback or timing",
+    "Decorative component roots cannot consume the media declaration budget first",
+    "Unplayed native sources and deferred hidden media remain discoverable",
+    "Discovery does not play, load or fetch media, and cross-origin contents stay inaccessible",
+    "Inert source parsing resolves declared bases, relative/extensionless URLs, entities and signed fragments",
+    "Manifests and segments retain their existing media classification",
+    "Repeated declarations deduplicate exact URLs without claiming playback",
+    "Untrusted markup stays inert and private/editable examples are excluded",
+    "Deferred templates expose inert video declarations without accepting unusable blob examples",
+    "Markup sample and declaration caps report partial coverage",
+    "Page-level private restrictions also cover example declarations in open shadow roots",
+    "Malformed source examples do not stop other discoveries",
+    "Video rows expose pre-playback flower URLs and Copy returns the complete URL",
+    "Selecting a declaration opens its existing Peek without fetching or playing",
+    "Entering Video refreshes declarations added after Nous opened without requiring playback"
+  ]
+}

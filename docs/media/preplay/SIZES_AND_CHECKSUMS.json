@@ -1,0 +1,43 @@
+[
+  {
+    "file": "Nous_Source.js",
+    "before": 388688,
+    "after": 391497,
+    "change": 2809,
+    "sha256": "777291e8b55f8de97a3cca5f1dbf66e825a714b3f7f6b4c924ee37cefb85188b"
+  },
+  {
+    "file": "Nous_Bookmarklet.txt",
+    "before": 374243,
+    "after": 376875,
+    "change": 2632,
+    "sha256": "64ef05920ee76161ea43cb51ba0c48bb744347e29e9bfea75de0252c94dd8a96"
+  },
+  {
+    "file": "Nous_Preview.html",
+    "before": 778648,
+    "after": 784122,
+    "change": 5474,
+    "sha256": "1516fd55b6cc468ba283e698c3b2d7a82b05d7baee1769f8998be828a28e8566"
+  },
+  {
+    "file": "chrome-extension/nous.js",
+    "before": 389339,
+    "after": 392148,
+    "change": 2809,
+    "sha256": "6f8e1a1f8a828c7c655fdde96e7bac04d463cdb251d5ab0bca69295420b29716"
+  },
+  {
+    "file": "chrome-extension/Nous-Chrome.zip",
+    "before": 123005,
+    "after": 123775,
+    "change": 770,
+    "sha256": "7e64bfc168c576654d308370af759cc2100fc00dc5e074076c4c2fc4d9d73cee"
+  },
+  {
+    "file": "Nous_Bookmarklet.txt (gzip, Node zlib default compression)",
+    "before": 106358,
+    "after": 107116,
+    "change": 758
+  }
+]

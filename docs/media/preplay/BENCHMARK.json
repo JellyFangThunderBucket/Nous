@@ -1,0 +1,62 @@
+{
+  "method": "Headless Chromium, 390x844 mobile/touch emulation, 4x CPU throttle. Launch/scan: 5 warmups, 11 alternating measured samples. Launch includes synchronous layout, Content unopened, 1000 links; richer scan adds 100 deferred videos and 30 JSON player configurations. Parser: 2 warmups, 7 samples, 2000 HLS segments. No network assets read by the benchmark; not physical Safari, cold startup or a heap measurement.",
+  "node": "v24.22.1",
+  "browser": "156.0.8078.79",
+  "beforeSourceSha256": "0f0c99cb4d72f533e4c512b07a3c768e79b922e83b9c8542a5e91fce4a3d7c53",
+  "afterSourceSha256": "777291e8b55f8de97a3cca5f1dbf66e825a714b3f7f6b4c924ee37cefb85188b",
+  "launchMedianMs": [
+    311.19999999552965,
+    308.20000000298023
+  ],
+  "richScanMedianMs": [
+    52.899999998509884,
+    51.100000001490116
+  ],
+  "richCounts": [
+    {
+      "milliseconds": 65.5,
+      "records": 1132,
+      "video": 130
+    },
+    {
+      "milliseconds": 49.69999999552965,
+      "records": 1132,
+      "video": 130
+    }
+  ],
+  "hlsParseMedianMs": 47.100000001490116,
+  "hlsParseResult": {
+    "milliseconds": 47.100000001490116,
+    "refs": 256,
+    "segments": 2000,
+    "partial": true
+  },
+  "sizes": [
+    {
+      "Nous_Source.js": 388688,
+      "Nous_Bookmarklet.txt": 374243,
+      "Nous_Preview.html": 778648,
+      "chrome-extension/nous.js": 389339,
+      "chrome-extension/Nous-Chrome.zip": 123005
+    },
+    {
+      "Nous_Source.js": 391497,
+      "Nous_Bookmarklet.txt": 376875,
+      "Nous_Preview.html": 784122,
+      "chrome-extension/nous.js": 392148,
+      "chrome-extension/Nous-Chrome.zip": 123775
+    }
+  ],
+  "bookmarkletGzipBytes": [
+    106358,
+    107116
+  ],
+  "capabilities": {
+    "mp4": "maybe",
+    "webm": "maybe",
+    "mov": "",
+    "hls": true,
+    "dash": false,
+    "mediaSource": true
+  }
+}
