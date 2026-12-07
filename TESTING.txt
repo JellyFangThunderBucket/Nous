@@ -1,3 +1,14 @@
+EXPANDABLE ELEMENTS INSPECTOR
+
+  node tests/elements.cjs
+  node tests/elements-browser.cjs
+  NOUS_ENTRY=bookmarklet node tests/elements-browser.cjs
+  NOUS_ENTRY=preview node tests/elements-browser.cjs
+  NOUS_ENTRY=chrome node tests/elements-browser.cjs
+
+Current architecture/license and usage: docs/elements/. Existing regressions
+remain required; mobile emulation does not establish physical Safari behavior.
+
 NOUS 2.4 — CAPTURE FIDELITY
 
   node tests/capture-fidelity.cjs

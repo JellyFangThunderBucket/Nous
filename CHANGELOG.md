@@ -1,3 +1,11 @@
+# Unreleased — Expandable Elements inspector
+
+- Add an integrated read-only Elements tab with expandable DOM nodes, progressive subtree expansion, child paging, selector/text search, picking, highlights, breadcrumbs, sanitized attributes/copying and common computed styles.
+- Support accessible open shadows/same-origin frames and saved capture structure. Keep private/closed/inaccessible contents unavailable, preserve existing panels and add a Settings visibility switch.
+- Adapt Eruda Elements node labels/breadcrumbs with MIT attribution and embedded notice; retain the standalone architecture with no new runtime dependencies or permissions. Regenerate all distributions and verify lifecycle/limits in mobile light/dark browser fixtures.
+
+[Usage and limits](docs/elements/USAGE.md) · [Source/architecture attribution](docs/elements/ARCHITECTURE.md).
+
 # Nous 2.4 — Capture Fidelity Engine
 
 - Preserve bounded public DOM structure, rendered text, metadata/JSON-LD, resource references and timing alongside original Content observations.
