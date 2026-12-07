@@ -77,6 +77,7 @@ function createNousContent(options={}){
   let resourceCache=null,resourceVersion=0,resourceIdentities=new Map(),resourceSerial=0,rowOrigins=new WeakMap(),exportRestrictions=new WeakMap();
   let truncations=new WeakMap();
   const clock=()=>win.performance?.now?.()??Date.now();
+  let fidelityRuntime=null,fidelityRequest=null;
   let historyRevision=0,captureSerial=0,captures=[],limits={pages:10,records:5000,bytes:1500000},storageError='',lastStats={},lastUpdate={};
   let recordWrites=0,captureStatus={status:'not-saved',attempts:0,failures:0,code:'no-saved-captures',message:'Live observations are not saved automatically. Use Capture page to save this page.'};
   const now=()=>new Date().toISOString();
@@ -641,6 +642,10 @@ function createNousContent(options={}){
     while(captures.length>limits.pages)captures.shift();
     while(captures.reduce((sum,capture)=>sum+capture.records.length,0)>limits.records&&captures.length>1)captures.shift();
     if(captures[0]?.records.length>limits.records){captures[0].omitted=(captures[0].omitted||0)+captures[0].records.length-limits.records;captures[0].records=captures[0].records.slice(0,limits.records);}
+    if(JSON.stringify(packedHistory()).length*2>limits.bytes&&captures.some(c=>c.interpretations?.length))captures=captures.map(c=>{
+      if(!c.interpretations?.length)return c;const versions={...(c.stats?.interpretationRetention?.versions||{})};for(const run of c.interpretations)for(const [name,version]of Object.entries(run.interpreterVersions||{}))versions[name]=[...new Set([...(versions[name]||[]),version])].slice(-16);
+      return {...c,interpretations:[],stats:{...c.stats,interpretationRetention:{omitted:(c.stats?.interpretationRetention?.omitted||0)+c.interpretations.length,versions,message:'Derived results evicted for storage; original source is retained when it fits.'}}};
+    });
     while(JSON.stringify(packedHistory()).length*2>limits.bytes&&captures.length>1)captures.shift();
     if(captures.length&&JSON.stringify(packedHistory()).length*2>limits.bytes){
       const capture=captures[0],all=capture.records,originalOmitted=capture.omitted||0;let low=0,high=all.length;
@@ -666,7 +671,7 @@ function createNousContent(options={}){
   }
   function unpackCaptures(data){
     if(data.version===2)return data.captures;
-    if(data.version!==3)throw Error('Unsupported collection format');
+    if(![3,4].includes(data.version))throw Error('Unsupported collection format');
     return data.captures.map(capture=>({...capture,records:capture.records.map(packed=>{
       if(packed.contextRef!==undefined&&(!Number.isInteger(packed.contextRef)||!capture.contexts?.[packed.contextRef]))throw Error('Invalid context reference');
       const {contextRef,...fields}=packed,row={...(capture.contexts?.[contextRef]||{}),...fields};
@@ -674,10 +679,10 @@ function createNousContent(options={}){
       const {attributionRef,attributionEvidence,...record}=row;return {...capture.defaults,...record,attribution:{...capture.attributions[attributionRef],evidence:attributionEvidence||[record.sourceElement]}};
     })}));
   }
-  function packedHistory(){return {version:3,limits,captures:packCaptures(captures)};}
+  function packedHistory(){return {version:captures.some(c=>c.fidelity||c.interpretations?.length)?4:3,limits,captures:packCaptures(captures)};}
   function loadHistory(){
     if(loaded)return;loaded=true;
-    try{const raw=win.localStorage.getItem(KEY);if(!raw)return;if(raw.length>4000000)throw Error('Stored collection exceeds safety limit');const data=JSON.parse(raw);if(![2,3].includes(data.version)||!Array.isArray(data.captures))throw Error('Unsupported collection');limits=validLimits(data.limits);captures=validateCaptures(unpackCaptures(data));trimHistory();}
+    try{const raw=win.localStorage.getItem(KEY);if(!raw)return;if(raw.length>4000000)throw Error('Stored collection exceeds safety limit');const data=JSON.parse(raw);if(![2,3,4].includes(data.version)||!Array.isArray(data.captures))throw Error('Unsupported collection');limits=validLimits(data.limits);captures=validateCaptures(unpackCaptures(data));trimHistory();}
     catch(error){storageError='Saved captures could not be read: '+error.message;}
   }
   function persist(){historyRevision++;trimHistory();try{win.localStorage.setItem(KEY,JSON.stringify(packedHistory()));storageError='';}catch(error){storageError='Capture storage unavailable; export the collection before navigating: '+error.message;}}
@@ -695,17 +700,17 @@ function createNousContent(options={}){
         rows.push(cleanRecord({...bounded,id:recordId,parentId:String(record.parentId||'').slice(0,150),kind:String(record.kind||'imported'),truncation:record.value.length>MAX.text?'Imported value limited to 20,000 characters':record.truncation,category:record.category,value:record.value.slice(0,MAX.text),sourcePageUrl:record.sourcePageUrl,canonicalUrl:safeURL(record.canonicalUrl)||'',capturedAt:String(record.capturedAt||item.capturedAt).slice(0,50),sourceDocumentUrl:typeof record.sourceDocumentUrl==='string'?record.sourceDocumentUrl:record.sourcePageUrl,framePath:Array.isArray(record.framePath)?sanitize(record.framePath.slice(0,3)):[],sourceElement:String(record.sourceElement||''),permalink:safeURL(record.permalink)||'',href:publicLink(record.href)||'',attribution:{classification:String(record.attribution?.classification||'Imported; unverified').slice(0,200),confidence:['high','medium','low'].includes(record.attribution?.confidence)?record.attribution.confidence:'low',explanation:String(record.attribution?.explanation||'Imported observation; provenance not verified.').slice(0,2000),evidence:Array.isArray(record.attribution?.evidence)?sanitize(record.attribution.evidence.slice(0,20000)):[],subject:null},observations:Array.isArray(record.observations)?sanitize(record.observations.slice(0,20000)):[{sourceElement:record.sourceElement||'',sourceDocumentUrl:record.sourceDocumentUrl||record.sourcePageUrl}]}));
       }
       if(graphCycles(rows))throw Error('Cyclic parent relationships in collection');
-      result.push({id:String(item.id||'capture-'+hash(item.sourcePageUrl+item.capturedAt)).slice(0,150),sourcePageUrl:redactURL(item.sourcePageUrl),canonicalUrl:redactURL(safeURL(item.canonicalUrl)||''),capturedAt:String(item.capturedAt||'').slice(0,50),stats:sanitize(item.stats||{complete:false,status:'unknown',reasons:['legacy-capture']}),records:rows,omitted:Number(item.omitted)||0});
+      result.push({id:String(item.id||'capture-'+hash(item.sourcePageUrl+item.capturedAt)).slice(0,150),sourcePageUrl:redactURL(item.sourcePageUrl),canonicalUrl:redactURL(safeURL(item.canonicalUrl)||''),capturedAt:String(item.capturedAt||'').slice(0,50),stats:sanitize(item.stats||{complete:false,status:'unknown',reasons:['legacy-capture']}),records:rows,omitted:Number(item.omitted)||0,...(item.fidelity?{fidelity:fidelityCore().validate(item.fidelity)}:{}),...(item.interpretations?{interpretations:validateInterpretations(item.interpretations,item.id,item)}:{})});
     }
     return result;
   }
   function refreshCaptureDiagnostics(){if(lastUpdate.stats){lastUpdate.stats.diagnostics=extractionDiagnostics(lastUpdate.records);options.onUpdate?.(lastUpdate);}}
   function captureFailure(code,message){captureStatus={...captureStatus,status:'failed',failures:captureStatus.failures+1,code,message:redactText(String(message)).slice(0,300),at:now()};refreshCaptureDiagnostics();return captureStatus;}
-  function capture(resources=[]){
+  function capture(resources=[],preserved=null){
     captureStatus={...captureStatus,attempts:captureStatus.attempts+1};
-    try{return saveCapture(resources);}catch(error){captureFailure(error.code||'capture-error',error.message||error);throw error;}
+    try{return saveCapture(resources,preserved);}catch(error){captureFailure(error.code||'capture-error',error.message||error);throw error;}
   }
-  function saveCapture(resources=[]){
+  function saveCapture(resources=[],preserved=null){
     const fail=(code,message)=>{const error=Error(message);error.code=code;throw error;};
     if(destroyed)throw Error('Inspector is closed');
     loadHistory();const snapshot=lastUpdate.records?lastUpdate:scan(true),capturedAt=now();privateCache=new WeakMap();styleCache=new WeakMap();visibleCache=new WeakMap();exportRestrictions=new WeakMap();
@@ -718,7 +723,7 @@ function createNousContent(options={}){
     let current;try{current=options.getContext();}catch{fail('inaccessible-document','The current document is no longer accessible.');}
     if(current?.doc!==context.doc||current?.url!==snapshot.url)fail('source-changed','The source changed after extraction. Rescan the current page before capturing.');
     const captureId='capture-'+hash(redactURL(snapshot.url)+capturedAt+'|'+captures.length+'|'+(++captureSerial));
-    const record={id:captureId,sourcePageUrl:redactURL(snapshot.url),canonicalUrl:redactURL(snapshot.canonicalUrl),capturedAt,stats:{...snapshot.stats},records:[...snapshot.records.map(currentExportRecord),...resourceRecords(resources)].map(row=>cleanRecord({...row,id:row.id,parentId:row.parentId,observedAt:row.capturedAt,capturedAt})),omitted:snapshot.stats.omitted||0};
+    const record={id:captureId,sourcePageUrl:redactURL(snapshot.url),canonicalUrl:redactURL(snapshot.canonicalUrl),capturedAt,stats:{...snapshot.stats},records:[...snapshot.records.map(currentExportRecord),...resourceRecords(resources)].map(row=>cleanRecord({...row,id:row.id,parentId:row.parentId,observedAt:row.capturedAt,capturedAt})),omitted:snapshot.stats.omitted||0,...(preserved?{fidelity:fidelityCore().validate(preserved)}:{})};
     record.stats.diagnostics={...extractionDiagnostics(record.records),capture:{status:'saved',at:capturedAt}};
     if(record.records.some(row=>row.currentSourceChanged))record.stats={...record.stats,complete:false,status:'partial',reasons:[...new Set([...(record.stats.reasons||[]),'changed-source-boundary'])]};
     if(!record.records.some(row=>['visible','assistive','declared','recorded'].includes(row.availability)))fail('empty-document','No rendered content or declared metadata is available to save. See extraction diagnostics.');
@@ -727,6 +732,38 @@ function createNousContent(options={}){
     captureStatus={...captureStatus,status:'saved',code:record.stats.diagnostics.charactersExtracted?'saved':'saved-metadata-only',message:record.stats.diagnostics.charactersExtracted?'Page captured locally.':'Saved declared metadata only; no rendered text was extracted. See extraction diagnostics.',at:capturedAt};
     persist();if(storageError){captureStatus={...captureStatus,status:'memory-only',failures:captureStatus.failures+1,code:'storage-unavailable',message:storageError};}
     publish();return record;
+  }
+  function fidelityClean(value){
+    const walk=(input,key='',depth=0)=>{if(depth>40)return '[Depth limit]';if(/token|password|passwd|authorization|cookie|credential|session|secret|api.?key|signature/i.test(key))return '[REDACTED]';if(typeof input==='string')return redactText(input).replace(/((?:password|passwd|cookie|authorization|secret)\s*[:=]\s*)["']?[^\s"'<>&,}]+/gi,'$1[REDACTED]');if(Array.isArray(input))return input.slice(0,20000).map(v=>walk(v,'',depth+1));if(input&&typeof input==='object'){const out={};for(const [name,v]of Object.entries(input))if(!['__proto__','prototype','constructor'].includes(name))out[name]=walk(v,name,depth+1);return out;}return input;};return sanitize(walk(value));
+  }
+  function fidelityCore(){
+    if(!fidelityRuntime){if(typeof createNousFidelity!=='function')throw Error('Capture preservation module unavailable; use a complete Nous build.');fidelityRuntime=createNousFidelity({win,privacy:{sanitize:fidelityClean,redactText,redactURL,session:value=>sessionURL.test(value),begin:beginWorkbenchRead,access:workbenchAccess,selector,canonical}});}return fidelityRuntime;
+  }
+  function validateInterpretations(input,captureId,parent){
+    if(!Array.isArray(input)||input.length>3)throw Error('Invalid interpretation history');
+    return input.map(value=>{if(value?.schema!=='nous-capture-interpretation'||value.version!==1||value.captureId!==captureId||!Array.isArray(value.records)||value.records.length>6000||!Array.isArray(value.inventory)||value.inventory.length>2500||JSON.stringify(value).length>2000000)throw Error('Invalid saved interpretation');const records=validateCaptures([{id:captureId,sourcePageUrl:parent.sourcePageUrl,canonicalUrl:parent.canonicalUrl,capturedAt:parent.capturedAt,records:value.records}])[0].records;return {...fidelityClean(value),records};});
+  }
+  async function capturePreserved(resources=[],config={}){
+    if(fidelityRequest)throw Error('A source capture is already progressing.');const request=new win.AbortController();fidelityRequest=request;const abort=()=>request.abort();config.signal?.addEventListener('abort',abort,{once:true});if(config.signal?.aborted)abort();
+    try{const source=options.getContext(),revision=lastUpdate.stats?.revision;const saved=await fidelityCore().capture(source,{signal:request.signal,resources:resourceRecords(resources,source)});if(destroyed||request.signal.aborted)throw new DOMException('Capture cancelled','AbortError');const current=options.getContext();if(current.doc!==source.doc||current.url!==source.url||lastUpdate.stats?.revision!==revision)throw Error('Source changed while preserving capture. Rescan and retry.');const stored=capture(resources,saved);try{await interpretCapture(stored.id,{signal:request.signal});}catch(error){if(error.name==='AbortError')throw error;captureStatus={...captureStatus,message:'Source captured; interpretation unavailable: '+redactText(error.message)};}return captures.find(c=>c.id===stored.id)||stored;}catch(error){captureFailure(error.name==='AbortError'?'capture-cancelled':'source-preservation-failed',error.message);throw error;}finally{config.signal?.removeEventListener('abort',abort);fidelityRequest=null;}
+  }
+  async function interpretCapture(id,config={}){
+    loadHistory();const capture=captures.find(c=>c.id===id);if(!capture)throw Error('Choose one saved capture to reinterpret.');
+    const result=await fidelityCore().interpret(capture,config);if(destroyed||!captures.includes(capture))throw Error('Capture changed or inspector closed during interpretation.');
+    const previous=capture.interpretations||[],existing=previous.find(r=>r.id===result.id);if(existing)return existing;
+    const next={...capture,interpretations:[...previous,result].slice(-3)},proposed=captures.map(c=>c===capture?next:c);
+    if(JSON.stringify({version:4,limits,captures:packCaptures(proposed)}).length*2>limits.bytes)throw Error('Interpretation exceeds capture storage limit. Originals and previous results were preserved; export or adjust storage first.');
+    captures=proposed;persist();return result;
+  }
+  function captureIntegrity(id){
+    loadHistory();const capture=captures.find(c=>c.id===id);if(!capture)return {state:'not-saved',message:'Capture page to preserve bounded source structure and interpret it later.'};
+    const last=capture.interpretations?.at(-1),raw=capture.fidelity;return {state:raw?'source-preserved':'observations-only',sourceSchema:raw?{schema:raw.schema,version:raw.version}:null,message:raw?'Original observations and source snapshot retained separately from derived interpretations.':'Legacy/extraction capture: original DOM was not preserved. Only saved observations can be reinterpreted.',source:raw?.diagnostics||{},interpretations:(capture.interpretations||[]).map(r=>({id:r.id,at:r.interpretedAt,versions:r.interpreterVersions})),report:last?.report||null,originalRecords:capture.records.length,retentionOmitted:capture.omitted||0};
+  }
+  async function capturePackage(ids,config={}){
+    loadHistory();const selected=captures.filter(c=>ids.includes(c.id));if(!selected.length)throw Error('Select saved captures before exporting a capture package.');const interpreted=[],runs=[];
+    for(const capture of selected){const result=capture.interpretations?.at(-1)||await fidelityCore().interpret(capture,config);interpreted.push({...capture,records:result.records});runs.push(result);}
+    const rows=combined(interpreted).records,stats=selectionStats(selected),data=fidelityClean({version:4,limits,captures:packCaptures(selected)}),inventory=runs.flatMap(run=>run.inventory.map(row=>({...row,captureId:run.captureId})));
+    return nousCapturePackage({'captures.json':JSON.stringify(data),'inventory.json':JSON.stringify(fidelityClean({schema:'nous-resource-inventory',version:1,inventory})),'integrity.json':JSON.stringify(runs.map(r=>({captureId:r.captureId,id:r.id,interpretedAt:r.interpretedAt,report:r.report}))),'normalized.json':exportData(rows,'json',{includeTechnical:true,stats}),'content.md':exportData(rows,'markdown',{stats}),'content.html':exportData(rows,'html',{stats}),'content.txt':exportData(rows,'text',{stats})},{window:win,signal:config.signal});
   }
   function combined(selected=captures){
     const variants=new Map(),shapeKeys=new Map(),bundles=[];
@@ -786,7 +823,7 @@ function createNousContent(options={}){
   function stableData(value){if(Array.isArray(value))return value.map(stableData);if(value&&typeof value==='object'){const out={};for(const key of Object.keys(value).sort())if(value[key]!==undefined)out[key]=stableData(value[key]);return out;}return value;}
   function importCollection(raw){
     loadHistory();if(typeof raw!=='string'||raw.length>4000000)throw Error('Collection exceeds 4 MB limit');
-    const data=JSON.parse(raw);if(![2,3].includes(data.version)||!Array.isArray(data.captures))throw Error('Unsupported collection format');
+    const data=JSON.parse(raw);if(![2,3,4].includes(data.version)||!Array.isArray(data.captures))throw Error('Unsupported collection format');
     const incoming=validateCaptures(unpackCaptures(data)),existing=new Map(captures.map(capture=>[capture.id,capture])),pending=[];
     for(const item of incoming){
       const previous=existing.get(item.id);
@@ -816,13 +853,13 @@ function createNousContent(options={}){
     return record;
   }
   function exportData(input,format='json',config={}){
-    if(!['json','text','markdown','csv','tsv'].includes(format))throw Error('Unsupported export format');
+    if(!['json','text','markdown','html','csv','tsv'].includes(format))throw Error('Unsupported export format');
     privateCache=new WeakMap();styleCache=new WeakMap();visibleCache=new WeakMap();exportRestrictions=new WeakMap();
     const selected=new Set(config.categories||C),rows=input.filter(record=>selected.has(record.category)&&(config.includeTechnical||!technical(record))).map(currentExportRecord).map(cleanRecord);
     const stats={...(config.stats||{...lastStats,diagnostics:extractionDiagnostics(rows),reasons:Array.from(lastStats.reasons||[])})};if(rows.some(row=>row.currentSourceChanged)){stats.complete=false;stats.reasons=[...new Set([...(stats.reasons||[]),'changed-source-boundary'])];stats.diagnostics={...extractionDiagnostics(rows),state:'source-changed',message:'Current source boundaries changed; prior hidden/private values were omitted.'};}const ids=new Set(rows.map(row=>row.id)),references=[...new Set(rows.filter(row=>row.parentId&&!ids.has(row.parentId)).map(row=>row.parentId))].map(id=>({id,status:'not-in-selection-or-unavailable'}));
     if(format==='json'){
       const sourcePages=[...new Set(rows.map(row=>row.sourcePageUrl).filter(Boolean))],canonicalPages=[...new Set(rows.map(row=>row.canonicalUrl).filter(Boolean))];
-      return JSON.stringify({app:'Nous',version:'2.3',schema:'nous-records-v2.1',capturedAt:now(),sourcePageUrl:config.sourcePageUrl?redactURL(config.sourcePageUrl):sourcePages.length===1?sourcePages[0]:rows.length?'':publicPageURL(),canonicalUrl:canonicalPages.length===1?canonicalPages[0]:'',sourcePages,canonicalPages,stats:sanitize(stats),references,entries:rows.map(leanRecord)});
+      return JSON.stringify({app:'Nous',version:'2.4',schema:'nous-records-v2.1',capturedAt:now(),sourcePageUrl:config.sourcePageUrl?redactURL(config.sourcePageUrl):sourcePages.length===1?sourcePages[0]:rows.length?'':publicPageURL(),canonicalUrl:canonicalPages.length===1?canonicalPages[0]:'',sourcePages,canonicalPages,stats:sanitize(stats),references,entries:rows.map(leanRecord)});
     }
     if(format==='csv'||format==='tsv'){
       const separator=format==='csv'?',':'\t',cell=value=>{
@@ -839,6 +876,7 @@ function createNousContent(options={}){
       });
       return [columns,...output].map(row=>row.map(cell).join(separator)).join('\r\n');
     }
+    if(format==='html'){const escape=value=>String(value).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));return '<!doctype html><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src \'none\'; style-src \'unsafe-inline\'\"><title>Nous capture</title><style>body{font:14px system-ui;margin:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><pre>'+escape(exportData(input,'text',config))+'</pre>';}
     const markdown=format==='markdown',escape=value=>String(value??'').replace(/[\\\u0060*_\[\]<>]/g,'\\$&'),contexts=[],contextKeys=new Map();
     const recordsText=rows.map(original=>{
       const row=leanRecord(original),context={sourcePageUrl:row.sourcePageUrl,canonicalUrl:row.canonicalUrl,capturedAt:row.capturedAt,sourceDocumentUrl:row.sourceDocumentUrl,attribution:row.attribution?.classification,confidence:row.attribution?.confidence,explanation:row.attribution?.explanation,framePath:row.framePath||[]},key=JSON.stringify(context);
@@ -851,7 +889,7 @@ function createNousContent(options={}){
       return (markdown?'## '+escape(row.kind)+'\n\n'+escape(value):row.kind.toUpperCase()+'\n'+value)+'\n\n'+fields.filter(([,value])=>value!==undefined&&value!=='').map(([key,value])=>markdown?'- **'+key+':** '+escape(value):key+': '+value).join('\n');
     });
     const contextText=contexts.map((row,index)=>'S'+(index+1)+'\n'+[['Source',row.sourcePageUrl],['Canonical',row.canonicalUrl],['Captured',row.capturedAt],['Document',row.sourceDocumentUrl],['Attribution',row.attribution],['Confidence',row.confidence],['Explanation',row.explanation],['Frame path',row.framePath.length?JSON.stringify(row.framePath):'']].filter(([,value])=>value).map(([key,value])=>key+': '+(markdown?escape(value):value)).join('\n')).join('\n\n');
-    return 'Nous 2.3\nExtraction: '+(stats.pending?'in progress':stats.complete?'complete within accessible scope':'incomplete or unverified')+'\nReasons: '+(stats.reasons?.join(', ')||'none recorded')+'\n'+(references.length?'Unavailable/omitted parent references: '+references.map(item=>item.id).join(', ')+'\n':'')+'\n'+contextText+'\n\n'+recordsText.join('\n\n'+(markdown?'---\n\n':''));
+    return 'Nous 2.4\nExtraction: '+(stats.pending?'in progress':stats.complete?'complete within accessible scope':'incomplete or unverified')+'\nReasons: '+(stats.reasons?.join(', ')||'none recorded')+'\n'+(references.length?'Unavailable/omitted parent references: '+references.map(item=>item.id).join(', ')+'\n':'')+'\n'+contextText+'\n\n'+recordsText.join('\n\n'+(markdown?'---\n\n':''));
   }
   let workbenchDocuments=new WeakMap();
   function workbenchAccess(node,rendered=false){
@@ -861,6 +899,6 @@ function createNousContent(options={}){
     if(node.nodeType===3){const index=Array.prototype.indexOf.call(el.childNodes,node);return fallbackVisible(el,[index]);}return visible(el);
   }
   function beginWorkbenchRead(){workbenchDocuments=new WeakMap();assistiveCache=new WeakMap();privateCache=new WeakMap();styleCache=new WeakMap();visibleCache=new WeakMap();depthCache=new WeakMap();exclusionReason=new WeakMap();}
-  return {categories:C,technical,workbenchAccess,beginWorkbenchRead,scan,records:()=>lastUpdate.records||[],state:()=>lastUpdate,setActive,setLive,whenIdle,resourceRecords,canonicalURL:doc=>doc?canonical(doc):'',publicPageURL,redactURL,redactText,sanitize,exportData,capture,captureFailure,collection,combined,selectionStats,importCollection,
-    history:()=>{loadHistory();return {captures,limits:{...limits},revision:historyRevision,error:storageError,capture:{...captureStatus}};},setLimits:value=>{loadHistory();const previous=captures.length;limits=validLimits(value);persist();if(previous&&!captures.length)captureStatus={...captureStatus,status:'retention-cleared',code:'retention-limit',message:'Configured limits could not retain saved provenance; no saved captures remain.'};refreshCaptureDiagnostics();return limits;},clearHistory:()=>{loadHistory();captures=[];persist();captureStatus={...captureStatus,status:'cleared',code:'captures-cleared',message:'Saved captures cleared for this origin; live observations are separate.'};refreshCaptureDiagnostics();},destroy:()=>{destroyed=true;active=false;disconnect();cancelWork(true);entries.clear();nodeRecords=new WeakMap();frameRecords=new WeakMap();lastUpdate={};context=null;captures=[];nodeIds=new WeakMap();siblingCache=new WeakMap();styleCache=new WeakMap();privateCache=new WeakMap();permalinkCache=new WeakMap();resourceCache=null;rowOrigins=new WeakMap();exportRestrictions=new WeakMap();resourceIdentities.clear();reservedIds.clear();ownerSlots=new WeakMap();elementSlots=new WeakMap();emittedFields=new WeakMap();waiters=[];dirty.clear();roots.clear();frameSeen.clear();jobs=[];lastStats={};options.onUpdate=null;options.host=null;options.getContext=()=>null;}};
+  return {categories:C,technical,workbenchAccess,beginWorkbenchRead,scan,records:()=>lastUpdate.records||[],state:()=>lastUpdate,setActive,setLive,whenIdle,resourceRecords,canonicalURL:doc=>doc?canonical(doc):'',publicPageURL,redactURL,redactText,sanitize,exportData,capture,capturePreserved,interpretCapture,captureIntegrity,capturePackage,captureFailure,collection,combined,selectionStats,importCollection,
+    history:()=>{loadHistory();return {captures,limits:{...limits},revision:historyRevision,error:storageError,capture:{...captureStatus}};},setLimits:value=>{loadHistory();const previous=captures.length;limits=validLimits(value);persist();if(previous&&!captures.length)captureStatus={...captureStatus,status:'retention-cleared',code:'retention-limit',message:'Configured limits could not retain saved provenance; no saved captures remain.'};refreshCaptureDiagnostics();return limits;},clearHistory:()=>{loadHistory();captures=[];persist();captureStatus={...captureStatus,status:'cleared',code:'captures-cleared',message:'Saved captures cleared for this origin; live observations are separate.'};refreshCaptureDiagnostics();},destroy:()=>{destroyed=true;fidelityRequest?.abort();fidelityRuntime=null;active=false;disconnect();cancelWork(true);entries.clear();nodeRecords=new WeakMap();frameRecords=new WeakMap();lastUpdate={};context=null;captures=[];nodeIds=new WeakMap();siblingCache=new WeakMap();styleCache=new WeakMap();privateCache=new WeakMap();permalinkCache=new WeakMap();resourceCache=null;rowOrigins=new WeakMap();exportRestrictions=new WeakMap();resourceIdentities.clear();reservedIds.clear();ownerSlots=new WeakMap();elementSlots=new WeakMap();emittedFields=new WeakMap();waiters=[];dirty.clear();roots.clear();frameSeen.clear();jobs=[];lastStats={};options.onUpdate=null;options.host=null;options.getContext=()=>null;}};
 }

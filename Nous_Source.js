@@ -1,4 +1,4 @@
-/* Nous 2.3 — Programmable Extraction Workbench. Follow the thread. Standalone, local resource inspector. */
+/* Nous 2.4 — Capture Fidelity Engine. Follow the thread. Standalone, local resource inspector. */
 (() => {
   'use strict';
   const ID = 'nous-bookmarklet';
@@ -354,6 +354,7 @@
         <div id="content-stats" class="contentstats" role="status" aria-live="polite"></div>
         <p id="content-health" class="contentnote"></p>
         <details id="content-diagnostics" class="contentdiagnostics"><summary>Extraction diagnostics</summary><pre id="content-diagnostic-data" class="contentvalue"></pre></details>
+        <details id="fidelity-details" class="contentdiagnostics"><summary>Capture integrity</summary><p id="fidelity-status" class="contentnote"></p><div class="contenttools"><select id="fidelity-view" aria-label="Saved interpretation"><option value="original">Original observations</option></select><button class="actionpill" id="fidelity-interpret">Interpret saved capture</button><button class="actionpill" id="fidelity-source">View preserved source</button><button class="actionpill" id="fidelity-package">ZIP capture package</button></div><pre id="fidelity-report" class="contentvalue"></pre></details>
         <div id="content-records" class="contentrecords" aria-label="Extracted content"></div>
         <details class="contentcollection"><summary>Captures and options</summary><label class="contentlive"><input id="content-technical" type="checkbox"> Include technical resources</label><p class="contentnote">Stored in this site's local storage, readable by its scripts. Collection files combine manually captured pages across websites.</p><div class="contenttools"><button class="actionpill" id="content-collection">Save collection</button><button class="actionpill" id="content-import">Import collection</button><button class="actionpill" id="content-clear">Clear captures</button><input type="file" id="content-file" accept="application/json,.json" hidden></div><div class="contenttools"><label>Pages <input id="content-pages" type="number" min="1" max="50" value="10"></label><label>Records <input id="content-limit" type="number" min="10" max="20000" value="5000"></label><label>MB <input id="content-bytes" type="number" min="0.01" max="4" step="0.1" value="1.5"></label><button class="actionpill" id="content-limits-save">Save limits</button></div></details>
       </section>
@@ -519,11 +520,11 @@
     layout();
   }
   function showSources(source=null){
-    $('#sourcespanel .listhead span').textContent=source?'Media source · '+source.url:'Current page · live HTML';
-    $('#sourcecopy').setAttribute('aria-label',source?'Copy media source':'Copy page HTML');
-    $('#sourcecopy').title=source?'Copy media source':'Copy page HTML';
-    $('#sourcespanel').setAttribute('aria-label',source?'Media source':'Current page HTML');
-    $('#sourcecode').setAttribute('aria-label',source?'Read-only media source':'Read-only page HTML');
+    $('#sourcespanel .listhead span').textContent=source?(source.kind==='capture'?'Preserved capture · ':'Media source · ')+source.url:'Current page · live HTML';
+    $('#sourcecopy').setAttribute('aria-label',source?(source.kind==='capture'?'Copy preserved capture':'Copy media source'):'Copy page HTML');
+    $('#sourcecopy').title=source?(source.kind==='capture'?'Copy preserved capture':'Copy media source'):'Copy page HTML';
+    $('#sourcespanel').setAttribute('aria-label',source?(source.kind==='capture'?'Preserved capture source':'Media source'):'Current page HTML');
+    $('#sourcecode').setAttribute('aria-label',source?(source.kind==='capture'?'Preserved DOM data':'Read-only media source'):'Read-only page HTML');
     if(source){sourceSnapshot=source.text;$('#sourcecode').textContent=sourceSnapshot;return;}
     const serializer=new XMLSerializer();
     const serialize=node=>{
@@ -653,6 +654,232 @@
     if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(()=>note('Copied. Take it with you.')).catch(()=>{if(!closed)fallback();});
     else fallback();
   }
+  /* NOUS_FIDELITY_MODULE_START */
+function nousFidelityAttributes(){
+  return new Set('id class role aria-label aria-level href src data-src data-original poster alt title rel as type property name content itemprop itemtype itemscope datetime width height loading preload controls thingid parentid data-fullname data-parent-id permalink data-permalink slot subreddit-prefixed-name'.split(' '));
+}
+function nousFidelityPreservation(options){
+  const {win,privacy}=options,L={nodes:10000,characters:256000,text:8192,documents:12,roots:32,metadata:128,structured:64000};
+  const attrs=nousFidelityAttributes();
+  const secret=/token|password|passwd|authorization|cookie|credential|session|secret|api.?key|signature|^nonce$/i;
+  const clean=value=>privacy.sanitize(value),text=value=>privacy.redactText(String(value)),url=(value,base)=>{try{const u=new URL(value,base);return /^https?:$/.test(u.protocol)?privacy.redactURL(u.href):'';}catch{return '';}};
+  const aborted=signal=>{if(signal?.aborted)throw new DOMException('Capture cancelled','AbortError');};
+  const yieldNow=()=>new Promise(resolve=>win.setTimeout(resolve,0));
+  async function capture(context,config={}){
+    const signal=config.signal,doc=context?.doc;if(!doc?.defaultView||!doc.documentElement)throw Error('Capture requires an accessible live document.');
+    const source=url(context.url,context.url);if(!source)throw Error('Capture requires an HTTP(S) source URL.');
+    privacy.begin();if(!privacy.access(doc.documentElement,false))throw Error('Protected or private documents cannot be preserved.');
+    const diagnostics={complete:true,archiveComplete:false,scope:'Bounded accessible DOM, rendered text, declarations and browser timing; no asset downloads',omitted:{},unavailable:[],unsupported:[],errors:[],acquiredFiles:[],acquisition:'No asset acquisition requested',attributeScope:'Public semantic/resource attributes only; executable attributes and input values excluded',timeScope:'Non-atomic capture interval; the page is not frozen',closedRoots:'Closed Shadow DOM is not observable; its presence cannot be counted.'};
+    const raw={schema:'nous-capture-fidelity',version:1,captureEngine:'Nous Content',captureEngineVersion:'2.4',capturedAt:new Date().toISOString(),sourcePageUrl:source,documents:[],resources:[],timing:[],diagnostics};
+    let characters=0,total=0,roots=0;const scopes=[],accepted=[],seen=new WeakSet(),ids=new WeakMap();
+    const omit=(reason,count=1)=>{diagnostics.complete=false;diagnostics.omitted[reason]=(diagnostics.omitted[reason]||0)+count;};
+    const push=(list,value)=>{const length=JSON.stringify(value).length;if(characters+length>L.characters){omit('source-size-limit');return false;}characters+=length;list.push(value);return true;};
+    const id=node=>{if(!ids.has(node))ids.set(node,'s'+(++total));return ids.get(node);};
+    function addDocument(page,parentId='',frame=null){
+      if(seen.has(page))return;if(raw.documents.length>=L.documents){omit('document-limit');return;}seen.add(page);
+      const address=/^about:(?:blank|srcdoc)$/.test(page.URL)?page.URL:url(page.URL,source)||source,record={id:'d'+(raw.documents.length+1),url:address,baseUrl:url(page.baseURI,address)||address,canonicalUrl:url(privacy.canonical(page),address),readiness:page.readyState,parentFrame:parentId,sourceElement:frame?text(privacy.selector(frame)):'html',nodes:[],metadata:[],structured:[]};raw.documents.push(record);scopes.push({page,root:page.documentElement,parent:'',record,depth:0});
+      try{for(const entry of (page.defaultView?.performance?.getEntriesByType('resource')||[]).slice(0,2500)){
+        const address=url(entry.name,record.baseUrl);if(!address||privacy.session(address))continue;
+        if(!push(raw.timing,{documentId:record.id,url:address,initiatorType:text(entry.initiatorType||''),startTime:Number(entry.startTime)||0,duration:Number(entry.duration)||0,transferSize:Number.isFinite(entry.transferSize)?entry.transferSize:null,contentType:text(entry.contentType||''),meaning:'Browser recorded a resource; response bytes and rendering are unverified'}))break;
+      }}catch(error){diagnostics.errors.push({stage:'timing',documentId:record.id,message:text(error.message).slice(0,200)});diagnostics.complete=false;}
+    }
+    addDocument(doc);let visited=0;
+    while(scopes.length){
+      aborted(signal);const task=scopes.pop(),{page,root,parent,record,depth}=task;if(!root)continue;
+      if(depth>64){omit('tree-depth-limit');continue;}
+      if(++visited>L.nodes){omit('node-limit',scopes.length+1);break;}
+      if(visited%100===0){await yieldNow();aborted(signal);}
+      if(root.nodeType===3){
+        const el=root.parentElement;if(!el||!root.data.trim()||!privacy.access(root,true))continue;
+        accepted.push(root);const value=text(root.data),item={id:id(root),parentId:parent,kind:'text',value:value.slice(0,L.text),visible:true};if(value.length>L.text)omit('text-length-limit');push(record.nodes,item);continue;
+      }
+      if(root.nodeType!==1)continue;
+      if(!privacy.access(root,false)){diagnostics.omitted['private-or-inspector-region']=(diagnostics.omitted['private-or-inspector-region']||0)+1;continue;}
+      const tag=root.localName,elementId=id(root),visible=privacy.access(root,true),values={};
+      if(tag==='meta'&&secret.test(root.getAttribute('name')||root.getAttribute('property')||'')){diagnostics.omitted['sensitive-metadata']=(diagnostics.omitted['sensitive-metadata']||0)+1;continue;}
+      accepted.push(root);
+      for(const attr of Array.from(root.attributes||[]))if(attrs.has(attr.name)&&!secret.test(attr.name)&&attr.value.length<4000){
+        if(['href','src','data-src','data-original','poster','permalink','data-permalink'].includes(attr.name)){const value=url(attr.value,record.baseUrl);if(value&&!privacy.session(value))values[attr.name]=value;}
+        else if(!secret.test(attr.name==='name'||attr.name==='property'?attr.value:''))values[attr.name]=text(attr.value).slice(0,500);
+      }
+      if(!push(record.nodes,{id:elementId,parentId:parent,kind:'element',tag,attributes:values,visible,sourceElement:text(privacy.selector(root)).slice(0,2000)}))continue;
+      if(tag==='meta'&&record.metadata.length<L.metadata&&!secret.test(root.getAttribute('name')||root.getAttribute('property')||''))push(record.metadata,{nodeId:elementId,name:text(root.getAttribute('property')||root.getAttribute('name')||root.getAttribute('http-equiv')||'meta'),value:text(root.getAttribute('content')||'').slice(0,8192)});
+      if(tag==='script'){
+        if(/^application\/ld\+json(?:;|$)/i.test(root.getAttribute('type')||'')){
+          if(record.structured.length>=L.metadata){omit('structured-count-limit');continue;}const value=root.textContent||'';
+          if(value.length>L.structured){omit('structured-size-limit');push(record.structured,{nodeId:elementId,status:'oversized',message:'JSON-LD exceeds preservation limit; not read into capture'});}
+          else try{push(record.structured,{nodeId:elementId,status:'parsed',data:clean(JSON.parse(value))});}catch(error){push(record.structured,{nodeId:elementId,status:'malformed',characters:value.length,error:'Malformed JSON-LD; text excluded because privacy cannot be validated'});diagnostics.unsupported.push({documentId:record.id,nodeId:elementId,reason:'Malformed structured metadata excluded with its size/reason; privacy unverified'});diagnostics.complete=false;}
+        }
+        continue;
+      }
+      if(['style','noscript','canvas','object','embed','template'].includes(tag)){if(['template','object','embed','canvas'].includes(tag)){diagnostics.unsupported.push({documentId:record.id,nodeId:elementId,reason:tag+' body not preserved; exposed resource declarations remain in inventory'});diagnostics.complete=false;}continue;}
+      if(tag==='iframe'||tag==='frame'){
+        let child;try{child=root.contentDocument;}catch{}
+        if(child?.documentElement&&privacy.access(child.documentElement,false))addDocument(child,record.id,root);
+        else{diagnostics.unavailable.push({documentId:record.id,nodeId:elementId,url:values.src||'',reason:'Frame contents inaccessible, protected or not loaded; no request made'});diagnostics.complete=false;}
+        continue;
+      }
+      if(root.shadowRoot){if(++roots<=L.roots){const children=Array.from(root.shadowRoot.childNodes);for(let i=children.length-1;i>=0;i--)scopes.push({page,root:children[i],parent:elementId,record,depth:depth+1});}else omit('shadow-root-limit');}
+      const children=Array.from(root.childNodes||[]);for(let i=children.length-1;i>=0;i--)scopes.push({page,root:children[i],parent:elementId,record,depth:depth+1});
+    }
+    raw.resources=(config.resources||[]).filter(r=>r.category!=='Authenticated-session infrastructure'&&!privacy.session(r.value||'')).slice(0,2500).map(r=>({recordId:r.id}));
+    privacy.begin();for(let i=0;i<accepted.length;i++){if(i%100===0){await yieldNow();aborted(signal);}const node=accepted[i];if(!node.isConnected||!privacy.access(node,node.nodeType===3))throw Error('Source privacy or visibility changed during capture; draft discarded.');}
+    for(const key of ['errors','unsupported','unavailable']){raw.diagnostics[key+'Count']=diagnostics[key].length;if(diagnostics[key].length>64){raw.diagnostics[key]=diagnostics[key].slice(0,64);omit(key+'-sample-limit');}}
+    raw.completedAt=new Date().toISOString();raw.diagnostics.nodes=visited;raw.diagnostics.characters=characters;raw.diagnostics.resourceCount=raw.resources.length;
+    aborted(signal);privacy.begin();if(!privacy.access(doc.documentElement,false)||context.url!==doc.URL&&context.url!==context.sourceUrl)throw Error('Source boundary changed during capture; preserved draft was discarded.');
+    return clean(raw);
+  }
+  return {capture,limits:L};
+}
+
+function nousFidelityInterpreters(){
+  const version='1.0.0';
+  const module=(id,run)=>({id,version,run});
+  return [
+    module('article',ctx=>{for(const row of ctx.original)if(row.kind!=='resource'&&row.kind!=='link'&&row.kind!=='json-ld'&&!ctx.thread(row))ctx.put(row,'article','Saved rendered/declared observation');
+      for(const doc of ctx.raw.documents||[])for(const node of doc.nodes)if(node.kind==='text'&&node.visible&&!ctx.covered(doc,node)){const value=node.value.trim();if(value)ctx.put(ctx.record(doc,node,'rendered-text',value,'Primary page content'),'article','Preserved rendered text node; semantics unverified');}
+    }),
+    module('conversations',ctx=>{for(const row of ctx.original)if(ctx.thread(row))ctx.put(row,'conversations','Saved semantic container/field and parent relationship; public availability unverified');}),
+    module('links',ctx=>{
+      for(const row of ctx.original)if(row.kind==='link'){const origin=ctx.sourceNode(row);ctx.put({...row,...(origin?{surroundingContext:ctx.context(origin.doc,origin.node)}:{}),linkScope:ctx.scope(row.href||row.permalink,row.sourceDocumentUrl)},'links','Saved hyperlink and rendered text');}
+      for(const doc of ctx.raw.documents||[])for(const node of doc.nodes)if(node.tag==='a'&&node.attributes.href&&!ctx.hasReference(node.attributes.href,node.sourceElement))ctx.put({...ctx.record(doc,node,'link',ctx.text(doc,node)||node.attributes.href,'External references'),href:node.attributes.href,linkScope:ctx.scope(node.attributes.href,doc.url),surroundingContext:ctx.context(doc,node)},'links','Preserved anchor, text and surrounding node context');
+      ctx.resources(['Links'],'links');
+    }),
+    module('images',ctx=>ctx.resources(['Images'],'images')),
+    module('media',ctx=>{
+      ctx.resources(['Video','Audio'],'media');
+      for(const doc of ctx.raw.documents||[])for(const node of doc.nodes)if(node.tag==='video'||node.tag==='audio'){
+        const refs=ctx.descendants(doc,node).filter(n=>n.tag==='source').map(n=>n.attributes.src||n.attributes['data-src']).concat([node.attributes.src,node.attributes['data-src']]).filter(Boolean);
+        if(!refs.length)ctx.unavailable({type:node.tag==='video'?'Video':'Audio',sourceElement:node.sourceElement,sourceDocumentUrl:doc.url,state:'playback-may-be-required',reason:'No media URL exposed in this captured element. Playback might expose one later; this is not established and replay cannot obtain it.'});
+      }
+    }),
+    module('fonts',ctx=>ctx.resources(['Styles'],'fonts',r=>r.font)),
+    module('structured-metadata',ctx=>{
+      for(const row of ctx.original)if(row.kind==='json-ld')ctx.put(row,'structured-metadata','Saved JSON-LD declaration');
+      for(const doc of ctx.raw.documents||[])for(const item of doc.structured||[]){const node=doc.nodes.find(n=>n.id===item.nodeId);if(item.status!=='parsed'){ctx.unsupported({documentId:doc.id,nodeId:item.nodeId,reason:item.error||item.message||item.status});continue;}
+        const types=Array.isArray(item.data)?item.data.map(v=>v?.['@type']):[item.data?.['@type']],known=types.some(t=>/Article|NewsArticle|BlogPosting|VideoObject|ImageObject|AudioObject|DiscussionForumPosting|Comment|WebPage|Organization|Person|BreadcrumbList/i.test(String(t)));
+        if(!known)ctx.unsupported({documentId:doc.id,nodeId:item.nodeId,reason:'Unfamiliar JSON-LD type retained in original snapshot for future interpretation'});
+        if(!ctx.hasStructured(doc,node))ctx.put({...ctx.record(doc,node||{id:item.nodeId},'json-ld','Preserved page-declared structured metadata','Metadata'),structured:item.data,availability:'declared'},'structured-metadata','Preserved parsed JSON-LD; declarations are not verified facts');
+      }
+    }),
+    module('embedded-resources',ctx=>{ctx.resources(['Frames','Scripts','Styles','Network','Metadata'],'embedded-resources',r=>!r.font);
+      for(const item of ctx.raw.diagnostics?.unavailable||[])ctx.unavailable({...item,state:'inaccessible'});
+    }),
+    module('attribution',ctx=>{
+      for(const row of ctx.rows){row.attribution=row.attribution||{classification:'Unknown ownership',confidence:'low',explanation:'Preserved evidence does not establish ownership or relevance to the page subject.',evidence:[],subject:null};row.attribution.subject=null;
+        if(row.kind==='resource')row.originRelation=ctx.scope(row.value,row.sourcePageUrl);
+      }
+    })
+  ];
+}
+
+function createNousFidelity(options){
+  const {win,privacy}=options,preservation=nousFidelityPreservation(options),SCHEMA='nous-capture-fidelity',VERSION=1;
+  const hash=value=>{let h=2166136261;for(const c of String(value)){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}const first=(h>>>0).toString(36);h=2166136261;for(const c of Array.from(String(value)).reverse()){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return first+'-'+(h>>>0).toString(36);};
+  const copy=value=>JSON.parse(JSON.stringify(value)),clean=value=>privacy.sanitize(value),now=()=>new Date().toISOString();
+  const freeze=value=>{if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.freeze(value);for(const v of Object.values(value))freeze(v);}return value;};
+  const bounded=value=>{const serialized=JSON.stringify(value);if(serialized.length>800000)throw Error('Preserved source exceeds 800,000 characters.');return clean(JSON.parse(serialized));};
+  function validate(value){
+    const raw=bounded(value);if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Invalid preserved capture');
+    if(raw.schema!==SCHEMA||raw.version!==VERSION)return raw;
+    if(!Array.isArray(raw.documents)||raw.documents.length>12||!Array.isArray(raw.resources)||raw.resources.length>2500||!Array.isArray(raw.timing)||raw.timing.length>2500)throw Error('Invalid preserved capture structure');
+    let count=0;const allowedAttributes=nousFidelityAttributes(),documents=new Set();for(const doc of raw.documents){
+      if(typeof doc.id!=='string'||documents.has(doc.id)||!Array.isArray(doc.nodes)||!Array.isArray(doc.structured)||!Array.isArray(doc.metadata))throw Error('Invalid preserved document');documents.add(doc.id);
+      const ids=new Set();for(const n of doc.nodes){if(++count>10000||!n||typeof n.id!=='string'||ids.has(n.id)||!['element','text'].includes(n.kind)||n.parentId&&!ids.has(n.parentId))throw Error('Invalid preserved DOM graph');ids.add(n.id);
+        if(n.kind==='element'&&(!/^[a-z][a-z0-9:_-]{0,100}$/i.test(n.tag)||!n.attributes||typeof n.attributes!=='object'))throw Error('Invalid preserved element');
+        if(n.kind==='element'&&Object.entries(n.attributes).some(([name,v])=>!allowedAttributes.has(name)||typeof v!=='string'||v.length>4000))throw Error('Unsupported preserved attribute');
+        if(n.kind==='text'&&typeof n.value!=='string')throw Error('Invalid preserved text');
+      }
+    }return raw;
+  }
+  async function capture(context,config){const raw=await preservation.capture(context,config);raw.id='fidelity-'+hash(raw.sourcePageUrl+'|'+raw.capturedAt+'|'+JSON.stringify(raw.documents));return validate(raw);}
+  async function interpret(capture,config={}){
+    const original=clean(copy(capture.records||[])),raw=freeze(validate(capture.fidelity||{schema:SCHEMA,version:VERSION,id:'legacy-'+capture.id,sourcePageUrl:capture.sourcePageUrl,capturedAt:capture.capturedAt,documents:[],timing:[],resources:[],diagnostics:{complete:false,omitted:{'source-not-preserved':1},unsupported:[],unavailable:[],errors:[]}}));
+    const unsupportedSchema=raw.schema!==SCHEMA||raw.version!==VERSION,diagnostics=!unsupportedSchema&&raw.diagnostics||{};
+    const registry=options.interpreters||nousFidelityInterpreters(),rows=[],inventory=[],resourceIds=new Set(),byId=new Map(),errors=[],unsupported=[],unavailable=[],versions={},references=new Set(original.filter(r=>r.href).map(r=>r.href+'|'+r.sourceElement));
+    const documentList=unsupportedSchema?[]:raw.documents||[],coverage=new Map();for(const row of original)if(row.kind!=='resource'&&row.sourceElement&&row.value){const key=row.sourceDocumentUrl+'|'+row.sourceElement;if(!coverage.has(key))coverage.set(key,[]);coverage.get(key).push(row.value.replace(/\s+/g,' ').trim());}
+    const docs=new Map(documentList.map(d=>[d.id,{nodes:new Map(d.nodes.map(n=>[n.id,n])),children:new Map()}]));
+    for(const doc of documentList)for(const n of doc.nodes){const d=docs.get(doc.id);if(!d.children.has(n.parentId))d.children.set(n.parentId,[]);d.children.get(n.parentId).push(n);}
+    const descendants=(doc,node)=>{const result=[],queue=[node];for(let i=0;i<queue.length&&i<10000;i++)for(const n of docs.get(doc.id).children.get(queue[i].id)||[]){result.push(n);queue.push(n);}return result;};
+    const scope=(value,base)=>{try{return new URL(value,base).origin===new URL(base).origin?'same-origin':'external-origin';}catch{return 'unknown-origin';}};
+    const text=(doc,node)=>[node,...descendants(doc,node)].filter(n=>n.kind==='text').map(n=>n.value).join('').trim().slice(0,20000);
+    const record=(doc,node,kind,value,category)=>({id:'fi-'+hash(capture.id+'|'+doc.id+'|'+node.id+'|'+kind),parentId:'',kind,category,value,sourcePageUrl:capture.sourcePageUrl,canonicalUrl:capture.canonicalUrl||'',sourceDocumentUrl:doc.url,capturedAt:capture.capturedAt,sourceElement:node.sourceElement||node.id,sourceNodeId:node.id,sourceParentNodeId:node.parentId||'',sourceDocumentId:doc.id,permalink:'',availability:node.visible?'visible':'declared',attribution:{classification:'Preserved source observation',confidence:'medium',explanation:'Derived locally from captured structure; semantics and ownership are unverified.',evidence:[doc.id+':'+node.id],subject:null}});
+    const covered=(doc,node)=>{let current=node,steps=0;while(current&&steps++<64){if((coverage.get(doc.url+'|'+current.sourceElement)||[]).some(value=>value.includes(node.value.replace(/\s+/g,' ').trim())))return true;current=docs.get(doc.id).nodes.get(current.parentId);}return false;};
+    function put(row,interpreter,method){
+      if(row.category==='Authenticated-session infrastructure'||row.kind==='resource'&&privacy.session(row.value||''))return;
+      const value=clean({...row,interpreter:{id:interpreter,version:versions[interpreter]||'unknown'},interpretationMethod:method,originalCaptureId:capture.id,attribution:row.attribution?{...row.attribution,subject:null}:undefined});
+      if(!byId.has(value.id)){if(rows.length>=6000){if(!unsupported.some(x=>x.reason==='Interpretation record limit'))unsupported.push({reason:'Interpretation record limit'});return;}byId.set(value.id,value);rows.push(value);}
+    }
+    function resources(types,interpreter,predicate=()=>true){for(const row of original)if(row.kind==='resource'&&types.includes(row.type)&&predicate(row)){
+      if(row.category==='Authenticated-session infrastructure'||privacy.session(row.value||''))continue;
+      if(row.type==='Metadata'){if(!original.some(r=>r.kind!=='resource'&&r.value===row.value))put({...row,kind:'metadata',category:'Metadata'},interpreter,'Saved metadata declaration');continue;}
+      put(row,interpreter,'Preserved resource discovery and its original provenance');if(resourceIds.has(row.id))continue;resourceIds.add(row.id);
+      const source=row.source||'',isMedia=['Video','Audio'].includes(row.type),candidate=!!row.declaration||/Embedded URL|Player configuration|Embedded JSON|Data JSON/i.test(source),recorded=/Performance API/i.test(source)||!!row.observed;
+      const state=row.protectedMedia?'protected':row.mediaKind==='segment'?'supporting-segment':row.mediaKind==='player'?'embedded-player':row.manifest?'streaming-manifest':candidate?'candidate':recorded?'browser-recorded':'declared-reference';
+      const url=typeof row.value==='string'&&/^https?:\/\//i.test(row.value)?row.value:'';
+      inventory.push({recordId:row.id,type:row.type,url,label:row.label||'',mediaKind:row.mediaKind||'',delivery:row.mediaKind==='player'?'embedded-player':row.manifest?'streaming-manifest':row.mediaKind==='segment'?'supporting-segment':['Video','Audio'].includes(row.type)?'direct-file-candidate':'resource-reference',format:row.format||'',font:!!row.font,state,confirmation:candidate||!url?'inferred':'confirmed-reference',downloadVerified:false,acquisition:'not-acquired',originRelation:scope(url,row.sourcePageUrl),sourcePageUrl:row.sourcePageUrl,sourceDocumentUrl:row.sourceDocumentUrl,capturedAt:row.capturedAt,evidence:row.mediaEvidence||[{source:row.source,sourceElement:row.sourceElement}],explanation:isMedia?'URL/declaration evidence only; downloadability, current access, codec and playback are unverified.':recorded?'Browser recorded a request; bytes and rendering are unverified.':'A saved declaration confirms a reference, not ownership, acquisition or rendering.'});
+    }}
+    const ctx={sourceNode:row=>{for(const doc of documentList)if(doc.url===row.sourceDocumentUrl){const node=doc.nodes.find(n=>n.sourceElement===row.sourceElement);if(node)return {doc,node};}return null;},raw,original,rows,record,put,resources,scope,text,descendants,context:(doc,node)=>{const d=docs.get(doc.id),siblings=d.children.get(node.parentId)||[node],index=siblings.findIndex(n=>n.id===node.id),near=siblings.slice(Math.max(0,index-2),index+3);return near.map(n=>n.kind==='text'?n.value:text(doc,n).slice(0,200)).join(' ').slice(0,500);},covered,thread:r=>['post','comment','author','community','score','body','post-title','profile-description'].includes(r.kind)||r.category==='User-generated content',hasReference:(href,selector)=>references.has(href+'|'+selector),hasStructured:(doc,node)=>original.some(r=>r.kind==='json-ld'&&r.sourceDocumentUrl===doc.url&&r.sourceElement===node?.sourceElement),unsupported:v=>unsupported.push(clean(v)),unavailable:v=>unavailable.push(clean(v))};
+    for(const interpreter of registry){if(config.signal?.aborted)throw new DOMException('Interpretation cancelled','AbortError');if(!interpreter?.id||typeof interpreter.version!=='string'||typeof interpreter.run!=='function')throw Error('Invalid compiled interpreter');versions[interpreter.id]=interpreter.version;try{if(!unsupportedSchema)await interpreter.run(ctx);else if(interpreter.id==='article')for(const row of original)put(row,'article','Original observations only; preserved source schema unsupported');}catch(error){errors.push({interpreter:interpreter.id,message:privacy.redactText(error.message).slice(0,200)});}await new Promise(resolve=>win.setTimeout(resolve,0));}
+    if(unsupportedSchema)unsupported.push({reason:'Unsupported preserved schema/version retained unchanged; original observations only'});
+    const ids=new Set(rows.map(r=>r.id));for(const row of rows)if(row.parentId&&!ids.has(row.parentId)){row.parentStatus='unavailable';row.unresolvedParent=row.parentId;}
+    const origins={};for(const r of inventory)try{const origin=new URL(r.url).origin;origins[origin]=(origins[origin]||0)+1;}catch{}
+    const report={scope:'Preserved observations only; no current page access or requests',sourceSchema:{schema:raw.schema,version:raw.version},interpreterVersions:versions,resourcesDiscovered:inventory.length,confirmedReferences:inventory.filter(r=>r.confirmation==='confirmed-reference').length,inferredCandidates:inventory.filter(r=>r.confirmation==='inferred').length,confirmationMeaning:'A confirmed reference is not a verified download, acquired file, ownership or rendered asset',contentRecords:rows.filter(r=>r.kind!=='resource').length,origins,acquiredFiles:[],successfullyAcquiredFiles:0,unavailable,unsupported:[...(diagnostics.unsupported||[]),...unsupported],errors:[...(diagnostics.errors||[]),...errors],omitted:{...(diagnostics.omitted||{}),...original.some(r=>r.kind==='resource'&&r.category==='Authenticated-session infrastructure')?{'private-or-session-resource':original.filter(r=>r.kind==='resource'&&r.category==='Authenticated-session infrastructure').length}:{}},complete:!!diagnostics.complete&&capture.stats?.complete!==false&&!capture.omitted&&!unsupported.length&&!unavailable.length&&!errors.length,archiveComplete:false,originalExtraction:capture.stats||{},limitations:['No resource response bodies or binary assets acquired','Closed Shadow DOM and inaccessible frame contents are unavailable','Interpretation cannot recover information never captured']};
+    const result=clean({schema:'nous-capture-interpretation',version:1,captureId:capture.id,sourceSnapshotId:raw.id||'',interpretedAt:now(),interpreterVersions:versions,records:rows,inventory,report});result.id='interpretation-'+hash(capture.id+JSON.stringify(versions)+JSON.stringify(rows)+JSON.stringify(inventory));return result;
+  }
+  return {capture,interpret,validate,limits:preservation.limits,version:VERSION};
+}
+
+async function nousCapturePackage(files,options={}){
+  const win=options.window||globalThis,encoder=new win.TextEncoder(),chunks=[],directory=[];let offset=0,total=0;
+  const table=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);table[n]=c;}
+  const crc=async bytes=>{let value=0xffffffff;for(let i=0;i<bytes.length;i++){value=(value>>>8)^table[(value^bytes[i])&255];if(i&&i%65536===0){await new Promise(resolve=>win.setTimeout(resolve,0));if(options.signal?.aborted)throw new DOMException('Export cancelled','AbortError');}}return (value^0xffffffff)>>>0;};
+  const header=(size,values)=>{const bytes=new Uint8Array(size),view=new DataView(bytes.buffer);for(const [at,value,width] of values)width===2?view.setUint16(at,value,true):view.setUint32(at,value,true);return bytes;};
+  const manifest={schema:'nous-capture-package',version:1,createdAt:new Date().toISOString(),acquiredFiles:[],meaning:'Local capture data and readable exports; referenced remote assets were not downloaded',files:[]};
+  for(const [name,value] of Object.entries(files)){
+    if(options.signal?.aborted)throw new DOMException('Export cancelled','AbortError');
+    if(!/^[a-z0-9][a-z0-9._-]{0,99}$/i.test(name))throw Error('Unsafe capture package filename');
+    const bytes=encoder.encode(String(value));total+=bytes.length;if(total>8000000)throw Error('Capture ZIP exceeds the 8 MB local export limit. Select fewer captures.');
+    let digest=null;if(win.crypto?.subtle)try{digest=Array.from(new Uint8Array(await win.crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');}catch{}
+    manifest.files.push({name,bytes:bytes.length,sha256:digest,checksumStatus:digest?'SHA-256':'SHA-256 unavailable; ZIP CRC-32 retained'});
+  }
+  const input={...files,'manifest.json':JSON.stringify(manifest,null,2)};
+  for(const [name,value] of Object.entries(input)){
+    if(options.signal?.aborted)throw new DOMException('Export cancelled','AbortError');
+    const filename=encoder.encode(name),bytes=encoder.encode(String(value)),checksum=await crc(bytes);
+    const local=header(30,[[0,0x04034b50,4],[4,20,2],[6,0x800,2],[14,checksum,4],[18,bytes.length,4],[22,bytes.length,4],[26,filename.length,2]]);
+    const central=header(46,[[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x800,2],[16,checksum,4],[20,bytes.length,4],[24,bytes.length,4],[28,filename.length,2],[42,offset,4]]);
+    chunks.push(local,filename,bytes);directory.push(central,filename);offset+=local.length+filename.length+bytes.length;await new Promise(resolve=>win.setTimeout(resolve,0));
+  }
+  const count=Object.keys(input).length,size=directory.reduce((sum,b)=>sum+b.length,0),end=header(22,[[0,0x06054b50,4],[8,count,2],[10,count,2],[12,size,4],[16,offset,4]]);
+  return new win.Blob([...chunks,...directory,end],{type:'application/zip'});
+}
+
+  let fidelityView='original';
+  function fidelityCaptures(){const history=contentCore().history();return contentSelection==='combined'?history.captures:history.captures.filter(c=>c.id===contentSelection);}
+  function fidelityRows(capture){return fidelityView==='original'?capture.records:capture.interpretations?.find(r=>r.id===fidelityView)?.records||capture.records;}
+  function renderCaptureIntegrity(){
+    const select=$('#fidelity-view'),chosen=fidelityCaptures(),capture=contentSelection!=='combined'&&chosen.length===1?chosen[0]:null;
+    select.replaceChildren();const option=(value,label)=>{const el=document.createElement('option');el.value=value;el.textContent=label;select.append(el);};option('original','Original observations');
+    for(const revision of capture?.interpretations||[])option(revision.id,'Interpreted · '+revision.interpretedAt);
+    if(!Array.from(select.options).some(o=>o.value===fidelityView))fidelityView='original';select.value=fidelityView;select.disabled=!capture;
+    $('#fidelity-interpret').disabled=!capture;$('#fidelity-source').disabled=!capture?.fidelity;$('#fidelity-package').disabled=!chosen.length;
+    const data=capture?contentCore().captureIntegrity(capture.id):{state:chosen.length?'collection':'not-saved',message:chosen.length?'Select one saved page for its source snapshot and interpretation history. ZIP includes all selected saved captures.':'Capture page to preserve accessible source structure and reinterpret it later.'};
+    $('#fidelity-status').textContent=data.message;
+    const detail=$('#fidelity-details');detail._report=data;if(detail.open)$('#fidelity-report').textContent=JSON.stringify(data,null,2);
+  }
+  async function downloadCapturePackage(){
+    const ids=fidelityCaptures().map(c=>c.id);if(!ids.length){note('Choose saved captures before exporting a capture package.');return;}
+    const button=$('#fidelity-package');button.disabled=true;try{const blob=await contentCore().capturePackage(ids,{signal:controller.signal});if(!closed)contentDownload(blob,'zip','nous-capture-package');}catch(error){if(!closed)note(error.message);}finally{if(!closed)renderCaptureIntegrity();}
+  }
+  function initializeFidelity(){
+    on($('#fidelity-details'),'toggle',()=>{if($('#fidelity-details').open)$('#fidelity-report').textContent=JSON.stringify($('#fidelity-details')._report||{},null,2);});
+    on($('#fidelity-view'),'change',()=>{fidelityView=$('#fidelity-view').value;contentLimit=60;renderContent();});
+    on($('#fidelity-interpret'),'click',async()=>{const button=$('#fidelity-interpret');button.disabled=true;note('Interpreting saved source locally…');try{const result=await contentCore().interpretCapture(contentSelection,{signal:controller.signal});if(closed)return;fidelityView=result.id;refreshContentHistory();renderContent();note(result.report.errors.length?'Interpretation is partial; see Capture integrity.':contentCore().history().error||'Saved source interpreted. Original observations retained.');}catch(error){if(!closed)note(error.message);}finally{if(!closed)renderCaptureIntegrity();}});
+    on($('#fidelity-source'),'click',()=>{const capture=fidelityCaptures()[0];if(capture?.fidelity)setSourcesView(true,true,{kind:'capture',text:JSON.stringify(capture.fidelity,null,2),url:capture.sourcePageUrl+' · preserved DOM data (not original response HTML)'});});
+    on($('#fidelity-package'),'click',downloadCapturePackage);
+  }
+  /* NOUS_FIDELITY_MODULE_END */
   /* NOUS_CONTENT_MODULE_START */
 function nousRedditAdapter(){
   const parent=el=>el.parentElement||el.getRootNode?.().host;
@@ -784,6 +1011,7 @@ function createNousContent(options={}){
   let resourceCache=null,resourceVersion=0,resourceIdentities=new Map(),resourceSerial=0,rowOrigins=new WeakMap(),exportRestrictions=new WeakMap();
   let truncations=new WeakMap();
   const clock=()=>win.performance?.now?.()??Date.now();
+  let fidelityRuntime=null,fidelityRequest=null;
   let historyRevision=0,captureSerial=0,captures=[],limits={pages:10,records:5000,bytes:1500000},storageError='',lastStats={},lastUpdate={};
   let recordWrites=0,captureStatus={status:'not-saved',attempts:0,failures:0,code:'no-saved-captures',message:'Live observations are not saved automatically. Use Capture page to save this page.'};
   const now=()=>new Date().toISOString();
@@ -1348,6 +1576,10 @@ function createNousContent(options={}){
     while(captures.length>limits.pages)captures.shift();
     while(captures.reduce((sum,capture)=>sum+capture.records.length,0)>limits.records&&captures.length>1)captures.shift();
     if(captures[0]?.records.length>limits.records){captures[0].omitted=(captures[0].omitted||0)+captures[0].records.length-limits.records;captures[0].records=captures[0].records.slice(0,limits.records);}
+    if(JSON.stringify(packedHistory()).length*2>limits.bytes&&captures.some(c=>c.interpretations?.length))captures=captures.map(c=>{
+      if(!c.interpretations?.length)return c;const versions={...(c.stats?.interpretationRetention?.versions||{})};for(const run of c.interpretations)for(const [name,version]of Object.entries(run.interpreterVersions||{}))versions[name]=[...new Set([...(versions[name]||[]),version])].slice(-16);
+      return {...c,interpretations:[],stats:{...c.stats,interpretationRetention:{omitted:(c.stats?.interpretationRetention?.omitted||0)+c.interpretations.length,versions,message:'Derived results evicted for storage; original source is retained when it fits.'}}};
+    });
     while(JSON.stringify(packedHistory()).length*2>limits.bytes&&captures.length>1)captures.shift();
     if(captures.length&&JSON.stringify(packedHistory()).length*2>limits.bytes){
       const capture=captures[0],all=capture.records,originalOmitted=capture.omitted||0;let low=0,high=all.length;
@@ -1373,7 +1605,7 @@ function createNousContent(options={}){
   }
   function unpackCaptures(data){
     if(data.version===2)return data.captures;
-    if(data.version!==3)throw Error('Unsupported collection format');
+    if(![3,4].includes(data.version))throw Error('Unsupported collection format');
     return data.captures.map(capture=>({...capture,records:capture.records.map(packed=>{
       if(packed.contextRef!==undefined&&(!Number.isInteger(packed.contextRef)||!capture.contexts?.[packed.contextRef]))throw Error('Invalid context reference');
       const {contextRef,...fields}=packed,row={...(capture.contexts?.[contextRef]||{}),...fields};
@@ -1381,10 +1613,10 @@ function createNousContent(options={}){
       const {attributionRef,attributionEvidence,...record}=row;return {...capture.defaults,...record,attribution:{...capture.attributions[attributionRef],evidence:attributionEvidence||[record.sourceElement]}};
     })}));
   }
-  function packedHistory(){return {version:3,limits,captures:packCaptures(captures)};}
+  function packedHistory(){return {version:captures.some(c=>c.fidelity||c.interpretations?.length)?4:3,limits,captures:packCaptures(captures)};}
   function loadHistory(){
     if(loaded)return;loaded=true;
-    try{const raw=win.localStorage.getItem(KEY);if(!raw)return;if(raw.length>4000000)throw Error('Stored collection exceeds safety limit');const data=JSON.parse(raw);if(![2,3].includes(data.version)||!Array.isArray(data.captures))throw Error('Unsupported collection');limits=validLimits(data.limits);captures=validateCaptures(unpackCaptures(data));trimHistory();}
+    try{const raw=win.localStorage.getItem(KEY);if(!raw)return;if(raw.length>4000000)throw Error('Stored collection exceeds safety limit');const data=JSON.parse(raw);if(![2,3,4].includes(data.version)||!Array.isArray(data.captures))throw Error('Unsupported collection');limits=validLimits(data.limits);captures=validateCaptures(unpackCaptures(data));trimHistory();}
     catch(error){storageError='Saved captures could not be read: '+error.message;}
   }
   function persist(){historyRevision++;trimHistory();try{win.localStorage.setItem(KEY,JSON.stringify(packedHistory()));storageError='';}catch(error){storageError='Capture storage unavailable; export the collection before navigating: '+error.message;}}
@@ -1402,17 +1634,17 @@ function createNousContent(options={}){
         rows.push(cleanRecord({...bounded,id:recordId,parentId:String(record.parentId||'').slice(0,150),kind:String(record.kind||'imported'),truncation:record.value.length>MAX.text?'Imported value limited to 20,000 characters':record.truncation,category:record.category,value:record.value.slice(0,MAX.text),sourcePageUrl:record.sourcePageUrl,canonicalUrl:safeURL(record.canonicalUrl)||'',capturedAt:String(record.capturedAt||item.capturedAt).slice(0,50),sourceDocumentUrl:typeof record.sourceDocumentUrl==='string'?record.sourceDocumentUrl:record.sourcePageUrl,framePath:Array.isArray(record.framePath)?sanitize(record.framePath.slice(0,3)):[],sourceElement:String(record.sourceElement||''),permalink:safeURL(record.permalink)||'',href:publicLink(record.href)||'',attribution:{classification:String(record.attribution?.classification||'Imported; unverified').slice(0,200),confidence:['high','medium','low'].includes(record.attribution?.confidence)?record.attribution.confidence:'low',explanation:String(record.attribution?.explanation||'Imported observation; provenance not verified.').slice(0,2000),evidence:Array.isArray(record.attribution?.evidence)?sanitize(record.attribution.evidence.slice(0,20000)):[],subject:null},observations:Array.isArray(record.observations)?sanitize(record.observations.slice(0,20000)):[{sourceElement:record.sourceElement||'',sourceDocumentUrl:record.sourceDocumentUrl||record.sourcePageUrl}]}));
       }
       if(graphCycles(rows))throw Error('Cyclic parent relationships in collection');
-      result.push({id:String(item.id||'capture-'+hash(item.sourcePageUrl+item.capturedAt)).slice(0,150),sourcePageUrl:redactURL(item.sourcePageUrl),canonicalUrl:redactURL(safeURL(item.canonicalUrl)||''),capturedAt:String(item.capturedAt||'').slice(0,50),stats:sanitize(item.stats||{complete:false,status:'unknown',reasons:['legacy-capture']}),records:rows,omitted:Number(item.omitted)||0});
+      result.push({id:String(item.id||'capture-'+hash(item.sourcePageUrl+item.capturedAt)).slice(0,150),sourcePageUrl:redactURL(item.sourcePageUrl),canonicalUrl:redactURL(safeURL(item.canonicalUrl)||''),capturedAt:String(item.capturedAt||'').slice(0,50),stats:sanitize(item.stats||{complete:false,status:'unknown',reasons:['legacy-capture']}),records:rows,omitted:Number(item.omitted)||0,...(item.fidelity?{fidelity:fidelityCore().validate(item.fidelity)}:{}),...(item.interpretations?{interpretations:validateInterpretations(item.interpretations,item.id,item)}:{})});
     }
     return result;
   }
   function refreshCaptureDiagnostics(){if(lastUpdate.stats){lastUpdate.stats.diagnostics=extractionDiagnostics(lastUpdate.records);options.onUpdate?.(lastUpdate);}}
   function captureFailure(code,message){captureStatus={...captureStatus,status:'failed',failures:captureStatus.failures+1,code,message:redactText(String(message)).slice(0,300),at:now()};refreshCaptureDiagnostics();return captureStatus;}
-  function capture(resources=[]){
+  function capture(resources=[],preserved=null){
     captureStatus={...captureStatus,attempts:captureStatus.attempts+1};
-    try{return saveCapture(resources);}catch(error){captureFailure(error.code||'capture-error',error.message||error);throw error;}
+    try{return saveCapture(resources,preserved);}catch(error){captureFailure(error.code||'capture-error',error.message||error);throw error;}
   }
-  function saveCapture(resources=[]){
+  function saveCapture(resources=[],preserved=null){
     const fail=(code,message)=>{const error=Error(message);error.code=code;throw error;};
     if(destroyed)throw Error('Inspector is closed');
     loadHistory();const snapshot=lastUpdate.records?lastUpdate:scan(true),capturedAt=now();privateCache=new WeakMap();styleCache=new WeakMap();visibleCache=new WeakMap();exportRestrictions=new WeakMap();
@@ -1425,7 +1657,7 @@ function createNousContent(options={}){
     let current;try{current=options.getContext();}catch{fail('inaccessible-document','The current document is no longer accessible.');}
     if(current?.doc!==context.doc||current?.url!==snapshot.url)fail('source-changed','The source changed after extraction. Rescan the current page before capturing.');
     const captureId='capture-'+hash(redactURL(snapshot.url)+capturedAt+'|'+captures.length+'|'+(++captureSerial));
-    const record={id:captureId,sourcePageUrl:redactURL(snapshot.url),canonicalUrl:redactURL(snapshot.canonicalUrl),capturedAt,stats:{...snapshot.stats},records:[...snapshot.records.map(currentExportRecord),...resourceRecords(resources)].map(row=>cleanRecord({...row,id:row.id,parentId:row.parentId,observedAt:row.capturedAt,capturedAt})),omitted:snapshot.stats.omitted||0};
+    const record={id:captureId,sourcePageUrl:redactURL(snapshot.url),canonicalUrl:redactURL(snapshot.canonicalUrl),capturedAt,stats:{...snapshot.stats},records:[...snapshot.records.map(currentExportRecord),...resourceRecords(resources)].map(row=>cleanRecord({...row,id:row.id,parentId:row.parentId,observedAt:row.capturedAt,capturedAt})),omitted:snapshot.stats.omitted||0,...(preserved?{fidelity:fidelityCore().validate(preserved)}:{})};
     record.stats.diagnostics={...extractionDiagnostics(record.records),capture:{status:'saved',at:capturedAt}};
     if(record.records.some(row=>row.currentSourceChanged))record.stats={...record.stats,complete:false,status:'partial',reasons:[...new Set([...(record.stats.reasons||[]),'changed-source-boundary'])]};
     if(!record.records.some(row=>['visible','assistive','declared','recorded'].includes(row.availability)))fail('empty-document','No rendered content or declared metadata is available to save. See extraction diagnostics.');
@@ -1434,6 +1666,38 @@ function createNousContent(options={}){
     captureStatus={...captureStatus,status:'saved',code:record.stats.diagnostics.charactersExtracted?'saved':'saved-metadata-only',message:record.stats.diagnostics.charactersExtracted?'Page captured locally.':'Saved declared metadata only; no rendered text was extracted. See extraction diagnostics.',at:capturedAt};
     persist();if(storageError){captureStatus={...captureStatus,status:'memory-only',failures:captureStatus.failures+1,code:'storage-unavailable',message:storageError};}
     publish();return record;
+  }
+  function fidelityClean(value){
+    const walk=(input,key='',depth=0)=>{if(depth>40)return '[Depth limit]';if(/token|password|passwd|authorization|cookie|credential|session|secret|api.?key|signature/i.test(key))return '[REDACTED]';if(typeof input==='string')return redactText(input).replace(/((?:password|passwd|cookie|authorization|secret)\s*[:=]\s*)["']?[^\s"'<>&,}]+/gi,'$1[REDACTED]');if(Array.isArray(input))return input.slice(0,20000).map(v=>walk(v,'',depth+1));if(input&&typeof input==='object'){const out={};for(const [name,v]of Object.entries(input))if(!['__proto__','prototype','constructor'].includes(name))out[name]=walk(v,name,depth+1);return out;}return input;};return sanitize(walk(value));
+  }
+  function fidelityCore(){
+    if(!fidelityRuntime){if(typeof createNousFidelity!=='function')throw Error('Capture preservation module unavailable; use a complete Nous build.');fidelityRuntime=createNousFidelity({win,privacy:{sanitize:fidelityClean,redactText,redactURL,session:value=>sessionURL.test(value),begin:beginWorkbenchRead,access:workbenchAccess,selector,canonical}});}return fidelityRuntime;
+  }
+  function validateInterpretations(input,captureId,parent){
+    if(!Array.isArray(input)||input.length>3)throw Error('Invalid interpretation history');
+    return input.map(value=>{if(value?.schema!=='nous-capture-interpretation'||value.version!==1||value.captureId!==captureId||!Array.isArray(value.records)||value.records.length>6000||!Array.isArray(value.inventory)||value.inventory.length>2500||JSON.stringify(value).length>2000000)throw Error('Invalid saved interpretation');const records=validateCaptures([{id:captureId,sourcePageUrl:parent.sourcePageUrl,canonicalUrl:parent.canonicalUrl,capturedAt:parent.capturedAt,records:value.records}])[0].records;return {...fidelityClean(value),records};});
+  }
+  async function capturePreserved(resources=[],config={}){
+    if(fidelityRequest)throw Error('A source capture is already progressing.');const request=new win.AbortController();fidelityRequest=request;const abort=()=>request.abort();config.signal?.addEventListener('abort',abort,{once:true});if(config.signal?.aborted)abort();
+    try{const source=options.getContext(),revision=lastUpdate.stats?.revision;const saved=await fidelityCore().capture(source,{signal:request.signal,resources:resourceRecords(resources,source)});if(destroyed||request.signal.aborted)throw new DOMException('Capture cancelled','AbortError');const current=options.getContext();if(current.doc!==source.doc||current.url!==source.url||lastUpdate.stats?.revision!==revision)throw Error('Source changed while preserving capture. Rescan and retry.');const stored=capture(resources,saved);try{await interpretCapture(stored.id,{signal:request.signal});}catch(error){if(error.name==='AbortError')throw error;captureStatus={...captureStatus,message:'Source captured; interpretation unavailable: '+redactText(error.message)};}return captures.find(c=>c.id===stored.id)||stored;}catch(error){captureFailure(error.name==='AbortError'?'capture-cancelled':'source-preservation-failed',error.message);throw error;}finally{config.signal?.removeEventListener('abort',abort);fidelityRequest=null;}
+  }
+  async function interpretCapture(id,config={}){
+    loadHistory();const capture=captures.find(c=>c.id===id);if(!capture)throw Error('Choose one saved capture to reinterpret.');
+    const result=await fidelityCore().interpret(capture,config);if(destroyed||!captures.includes(capture))throw Error('Capture changed or inspector closed during interpretation.');
+    const previous=capture.interpretations||[],existing=previous.find(r=>r.id===result.id);if(existing)return existing;
+    const next={...capture,interpretations:[...previous,result].slice(-3)},proposed=captures.map(c=>c===capture?next:c);
+    if(JSON.stringify({version:4,limits,captures:packCaptures(proposed)}).length*2>limits.bytes)throw Error('Interpretation exceeds capture storage limit. Originals and previous results were preserved; export or adjust storage first.');
+    captures=proposed;persist();return result;
+  }
+  function captureIntegrity(id){
+    loadHistory();const capture=captures.find(c=>c.id===id);if(!capture)return {state:'not-saved',message:'Capture page to preserve bounded source structure and interpret it later.'};
+    const last=capture.interpretations?.at(-1),raw=capture.fidelity;return {state:raw?'source-preserved':'observations-only',sourceSchema:raw?{schema:raw.schema,version:raw.version}:null,message:raw?'Original observations and source snapshot retained separately from derived interpretations.':'Legacy/extraction capture: original DOM was not preserved. Only saved observations can be reinterpreted.',source:raw?.diagnostics||{},interpretations:(capture.interpretations||[]).map(r=>({id:r.id,at:r.interpretedAt,versions:r.interpreterVersions})),report:last?.report||null,originalRecords:capture.records.length,retentionOmitted:capture.omitted||0};
+  }
+  async function capturePackage(ids,config={}){
+    loadHistory();const selected=captures.filter(c=>ids.includes(c.id));if(!selected.length)throw Error('Select saved captures before exporting a capture package.');const interpreted=[],runs=[];
+    for(const capture of selected){const result=capture.interpretations?.at(-1)||await fidelityCore().interpret(capture,config);interpreted.push({...capture,records:result.records});runs.push(result);}
+    const rows=combined(interpreted).records,stats=selectionStats(selected),data=fidelityClean({version:4,limits,captures:packCaptures(selected)}),inventory=runs.flatMap(run=>run.inventory.map(row=>({...row,captureId:run.captureId})));
+    return nousCapturePackage({'captures.json':JSON.stringify(data),'inventory.json':JSON.stringify(fidelityClean({schema:'nous-resource-inventory',version:1,inventory})),'integrity.json':JSON.stringify(runs.map(r=>({captureId:r.captureId,id:r.id,interpretedAt:r.interpretedAt,report:r.report}))),'normalized.json':exportData(rows,'json',{includeTechnical:true,stats}),'content.md':exportData(rows,'markdown',{stats}),'content.html':exportData(rows,'html',{stats}),'content.txt':exportData(rows,'text',{stats})},{window:win,signal:config.signal});
   }
   function combined(selected=captures){
     const variants=new Map(),shapeKeys=new Map(),bundles=[];
@@ -1493,7 +1757,7 @@ function createNousContent(options={}){
   function stableData(value){if(Array.isArray(value))return value.map(stableData);if(value&&typeof value==='object'){const out={};for(const key of Object.keys(value).sort())if(value[key]!==undefined)out[key]=stableData(value[key]);return out;}return value;}
   function importCollection(raw){
     loadHistory();if(typeof raw!=='string'||raw.length>4000000)throw Error('Collection exceeds 4 MB limit');
-    const data=JSON.parse(raw);if(![2,3].includes(data.version)||!Array.isArray(data.captures))throw Error('Unsupported collection format');
+    const data=JSON.parse(raw);if(![2,3,4].includes(data.version)||!Array.isArray(data.captures))throw Error('Unsupported collection format');
     const incoming=validateCaptures(unpackCaptures(data)),existing=new Map(captures.map(capture=>[capture.id,capture])),pending=[];
     for(const item of incoming){
       const previous=existing.get(item.id);
@@ -1523,13 +1787,13 @@ function createNousContent(options={}){
     return record;
   }
   function exportData(input,format='json',config={}){
-    if(!['json','text','markdown','csv','tsv'].includes(format))throw Error('Unsupported export format');
+    if(!['json','text','markdown','html','csv','tsv'].includes(format))throw Error('Unsupported export format');
     privateCache=new WeakMap();styleCache=new WeakMap();visibleCache=new WeakMap();exportRestrictions=new WeakMap();
     const selected=new Set(config.categories||C),rows=input.filter(record=>selected.has(record.category)&&(config.includeTechnical||!technical(record))).map(currentExportRecord).map(cleanRecord);
     const stats={...(config.stats||{...lastStats,diagnostics:extractionDiagnostics(rows),reasons:Array.from(lastStats.reasons||[])})};if(rows.some(row=>row.currentSourceChanged)){stats.complete=false;stats.reasons=[...new Set([...(stats.reasons||[]),'changed-source-boundary'])];stats.diagnostics={...extractionDiagnostics(rows),state:'source-changed',message:'Current source boundaries changed; prior hidden/private values were omitted.'};}const ids=new Set(rows.map(row=>row.id)),references=[...new Set(rows.filter(row=>row.parentId&&!ids.has(row.parentId)).map(row=>row.parentId))].map(id=>({id,status:'not-in-selection-or-unavailable'}));
     if(format==='json'){
       const sourcePages=[...new Set(rows.map(row=>row.sourcePageUrl).filter(Boolean))],canonicalPages=[...new Set(rows.map(row=>row.canonicalUrl).filter(Boolean))];
-      return JSON.stringify({app:'Nous',version:'2.3',schema:'nous-records-v2.1',capturedAt:now(),sourcePageUrl:config.sourcePageUrl?redactURL(config.sourcePageUrl):sourcePages.length===1?sourcePages[0]:rows.length?'':publicPageURL(),canonicalUrl:canonicalPages.length===1?canonicalPages[0]:'',sourcePages,canonicalPages,stats:sanitize(stats),references,entries:rows.map(leanRecord)});
+      return JSON.stringify({app:'Nous',version:'2.4',schema:'nous-records-v2.1',capturedAt:now(),sourcePageUrl:config.sourcePageUrl?redactURL(config.sourcePageUrl):sourcePages.length===1?sourcePages[0]:rows.length?'':publicPageURL(),canonicalUrl:canonicalPages.length===1?canonicalPages[0]:'',sourcePages,canonicalPages,stats:sanitize(stats),references,entries:rows.map(leanRecord)});
     }
     if(format==='csv'||format==='tsv'){
       const separator=format==='csv'?',':'\t',cell=value=>{
@@ -1546,6 +1810,7 @@ function createNousContent(options={}){
       });
       return [columns,...output].map(row=>row.map(cell).join(separator)).join('\r\n');
     }
+    if(format==='html'){const escape=value=>String(value).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));return '<!doctype html><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src \'none\'; style-src \'unsafe-inline\'\"><title>Nous capture</title><style>body{font:14px system-ui;margin:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><pre>'+escape(exportData(input,'text',config))+'</pre>';}
     const markdown=format==='markdown',escape=value=>String(value??'').replace(/[\\\u0060*_\[\]<>]/g,'\\$&'),contexts=[],contextKeys=new Map();
     const recordsText=rows.map(original=>{
       const row=leanRecord(original),context={sourcePageUrl:row.sourcePageUrl,canonicalUrl:row.canonicalUrl,capturedAt:row.capturedAt,sourceDocumentUrl:row.sourceDocumentUrl,attribution:row.attribution?.classification,confidence:row.attribution?.confidence,explanation:row.attribution?.explanation,framePath:row.framePath||[]},key=JSON.stringify(context);
@@ -1558,7 +1823,7 @@ function createNousContent(options={}){
       return (markdown?'## '+escape(row.kind)+'\n\n'+escape(value):row.kind.toUpperCase()+'\n'+value)+'\n\n'+fields.filter(([,value])=>value!==undefined&&value!=='').map(([key,value])=>markdown?'- **'+key+':** '+escape(value):key+': '+value).join('\n');
     });
     const contextText=contexts.map((row,index)=>'S'+(index+1)+'\n'+[['Source',row.sourcePageUrl],['Canonical',row.canonicalUrl],['Captured',row.capturedAt],['Document',row.sourceDocumentUrl],['Attribution',row.attribution],['Confidence',row.confidence],['Explanation',row.explanation],['Frame path',row.framePath.length?JSON.stringify(row.framePath):'']].filter(([,value])=>value).map(([key,value])=>key+': '+(markdown?escape(value):value)).join('\n')).join('\n\n');
-    return 'Nous 2.3\nExtraction: '+(stats.pending?'in progress':stats.complete?'complete within accessible scope':'incomplete or unverified')+'\nReasons: '+(stats.reasons?.join(', ')||'none recorded')+'\n'+(references.length?'Unavailable/omitted parent references: '+references.map(item=>item.id).join(', ')+'\n':'')+'\n'+contextText+'\n\n'+recordsText.join('\n\n'+(markdown?'---\n\n':''));
+    return 'Nous 2.4\nExtraction: '+(stats.pending?'in progress':stats.complete?'complete within accessible scope':'incomplete or unverified')+'\nReasons: '+(stats.reasons?.join(', ')||'none recorded')+'\n'+(references.length?'Unavailable/omitted parent references: '+references.map(item=>item.id).join(', ')+'\n':'')+'\n'+contextText+'\n\n'+recordsText.join('\n\n'+(markdown?'---\n\n':''));
   }
   let workbenchDocuments=new WeakMap();
   function workbenchAccess(node,rendered=false){
@@ -1568,8 +1833,8 @@ function createNousContent(options={}){
     if(node.nodeType===3){const index=Array.prototype.indexOf.call(el.childNodes,node);return fallbackVisible(el,[index]);}return visible(el);
   }
   function beginWorkbenchRead(){workbenchDocuments=new WeakMap();assistiveCache=new WeakMap();privateCache=new WeakMap();styleCache=new WeakMap();visibleCache=new WeakMap();depthCache=new WeakMap();exclusionReason=new WeakMap();}
-  return {categories:C,technical,workbenchAccess,beginWorkbenchRead,scan,records:()=>lastUpdate.records||[],state:()=>lastUpdate,setActive,setLive,whenIdle,resourceRecords,canonicalURL:doc=>doc?canonical(doc):'',publicPageURL,redactURL,redactText,sanitize,exportData,capture,captureFailure,collection,combined,selectionStats,importCollection,
-    history:()=>{loadHistory();return {captures,limits:{...limits},revision:historyRevision,error:storageError,capture:{...captureStatus}};},setLimits:value=>{loadHistory();const previous=captures.length;limits=validLimits(value);persist();if(previous&&!captures.length)captureStatus={...captureStatus,status:'retention-cleared',code:'retention-limit',message:'Configured limits could not retain saved provenance; no saved captures remain.'};refreshCaptureDiagnostics();return limits;},clearHistory:()=>{loadHistory();captures=[];persist();captureStatus={...captureStatus,status:'cleared',code:'captures-cleared',message:'Saved captures cleared for this origin; live observations are separate.'};refreshCaptureDiagnostics();},destroy:()=>{destroyed=true;active=false;disconnect();cancelWork(true);entries.clear();nodeRecords=new WeakMap();frameRecords=new WeakMap();lastUpdate={};context=null;captures=[];nodeIds=new WeakMap();siblingCache=new WeakMap();styleCache=new WeakMap();privateCache=new WeakMap();permalinkCache=new WeakMap();resourceCache=null;rowOrigins=new WeakMap();exportRestrictions=new WeakMap();resourceIdentities.clear();reservedIds.clear();ownerSlots=new WeakMap();elementSlots=new WeakMap();emittedFields=new WeakMap();waiters=[];dirty.clear();roots.clear();frameSeen.clear();jobs=[];lastStats={};options.onUpdate=null;options.host=null;options.getContext=()=>null;}};
+  return {categories:C,technical,workbenchAccess,beginWorkbenchRead,scan,records:()=>lastUpdate.records||[],state:()=>lastUpdate,setActive,setLive,whenIdle,resourceRecords,canonicalURL:doc=>doc?canonical(doc):'',publicPageURL,redactURL,redactText,sanitize,exportData,capture,capturePreserved,interpretCapture,captureIntegrity,capturePackage,captureFailure,collection,combined,selectionStats,importCollection,
+    history:()=>{loadHistory();return {captures,limits:{...limits},revision:historyRevision,error:storageError,capture:{...captureStatus}};},setLimits:value=>{loadHistory();const previous=captures.length;limits=validLimits(value);persist();if(previous&&!captures.length)captureStatus={...captureStatus,status:'retention-cleared',code:'retention-limit',message:'Configured limits could not retain saved provenance; no saved captures remain.'};refreshCaptureDiagnostics();return limits;},clearHistory:()=>{loadHistory();captures=[];persist();captureStatus={...captureStatus,status:'cleared',code:'captures-cleared',message:'Saved captures cleared for this origin; live observations are separate.'};refreshCaptureDiagnostics();},destroy:()=>{destroyed=true;fidelityRequest?.abort();fidelityRuntime=null;active=false;disconnect();cancelWork(true);entries.clear();nodeRecords=new WeakMap();frameRecords=new WeakMap();lastUpdate={};context=null;captures=[];nodeIds=new WeakMap();siblingCache=new WeakMap();styleCache=new WeakMap();privateCache=new WeakMap();permalinkCache=new WeakMap();resourceCache=null;rowOrigins=new WeakMap();exportRestrictions=new WeakMap();resourceIdentities.clear();reservedIds.clear();ownerSlots=new WeakMap();elementSlots=new WeakMap();emittedFields=new WeakMap();waiters=[];dirty.clear();roots.clear();frameSeen.clear();jobs=[];lastStats={};options.onUpdate=null;options.host=null;options.getContext=()=>null;}};
 }
 
   let contentController=null,contentOpen=false,contentLimit=60,contentSelection='current',contentTechnical=false;
@@ -1618,7 +1883,7 @@ function createNousContent(options={}){
       if(contentTechnical)rows=[...rows,...core.resourceRecords(records,contentContext())];
     }else{
       const history=core.history(),selected=contentSelection==='combined'?history.captures:history.captures.filter(capture=>capture.id===contentSelection);
-      const key=contentSelection+'|'+history.revision;if(key!==contentCombinedKey||!contentCombinedCache){contentCombinedCache=core.combined(selected);contentCombinedKey=key;}rows=contentCombinedCache.records;duplicates=contentCombinedCache.duplicates;
+      const key=contentSelection+'|'+history.revision+'|'+fidelityView;if(key!==contentCombinedKey||!contentCombinedCache){contentCombinedCache=core.combined(selected.map(capture=>({...capture,records:fidelityRows(capture)})));contentCombinedKey=key;}rows=contentCombinedCache.records;duplicates=contentCombinedCache.duplicates;
     }
     contentRows=rows;
     const category=$('#content-category').value,query=$('#find').value.trim().toLowerCase();
@@ -1636,6 +1901,7 @@ function createNousContent(options={}){
     $('#content-health').textContent=history.error||(history.capture?.status==='failed'?history.capture.message:null)||(stats.pending?'Extraction is progressing in bounded batches. Copies/exports describe the records available so far.':null)||(stats.reasons?.length?'Incomplete/uncertain: '+stats.reasons.join(', ')+'. Rescan or adjust capture limits where appropriate.':null)||stats.watchWarning||stats.selectorWarning||diagnostics.message||(contentSelection==='current'&&stats.restrictedPage?'Session/private page content is excluded from capture.':null)||(contentSelection==='current'&&stats.unavailable?'This inspection has no accessible live document. Open the page and run Nous there.':contentSelection==='current'?'Rendered/declared content; public availability and authorship are unverified. '+(stats.restricted||0)+' private/session regions excluded; editable fields are never read.':'Saved capture; no page was fetched. Import a collection to combine other websites.');
     $('#content-copy').textContent=$('#content-category').value==='all'?'Copy results':'Copy category';
     $('#content-capture').disabled=!!state.stats?.pending||!!state.stats?.unavailable||!!state.stats?.restrictedPage||!!state.stats?.protectedPage;
+    renderCaptureIntegrity();
     if(!result.rows.length){const empty=document.createElement('div');empty.className='empty';empty.textContent=contentRows.length?'No matching content. Choose another search or category.':contentSelection==='current'?diagnostics.message:'No saved captures selected. Live observations are separate; use Capture page or import a collection.';list.append(empty);return;}
     for(const row of result.rows.slice(0,contentLimit)){
       const detail=document.createElement('details');detail.className='contentrecord';detail.dataset.recordId=row.id;
@@ -1658,8 +1924,8 @@ function createNousContent(options={}){
     if(result.rows.length>contentLimit){const more=document.createElement('button');more.className='more';more.textContent='Show '+Math.min(60,result.rows.length-contentLimit)+' more';more.onclick=()=>{const scroll=list.scrollTop;contentLimit+=60;renderContent();list.scrollTop=scroll;};list.append(more);}
   }
   function contentDownload(text,format,name='nous-content'){
-    const types={json:'application/json',text:'text/plain',markdown:'text/markdown',csv:'text/csv',tsv:'text/tab-separated-values'},extensions={text:'txt',markdown:'md'};
-    const url=URL.createObjectURL(new Blob([text],{type:(types[format]||'text/plain')+';charset=utf-8'}));downloads.add(url);
+    const types={zip:'application/zip',html:'text/html',json:'application/json',text:'text/plain',markdown:'text/markdown',csv:'text/csv',tsv:'text/tab-separated-values'},extensions={text:'txt',markdown:'md'};
+    const url=URL.createObjectURL(new Blob([text],{type:(types[format]||'text/plain')+(format==='zip'?'':';charset=utf-8')}));downloads.add(url);
     const link=document.createElement('a');link.href=url;link.download=name+'.'+(extensions[format]||format);root.append(link);link.click();link.remove();
     later(()=>{URL.revokeObjectURL(url);downloads.delete(url);},30000);note('Exported locally; authentication/session values redacted.');
   }
@@ -1667,17 +1933,17 @@ function createNousContent(options={}){
   function openContentExport(){
     closeContentExport();contentFocus=root.activeElement;const core=contentCore(),dialog=document.createElement('section');dialog.className='contentexport';dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-label','Export content');
     const card=document.createElement('div');card.className='contentexportcard';const header=document.createElement('header'),title=document.createElement('strong'),close=document.createElement('button');title.textContent='Export content';close.className='actionpill';close.textContent='Close';close.onclick=closeContentExport;header.append(title,close);card.append(header);
-    const format=document.createElement('select');format.id='content-export-format';format.setAttribute('aria-label','Export format');for(const [value,label] of [['text','Plain text'],['markdown','Markdown'],['json','JSON'],['csv','CSV'],['tsv','TSV']]){const option=document.createElement('option');option.value=value;option.textContent=label;format.append(option);}format.value='json';card.append(format);
+    const format=document.createElement('select');format.id='content-export-format';format.setAttribute('aria-label','Export format');for(const [value,label] of [['text','Plain text'],['markdown','Markdown'],['html','HTML'],['zip','ZIP capture package'],['json','JSON'],['csv','CSV'],['tsv','TSV']]){const option=document.createElement('option');option.value=value;option.textContent=label;format.append(option);}format.value='json';card.append(format);
     const techLabel=document.createElement('label'),tech=document.createElement('input');tech.type='checkbox';tech.id='content-export-technical';tech.checked=contentTechnical;techLabel.append(tech,document.createTextNode(' Include technical resources'));card.append(techLabel);
     const fieldset=document.createElement('fieldset'),legend=document.createElement('legend');legend.textContent='Categories';fieldset.append(legend);const boxes=[];
     for(const category of core.categories){const label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.value=category;box.checked=$('#content-category').value==='all'||$('#content-category').value===category;label.append(box,document.createTextNode(category));fieldset.append(label);boxes.push(box);}card.append(fieldset);
     const explanation=document.createElement('p');explanation.className='contentnote';explanation.textContent='Exports redact authentication/session identifiers and signed authentication parameters. Such URLs may no longer be playable. Category selection can omit referenced parent records.';card.append(explanation);
-    const save=document.createElement('button');save.className='actionpill';save.id='content-export-download';save.textContent='Download';save.onclick=()=>{
+    const save=document.createElement('button');save.className='actionpill';save.id='content-export-download';save.textContent='Download';save.onclick=()=>{if(format.value==='zip'){downloadCapturePackage();closeContentExport();return;}
       const categorySelection=boxes.filter(box=>box.checked).map(box=>box.value);if(!categorySelection.length){note('Select at least one export category.');return;}
       let rows=contentSelection==='current'?core.records():contentRows;
       if(tech.checked&&contentSelection==='current')rows=[...rows,...core.resourceRecords(records,contentContext())];
       const text=core.exportData(rows,format.value,{categories:categorySelection,includeTechnical:tech.checked,stats:chosenContentRows().stats});contentDownload(text,format.value);closeContentExport();
-    };card.append(save);dialog.append(card);$('.dock').append(dialog);contentExportDialog=dialog;on(dialog,'keydown',event=>{if(event.key!=='Tab')return;const controls=Array.from(dialog.querySelectorAll('button,select,input')).filter(control=>!control.disabled);const first=controls[0],last=controls[controls.length-1];if(event.shiftKey&&root.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&root.activeElement===last){event.preventDefault();first.focus();}});format.focus({preventScroll:true});
+    };format.onchange=()=>{fieldset.disabled=format.value==='zip';tech.disabled=format.value==='zip';explanation.textContent=format.value==='zip'?'ZIP includes all selected saved captures, their sanitized original source, interpretation history, inventory and readable exports. Category filters do not apply.':'Exports redact authentication/session identifiers and signed authentication parameters. Such URLs may no longer be playable.';};card.append(save);dialog.append(card);$('.dock').append(dialog);contentExportDialog=dialog;on(dialog,'keydown',event=>{if(event.key!=='Tab')return;const controls=Array.from(dialog.querySelectorAll('button,select,input')).filter(control=>!control.disabled);const first=controls[0],last=controls[controls.length-1];if(event.shiftKey&&root.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&root.activeElement===last){event.preventDefault();first.focus();}});format.focus({preventScroll:true});
   }
   function contentAction(action){try{action();}catch(error){note(error.message||String(error));}}
   function rescanContent(){
@@ -1686,15 +1952,16 @@ function createNousContent(options={}){
     contentCore().scan(true);note(context.doc?'Current rendered page rescanned.':'No accessible rendered document. Open the page and launch Nous there.');
   }
   function initializeContent(){
+    initializeFidelity();
     on($('#contenttab'),'click',()=>setContentView(!contentOpen));
     on($('#content-category'),'change',()=>{contentLimit=60;if(contentCore().categories.slice(8).includes($('#content-category').value)){contentTechnical=true;$('#content-technical').checked=true;}renderContent();});
-    on($('#content-history'),'change',()=>{contentSelection=$('#content-history').value;contentLimit=60;renderContent();});
+    on($('#content-history'),'change',()=>{fidelityView='original';contentSelection=$('#content-history').value;contentLimit=60;renderContent();});
     on($('#content-technical'),'change',()=>{contentTechnical=$('#content-technical').checked;renderContent();});
     on($('#content-rescan'),'click',rescanContent);
     on($('#content-live'),'change',()=>contentCore().setLive($('#content-live').checked));
     on($('#content-copy'),'click',()=>copyText(contentCore().exportData(contentRendered,'text',{includeTechnical:contentTechnical,stats:chosenContentRows().stats})));
     on($('#content-export'),'click',openContentExport);
-    on($('#content-capture'),'click',async()=>{const core=contentCore();let timeout=0;try{$('#content-capture').disabled=true;core.scan(true);await Promise.race([core.whenIdle(),new Promise((_,reject)=>{timeout=later(()=>{const error=Error('Capture timed out while page changes were still pending. Pause Live, then Rescan and retry.');core.captureFailure('capture-timeout',error.message);reject(error);},12000);})]);if(closed)return;core.capture(records);refreshContentHistory();renderContent();note(core.history().error||core.history().capture.message);}catch(error){if(!closed){renderContent();note(error.message);}}finally{if(timeout){window.clearTimeout(timeout);timers.delete(timeout);}if(!closed)$('#content-capture').disabled=!!core.state().stats?.pending||!!core.state().stats?.unavailable||!!core.state().stats?.restrictedPage||!!core.state().stats?.protectedPage;}});
+    on($('#content-capture'),'click',async()=>{const core=contentCore();let timeout=0;try{$('#content-capture').disabled=true;core.scan(true);await Promise.race([core.whenIdle(),new Promise((_,reject)=>{timeout=later(()=>{const error=Error('Capture timed out while page changes were still pending. Pause Live, then Rescan and retry.');core.captureFailure('capture-timeout',error.message);reject(error);},12000);})]);if(closed)return;core.setActive(false);try{await core.capturePreserved(records,{signal:controller.signal});}finally{if(!closed&&contentOpen)core.setActive(true);}if(closed)return;refreshContentHistory();renderContent();note(core.history().error||core.history().capture.message);}catch(error){if(!closed){renderContent();note(error.message);}}finally{if(timeout){window.clearTimeout(timeout);timers.delete(timeout);}if(!closed)$('#content-capture').disabled=!!core.state().stats?.pending||!!core.state().stats?.unavailable||!!core.state().stats?.restrictedPage||!!core.state().stats?.protectedPage;}});
     on($('#content-collection'),'click',()=>contentDownload(JSON.stringify(contentCore().collection(),null,2),'json','nous-captures'));
     on($('#content-clear'),'click',()=>{contentCore().clearHistory();contentSelection='current';refreshContentHistory();renderContent();note('Saved captures cleared for this website.');});
     on($('#content-import'),'click',()=>$('#content-file').click());
@@ -3441,7 +3708,7 @@ function createNousMedia(options={}){
   on($('#copy'),'click',()=>{const core=contentCore();copyText(contentOpen?core.exportData(contentRendered,'text',{includeTechnical:contentTechnical}):core.exportData(core.resourceRecords(filtered,contentContext()),'tsv',{includeTechnical:true}));});
   function resourceExportPayload(input){
     const core=contentCore(),context=contentContext(),source=currentScan.url,rows=core.resourceRecords(input,context),publicSource=core.publicPageURL(source,context.doc),restricted=publicSource.endsWith('/[REDACTED]');
-    return core.sanitize({app:'Nous',version:'2.3',page:core.publicPageURL(source,context.doc),sourcePageUrl:core.publicPageURL(source,context.doc),canonicalUrl:core.publicPageURL(core.canonicalURL(context.doc),context.doc),capturedAt:new Date().toISOString(),stats:{scope:'resources',complete:!skipped&&!currentScan.mediaLimited&&!restricted&&rows.length===input.length,limited:!!skipped||!!currentScan.mediaLimited,omitted:input.length-rows.length,reasons:[...(skipped?['resource-budget']:[]),...(currentScan.mediaLimited?['media-budget']:[]),...(restricted?['restricted-source']:[])]},entries:rows});
+    return core.sanitize({app:'Nous',version:'2.4',page:core.publicPageURL(source,context.doc),sourcePageUrl:core.publicPageURL(source,context.doc),canonicalUrl:core.publicPageURL(core.canonicalURL(context.doc),context.doc),capturedAt:new Date().toISOString(),stats:{scope:'resources',complete:!skipped&&!currentScan.mediaLimited&&!restricted&&rows.length===input.length,limited:!!skipped||!!currentScan.mediaLimited,omitted:input.length-rows.length,reasons:[...(skipped?['resource-budget']:[]),...(currentScan.mediaLimited?['media-budget']:[]),...(restricted?['restricted-source']:[])]},entries:rows});
   }
   function downloadExport(data,filename){
     const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));downloads.add(url);
