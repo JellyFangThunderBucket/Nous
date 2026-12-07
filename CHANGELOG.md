@@ -4,7 +4,7 @@
 - Support accessible open shadows/same-origin frames and saved capture structure. Keep private/closed/inaccessible contents unavailable, preserve existing panels and add a Settings visibility switch.
 - Adapt Eruda Elements node labels/breadcrumbs with MIT attribution and embedded notice; retain the standalone architecture with no new runtime dependencies or permissions. Regenerate all distributions and verify lifecycle/limits in mobile light/dark browser fixtures.
 
-[Usage and limits](docs/elements/USAGE.md) · [Source/architecture attribution](docs/elements/ARCHITECTURE.md).
+[Usage and limits](docs/elements/USAGE.md) · [Source/architecture attribution](docs/elements/ARCHITECTURE.md) · [Verification and package measurements](docs/elements/REPORT.md).
 
 # Nous 2.4 — Capture Fidelity Engine
 

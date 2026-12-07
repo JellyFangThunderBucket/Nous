@@ -14,4 +14,11 @@ The tree is a read-only local adaptation of Eruda's Elements interaction model. 
 
 Limits: 1,200 displayed rows, 100 initial children with paging, 400 expansion operations per batch, 5,000 expanded branches, 10,000 enumerated/searched nodes per scope, 200 search results, 80 displayed levels, 500 nodes / approximately 64,000 characters per markup copy and bounded attribute/text previews. Limits and partial markup are labelled. Closed shadow roots and inaccessible frames remain inaccessible. Public element structure can be inspected while hidden/private/executable/editable text is omitted. Only rendered/declared information already available to Nous is used; no new network operations or browser permissions are introduced.
 
-Install the updated bookmarklet from `Nous_Bookmarklet.txt` (the complete line beginning `javascript:`), or extract/reload the Chrome ZIP using the existing installation workflow. Physical iPhone Safari and Orion require validation of this new build; Chromium emulation does not establish device compatibility.
+Install from the `codex/elements-inspector` branch, which includes Capture Fidelity and Elements:
+
+1. In Safari, open `Nous_Bookmarklet.txt` in GitHub and choose **Raw** (sign in if the private repository requires it). Copy the entire line beginning `javascript:`.
+2. Create a bookmark of a regular webpage, then edit that bookmark: name it Nous and replace its URL with the complete copied line. For an existing Nous bookmark, replace its saved URL. Confirm the URL begins `javascript:`.
+3. Visit the page to inspect, tap the saved **Nous** bookmark, then **Elements**. Expand an arrow or use **Pick element**. Run the bookmark again or use Close to dismiss Nous.
+4. For Chrome, download `chrome-extension/Nous-Chrome.zip`, extract it, visit `chrome://extensions`, enable Developer mode, choose Load unpacked and select the extracted directory containing `manifest.json`. To update an existing unpacked installation, replace that directory and click Reload. Pin Nous and click it on an ordinary webpage.
+
+Physical iPhone Safari and Orion require validation of this new build; Chromium emulation does not establish device compatibility. [Executed tests, sizes, performance and remaining checks](REPORT.md).

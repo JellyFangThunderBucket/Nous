@@ -1,0 +1,154 @@
+{
+  "baselineCommit": "52c6fdc1378f8e1e02f398b1ade82b1ca48d76f2",
+  "launchAndMedia": {
+    "method": "Headless Chromium, 390x844 mobile/touch emulation, 4x CPU throttle. Launch/scan: 5 warmups, 11 alternating measured samples. Launch includes synchronous layout, Content unopened, 1000 links; richer scan adds 100 deferred videos and 30 JSON player configurations. Parser: 2 warmups, 7 samples, 2000 HLS segments. No network assets read by the benchmark; not physical Safari, cold startup or a heap measurement.",
+    "node": "v24.22.1",
+    "browser": "156.0.8078.79",
+    "beforeSourceSha256": "a79417d5cb8ed9a361d9513fe02631dbaeb23079fb2fdf584ce76052d229eb04",
+    "afterSourceSha256": "f50d395cf6d2e62f31dbc191538ffc0d333613542525377a63322aac9efddbf0",
+    "launchMedianMs": [
+      467.70000000018626,
+      455.90000000037253
+    ],
+    "richScanMedianMs": [
+      112.79999999981374,
+      111.20000000018626
+    ],
+    "richCounts": [
+      {
+        "milliseconds": 84.09999999962747,
+        "records": 1132,
+        "video": 130
+      },
+      {
+        "milliseconds": 112.09999999962747,
+        "records": 1132,
+        "video": 130
+      }
+    ],
+    "hlsParseMedianMs": 51.5,
+    "hlsParseResult": {
+      "milliseconds": 57.700000000186265,
+      "refs": 256,
+      "segments": 2000,
+      "partial": true
+    },
+    "sizes": [
+      {
+        "Nous_Source.js": 436817,
+        "Nous_Bookmarklet.txt": 421102,
+        "Nous_Preview.html": 874095,
+        "chrome-extension/nous.js": 437468,
+        "chrome-extension/Nous-Chrome.zip": 137016
+      },
+      {
+        "Nous_Source.js": 471467,
+        "Nous_Bookmarklet.txt": 455026,
+        "Nous_Preview.html": 943191,
+        "chrome-extension/nous.js": 472118,
+        "chrome-extension/Nous-Chrome.zip": 146824
+      }
+    ],
+    "bookmarkletGzipBytes": [
+      120213,
+      129708
+    ],
+    "capabilities": {
+      "mp4": "maybe",
+      "webm": "maybe",
+      "mov": "",
+      "hls": true,
+      "dash": false,
+      "mediaSource": true
+    }
+  },
+  "elementsUI": {
+    "method": "Headless Chromium, 390x844 mobile/touch emulation, 4x CPU throttle, 3000 public paragraphs with nested strong elements (over 12000 DOM nodes), 2 warmups and 5 measured passes. Open includes synchronous layout; CSS/text selection includes async completion and layout. Each pass starts a fresh Nous instance. No network acquisition, physical Safari, cold-start or heap claim.",
+    "browser": "156.0.8078.79",
+    "sourceSha256": "f50d395cf6d2e62f31dbc191538ffc0d333613542525377a63322aac9efddbf0",
+    "mediansMs": {
+      "openMs": 72.70000000018626,
+      "cssMs": 125.70000000018626,
+      "copyMs": 9.800000000745058,
+      "textMs": 1604.0999999996275
+    },
+    "lastResult": {
+      "openMs": 72.70000000018626,
+      "cssMs": 91.09999999962747,
+      "copyMs": 8.700000000186265,
+      "textMs": 1385.6000000005588,
+      "selected": "<p#paragraph-2600>",
+      "cssRows": 110,
+      "copyCharacters": 77,
+      "status": "\u26a0 Warning: 1 matches \u00b7 partial: node/result search limit reached; refine the search \u00b7 search covers accessible loaded scopes"
+    },
+    "samples": [
+      {
+        "openMs": 70.40000000037253,
+        "cssMs": 178.70000000018626,
+        "copyMs": 27.300000000745058,
+        "textMs": 1769.9000000003725,
+        "selected": "<p#paragraph-2600>",
+        "cssRows": 110,
+        "copyCharacters": 77,
+        "status": "\u26a0 Warning: 1 matches \u00b7 partial: node/result search limit reached; refine the search \u00b7 search covers accessible loaded scopes"
+      },
+      {
+        "openMs": 85.20000000018626,
+        "cssMs": 130.90000000037253,
+        "copyMs": 16.90000000037253,
+        "textMs": 1679.8999999994412,
+        "selected": "<p#paragraph-2600>",
+        "cssRows": 110,
+        "copyCharacters": 77,
+        "status": "\u26a0 Warning: 1 matches \u00b7 partial: node/result search limit reached; refine the search \u00b7 search covers accessible loaded scopes"
+      },
+      {
+        "openMs": 74.79999999981374,
+        "cssMs": 125.70000000018626,
+        "copyMs": 9.199999999254942,
+        "textMs": 1494.7000000001863,
+        "selected": "<p#paragraph-2600>",
+        "cssRows": 110,
+        "copyCharacters": 77,
+        "status": "\u26a0 Warning: 1 matches \u00b7 partial: node/result search limit reached; refine the search \u00b7 search covers accessible loaded scopes"
+      },
+      {
+        "openMs": 72.20000000018626,
+        "cssMs": 118.6000000005588,
+        "copyMs": 9.800000000745058,
+        "textMs": 1604.0999999996275,
+        "selected": "<p#paragraph-2600>",
+        "cssRows": 110,
+        "copyCharacters": 77,
+        "status": "\u26a0 Warning: 1 matches \u00b7 partial: node/result search limit reached; refine the search \u00b7 search covers accessible loaded scopes"
+      },
+      {
+        "openMs": 72.70000000018626,
+        "cssMs": 91.09999999962747,
+        "copyMs": 8.700000000186265,
+        "textMs": 1385.6000000005588,
+        "selected": "<p#paragraph-2600>",
+        "cssRows": 110,
+        "copyCharacters": 77,
+        "status": "\u26a0 Warning: 1 matches \u00b7 partial: node/result search limit reached; refine the search \u00b7 search covers accessible loaded scopes"
+      }
+    ]
+  },
+  "finalSizes": [
+    {
+      "Nous_Source.js": 436817,
+      "Nous_Bookmarklet.txt": 421102,
+      "Nous_Preview.html": 874095,
+      "chrome-extension/nous.js": 437468,
+      "chrome-extension/Nous-Chrome.zip": 137016
+    },
+    {
+      "Nous_Source.js": 471467,
+      "Nous_Bookmarklet.txt": 455026,
+      "Nous_Preview.html": 943191,
+      "chrome-extension/nous.js": 472118,
+      "chrome-extension/Nous-Chrome.zip": 146824
+    }
+  ]
+}

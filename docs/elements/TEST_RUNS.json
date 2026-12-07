@@ -1,0 +1,541 @@
+[
+  {
+    "group": "node",
+    "name": "capture-fidelity",
+    "status": 0,
+    "skipped": false,
+    "file": "node-capture-fidelity.log"
+  },
+  {
+    "group": "node",
+    "name": "elements",
+    "status": 0,
+    "skipped": false,
+    "file": "node-elements.log"
+  },
+  {
+    "group": "node",
+    "name": "core",
+    "status": 0,
+    "skipped": false,
+    "file": "node-core.log"
+  },
+  {
+    "group": "node",
+    "name": "discovery",
+    "status": 0,
+    "skipped": false,
+    "file": "node-discovery.log"
+  },
+  {
+    "group": "node",
+    "name": "media-fonts",
+    "status": 0,
+    "skipped": false,
+    "file": "node-media-fonts.log"
+  },
+  {
+    "group": "node",
+    "name": "settings-touch",
+    "status": 0,
+    "skipped": false,
+    "file": "node-settings-touch.log"
+  },
+  {
+    "group": "node",
+    "name": "inspection-history",
+    "status": 0,
+    "skipped": false,
+    "file": "node-inspection-history.log"
+  },
+  {
+    "group": "node",
+    "name": "refinement",
+    "status": 0,
+    "skipped": false,
+    "file": "node-refinement.log"
+  },
+  {
+    "group": "node",
+    "name": "personalize",
+    "status": 0,
+    "skipped": false,
+    "file": "node-personalize.log"
+  },
+  {
+    "group": "node",
+    "name": "reveal",
+    "status": 0,
+    "skipped": false,
+    "file": "node-reveal.log"
+  },
+  {
+    "group": "node",
+    "name": "content",
+    "status": 0,
+    "skipped": false,
+    "file": "node-content.log"
+  },
+  {
+    "group": "node",
+    "name": "chrome-extension",
+    "status": 0,
+    "skipped": false,
+    "file": "node-chrome-extension.log"
+  },
+  {
+    "group": "node",
+    "name": "accuracy-integrity",
+    "status": 0,
+    "skipped": false,
+    "file": "node-accuracy-integrity.log"
+  },
+  {
+    "group": "node",
+    "name": "workbench",
+    "status": 0,
+    "skipped": false,
+    "file": "node-workbench.log"
+  },
+  {
+    "group": "node",
+    "name": "entrypoints",
+    "mode": "source",
+    "status": 0,
+    "skipped": false,
+    "file": "node-entrypoints-source.log"
+  },
+  {
+    "group": "node",
+    "name": "entrypoints",
+    "mode": "bookmarklet",
+    "status": 0,
+    "skipped": false,
+    "file": "node-entrypoints-bookmarklet.log"
+  },
+  {
+    "group": "node",
+    "name": "entrypoints",
+    "mode": "preview",
+    "status": 0,
+    "skipped": false,
+    "file": "node-entrypoints-preview.log"
+  },
+  {
+    "group": "node",
+    "name": "trace",
+    "mode": "source",
+    "status": 0,
+    "skipped": false,
+    "file": "node-trace-source.log"
+  },
+  {
+    "group": "node",
+    "name": "trace",
+    "mode": "bookmarklet",
+    "status": 0,
+    "skipped": false,
+    "file": "node-trace-bookmarklet.log"
+  },
+  {
+    "group": "node",
+    "name": "trace",
+    "mode": "preview",
+    "status": 0,
+    "skipped": false,
+    "file": "node-trace-preview.log"
+  },
+  {
+    "group": "node",
+    "name": "content-preservation",
+    "baseline": "/workspace/work/nous-elements/before/Nous_Source.js",
+    "status": 0,
+    "skipped": false,
+    "file": "node-content-preservation.log"
+  },
+  {
+    "group": "node",
+    "name": "preservation",
+    "status": 0,
+    "skipped": true,
+    "file": "node-preservation.log"
+  },
+  {
+    "group": "node",
+    "name": "trace-preservation",
+    "status": 0,
+    "skipped": true,
+    "file": "node-trace-preservation.log"
+  },
+  {
+    "group": "node",
+    "name": "sources-preservation",
+    "status": 0,
+    "skipped": true,
+    "file": "node-sources-preservation.log"
+  },
+  {
+    "group": "node",
+    "name": "personalize-preservation",
+    "status": 0,
+    "skipped": true,
+    "file": "node-personalize-preservation.log"
+  },
+  {
+    "group": "elements",
+    "name": "elements-browser",
+    "mode": "source",
+    "status": 0,
+    "skipped": false,
+    "file": "elements-elements-browser-source.log"
+  },
+  {
+    "group": "elements",
+    "name": "elements-browser",
+    "mode": "bookmarklet",
+    "status": 0,
+    "skipped": false,
+    "file": "elements-elements-browser-bookmarklet.log"
+  },
+  {
+    "group": "elements",
+    "name": "elements-browser",
+    "mode": "preview",
+    "status": 0,
+    "skipped": false,
+    "file": "elements-elements-browser-preview.log"
+  },
+  {
+    "group": "elements",
+    "name": "elements-browser",
+    "mode": "chrome",
+    "status": 0,
+    "skipped": false,
+    "file": "elements-elements-browser-chrome.log"
+  },
+  {
+    "group": "fidelity",
+    "name": "capture-fidelity-browser",
+    "mode": "source",
+    "status": 0,
+    "skipped": false,
+    "file": "fidelity-capture-fidelity-browser-source.log"
+  },
+  {
+    "group": "fidelity",
+    "name": "capture-fidelity-browser",
+    "mode": "bookmarklet",
+    "status": 0,
+    "skipped": false,
+    "file": "fidelity-capture-fidelity-browser-bookmarklet.log"
+  },
+  {
+    "group": "fidelity",
+    "name": "capture-fidelity-browser",
+    "mode": "preview",
+    "status": 0,
+    "skipped": false,
+    "file": "fidelity-capture-fidelity-browser-preview.log"
+  },
+  {
+    "group": "fidelity",
+    "name": "capture-fidelity-browser",
+    "mode": "chrome",
+    "status": 0,
+    "skipped": false,
+    "file": "fidelity-capture-fidelity-browser-chrome.log"
+  },
+  {
+    "group": "media",
+    "name": "preplay-video-browser",
+    "mode": "source",
+    "status": 0,
+    "skipped": false,
+    "file": "media-preplay-video-browser-source.log"
+  },
+  {
+    "group": "media",
+    "name": "media-resolution-browser",
+    "mode": "source",
+    "status": 0,
+    "skipped": false,
+    "file": "media-media-resolution-browser-source.log"
+  },
+  {
+    "group": "media",
+    "name": "preplay-video-browser",
+    "mode": "bookmarklet",
+    "status": 0,
+    "skipped": false,
+    "file": "media-preplay-video-browser-bookmarklet.log"
+  },
+  {
+    "group": "media",
+    "name": "media-resolution-browser",
+    "mode": "bookmarklet",
+    "status": 0,
+    "skipped": false,
+    "file": "media-media-resolution-browser-bookmarklet.log"
+  },
+  {
+    "group": "media",
+    "name": "preplay-video-browser",
+    "mode": "preview",
+    "status": 0,
+    "skipped": false,
+    "file": "media-preplay-video-browser-preview.log"
+  },
+  {
+    "group": "media",
+    "name": "media-resolution-browser",
+    "mode": "preview",
+    "status": 0,
+    "skipped": false,
+    "file": "media-media-resolution-browser-preview.log"
+  },
+  {
+    "group": "media",
+    "name": "preplay-video-browser",
+    "mode": "chrome",
+    "status": 0,
+    "skipped": false,
+    "file": "media-preplay-video-browser-chrome.log"
+  },
+  {
+    "group": "media",
+    "name": "media-resolution-browser",
+    "mode": "chrome",
+    "status": 0,
+    "skipped": false,
+    "file": "media-media-resolution-browser-chrome.log"
+  },
+  {
+    "group": "content",
+    "name": "accuracy-repro",
+    "status": 0,
+    "skipped": false,
+    "file": "content-accuracy-repro.log"
+  },
+  {
+    "group": "content",
+    "name": "accuracy-live-browser",
+    "status": 0,
+    "skipped": false,
+    "file": "content-accuracy-live-browser.log"
+  },
+  {
+    "group": "content",
+    "name": "content-engine-browser",
+    "status": 0,
+    "skipped": false,
+    "file": "content-content-engine-browser.log"
+  },
+  {
+    "group": "content",
+    "name": "accuracy-exports-browser",
+    "status": 0,
+    "skipped": false,
+    "file": "content-accuracy-exports-browser.log"
+  },
+  {
+    "group": "content",
+    "name": "content-ui-browser",
+    "mode": "source",
+    "status": 0,
+    "skipped": false,
+    "file": "content-content-ui-browser-source.log"
+  },
+  {
+    "group": "content",
+    "name": "capture-diagnostics-browser",
+    "mode": "source",
+    "status": 0,
+    "skipped": false,
+    "file": "content-capture-diagnostics-browser-source.log"
+  },
+  {
+    "group": "content",
+    "name": "content-ui-browser",
+    "mode": "bookmarklet",
+    "status": 0,
+    "skipped": false,
+    "file": "content-content-ui-browser-bookmarklet.log"
+  },
+  {
+    "group": "content",
+    "name": "capture-diagnostics-browser",
+    "mode": "bookmarklet",
+    "status": 0,
+    "skipped": false,
+    "file": "content-capture-diagnostics-browser-bookmarklet.log"
+  },
+  {
+    "group": "content",
+    "name": "content-ui-browser",
+    "mode": "preview",
+    "status": 0,
+    "skipped": false,
+    "file": "content-content-ui-browser-preview.log"
+  },
+  {
+    "group": "content",
+    "name": "capture-diagnostics-browser",
+    "mode": "preview",
+    "status": 0,
+    "skipped": false,
+    "file": "content-capture-diagnostics-browser-preview.log"
+  },
+  {
+    "group": "content",
+    "name": "content-ui-browser",
+    "mode": "chrome",
+    "status": 0,
+    "skipped": false,
+    "file": "content-content-ui-browser-chrome.log"
+  },
+  {
+    "group": "content",
+    "name": "capture-diagnostics-browser",
+    "mode": "chrome",
+    "status": 0,
+    "skipped": false,
+    "file": "content-capture-diagnostics-browser-chrome.log"
+  },
+  {
+    "group": "legacy",
+    "name": "trace-browser",
+    "status": 0,
+    "skipped": false,
+    "file": "legacy-trace-browser.log"
+  },
+  {
+    "group": "legacy",
+    "name": "sources-preview-browser",
+    "status": 0,
+    "skipped": false,
+    "file": "legacy-sources-preview-browser.log"
+  },
+  {
+    "group": "legacy",
+    "name": "personalize-browser",
+    "status": 0,
+    "skipped": false,
+    "file": "legacy-personalize-browser.log"
+  },
+  {
+    "group": "legacy",
+    "name": "chrome-extension-browser",
+    "status": 0,
+    "skipped": false,
+    "file": "legacy-chrome-extension-browser.log"
+  },
+  {
+    "group": "legacy",
+    "name": "chrome-extension-install",
+    "status": 0,
+    "skipped": true,
+    "file": "legacy-chrome-extension-install.log"
+  },
+  {
+    "group": "legacy",
+    "name": "reveal-browser",
+    "mode": "source",
+    "status": 0,
+    "skipped": false,
+    "file": "legacy-reveal-browser-source.log"
+  },
+  {
+    "group": "legacy",
+    "name": "reveal-browser",
+    "mode": "bookmarklet",
+    "status": 0,
+    "skipped": false,
+    "file": "legacy-reveal-browser-bookmarklet.log"
+  },
+  {
+    "group": "legacy",
+    "name": "reveal-browser",
+    "mode": "preview",
+    "status": 0,
+    "skipped": false,
+    "file": "legacy-reveal-browser-preview.log"
+  },
+  {
+    "group": "legacy",
+    "name": "bookmarklet-url-browser",
+    "status": 0,
+    "skipped": false,
+    "file": "legacy-bookmarklet-url-browser.log"
+  },
+  {
+    "group": "workbench",
+    "name": "workbench-browser",
+    "mode": "source",
+    "status": 0,
+    "skipped": false,
+    "file": "workbench-workbench-browser-source.log"
+  },
+  {
+    "group": "workbench",
+    "name": "workbench-status-browser",
+    "mode": "source",
+    "status": 0,
+    "skipped": false,
+    "file": "workbench-workbench-status-browser-source.log"
+  },
+  {
+    "group": "workbench",
+    "name": "workbench-browser",
+    "mode": "bookmarklet",
+    "status": 0,
+    "skipped": false,
+    "file": "workbench-workbench-browser-bookmarklet.log"
+  },
+  {
+    "group": "workbench",
+    "name": "workbench-status-browser",
+    "mode": "bookmarklet",
+    "status": 0,
+    "skipped": false,
+    "file": "workbench-workbench-status-browser-bookmarklet.log"
+  },
+  {
+    "group": "workbench",
+    "name": "workbench-browser",
+    "mode": "preview",
+    "status": 0,
+    "skipped": false,
+    "file": "workbench-workbench-browser-preview.log"
+  },
+  {
+    "group": "workbench",
+    "name": "workbench-status-browser",
+    "mode": "preview",
+    "status": 0,
+    "skipped": false,
+    "file": "workbench-workbench-status-browser-preview.log"
+  },
+  {
+    "group": "workbench",
+    "name": "workbench-browser",
+    "mode": "chrome",
+    "status": 0,
+    "skipped": false,
+    "file": "workbench-workbench-browser-chrome.log"
+  },
+  {
+    "group": "workbench",
+    "name": "workbench-status-browser",
+    "mode": "chrome",
+    "status": 0,
+    "skipped": false,
+    "file": "workbench-workbench-status-browser-chrome.log"
+  },
+  {
+    "group": "workbench",
+    "name": "workbench-safety-browser",
+    "status": 0,
+    "skipped": false,
+    "file": "workbench-workbench-safety-browser.log"
+  }
+]

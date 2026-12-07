@@ -8,6 +8,10 @@ EXPANDABLE ELEMENTS INSPECTOR
 
 Current architecture/license and usage: docs/elements/. Existing regressions
 remain required; mobile emulation does not establish physical Safari behavior.
+Executed results, exact sizes/checksums, benchmarks and device limits:
+docs/elements/REPORT.md. Optional controlled UI measurement:
+
+  node tests/elements-benchmark.cjs
 
 NOUS 2.4 — CAPTURE FIDELITY
 
