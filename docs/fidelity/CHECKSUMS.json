@@ -1,0 +1,37 @@
+[
+  {
+    "file": "Nous_Source.js",
+    "before": 391497,
+    "after": 436817,
+    "change": 45320,
+    "sha256": "a79417d5cb8ed9a361d9513fe02631dbaeb23079fb2fdf584ce76052d229eb04"
+  },
+  {
+    "file": "Nous_Bookmarklet.txt",
+    "before": 376875,
+    "after": 421102,
+    "change": 44227,
+    "sha256": "a5a2038bc77509a6794cde116c07d8df17b27721156c46c9c4a16bdaeddeeedd"
+  },
+  {
+    "file": "Nous_Preview.html",
+    "before": 784122,
+    "after": 874095,
+    "change": 89973,
+    "sha256": "0dac14617f2ae591cd07c2c9dd793f390a0c5b6363fcc4662cf53c5d0fa35ed1"
+  },
+  {
+    "file": "chrome-extension/nous.js",
+    "before": 392148,
+    "after": 437468,
+    "change": 45320,
+    "sha256": "334a0dce6ccb3255e51ffcf3cd9195e61d33c864cadce8edfd129dfd7f219d8e"
+  },
+  {
+    "file": "chrome-extension/Nous-Chrome.zip",
+    "before": 123775,
+    "after": 137016,
+    "change": 13241,
+    "sha256": "4a0461007631a6beae9af734c0d23097ab5993b06bb584e8cf3543293579f4a6"
+  }
+]
