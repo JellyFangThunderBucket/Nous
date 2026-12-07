@@ -1,6 +1,7 @@
     .elementspanel{display:flex;flex:1;min-height:0;flex-direction:column;background:var(--surface,#fff);color:var(--text)}
     .elementstools{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:5px 8px;border-bottom:1px solid var(--line);flex:none}
     .elementstools input,.elementstools select{font:16px -apple-system,sans-serif;border:1px solid var(--line);border-radius:4px;padding:4px;background:transparent;color:var(--text);min-width:0}.elementstools input{flex:1;width:140px}.elementstools select{max-width:120px}.elementstools .actionpill{min-height:32px;padding:0 7px}
+    #elements-expand{width:140px;flex:none;white-space:nowrap}
     .elementstools label{display:flex;align-items:center;gap:3px;font-size:10px;white-space:nowrap}.elementstools input[type=checkbox]{width:14px;accent-color:var(--accent)}
     .elementsstatus{padding:4px 8px;font-size:10px;color:var(--muted);border-bottom:1px solid var(--line);overflow-wrap:anywhere;flex:none}
     .elementstree{flex:1;min-height:80px;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;font:11px/1.5 ui-monospace,SFMono-Regular,monospace}

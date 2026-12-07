@@ -1,12 +1,12 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const source=fs.readFileSync(path.join(__dirname,'..','Nous_Source.js'),'utf8');
 const section=source.slice(source.indexOf('  const DEFAULTS='),source.indexOf('  let mainHeight='));
-const keys=['scan','copy','save','previewcopy','inspectpage','sourcestab','minimize','maximize','Links','Images','Video','Audio','Scripts','Styles','Frames','Metadata','Network'];
+const keys=['scan','copy','save','previewcopy','inspectpage','sourcestab','elementstab','minimize','maximize','Links','Images','Video','Audio','Scripts','Styles','Frames','Metadata','Network'];
 let checks=0;
 function setup(stored=null,blocked=false){
  const nodes=new Map(),node=()=>({hidden:false,checked:false,value:'',textContent:'',dataset:{},style:{setProperty(){}},classList:{toggle(){}},setAttribute(){}});
  const state=vm.createContext({window:{localStorage:{getItem(){if(blocked)throw Error('blocked');return stored;},setItem(k,v){if(blocked)throw Error('blocked');state.saved=JSON.parse(v);}}},
-  tabs:new Map(['All','Links','Frames'].map(name=>[name,{button:node()}])),category:'All',peekFrame:null,mini:false,previewActive:false,
+  tabs:new Map(['All','Links','Frames'].map(name=>[name,{button:node()}])),category:'All',elementsOpen:false,setElementsView(open){state.elementsOpen=open;},peekFrame:null,mini:false,previewActive:false,
   $:key=>{if(!nodes.has(key))nodes.set(key,node());return nodes.get(key);},render(){state.rendered=(state.rendered||0)+1;},layout(){},
   toggleMini(){state.mini=!state.mini;},closePreview(){state.previewActive=false;},mainHeight:400,previewHeight:250,vh:()=>844});
  vm.runInContext(section,state);return {state,nodes,run:code=>vm.runInContext(code,state)};

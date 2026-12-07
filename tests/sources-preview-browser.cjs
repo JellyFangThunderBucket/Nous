@@ -32,7 +32,7 @@ const server=http.createServer((req,res)=>{
    await page.evaluate(()=>{window.customConstructions=0;customElements.define('source-fixture-element',class extends HTMLElement{constructor(){super();window.customConstructions++;}});document.body.append(document.createElement('source-fixture-element'));});
    await page.evaluate(source);
    const q=s=>page.locator('#nous-bookmarklet '+s);
-   const open=async text=>{await q('#tabs .tab').first().click();await q('#find').fill(text);await q('#items .resource').first().click();};
+   const open=async text=>{await q('#tabs .tab').filter({hasText:/^All\d+$/}).click();await q('#find').fill(text);await q('#items .resource').first().click();};
    const originalSize=await q('.sheet').boundingBox();
    assert.equal(await q('#sourcestab').evaluate(e=>e.previousElementSibling.id),'settingstab');
    await q('#find').fill('Page ');await q('#items').evaluate(e=>e.scrollTop=75);const scroll=await q('#items').evaluate(e=>e.scrollTop);

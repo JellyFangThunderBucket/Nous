@@ -61,10 +61,10 @@ function createNousElementsModel(options){
   }
   async function query(value,mode='css'){
     if(value.length>1000)throw Error('Search is limited to 1,000 characters.');if(!root)return [];
-    if(mode==='css'&&!snapshot){const found=[];for(const scope of roots.size?roots:[root])try{for(const node of scope.querySelectorAll(value))if(!own(node)&&!blocked(node)&&found.length<200)found.push(node);}catch(error){throw Error('CSS selector: '+error.message);}return found;}
-    const result=[],queue=[root];let visited=0;while(visited<queue.length&&visited<10000){if(destroyed)return [];if(visited&&visited%100===0)await new Promise(resolve=>win.setTimeout(resolve,0));const node=queue[visited++];if(label(node).toLowerCase().includes(value.toLowerCase())&&result.length<200)result.push(node);for(const child of children(node))if(queue.length<10000)queue.push(child);}return result;
+    if(mode==='css'&&!snapshot){const found=[];for(const scope of roots.size?roots:[root])try{for(const node of scope.querySelectorAll(value))if(!own(node)&&!blocked(node)&&found.length<200)found.push(node);}catch(error){throw Error('CSS selector: '+error.message);}found.limited=found.length>=200;return found;}
+    const result=[],queue=[root];let visited=0;while(visited<queue.length&&visited<10000){if(destroyed)return [];if(visited&&visited%100===0)await new Promise(resolve=>win.setTimeout(resolve,0));const node=queue[visited++];if(label(node).toLowerCase().includes(value.toLowerCase())&&result.length<200)result.push(node);for(const child of children(node))if(queue.length<10000)queue.push(child);}result.limited=queue.length>=10000||result.length>=200;return result;
   }
-  function native(node){return snapshot||virtuals.has(node)?null:node.nodeType===1?node:node.parentElement||(node.nodeType===11?node.host:null)||null;}
+  function native(node){return !node||snapshot||virtuals.has(node)?null:node.nodeType===1?node:node.parentElement||(node.nodeType===11?node.host:null)||null;}
   function documents(){const result=new Set();if(!snapshot&&root){result.add(root.nodeType===9?root:root.ownerDocument);for(const scope of roots){const doc=scope.nodeType===9?scope:scope.ownerDocument;if(doc)result.add(doc);}}
     for(const doc of Array.from(result))try{for(const frame of Array.from(doc.querySelectorAll('iframe,frame')).slice(0,20))if(frame.contentDocument?.documentElement&&result.size<20){parents.set(frame.contentDocument,frame);result.add(frame.contentDocument);}}catch{}return [...result];
   }
