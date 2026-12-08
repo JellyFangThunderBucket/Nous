@@ -1,3 +1,13 @@
+DRACULA THEME
+
+  node tests/dracula-browser.cjs
+  NOUS_ENTRY=bookmarklet node tests/dracula-browser.cjs
+  NOUS_ENTRY=preview node tests/dracula-browser.cjs
+  NOUS_ENTRY=chrome node tests/dracula-browser.cjs
+  NOUS_THEME=dracula node tests/elements-browser.cjs
+
+Current scoped verification, previews and hashes: docs/themes/DRACULA.md.
+
 COMPACT ELEMENTS FOLLOW-UP
 
 Current focused tests, source-preservation proof, geometry, screenshots and

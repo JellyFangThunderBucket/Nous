@@ -1,4 +1,4 @@
-/* Generated from Nous_Source.js; sha256: 94a48a9f7a332cb557c3dc6362aff8a8f5fad178d61d10477c572c9a13af958d. Do not edit. */
+/* Generated from Nous_Source.js; sha256: 6bb9d7bc62bd3ed49e273a4f67f7ea0b651d245c7184fcc15abf3bd1c36d4922. Do not edit. */
 (() => {
   const id='nous-bookmarklet',previous=document.getElementById(id);
   try{
@@ -362,6 +362,55 @@
     .dock[data-density="comfortable"] .wb-row{padding-top:12px;padding-bottom:12px}
     @media(min-width:650px){.wb-tools input:not([type=checkbox]),.wb-tools select,.wb-stage input,.wb-stage select,.wb-editor{font-size:12px}}
     /* NOUS_WORKBENCH_STYLE_END */
+    /* NOUS_DRACULA_STYLE_START */
+/* Dracula palette.
+The MIT License (MIT)
+
+Copyright (c) 2016 Dracula Theme
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+    .dock[data-theme=dracula]{color-scheme:dark;--surface:#282a36;--text:#f8f8f2;--muted:#b5b9d0;--line:#44475a;--mint:#bd93f9;--accent:#ff79c6;--accent-ink:#bd93f9;--accent-soft:#44475a}
+    .dock[data-theme=dracula] .sheet,.dock[data-theme=dracula] .preview,.dock[data-theme=dracula] .items,.dock[data-theme=dracula] .item,.dock[data-theme=dracula] .settingspanel,.dock[data-theme=dracula] .sourcespanel,.dock[data-theme=dracula] .contentpanel,.dock[data-theme=dracula] .contentexportcard,.dock[data-theme=dracula] .wb-panel,.dock[data-theme=dracula] .elementspanel,.dock[data-theme=dracula] .elements-menu,.dock[data-theme=dracula] .mediapanel,.dock[data-theme=dracula] .revealhud{background:#282a36;color:var(--text);border-color:var(--line)}
+    .dock[data-theme=dracula] .grab,.dock[data-theme=dracula] .bar,.dock[data-theme=dracula] .peekbar,.dock[data-theme=dracula] .tools,.dock[data-theme=dracula] .tabs,.dock[data-theme=dracula] .tabstrip,.dock[data-theme=dracula] .listhead,.dock[data-theme=dracula] .foot,.dock[data-theme=dracula] .previewfoot,.dock[data-theme=dracula] .settingsgroup{background:#21222c;border-color:var(--line);color:var(--muted)}
+    .dock[data-theme=dracula] .pagecontext,.dock[data-theme=dracula] .searchline,.dock[data-theme=dracula] .previewaddress,.dock[data-theme=dracula] .imagestage,.dock[data-theme=dracula] .audiostage,.dock[data-theme=dracula] .copycard,.dock[data-theme=dracula] .plainpreview,.dock[data-theme=dracula] .searchbox{background:#21222c;border-color:var(--line);color:var(--text)}
+    .dock[data-theme=dracula] input:not([type=checkbox]):not([type=range]),.dock[data-theme=dracula] textarea,.dock[data-theme=dracula] select,.dock[data-theme=dracula] option,.dock[data-theme=dracula] optgroup{background:#21222c;color:var(--text);border-color:var(--line)}
+    .dock[data-theme=dracula] input::placeholder,.dock[data-theme=dracula] textarea::placeholder{color:var(--muted)}
+    .dock[data-theme=dracula] button{color:var(--text);border-color:var(--line)}
+    .dock[data-theme=dracula] .iconbutton,.dock[data-theme=dracula] .tool,.dock[data-theme=dracula] .tab,.dock[data-theme=dracula] .copyitem,.dock[data-theme=dracula] .resource,.dock[data-theme=dracula] .elementsrow button{background:transparent}
+    .dock[data-theme=dracula] .actionpill,.dock[data-theme=dracula] .more{background:#343746;color:#bd93f9;border-color:var(--line)}
+    .dock[data-theme=dracula] .item:nth-child(even),.dock[data-theme=dracula] .contentrecord:nth-child(even),.dock[data-theme=dracula] .wb-row:nth-child(even){background:#343746}
+    .dock[data-theme=dracula] .tab.active,.dock[data-theme=dracula] .item.selected,.dock[data-theme=dracula] .elementsrow[aria-selected=true],.dock[data-theme=dracula] .elementscrumbs button[aria-current=true],.dock[data-theme=dracula] .elements-toolbar [aria-pressed=true]{background:#44475a}
+    .dock[data-theme=dracula] .tab.active{color:#8be9fd;border-bottom-color:#ff79c6}
+    .dock[data-theme=dracula] button:hover,.dock[data-theme=dracula] button:active:not(:disabled),.dock[data-theme=dracula] .item:hover{background:#44475a}
+    .dock[data-theme=dracula] .brandmark{background:#bd93f9;color:#282a36}.dock[data-theme=dracula] .brandtag,.dock[data-theme=dracula] .val,.dock[data-theme=dracula] .eyebrow,.dock[data-theme=dracula] .statecaption,.dock[data-theme=dracula] .footbrand,.dock[data-theme=dracula] .settingsbottom p,.dock[data-theme=dracula] .peektitle small,.dock[data-theme=dracula] .previewaddress span,.dock[data-theme=dracula] .empty{color:var(--muted)}
+    .dock[data-theme=dracula] .label,.dock[data-theme=dracula] .peektitle strong,.dock[data-theme=dracula] .settingrow,.dock[data-theme=dracula] .empty strong{color:var(--text);border-color:var(--line)}
+    .dock[data-theme=dracula] .avatar{background:#44475a;color:#bd93f9}.dock[data-theme=dracula] .eyebrow .type,.dock[data-theme=dracula] .totalpill,.dock[data-theme=dracula] .miniicon,.dock[data-theme=dracula] .peekmark,.dock[data-theme=dracula] .copyitem,.dock[data-theme=dracula] a{color:#8be9fd}
+    .dock[data-theme=dracula] .grab::before,.dock[data-theme=dracula] .switchtrack{background:#6272a4}.dock[data-theme=dracula] .grab.held::before,.dock[data-theme=dracula] .switchwrap input:checked+.switchtrack,.dock[data-theme=dracula] .pagecontext .dot{background:#ff79c6}
+    .dock[data-theme=dracula] :focus-visible{outline-color:#8be9fd}.dock[data-theme=dracula] #hint,.dock[data-theme=dracula] .tab .num{color:var(--muted)}
+    .dock[data-theme=dracula] .contentstats:not(.wb-status),.dock[data-theme=dracula] .resourceprovenance{background:#343746;color:var(--text)}
+    .dock[data-theme=dracula] .wb-status{--wb-status-fg:#f8f8f2;--wb-status-bg:#343746}.dock[data-theme=dracula] .wb-status[data-status=success]{--wb-status-fg:#50fa7b;--wb-status-bg:#253a33}.dock[data-theme=dracula] .wb-status[data-status=warning]{--wb-status-fg:#f1fa8c;--wb-status-bg:#403b2b}.dock[data-theme=dracula] .wb-status[data-status=error]{--wb-status-fg:#ff6e6e;--wb-status-bg:#3c2832}
+    .dock[data-theme=dracula] .elementsstatus[data-status=warning]{color:#f1fa8c;background:#403b2b}.dock[data-theme=dracula] .elementsstatus[data-status=error]{color:#ff6e6e;background:#3c2832}
+    .dock[data-theme=dracula] .toast{background:#44475a;color:#50fa7b;border-color:#6272a4}.dock[data-theme=dracula] .copycard p{color:var(--muted)}.dock[data-theme=dracula] .copydialog,.dock[data-theme=dracula] .contentexport{background:#191a2199}
+    .dock[data-theme=dracula] .sourcecode .sourcetag,.dock[data-theme=dracula] .elements-syntax-tag{color:#ff79c6}.dock[data-theme=dracula] .sourcecode .sourceattr,.dock[data-theme=dracula] .elements-syntax-attr{color:#50fa7b}.dock[data-theme=dracula] .elements-syntax-value,.dock[data-theme=dracula] .elementsrow[data-kind=text] .elements-node{color:#f1fa8c}
+    .dock[data-theme=dracula] .elementsrow .elements-node{color:var(--text)}.dock[data-theme=dracula] .elementsrow[data-kind=notice] .elements-node{color:var(--muted)}.dock[data-theme=dracula] .elementshighlight{border-color:#bd93f9;background:#bd93f92b}
+    /* NOUS_DRACULA_STYLE_END */
   </style>
   <div class="dock">
     <section class="sheet" role="region" aria-label="Nous resource inspector">
@@ -424,7 +473,7 @@
       </section>
       <section class="settingspanel" id="settingspanel" hidden aria-label="Nous settings">
         <div class="settingsgroup">Appearance</div>
-        <label class="settingrow"><span>Theme</span><select id="setting-theme" aria-label="Theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">Device</option></select></label>
+        <label class="settingrow"><span>Theme</span><select id="setting-theme" aria-label="Theme"><option value="light">Light</option><option value="dark">Dark</option><option value="dracula">Dracula</option><option value="system">Device</option></select></label>
         <label class="settingrow"><span>Accent</span><select id="setting-accent" aria-label="Accent color"><option value="mint">Mint</option><option value="blue">Blue</option><option value="violet">Violet</option><option value="amber">Amber</option></select></label>
         <div class="settingrow settingrange"><label for="setting-textSize">Resource text</label><output id="textSize-value" for="setting-textSize">12 px</output><input id="setting-textSize" type="range" min="11" max="16" step="1" aria-label="Resource text size"></div>
         <label class="settingrow"><span>Row spacing</span><select id="setting-density" aria-label="Row spacing"><option value="compact">Compact</option><option value="comfortable">Comfortable</option></select></label>
@@ -492,7 +541,7 @@
   const PREF_KEY='__nous_preferences_v1';
   function sanitizePreferences(input){
     const p=input&&typeof input==='object'?input:{}, out={...DEFAULTS,visibility:{...DEFAULTS.visibility}};
-    for(const [key,allowed] of Object.entries({theme:['light','dark','system'],accent:['mint','blue','violet','amber'],density:['compact','comfortable']})){
+    for(const [key,allowed] of Object.entries({theme:['light','dark','system','dracula'],accent:['mint','blue','violet','amber'],density:['compact','comfortable']})){
       if(allowed.includes(p[key]))out[key]=p[key];
     }
     for(const [key,min,max] of [['textSize',11,16],['inspectorHeight',30,95],['previewHeight',18,65]]){
@@ -831,12 +880,18 @@ function createNousElementsModel(options){
       const value=d.tag+Object.entries(d.attributes).filter(([name])=>name!=='style').map(([name,value])=>' '+name+'="'+String(value).replace(/\r?\n/g,' ')+'"').join('');
       return '<'+value.slice(0,500)+(value.length>500?'…':'')+'>'+(d.blocked?' [private/editable content omitted]':!voidTags.has(d.tag)&&(!children.length||!expanded.has(model.key(node)))?(children.length?'…':'')+'</'+d.tag+'>':'');
     }
+    function paintTreeLabel(label,text,kind){
+      if(kind!=='element'||preferences.theme!=='dracula'){label.textContent=text;return;}
+      let offset=0;for(const match of text.matchAll(/<\/?[\w:-]+|[\w:-]+(?==)|"[^"\r\n]*"/g)){
+        label.append(document.createTextNode(text.slice(offset,match.index)));const span=document.createElement('span');span.className='elements-syntax-'+(match[0][0]==='<'?'tag':match[0][0]==='"'?'value':'attr');span.textContent=match[0];label.append(span);offset=match.index+match[0].length;
+      }label.append(document.createTextNode(text.slice(offset)));
+    }
     function render(){
       if(!active||paused||!model)return;model.begin();const scroll=tree.scrollTop;tree.replaceChildren();rowNodes.clear();rowList=[];let total=0,partial=false;const queue=model.root?[{node:model.root,depth:0}]:[];
       while(queue.length){const {node,depth}=queue.pop();if(++total>limit||depth>80){partial=true;break;}const id=model.key(node),d=model.describe(node),row=document.createElement('div'),toggle=document.createElement('button'),label=document.createElement('button'),children=model.children(node,q('text').checked),shown=windows.get(id)||100,start=windowStarts.get(id)||0;
         row.className='elementsrow';row.dataset.nodeId=id;row.dataset.kind=d.kind;row.style.paddingLeft=Math.min(depth,16)*10+'px';row.setAttribute('role','treeitem');row.setAttribute('aria-level',String(depth+1));row.setAttribute('aria-selected',String(node===selected));if(children.length)row.setAttribute('aria-expanded',String(expanded.has(id)));
         toggle.className='elements-toggle';toggle.textContent=children.length?(expanded.has(id)?'▾':'▸'):'';toggle.disabled=!children.length;toggle.setAttribute('aria-label',(expanded.has(id)?'Collapse ':'Expand ')+d.label.slice(0,80));toggle.onclick=()=>{expanded.has(id)?expanded.delete(id):expanded.add(id);render();};
-        label.className='elements-node';label.textContent=treeLabel(node,d,children);label.title=d.locator||label.textContent;label.onclick=()=>select(node,false);row.append(toggle,label);tree.append(row);rowNodes.set(id,{node,row});rowList.push(node);
+        label.className='elements-node';paintTreeLabel(label,treeLabel(node,d,children),d.kind);label.title=d.locator||label.textContent;label.onclick=()=>select(node,false);row.append(toggle,label);tree.append(row);rowNodes.set(id,{node,row});rowList.push(node);
         if(expanded.has(id)){if(children.length>start+shown)queue.push({node:model.virtual('Show '+Math.min(100,children.length-start-shown)+' more children',()=>{windows.set(id,Math.min(1000,shown+100));if(shown>=1000)windowStarts.set(id,start+100);render();}),depth:depth+1});for(let i=Math.min(children.length,start+shown)-1;i>=start;i--)queue.push({node:children[i],depth:depth+1});if(start)queue.push({node:model.virtual('Previous children',()=>{windowStarts.set(id,Math.max(0,start-100));render();}),depth:depth+1});}
         if(model.more(node)){label.onclick=model.more(node);toggle.hidden=true;}
       }

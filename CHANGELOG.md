@@ -1,3 +1,10 @@
+# Unreleased — Dracula theme
+
+- Add Dracula as the only new Theme option in Settings, using the official palette with persisted per-site selection and color-only Elements syntax spans.
+- Preserve layout, existing themes, accent preferences, controls and all engines; regenerate bookmarklet, preview and Chrome distributions.
+
+[Preview, attribution and verification](docs/themes/DRACULA.md).
+
 # Unreleased — Compact Elements layout
 
 - Match Eruda's compact layout with one icon toolbar, optional search/details, an options menu, tighter HTML-style rows and one breadcrumb strip. Keep Nous's colors and all existing actions.
