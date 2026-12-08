@@ -37,12 +37,18 @@
       const value=d.tag+Object.entries(d.attributes).filter(([name])=>name!=='style').map(([name,value])=>' '+name+'="'+String(value).replace(/\r?\n/g,' ')+'"').join('');
       return '<'+value.slice(0,500)+(value.length>500?'…':'')+'>'+(d.blocked?' [private/editable content omitted]':!voidTags.has(d.tag)&&(!children.length||!expanded.has(model.key(node)))?(children.length?'…':'')+'</'+d.tag+'>':'');
     }
+    function paintTreeLabel(label,text,kind){
+      if(kind!=='element'||preferences.theme!=='dracula'){label.textContent=text;return;}
+      let offset=0;for(const match of text.matchAll(/<\/?[\w:-]+|[\w:-]+(?==)|"[^"\r\n]*"/g)){
+        label.append(document.createTextNode(text.slice(offset,match.index)));const span=document.createElement('span');span.className='elements-syntax-'+(match[0][0]==='<'?'tag':match[0][0]==='"'?'value':'attr');span.textContent=match[0];label.append(span);offset=match.index+match[0].length;
+      }label.append(document.createTextNode(text.slice(offset)));
+    }
     function render(){
       if(!active||paused||!model)return;model.begin();const scroll=tree.scrollTop;tree.replaceChildren();rowNodes.clear();rowList=[];let total=0,partial=false;const queue=model.root?[{node:model.root,depth:0}]:[];
       while(queue.length){const {node,depth}=queue.pop();if(++total>limit||depth>80){partial=true;break;}const id=model.key(node),d=model.describe(node),row=document.createElement('div'),toggle=document.createElement('button'),label=document.createElement('button'),children=model.children(node,q('text').checked),shown=windows.get(id)||100,start=windowStarts.get(id)||0;
         row.className='elementsrow';row.dataset.nodeId=id;row.dataset.kind=d.kind;row.style.paddingLeft=Math.min(depth,16)*10+'px';row.setAttribute('role','treeitem');row.setAttribute('aria-level',String(depth+1));row.setAttribute('aria-selected',String(node===selected));if(children.length)row.setAttribute('aria-expanded',String(expanded.has(id)));
         toggle.className='elements-toggle';toggle.textContent=children.length?(expanded.has(id)?'▾':'▸'):'';toggle.disabled=!children.length;toggle.setAttribute('aria-label',(expanded.has(id)?'Collapse ':'Expand ')+d.label.slice(0,80));toggle.onclick=()=>{expanded.has(id)?expanded.delete(id):expanded.add(id);render();};
-        label.className='elements-node';label.textContent=treeLabel(node,d,children);label.title=d.locator||label.textContent;label.onclick=()=>select(node,false);row.append(toggle,label);tree.append(row);rowNodes.set(id,{node,row});rowList.push(node);
+        label.className='elements-node';paintTreeLabel(label,treeLabel(node,d,children),d.kind);label.title=d.locator||label.textContent;label.onclick=()=>select(node,false);row.append(toggle,label);tree.append(row);rowNodes.set(id,{node,row});rowList.push(node);
         if(expanded.has(id)){if(children.length>start+shown)queue.push({node:model.virtual('Show '+Math.min(100,children.length-start-shown)+' more children',()=>{windows.set(id,Math.min(1000,shown+100));if(shown>=1000)windowStarts.set(id,start+100);render();}),depth:depth+1});for(let i=Math.min(children.length,start+shown)-1;i>=start;i--)queue.push({node:children[i],depth:depth+1});if(start)queue.push({node:model.virtual('Previous children',()=>{windowStarts.set(id,Math.max(0,start-100));render();}),depth:depth+1});}
         if(model.more(node)){label.onclick=model.more(node);toggle.hidden=true;}
       }

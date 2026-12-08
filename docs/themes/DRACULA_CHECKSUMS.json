@@ -1,0 +1,22 @@
+{
+  "Nous_Source.js": {
+    "bytes": 484835,
+    "sha256": "6bb9d7bc62bd3ed49e273a4f67f7ea0b651d245c7184fcc15abf3bd1c36d4922"
+  },
+  "Nous_Bookmarklet.txt": {
+    "bytes": 468250,
+    "sha256": "5e6ecfcebb1b37a27631546750a2a914ff44b3e4e1df56f80a14cd68297ff1ec"
+  },
+  "Nous_Preview.html": {
+    "bytes": 970049,
+    "sha256": "6b3256cf5b24e5c3eead1dd17cbb24ad52fc704471579004a6f7896bb6f24cbf"
+  },
+  "chrome-extension/nous.js": {
+    "bytes": 485486,
+    "sha256": "4c8cd814bbb766a9422df3fec0ff4087a7376d47d3e7f0eca2f775a8c8cd2e61"
+  },
+  "chrome-extension/Nous-Chrome.zip": {
+    "bytes": 149913,
+    "sha256": "3c4289951e64cac5b017800df53ba6d056aa63b8147a2aa7243365003346d8ed"
+  }
+}
