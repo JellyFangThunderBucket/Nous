@@ -1,4 +1,4 @@
-/* Generated from Nous_Source.js; sha256: 6bb9d7bc62bd3ed49e273a4f67f7ea0b651d245c7184fcc15abf3bd1c36d4922. Do not edit. */
+/* Generated from Nous_Source.js; sha256: 92c5d71abcac0e4d792b22d1ece26d7e42bcd55ab89939e273139b570a770243. Do not edit. */
 (() => {
   const id='nous-bookmarklet',previous=document.getElementById(id);
   try{
@@ -224,6 +224,7 @@
     .settingsbottom .actionpill{min-height:36px;font-size:11px}
     .settingsbottom p{margin:9px 0 2px;font-size:10px;color:#708777;line-height:1.5}
     .dock[data-theme="dark"]{color-scheme:dark;--text:#dce9e3;--muted:#a0b3aa;--line:#3c4e44;--accent-ink:var(--mint);--accent-soft:#304539}
+    .dock[data-theme="dark"] .previewcanvas{background:#202b24}
     .dock[data-theme="dark"] .sheet,.dock[data-theme="dark"] .preview{background:#242f29;border-color:#506356}
     .dock[data-theme="dark"] .grab,.dock[data-theme="dark"] .bar,.dock[data-theme="dark"] .peekbar{background:#2b3930;border-color:#425348}
     .dock[data-theme="dark"] .brandtag,.dock[data-theme="dark"] .iconbutton,.dock[data-theme="dark"] .pagecontext,.dock[data-theme="dark"] .peektitle small,.dock[data-theme="dark"] .previewaddress span{color:#a1b7a8}
@@ -389,7 +390,7 @@ SOFTWARE.
     .dock[data-theme=dracula]{color-scheme:dark;--surface:#282a36;--text:#f8f8f2;--muted:#b5b9d0;--line:#44475a;--mint:#bd93f9;--accent:#ff79c6;--accent-ink:#bd93f9;--accent-soft:#44475a}
     .dock[data-theme=dracula] .sheet,.dock[data-theme=dracula] .preview,.dock[data-theme=dracula] .items,.dock[data-theme=dracula] .item,.dock[data-theme=dracula] .settingspanel,.dock[data-theme=dracula] .sourcespanel,.dock[data-theme=dracula] .contentpanel,.dock[data-theme=dracula] .contentexportcard,.dock[data-theme=dracula] .wb-panel,.dock[data-theme=dracula] .elementspanel,.dock[data-theme=dracula] .elements-menu,.dock[data-theme=dracula] .mediapanel,.dock[data-theme=dracula] .revealhud{background:#282a36;color:var(--text);border-color:var(--line)}
     .dock[data-theme=dracula] .grab,.dock[data-theme=dracula] .bar,.dock[data-theme=dracula] .peekbar,.dock[data-theme=dracula] .tools,.dock[data-theme=dracula] .tabs,.dock[data-theme=dracula] .tabstrip,.dock[data-theme=dracula] .listhead,.dock[data-theme=dracula] .foot,.dock[data-theme=dracula] .previewfoot,.dock[data-theme=dracula] .settingsgroup{background:#21222c;border-color:var(--line);color:var(--muted)}
-    .dock[data-theme=dracula] .pagecontext,.dock[data-theme=dracula] .searchline,.dock[data-theme=dracula] .previewaddress,.dock[data-theme=dracula] .imagestage,.dock[data-theme=dracula] .audiostage,.dock[data-theme=dracula] .copycard,.dock[data-theme=dracula] .plainpreview,.dock[data-theme=dracula] .searchbox{background:#21222c;border-color:var(--line);color:var(--text)}
+    .dock[data-theme=dracula] .previewcanvas,.dock[data-theme=dracula] .pagecontext,.dock[data-theme=dracula] .searchline,.dock[data-theme=dracula] .previewaddress,.dock[data-theme=dracula] .imagestage,.dock[data-theme=dracula] .audiostage,.dock[data-theme=dracula] .copycard,.dock[data-theme=dracula] .plainpreview,.dock[data-theme=dracula] .searchbox{background:#21222c;border-color:var(--line);color:var(--text)}
     .dock[data-theme=dracula] input:not([type=checkbox]):not([type=range]),.dock[data-theme=dracula] textarea,.dock[data-theme=dracula] select,.dock[data-theme=dracula] option,.dock[data-theme=dracula] optgroup{background:#21222c;color:var(--text);border-color:var(--line)}
     .dock[data-theme=dracula] input::placeholder,.dock[data-theme=dracula] textarea::placeholder{color:var(--muted)}
     .dock[data-theme=dracula] button{color:var(--text);border-color:var(--line)}

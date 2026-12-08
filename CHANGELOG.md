@@ -1,3 +1,10 @@
+# Unreleased — Peek dark text-preview contrast
+
+- Match Peek's canvas background to Dark and Dracula so the read-only text fallback stays readable. Preserve Light, embedded pages, content and existing controls.
+- Reproduce the reported low contrast; verify theme switching, preview safety and all build variants. Regenerate bookmarklet, preview and Chrome package.
+
+[Before/after and verification](docs/peek-contrast/README.md).
+
 # Unreleased — Dracula theme
 
 - Add Dracula as the only new Theme option in Settings, using the official palette with persisted per-site selection and color-only Elements syntax spans.
