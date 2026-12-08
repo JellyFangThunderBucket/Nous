@@ -1,0 +1,247 @@
+
+$ Reproduce pre-fix dark contrast: NOUS_BASELINE=<b374fe3 source> NOUS_REPRO=1 node tests/peek-contrast-browser.cjs
+{
+  "entry": "source",
+  "reproduction": true,
+  "passed": 1,
+  "environment": "Chromium touch/mobile emulation; not physical Safari.",
+  "results": [
+    {
+      "theme": "dark",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(222, 236, 226)",
+      "bg": "rgb(255, 255, 255)",
+      "canvas": "rgb(255, 255, 255)",
+      "ratio": 1.2207671667700868
+    }
+  ]
+}
+
+$ NOUS_ENTRY=source node tests/peek-contrast-browser.cjs
+{
+  "entry": "source",
+  "reproduction": false,
+  "passed": 5,
+  "environment": "Chromium touch/mobile emulation; not physical Safari.",
+  "results": [
+    {
+      "theme": "light",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(54, 87, 66)",
+      "bg": "rgb(255, 255, 255)",
+      "canvas": "rgb(255, 255, 255)",
+      "ratio": 8.080648053729004
+    },
+    {
+      "theme": "dark",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(222, 236, 226)",
+      "bg": "rgb(32, 43, 36)",
+      "canvas": "rgb(32, 43, 36)",
+      "ratio": 12.009079437265207
+    },
+    {
+      "theme": "dracula",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(248, 248, 242)",
+      "bg": "rgb(33, 34, 44)",
+      "canvas": "rgb(33, 34, 44)",
+      "ratio": 14.81404048857085
+    },
+    {
+      "theme": "system",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(54, 87, 66)",
+      "bg": "rgb(255, 255, 255)",
+      "canvas": "rgb(255, 255, 255)",
+      "ratio": 8.080648053729004
+    },
+    {
+      "theme": "system-dark",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(222, 236, 226)",
+      "bg": "rgb(32, 43, 36)",
+      "canvas": "rgb(32, 43, 36)",
+      "ratio": 12.009079437265207
+    }
+  ]
+}
+
+$ NOUS_ENTRY=bookmarklet node tests/peek-contrast-browser.cjs
+{
+  "entry": "bookmarklet",
+  "reproduction": false,
+  "passed": 5,
+  "environment": "Chromium touch/mobile emulation; not physical Safari.",
+  "results": [
+    {
+      "theme": "light",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(54, 87, 66)",
+      "bg": "rgb(255, 255, 255)",
+      "canvas": "rgb(255, 255, 255)",
+      "ratio": 8.080648053729004
+    },
+    {
+      "theme": "dark",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(222, 236, 226)",
+      "bg": "rgb(32, 43, 36)",
+      "canvas": "rgb(32, 43, 36)",
+      "ratio": 12.009079437265207
+    },
+    {
+      "theme": "dracula",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(248, 248, 242)",
+      "bg": "rgb(33, 34, 44)",
+      "canvas": "rgb(33, 34, 44)",
+      "ratio": 14.81404048857085
+    },
+    {
+      "theme": "system",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(54, 87, 66)",
+      "bg": "rgb(255, 255, 255)",
+      "canvas": "rgb(255, 255, 255)",
+      "ratio": 8.080648053729004
+    },
+    {
+      "theme": "system-dark",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(222, 236, 226)",
+      "bg": "rgb(32, 43, 36)",
+      "canvas": "rgb(32, 43, 36)",
+      "ratio": 12.009079437265207
+    }
+  ]
+}
+
+$ NOUS_ENTRY=preview node tests/peek-contrast-browser.cjs
+{
+  "entry": "preview",
+  "reproduction": false,
+  "passed": 5,
+  "environment": "Chromium touch/mobile emulation; not physical Safari.",
+  "results": [
+    {
+      "theme": "light",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(54, 87, 66)",
+      "bg": "rgb(255, 255, 255)",
+      "canvas": "rgb(255, 255, 255)",
+      "ratio": 8.080648053729004
+    },
+    {
+      "theme": "dark",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(222, 236, 226)",
+      "bg": "rgb(32, 43, 36)",
+      "canvas": "rgb(32, 43, 36)",
+      "ratio": 12.009079437265207
+    },
+    {
+      "theme": "dracula",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(248, 248, 242)",
+      "bg": "rgb(33, 34, 44)",
+      "canvas": "rgb(33, 34, 44)",
+      "ratio": 14.81404048857085
+    },
+    {
+      "theme": "system",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(54, 87, 66)",
+      "bg": "rgb(255, 255, 255)",
+      "canvas": "rgb(255, 255, 255)",
+      "ratio": 8.080648053729004
+    },
+    {
+      "theme": "system-dark",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(222, 236, 226)",
+      "bg": "rgb(32, 43, 36)",
+      "canvas": "rgb(32, 43, 36)",
+      "ratio": 12.009079437265207
+    }
+  ]
+}
+
+$ NOUS_ENTRY=chrome node tests/peek-contrast-browser.cjs
+{
+  "entry": "chrome",
+  "reproduction": false,
+  "passed": 5,
+  "environment": "Chromium touch/mobile emulation; not physical Safari.",
+  "results": [
+    {
+      "theme": "light",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(54, 87, 66)",
+      "bg": "rgb(255, 255, 255)",
+      "canvas": "rgb(255, 255, 255)",
+      "ratio": 8.080648053729004
+    },
+    {
+      "theme": "dark",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(222, 236, 226)",
+      "bg": "rgb(32, 43, 36)",
+      "canvas": "rgb(32, 43, 36)",
+      "ratio": 12.009079437265207
+    },
+    {
+      "theme": "dracula",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(248, 248, 242)",
+      "bg": "rgb(33, 34, 44)",
+      "canvas": "rgb(33, 34, 44)",
+      "ratio": 14.81404048857085
+    },
+    {
+      "theme": "system",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(54, 87, 66)",
+      "bg": "rgb(255, 255, 255)",
+      "canvas": "rgb(255, 255, 255)",
+      "ratio": 8.080648053729004
+    },
+    {
+      "theme": "system-dark",
+      "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+      "fg": "rgb(222, 236, 226)",
+      "bg": "rgb(32, 43, 36)",
+      "canvas": "rgb(32, 43, 36)",
+      "ratio": 12.009079437265207
+    }
+  ]
+}
+
+$ node tests/sources-preview-browser.cjs
+Passed Sources/copy/state/large-page checks and working/XFO-denied/CSP-blocked/error/oversize/stale Peek checks at 320/390 CSS pixels. No page scripts or subresources executed by the text preview.
+
+$ node tests/chrome-extension-browser.cjs
+Passed desktop generated-engine fixtures: Video/font full-URL Copy, manifests, Reveal, Sources, Peek/live inspection/Back, export, preferences, toggle/bookmarklet interoperability, failure reporting, zero automatic asset requests and tab separation. Actual extension loading is separately subject to browser administrator policy.
+
+$ node tests/core.cjs
+{
+  "passed": [
+    "Scanner: categories, URL resolution, deduplication, metadata, data URLs, srcset, rescan, cap",
+    "Layout logic: viewport bounds, adjoining panels, independent resize, minimize",
+    "Preview routing: images, video, audio, iframe, literal metadata and unsupported schemes"
+  ],
+  "bookmarkletBytes": 468352,
+  "visualBrowserTest": "Node fixtures only; rendered browser checks are separate; iOS unverified"
+}
+
+$ NOUS_ENTRY=source node tests/entrypoints.cjs
+Passed synthetic source entry-point interactions for filtering, copy fallback, JSON export, minimize, expand, settings, previews, both drag handles, short viewport, close and repeated launch.
+
+$ NOUS_ENTRY=bookmarklet node tests/entrypoints.cjs
+Passed synthetic bookmarklet entry-point interactions for filtering, copy fallback, JSON export, minimize, expand, settings, previews, both drag handles, short viewport, close and repeated launch.
+
+$ NOUS_ENTRY=preview node tests/entrypoints.cjs
+Passed synthetic preview entry-point interactions for filtering, copy fallback, JSON export, minimize, expand, settings, previews, both drag handles, short viewport, close and repeated launch.
+
+$ python3 chrome-extension/package.py --check
+Verified /workspace/Nous-peek-contrast/chrome-extension/Nous-Chrome.zip (149917 bytes)
