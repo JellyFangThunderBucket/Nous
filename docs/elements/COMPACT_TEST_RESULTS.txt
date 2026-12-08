@@ -1,0 +1,267 @@
+Compact Elements follow-up. Baseline: 08db66a. All commands below passed. Original full-suite evidence remains in REPORT.md.
+
+$ node tests/elements.cjs
+{
+  "passed": 9,
+  "checks": [
+    "Preserved structure expands and copies as escaped data without a live document",
+    "DOM named controls cannot impersonate internal notices or paging callbacks",
+    "Internal paging notices are typed independently from captured fields",
+    "Copied attribute values cannot inject new markup attributes",
+    "Unsupported source versions fail explicitly",
+    "Destroy cancels pending bounded text search",
+    "An inaccessible document and empty selection have no native element",
+    "Bounded text searches report partial results even when nothing matches",
+    "Standalone and Chrome distributions retain the full Eruda permission notice"
+  ]
+}
+
+$ node tests/core.cjs
+{
+  "passed": [
+    "Scanner: categories, URL resolution, deduplication, metadata, data URLs, srcset, rescan, cap",
+    "Layout logic: viewport bounds, adjoining panels, independent resize, minimize",
+    "Preview routing: images, video, audio, iframe, literal metadata and unsupported schemes"
+  ],
+  "bookmarkletBytes": 460380,
+  "visualBrowserTest": "Node fixtures only; rendered browser checks are separate; iOS unverified"
+}
+
+$ node tests/settings-touch.cjs
+{
+  "passed": [
+    "Preference validation and safe defaults",
+    "Live appearance and height changes",
+    "Per-site save and storage failures",
+    "Settings/list transitions",
+    "Title bar touch start and failed pointer capture",
+    "Tracking after capture loss; other fingers ignored",
+    "Independent Peek resizing; cancel and close cleanup",
+    "Touch-event fallback and keyboard resize"
+  ],
+  "visual_iPhone_test": "Not performed"
+}
+
+$ node tests/chrome-extension.cjs
+Passed MV3 permissions/assets, exact engine provenance, protected-page filtering, main-frame launch/toggle, explicit errors and retry checks.
+
+$ NOUS_ENTRY=source node tests/entrypoints.cjs
+Passed synthetic source entry-point interactions for filtering, copy fallback, JSON export, minimize, expand, settings, previews, both drag handles, short viewport, close and repeated launch.
+
+$ NOUS_ENTRY=bookmarklet node tests/entrypoints.cjs
+Passed synthetic bookmarklet entry-point interactions for filtering, copy fallback, JSON export, minimize, expand, settings, previews, both drag handles, short viewport, close and repeated launch.
+
+$ NOUS_ENTRY=preview node tests/entrypoints.cjs
+Passed synthetic preview entry-point interactions for filtering, copy fallback, JSON export, minimize, expand, settings, previews, both drag handles, short viewport, close and repeated launch.
+
+$ NOUS_ENTRY=source node tests/elements-browser.cjs
+{
+  "entry": "source",
+  "environment": "Chromium 390/320px touch/mobile emulation, light/dark. Physical Safari/Orion not tested.",
+  "passed": 36,
+  "checks": [
+    "light: Elements opens a compact expandable DOM tree without fetching",
+    "light: Compact HTML rows wrap long attributes without rendering captured markup",
+    "light: CSS selection expands ancestor branches and exposes attributes/breadcrumbs",
+    "light: Native and shadow descendants can be expanded and inspected",
+    "light: Safe HTML copy redacts credentials and preserves nested structure",
+    "light: Computed layout comes from the selected live element",
+    "light: Interactive page picker selects without activating the page button",
+    "light: Inaccessible frames and private/closed content stay unavailable",
+    "light: Live mutation refresh preserves the selected node",
+    "light: Invalid selector reports an error and keeps the previous selection",
+    "light: Switching tabs preserves existing resource/Content/Extract/Sources workflows",
+    "light: Same-origin frame descendants are expandable and source picking can be cancelled",
+    "light: Elements follows Peek inspection and Back without stale cross-source selections",
+    "light: Saved captures open as expandable source with live-only controls disabled",
+    "light: Copy rechecks privacy changes before exposing markup",
+    "light: Minimize suspends page observation and restore resumes the tree",
+    "light: Large sibling sets are paged and selector selection reveals a distant child",
+    "light: Escape and repeated bookmarklet launch cleanly close the inspector",
+    "dark: Elements opens a compact expandable DOM tree without fetching",
+    "dark: Compact HTML rows wrap long attributes without rendering captured markup",
+    "dark: CSS selection expands ancestor branches and exposes attributes/breadcrumbs",
+    "dark: Native and shadow descendants can be expanded and inspected",
+    "dark: Safe HTML copy redacts credentials and preserves nested structure",
+    "dark: Computed layout comes from the selected live element",
+    "dark: Interactive page picker selects without activating the page button",
+    "dark: Inaccessible frames and private/closed content stay unavailable",
+    "dark: Live mutation refresh preserves the selected node",
+    "dark: Invalid selector reports an error and keeps the previous selection",
+    "dark: Switching tabs preserves existing resource/Content/Extract/Sources workflows",
+    "dark: Same-origin frame descendants are expandable and source picking can be cancelled",
+    "dark: Elements follows Peek inspection and Back without stale cross-source selections",
+    "dark: Saved captures open as expandable source with live-only controls disabled",
+    "dark: Copy rechecks privacy changes before exposing markup",
+    "dark: Minimize suspends page observation and restore resumes the tree",
+    "dark: Large sibling sets are paged and selector selection reveals a distant child",
+    "dark: Escape and repeated bookmarklet launch cleanly close the inspector"
+  ]
+}
+
+$ NOUS_ENTRY=bookmarklet node tests/elements-browser.cjs
+{
+  "entry": "bookmarklet",
+  "environment": "Chromium 390/320px touch/mobile emulation, light/dark. Physical Safari/Orion not tested.",
+  "passed": 36,
+  "checks": [
+    "light: Elements opens a compact expandable DOM tree without fetching",
+    "light: Compact HTML rows wrap long attributes without rendering captured markup",
+    "light: CSS selection expands ancestor branches and exposes attributes/breadcrumbs",
+    "light: Native and shadow descendants can be expanded and inspected",
+    "light: Safe HTML copy redacts credentials and preserves nested structure",
+    "light: Computed layout comes from the selected live element",
+    "light: Interactive page picker selects without activating the page button",
+    "light: Inaccessible frames and private/closed content stay unavailable",
+    "light: Live mutation refresh preserves the selected node",
+    "light: Invalid selector reports an error and keeps the previous selection",
+    "light: Switching tabs preserves existing resource/Content/Extract/Sources workflows",
+    "light: Same-origin frame descendants are expandable and source picking can be cancelled",
+    "light: Elements follows Peek inspection and Back without stale cross-source selections",
+    "light: Saved captures open as expandable source with live-only controls disabled",
+    "light: Copy rechecks privacy changes before exposing markup",
+    "light: Minimize suspends page observation and restore resumes the tree",
+    "light: Large sibling sets are paged and selector selection reveals a distant child",
+    "light: Escape and repeated bookmarklet launch cleanly close the inspector",
+    "dark: Elements opens a compact expandable DOM tree without fetching",
+    "dark: Compact HTML rows wrap long attributes without rendering captured markup",
+    "dark: CSS selection expands ancestor branches and exposes attributes/breadcrumbs",
+    "dark: Native and shadow descendants can be expanded and inspected",
+    "dark: Safe HTML copy redacts credentials and preserves nested structure",
+    "dark: Computed layout comes from the selected live element",
+    "dark: Interactive page picker selects without activating the page button",
+    "dark: Inaccessible frames and private/closed content stay unavailable",
+    "dark: Live mutation refresh preserves the selected node",
+    "dark: Invalid selector reports an error and keeps the previous selection",
+    "dark: Switching tabs preserves existing resource/Content/Extract/Sources workflows",
+    "dark: Same-origin frame descendants are expandable and source picking can be cancelled",
+    "dark: Elements follows Peek inspection and Back without stale cross-source selections",
+    "dark: Saved captures open as expandable source with live-only controls disabled",
+    "dark: Copy rechecks privacy changes before exposing markup",
+    "dark: Minimize suspends page observation and restore resumes the tree",
+    "dark: Large sibling sets are paged and selector selection reveals a distant child",
+    "dark: Escape and repeated bookmarklet launch cleanly close the inspector"
+  ]
+}
+
+$ NOUS_ENTRY=preview node tests/elements-browser.cjs
+{
+  "entry": "preview",
+  "environment": "Chromium 390/320px touch/mobile emulation, light/dark. Physical Safari/Orion not tested.",
+  "passed": 36,
+  "checks": [
+    "light: Elements opens a compact expandable DOM tree without fetching",
+    "light: Compact HTML rows wrap long attributes without rendering captured markup",
+    "light: CSS selection expands ancestor branches and exposes attributes/breadcrumbs",
+    "light: Native and shadow descendants can be expanded and inspected",
+    "light: Safe HTML copy redacts credentials and preserves nested structure",
+    "light: Computed layout comes from the selected live element",
+    "light: Interactive page picker selects without activating the page button",
+    "light: Inaccessible frames and private/closed content stay unavailable",
+    "light: Live mutation refresh preserves the selected node",
+    "light: Invalid selector reports an error and keeps the previous selection",
+    "light: Switching tabs preserves existing resource/Content/Extract/Sources workflows",
+    "light: Same-origin frame descendants are expandable and source picking can be cancelled",
+    "light: Elements follows Peek inspection and Back without stale cross-source selections",
+    "light: Saved captures open as expandable source with live-only controls disabled",
+    "light: Copy rechecks privacy changes before exposing markup",
+    "light: Minimize suspends page observation and restore resumes the tree",
+    "light: Large sibling sets are paged and selector selection reveals a distant child",
+    "light: Escape and repeated bookmarklet launch cleanly close the inspector",
+    "dark: Elements opens a compact expandable DOM tree without fetching",
+    "dark: Compact HTML rows wrap long attributes without rendering captured markup",
+    "dark: CSS selection expands ancestor branches and exposes attributes/breadcrumbs",
+    "dark: Native and shadow descendants can be expanded and inspected",
+    "dark: Safe HTML copy redacts credentials and preserves nested structure",
+    "dark: Computed layout comes from the selected live element",
+    "dark: Interactive page picker selects without activating the page button",
+    "dark: Inaccessible frames and private/closed content stay unavailable",
+    "dark: Live mutation refresh preserves the selected node",
+    "dark: Invalid selector reports an error and keeps the previous selection",
+    "dark: Switching tabs preserves existing resource/Content/Extract/Sources workflows",
+    "dark: Same-origin frame descendants are expandable and source picking can be cancelled",
+    "dark: Elements follows Peek inspection and Back without stale cross-source selections",
+    "dark: Saved captures open as expandable source with live-only controls disabled",
+    "dark: Copy rechecks privacy changes before exposing markup",
+    "dark: Minimize suspends page observation and restore resumes the tree",
+    "dark: Large sibling sets are paged and selector selection reveals a distant child",
+    "dark: Escape and repeated bookmarklet launch cleanly close the inspector"
+  ]
+}
+
+$ NOUS_ENTRY=chrome node tests/elements-browser.cjs
+{
+  "entry": "chrome",
+  "environment": "Chromium 390/320px touch/mobile emulation, light/dark. Physical Safari/Orion not tested.",
+  "passed": 36,
+  "checks": [
+    "light: Elements opens a compact expandable DOM tree without fetching",
+    "light: Compact HTML rows wrap long attributes without rendering captured markup",
+    "light: CSS selection expands ancestor branches and exposes attributes/breadcrumbs",
+    "light: Native and shadow descendants can be expanded and inspected",
+    "light: Safe HTML copy redacts credentials and preserves nested structure",
+    "light: Computed layout comes from the selected live element",
+    "light: Interactive page picker selects without activating the page button",
+    "light: Inaccessible frames and private/closed content stay unavailable",
+    "light: Live mutation refresh preserves the selected node",
+    "light: Invalid selector reports an error and keeps the previous selection",
+    "light: Switching tabs preserves existing resource/Content/Extract/Sources workflows",
+    "light: Same-origin frame descendants are expandable and source picking can be cancelled",
+    "light: Elements follows Peek inspection and Back without stale cross-source selections",
+    "light: Saved captures open as expandable source with live-only controls disabled",
+    "light: Copy rechecks privacy changes before exposing markup",
+    "light: Minimize suspends page observation and restore resumes the tree",
+    "light: Large sibling sets are paged and selector selection reveals a distant child",
+    "light: Escape and repeated bookmarklet launch cleanly close the inspector",
+    "dark: Elements opens a compact expandable DOM tree without fetching",
+    "dark: Compact HTML rows wrap long attributes without rendering captured markup",
+    "dark: CSS selection expands ancestor branches and exposes attributes/breadcrumbs",
+    "dark: Native and shadow descendants can be expanded and inspected",
+    "dark: Safe HTML copy redacts credentials and preserves nested structure",
+    "dark: Computed layout comes from the selected live element",
+    "dark: Interactive page picker selects without activating the page button",
+    "dark: Inaccessible frames and private/closed content stay unavailable",
+    "dark: Live mutation refresh preserves the selected node",
+    "dark: Invalid selector reports an error and keeps the previous selection",
+    "dark: Switching tabs preserves existing resource/Content/Extract/Sources workflows",
+    "dark: Same-origin frame descendants are expandable and source picking can be cancelled",
+    "dark: Elements follows Peek inspection and Back without stale cross-source selections",
+    "dark: Saved captures open as expandable source with live-only controls disabled",
+    "dark: Copy rechecks privacy changes before exposing markup",
+    "dark: Minimize suspends page observation and restore resumes the tree",
+    "dark: Large sibling sets are paged and selector selection reveals a distant child",
+    "dark: Escape and repeated bookmarklet launch cleanly close the inspector"
+  ]
+}
+
+$ node tests/bookmarklet-url-browser.cjs
+{
+  "environment": "Chromium real javascript: URL navigation, 390 CSS-pixel touch/mobile viewport. This reproduces URL decoding, not physical Safari bookmark storage or Orion UI.",
+  "browser": "156.0.8078.79",
+  "passed": 11,
+  "checks": [
+    "URL normalization and exactly one decode preserve the complete executable source",
+    "Historical raw modulo payload reproduces an actual javascript URL syntax failure",
+    "Historical full unescaped bookmarklet fails before the inspector opens",
+    "installable file opens through actual javascript URL activation without discovery requests",
+    "installable file preserves exact signed video and font URLs for row Copy",
+    "installable file runs worker regex and CSS after URL decoding",
+    "installable file toggles and relaunches through javascript navigation",
+    "preview Copy payload opens through actual javascript URL activation without discovery requests",
+    "preview Copy payload preserves exact signed video and font URLs for row Copy",
+    "preview Copy payload runs worker regex and CSS after URL decoding",
+    "preview Copy payload toggles and relaunches through javascript navigation"
+  ]
+}
+
+$ node tests/chrome-extension-browser.cjs
+Passed desktop generated-engine fixtures: Video/font full-URL Copy, manifests, Reveal, Sources, Peek/live inspection/Back, export, preferences, toggle/bookmarklet interoperability, failure reporting, zero automatic asset requests and tab separation. Actual extension loading is separately subject to browser administrator policy.
+
+$ Controlled 844x390 menu/detail interaction check
+Passed short-landscape options scrolling, Escape menu dismissal, optional status, details/computed styles and toolbar highlight controls.
+
+$ Presentation-only component comparison with 08db66a
+Runtime outside Elements presentation blocks is byte-identical to 08db66a. Model, capture, media and workbench engine modules are unchanged.
+
+$ python3 chrome-extension/package.py --check
+Verified /workspace/Nous-elements/chrome-extension/Nous-Chrome.zip (147994 bytes)

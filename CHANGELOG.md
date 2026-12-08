@@ -1,3 +1,25 @@
+# Unreleased — Dracula theme
+
+- Add Dracula as the only new Theme option in Settings, using the official palette with persisted per-site selection and color-only Elements syntax spans.
+- Preserve layout, existing themes, accent preferences, controls and all engines; regenerate bookmarklet, preview and Chrome distributions.
+
+[Preview, attribution and verification](docs/themes/DRACULA.md).
+
+# Unreleased — Compact Elements layout
+
+- Match Eruda's compact layout with one icon toolbar, optional search/details, an options menu, tighter HTML-style rows and one breadcrumb strip. Keep Nous's colors and all existing actions.
+- Wrap long attributes within the mobile tree; preserve warnings, source context, capture/copy behavior, privacy and existing engine logic. Regenerate bookmarklet, preview and Chrome builds.
+
+[Current screenshots, verification and package sizes](docs/elements/COMPACT.md).
+
+# Unreleased — Expandable Elements inspector
+
+- Add an integrated read-only Elements tab with expandable DOM nodes, progressive subtree expansion, child paging, selector/text search, picking, highlights, breadcrumbs, sanitized attributes/copying and common computed styles.
+- Support accessible open shadows/same-origin frames and saved capture structure. Keep private/closed/inaccessible contents unavailable, preserve existing panels and add a Settings visibility switch.
+- Adapt Eruda Elements node labels/breadcrumbs with MIT attribution and embedded notice; retain the standalone architecture with no new runtime dependencies or permissions. Regenerate all distributions and verify lifecycle/limits in mobile light/dark browser fixtures.
+
+[Usage and limits](docs/elements/USAGE.md) · [Source/architecture attribution](docs/elements/ARCHITECTURE.md) · [Verification and package measurements](docs/elements/REPORT.md).
+
 # Nous 2.4 — Capture Fidelity Engine
 
 - Preserve bounded public DOM structure, rendered text, metadata/JSON-LD, resource references and timing alongside original Content observations.

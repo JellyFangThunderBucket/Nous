@@ -1,3 +1,34 @@
+DRACULA THEME
+
+  node tests/dracula-browser.cjs
+  NOUS_ENTRY=bookmarklet node tests/dracula-browser.cjs
+  NOUS_ENTRY=preview node tests/dracula-browser.cjs
+  NOUS_ENTRY=chrome node tests/dracula-browser.cjs
+  NOUS_THEME=dracula node tests/elements-browser.cjs
+
+Current scoped verification, previews and hashes: docs/themes/DRACULA.md.
+
+COMPACT ELEMENTS FOLLOW-UP
+
+Current focused tests, source-preservation proof, geometry, screenshots and
+artifact checksums: docs/elements/COMPACT.md. Initial broader evidence remains
+historical in docs/elements/REPORT.md. No physical-device claim is made.
+
+EXPANDABLE ELEMENTS INSPECTOR
+
+  node tests/elements.cjs
+  node tests/elements-browser.cjs
+  NOUS_ENTRY=bookmarklet node tests/elements-browser.cjs
+  NOUS_ENTRY=preview node tests/elements-browser.cjs
+  NOUS_ENTRY=chrome node tests/elements-browser.cjs
+
+Current architecture/license and usage: docs/elements/. Existing regressions
+remain required; mobile emulation does not establish physical Safari behavior.
+Executed results, exact sizes/checksums, benchmarks and device limits:
+docs/elements/REPORT.md. Optional controlled UI measurement:
+
+  node tests/elements-benchmark.cjs
+
 NOUS 2.4 — CAPTURE FIDELITY
 
   node tests/capture-fidelity.cjs

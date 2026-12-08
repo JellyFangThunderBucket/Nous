@@ -115,6 +115,7 @@
     library();apply(spec.presets[0]);return state;
   }
   function setWorkbenchView(open,redraw=true){
+    if(open&&elementsOpen)setElementsView(false);
     if(open===workbenchOpen)return;
     if(open){if(contentOpen)setContentView(false,false);if(settingsOpen)setSettingsView(false,false);if(sourcesOpen)setSourcesView(false,false);if(previewActive&&(currentScan?.mode==='host'||peekFrame!==inspectedFrame))closePreview();if(revealSession)endReveal(false);if(!workbenchController)workbenchController=createWorkbenchController();workbenchController.selection=workbenchController.sources.selection()||workbenchController.selection;workbenchController.view={mainHeight,full,previewHeight};mainHeight=vh()-12;if(previewActive)previewHeight=Math.min(previewHeight,vh()*.18);full=true;}
     else{workbenchController?.stop('Workbench paused. Captured source remains in memory.');if(workbenchController?.view){({mainHeight,full,previewHeight}=workbenchController.view);}}

@@ -1,0 +1,146 @@
+[
+  {
+    "name": "before",
+    "width": 320,
+    "theme": "light",
+    "panelHeight": 343,
+    "treeHeight": 107,
+    "treeTopInset": 184,
+    "rowHeights": [
+      30,
+      30,
+      30
+    ],
+    "treeOverflow": 18,
+    "themeColors": {
+      "text": "#253f37",
+      "accent": "#329a7a"
+    }
+  },
+  {
+    "name": "before",
+    "width": 390,
+    "theme": "light",
+    "panelHeight": 343,
+    "treeHeight": 145,
+    "treeTopInset": 146,
+    "rowHeights": [
+      30,
+      30,
+      30
+    ],
+    "treeOverflow": 0,
+    "themeColors": {
+      "text": "#253f37",
+      "accent": "#329a7a"
+    }
+  },
+  {
+    "name": "before",
+    "width": 390,
+    "theme": "dark",
+    "panelHeight": 343,
+    "treeHeight": 145,
+    "treeTopInset": 146,
+    "rowHeights": [
+      30,
+      30,
+      30
+    ],
+    "treeOverflow": 0,
+    "themeColors": {
+      "text": "#dce9e3",
+      "accent": "#329a7a"
+    }
+  },
+  {
+    "name": "before",
+    "width": 844,
+    "theme": "light",
+    "panelHeight": 169,
+    "treeHeight": 180,
+    "treeTopInset": 109,
+    "rowHeights": [
+      30,
+      30,
+      30
+    ],
+    "treeOverflow": 0,
+    "themeColors": {
+      "text": "#253f37",
+      "accent": "#329a7a"
+    }
+  },
+  {
+    "name": "after",
+    "width": 320,
+    "theme": "light",
+    "panelHeight": 343,
+    "treeHeight": 283,
+    "treeTopInset": 36,
+    "rowHeights": [
+      22,
+      22,
+      22
+    ],
+    "treeOverflow": 0,
+    "themeColors": {
+      "text": "#253f37",
+      "accent": "#329a7a"
+    }
+  },
+  {
+    "name": "after",
+    "width": 390,
+    "theme": "light",
+    "panelHeight": 343,
+    "treeHeight": 283,
+    "treeTopInset": 36,
+    "rowHeights": [
+      22,
+      22,
+      22
+    ],
+    "treeOverflow": 0,
+    "themeColors": {
+      "text": "#253f37",
+      "accent": "#329a7a"
+    }
+  },
+  {
+    "name": "after",
+    "width": 390,
+    "theme": "dark",
+    "panelHeight": 343,
+    "treeHeight": 283,
+    "treeTopInset": 36,
+    "rowHeights": [
+      22,
+      22,
+      22
+    ],
+    "treeOverflow": 0,
+    "themeColors": {
+      "text": "#dce9e3",
+      "accent": "#329a7a"
+    }
+  },
+  {
+    "name": "after",
+    "width": 844,
+    "theme": "light",
+    "panelHeight": 169,
+    "treeHeight": 109,
+    "treeTopInset": 36,
+    "rowHeights": [
+      22,
+      22,
+      22
+    ],
+    "treeOverflow": 0,
+    "themeColors": {
+      "text": "#253f37",
+      "accent": "#329a7a"
+    }
+  }
+]

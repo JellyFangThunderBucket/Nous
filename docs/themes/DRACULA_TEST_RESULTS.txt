@@ -1,0 +1,353 @@
+
+$ node tests/core.cjs
+{
+  "passed": [
+    "Scanner: categories, URL resolution, deduplication, metadata, data URLs, srcset, rescan, cap",
+    "Layout logic: viewport bounds, adjoining panels, independent resize, minimize",
+    "Preview routing: images, video, audio, iframe, literal metadata and unsupported schemes"
+  ],
+  "bookmarkletBytes": 468249,
+  "visualBrowserTest": "Node fixtures only; rendered browser checks are separate; iOS unverified"
+}
+
+$ node tests/elements.cjs
+{
+  "passed": 9,
+  "checks": [
+    "Preserved structure expands and copies as escaped data without a live document",
+    "DOM named controls cannot impersonate internal notices or paging callbacks",
+    "Internal paging notices are typed independently from captured fields",
+    "Copied attribute values cannot inject new markup attributes",
+    "Unsupported source versions fail explicitly",
+    "Destroy cancels pending bounded text search",
+    "An inaccessible document and empty selection have no native element",
+    "Bounded text searches report partial results even when nothing matches",
+    "Standalone and Chrome distributions retain the full Eruda permission notice"
+  ]
+}
+
+$ node tests/settings-touch.cjs
+{
+  "passed": [
+    "Preference validation and safe defaults",
+    "Live appearance and height changes",
+    "Per-site save and storage failures",
+    "Settings/list transitions",
+    "Title bar touch start and failed pointer capture",
+    "Tracking after capture loss; other fingers ignored",
+    "Independent Peek resizing; cancel and close cleanup",
+    "Touch-event fallback and keyboard resize"
+  ],
+  "visual_iPhone_test": "Not performed"
+}
+
+$ node tests/personalize.cjs
+Passed 24 Personalize preference checks: migration, sanitization, conditional controls, empty toolbar, critical actions, rapid changes, reset and unavailable storage.
+
+$ node tests/chrome-extension.cjs
+Passed MV3 permissions/assets, exact engine provenance, protected-page filtering, main-frame launch/toggle, explicit errors and retry checks.
+
+$ NOUS_ENTRY=source node tests/dracula-browser.cjs
+{
+  "entry": "source",
+  "passed": 12,
+  "environment": "Chromium 320/390px mobile/touch emulation. Physical Safari/Orion unverified.",
+  "checks": [
+    "320: Dracula is the only added theme option and saves through existing settings",
+    "320: Existing panels and controls share the palette without layout changes",
+    "320: Elements syntax uses pink tags, green attributes and yellow values safely",
+    "320: Sources and semantic workbench statuses retain readable distinct colors",
+    "320: Theme persists on reload and does not recolor the webpage",
+    "320: Light, Dark, Device, accents and reset retain existing behavior",
+    "390: Dracula is the only added theme option and saves through existing settings",
+    "390: Existing panels and controls share the palette without layout changes",
+    "390: Elements syntax uses pink tags, green attributes and yellow values safely",
+    "390: Sources and semantic workbench statuses retain readable distinct colors",
+    "390: Theme persists on reload and does not recolor the webpage",
+    "390: Light, Dark, Device, accents and reset retain existing behavior"
+  ]
+}
+
+$ NOUS_THEME=dracula NOUS_ENTRY=source node tests/elements-browser.cjs
+{
+  "entry": "source",
+  "environment": "Chromium 390/320px touch/mobile emulation, light/dark. Physical Safari/Orion not tested.",
+  "passed": 36,
+  "checks": [
+    "dracula: Elements opens a compact expandable DOM tree without fetching",
+    "dracula: Compact HTML rows wrap long attributes without rendering captured markup",
+    "dracula: CSS selection expands ancestor branches and exposes attributes/breadcrumbs",
+    "dracula: Native and shadow descendants can be expanded and inspected",
+    "dracula: Safe HTML copy redacts credentials and preserves nested structure",
+    "dracula: Computed layout comes from the selected live element",
+    "dracula: Interactive page picker selects without activating the page button",
+    "dracula: Inaccessible frames and private/closed content stay unavailable",
+    "dracula: Live mutation refresh preserves the selected node",
+    "dracula: Invalid selector reports an error and keeps the previous selection",
+    "dracula: Switching tabs preserves existing resource/Content/Extract/Sources workflows",
+    "dracula: Same-origin frame descendants are expandable and source picking can be cancelled",
+    "dracula: Elements follows Peek inspection and Back without stale cross-source selections",
+    "dracula: Saved captures open as expandable source with live-only controls disabled",
+    "dracula: Copy rechecks privacy changes before exposing markup",
+    "dracula: Minimize suspends page observation and restore resumes the tree",
+    "dracula: Large sibling sets are paged and selector selection reveals a distant child",
+    "dracula: Escape and repeated bookmarklet launch cleanly close the inspector",
+    "dracula: Elements opens a compact expandable DOM tree without fetching",
+    "dracula: Compact HTML rows wrap long attributes without rendering captured markup",
+    "dracula: CSS selection expands ancestor branches and exposes attributes/breadcrumbs",
+    "dracula: Native and shadow descendants can be expanded and inspected",
+    "dracula: Safe HTML copy redacts credentials and preserves nested structure",
+    "dracula: Computed layout comes from the selected live element",
+    "dracula: Interactive page picker selects without activating the page button",
+    "dracula: Inaccessible frames and private/closed content stay unavailable",
+    "dracula: Live mutation refresh preserves the selected node",
+    "dracula: Invalid selector reports an error and keeps the previous selection",
+    "dracula: Switching tabs preserves existing resource/Content/Extract/Sources workflows",
+    "dracula: Same-origin frame descendants are expandable and source picking can be cancelled",
+    "dracula: Elements follows Peek inspection and Back without stale cross-source selections",
+    "dracula: Saved captures open as expandable source with live-only controls disabled",
+    "dracula: Copy rechecks privacy changes before exposing markup",
+    "dracula: Minimize suspends page observation and restore resumes the tree",
+    "dracula: Large sibling sets are paged and selector selection reveals a distant child",
+    "dracula: Escape and repeated bookmarklet launch cleanly close the inspector"
+  ]
+}
+
+$ NOUS_ENTRY=bookmarklet node tests/dracula-browser.cjs
+{
+  "entry": "bookmarklet",
+  "passed": 12,
+  "environment": "Chromium 320/390px mobile/touch emulation. Physical Safari/Orion unverified.",
+  "checks": [
+    "320: Dracula is the only added theme option and saves through existing settings",
+    "320: Existing panels and controls share the palette without layout changes",
+    "320: Elements syntax uses pink tags, green attributes and yellow values safely",
+    "320: Sources and semantic workbench statuses retain readable distinct colors",
+    "320: Theme persists on reload and does not recolor the webpage",
+    "320: Light, Dark, Device, accents and reset retain existing behavior",
+    "390: Dracula is the only added theme option and saves through existing settings",
+    "390: Existing panels and controls share the palette without layout changes",
+    "390: Elements syntax uses pink tags, green attributes and yellow values safely",
+    "390: Sources and semantic workbench statuses retain readable distinct colors",
+    "390: Theme persists on reload and does not recolor the webpage",
+    "390: Light, Dark, Device, accents and reset retain existing behavior"
+  ]
+}
+
+$ NOUS_THEME=dracula NOUS_ENTRY=bookmarklet node tests/elements-browser.cjs
+{
+  "entry": "bookmarklet",
+  "environment": "Chromium 390/320px touch/mobile emulation, light/dark. Physical Safari/Orion not tested.",
+  "passed": 36,
+  "checks": [
+    "dracula: Elements opens a compact expandable DOM tree without fetching",
+    "dracula: Compact HTML rows wrap long attributes without rendering captured markup",
+    "dracula: CSS selection expands ancestor branches and exposes attributes/breadcrumbs",
+    "dracula: Native and shadow descendants can be expanded and inspected",
+    "dracula: Safe HTML copy redacts credentials and preserves nested structure",
+    "dracula: Computed layout comes from the selected live element",
+    "dracula: Interactive page picker selects without activating the page button",
+    "dracula: Inaccessible frames and private/closed content stay unavailable",
+    "dracula: Live mutation refresh preserves the selected node",
+    "dracula: Invalid selector reports an error and keeps the previous selection",
+    "dracula: Switching tabs preserves existing resource/Content/Extract/Sources workflows",
+    "dracula: Same-origin frame descendants are expandable and source picking can be cancelled",
+    "dracula: Elements follows Peek inspection and Back without stale cross-source selections",
+    "dracula: Saved captures open as expandable source with live-only controls disabled",
+    "dracula: Copy rechecks privacy changes before exposing markup",
+    "dracula: Minimize suspends page observation and restore resumes the tree",
+    "dracula: Large sibling sets are paged and selector selection reveals a distant child",
+    "dracula: Escape and repeated bookmarklet launch cleanly close the inspector",
+    "dracula: Elements opens a compact expandable DOM tree without fetching",
+    "dracula: Compact HTML rows wrap long attributes without rendering captured markup",
+    "dracula: CSS selection expands ancestor branches and exposes attributes/breadcrumbs",
+    "dracula: Native and shadow descendants can be expanded and inspected",
+    "dracula: Safe HTML copy redacts credentials and preserves nested structure",
+    "dracula: Computed layout comes from the selected live element",
+    "dracula: Interactive page picker selects without activating the page button",
+    "dracula: Inaccessible frames and private/closed content stay unavailable",
+    "dracula: Live mutation refresh preserves the selected node",
+    "dracula: Invalid selector reports an error and keeps the previous selection",
+    "dracula: Switching tabs preserves existing resource/Content/Extract/Sources workflows",
+    "dracula: Same-origin frame descendants are expandable and source picking can be cancelled",
+    "dracula: Elements follows Peek inspection and Back without stale cross-source selections",
+    "dracula: Saved captures open as expandable source with live-only controls disabled",
+    "dracula: Copy rechecks privacy changes before exposing markup",
+    "dracula: Minimize suspends page observation and restore resumes the tree",
+    "dracula: Large sibling sets are paged and selector selection reveals a distant child",
+    "dracula: Escape and repeated bookmarklet launch cleanly close the inspector"
+  ]
+}
+
+$ NOUS_ENTRY=preview node tests/dracula-browser.cjs
+{
+  "entry": "preview",
+  "passed": 12,
+  "environment": "Chromium 320/390px mobile/touch emulation. Physical Safari/Orion unverified.",
+  "checks": [
+    "320: Dracula is the only added theme option and saves through existing settings",
+    "320: Existing panels and controls share the palette without layout changes",
+    "320: Elements syntax uses pink tags, green attributes and yellow values safely",
+    "320: Sources and semantic workbench statuses retain readable distinct colors",
+    "320: Theme persists on reload and does not recolor the webpage",
+    "320: Light, Dark, Device, accents and reset retain existing behavior",
+    "390: Dracula is the only added theme option and saves through existing settings",
+    "390: Existing panels and controls share the palette without layout changes",
+    "390: Elements syntax uses pink tags, green attributes and yellow values safely",
+    "390: Sources and semantic workbench statuses retain readable distinct colors",
+    "390: Theme persists on reload and does not recolor the webpage",
+    "390: Light, Dark, Device, accents and reset retain existing behavior"
+  ]
+}
+
+$ NOUS_THEME=dracula NOUS_ENTRY=preview node tests/elements-browser.cjs
+{
+  "entry": "preview",
+  "environment": "Chromium 390/320px touch/mobile emulation, light/dark. Physical Safari/Orion not tested.",
+  "passed": 36,
+  "checks": [
+    "dracula: Elements opens a compact expandable DOM tree without fetching",
+    "dracula: Compact HTML rows wrap long attributes without rendering captured markup",
+    "dracula: CSS selection expands ancestor branches and exposes attributes/breadcrumbs",
+    "dracula: Native and shadow descendants can be expanded and inspected",
+    "dracula: Safe HTML copy redacts credentials and preserves nested structure",
+    "dracula: Computed layout comes from the selected live element",
+    "dracula: Interactive page picker selects without activating the page button",
+    "dracula: Inaccessible frames and private/closed content stay unavailable",
+    "dracula: Live mutation refresh preserves the selected node",
+    "dracula: Invalid selector reports an error and keeps the previous selection",
+    "dracula: Switching tabs preserves existing resource/Content/Extract/Sources workflows",
+    "dracula: Same-origin frame descendants are expandable and source picking can be cancelled",
+    "dracula: Elements follows Peek inspection and Back without stale cross-source selections",
+    "dracula: Saved captures open as expandable source with live-only controls disabled",
+    "dracula: Copy rechecks privacy changes before exposing markup",
+    "dracula: Minimize suspends page observation and restore resumes the tree",
+    "dracula: Large sibling sets are paged and selector selection reveals a distant child",
+    "dracula: Escape and repeated bookmarklet launch cleanly close the inspector",
+    "dracula: Elements opens a compact expandable DOM tree without fetching",
+    "dracula: Compact HTML rows wrap long attributes without rendering captured markup",
+    "dracula: CSS selection expands ancestor branches and exposes attributes/breadcrumbs",
+    "dracula: Native and shadow descendants can be expanded and inspected",
+    "dracula: Safe HTML copy redacts credentials and preserves nested structure",
+    "dracula: Computed layout comes from the selected live element",
+    "dracula: Interactive page picker selects without activating the page button",
+    "dracula: Inaccessible frames and private/closed content stay unavailable",
+    "dracula: Live mutation refresh preserves the selected node",
+    "dracula: Invalid selector reports an error and keeps the previous selection",
+    "dracula: Switching tabs preserves existing resource/Content/Extract/Sources workflows",
+    "dracula: Same-origin frame descendants are expandable and source picking can be cancelled",
+    "dracula: Elements follows Peek inspection and Back without stale cross-source selections",
+    "dracula: Saved captures open as expandable source with live-only controls disabled",
+    "dracula: Copy rechecks privacy changes before exposing markup",
+    "dracula: Minimize suspends page observation and restore resumes the tree",
+    "dracula: Large sibling sets are paged and selector selection reveals a distant child",
+    "dracula: Escape and repeated bookmarklet launch cleanly close the inspector"
+  ]
+}
+
+$ NOUS_ENTRY=chrome node tests/dracula-browser.cjs
+{
+  "entry": "chrome",
+  "passed": 12,
+  "environment": "Chromium 320/390px mobile/touch emulation. Physical Safari/Orion unverified.",
+  "checks": [
+    "320: Dracula is the only added theme option and saves through existing settings",
+    "320: Existing panels and controls share the palette without layout changes",
+    "320: Elements syntax uses pink tags, green attributes and yellow values safely",
+    "320: Sources and semantic workbench statuses retain readable distinct colors",
+    "320: Theme persists on reload and does not recolor the webpage",
+    "320: Light, Dark, Device, accents and reset retain existing behavior",
+    "390: Dracula is the only added theme option and saves through existing settings",
+    "390: Existing panels and controls share the palette without layout changes",
+    "390: Elements syntax uses pink tags, green attributes and yellow values safely",
+    "390: Sources and semantic workbench statuses retain readable distinct colors",
+    "390: Theme persists on reload and does not recolor the webpage",
+    "390: Light, Dark, Device, accents and reset retain existing behavior"
+  ]
+}
+
+$ NOUS_THEME=dracula NOUS_ENTRY=chrome node tests/elements-browser.cjs
+{
+  "entry": "chrome",
+  "environment": "Chromium 390/320px touch/mobile emulation, light/dark. Physical Safari/Orion not tested.",
+  "passed": 36,
+  "checks": [
+    "dracula: Elements opens a compact expandable DOM tree without fetching",
+    "dracula: Compact HTML rows wrap long attributes without rendering captured markup",
+    "dracula: CSS selection expands ancestor branches and exposes attributes/breadcrumbs",
+    "dracula: Native and shadow descendants can be expanded and inspected",
+    "dracula: Safe HTML copy redacts credentials and preserves nested structure",
+    "dracula: Computed layout comes from the selected live element",
+    "dracula: Interactive page picker selects without activating the page button",
+    "dracula: Inaccessible frames and private/closed content stay unavailable",
+    "dracula: Live mutation refresh preserves the selected node",
+    "dracula: Invalid selector reports an error and keeps the previous selection",
+    "dracula: Switching tabs preserves existing resource/Content/Extract/Sources workflows",
+    "dracula: Same-origin frame descendants are expandable and source picking can be cancelled",
+    "dracula: Elements follows Peek inspection and Back without stale cross-source selections",
+    "dracula: Saved captures open as expandable source with live-only controls disabled",
+    "dracula: Copy rechecks privacy changes before exposing markup",
+    "dracula: Minimize suspends page observation and restore resumes the tree",
+    "dracula: Large sibling sets are paged and selector selection reveals a distant child",
+    "dracula: Escape and repeated bookmarklet launch cleanly close the inspector",
+    "dracula: Elements opens a compact expandable DOM tree without fetching",
+    "dracula: Compact HTML rows wrap long attributes without rendering captured markup",
+    "dracula: CSS selection expands ancestor branches and exposes attributes/breadcrumbs",
+    "dracula: Native and shadow descendants can be expanded and inspected",
+    "dracula: Safe HTML copy redacts credentials and preserves nested structure",
+    "dracula: Computed layout comes from the selected live element",
+    "dracula: Interactive page picker selects without activating the page button",
+    "dracula: Inaccessible frames and private/closed content stay unavailable",
+    "dracula: Live mutation refresh preserves the selected node",
+    "dracula: Invalid selector reports an error and keeps the previous selection",
+    "dracula: Switching tabs preserves existing resource/Content/Extract/Sources workflows",
+    "dracula: Same-origin frame descendants are expandable and source picking can be cancelled",
+    "dracula: Elements follows Peek inspection and Back without stale cross-source selections",
+    "dracula: Saved captures open as expandable source with live-only controls disabled",
+    "dracula: Copy rechecks privacy changes before exposing markup",
+    "dracula: Minimize suspends page observation and restore resumes the tree",
+    "dracula: Large sibling sets are paged and selector selection reveals a distant child",
+    "dracula: Escape and repeated bookmarklet launch cleanly close the inspector"
+  ]
+}
+
+$ NOUS_ENTRY=source node tests/entrypoints.cjs
+Passed synthetic source entry-point interactions for filtering, copy fallback, JSON export, minimize, expand, settings, previews, both drag handles, short viewport, close and repeated launch.
+
+$ NOUS_ENTRY=bookmarklet node tests/entrypoints.cjs
+Passed synthetic bookmarklet entry-point interactions for filtering, copy fallback, JSON export, minimize, expand, settings, previews, both drag handles, short viewport, close and repeated launch.
+
+$ NOUS_ENTRY=preview node tests/entrypoints.cjs
+Passed synthetic preview entry-point interactions for filtering, copy fallback, JSON export, minimize, expand, settings, previews, both drag handles, short viewport, close and repeated launch.
+
+$ NOUS_BASELINE=<aa2ef19 source> node tests/personalize-browser.cjs
+Passed 47 Personalize browser scenarios and 6 exact default screenshot comparisons; themes, mobile sizes, persistence, media, history, Sources, exports and recovery.
+
+$ node tests/bookmarklet-url-browser.cjs
+{
+  "environment": "Chromium real javascript: URL navigation, 390 CSS-pixel touch/mobile viewport. This reproduces URL decoding, not physical Safari bookmark storage or Orion UI.",
+  "browser": "156.0.8078.79",
+  "passed": 11,
+  "checks": [
+    "URL normalization and exactly one decode preserve the complete executable source",
+    "Historical raw modulo payload reproduces an actual javascript URL syntax failure",
+    "Historical full unescaped bookmarklet fails before the inspector opens",
+    "installable file opens through actual javascript URL activation without discovery requests",
+    "installable file preserves exact signed video and font URLs for row Copy",
+    "installable file runs worker regex and CSS after URL decoding",
+    "installable file toggles and relaunches through javascript navigation",
+    "preview Copy payload opens through actual javascript URL activation without discovery requests",
+    "preview Copy payload preserves exact signed video and font URLs for row Copy",
+    "preview Copy payload runs worker regex and CSS after URL decoding",
+    "preview Copy payload toggles and relaunches through javascript navigation"
+  ]
+}
+
+$ node tests/chrome-extension-browser.cjs
+Passed desktop generated-engine fixtures: Video/font full-URL Copy, manifests, Reveal, Sources, Peek/live inspection/Back, export, preferences, toggle/bookmarklet interoperability, failure reporting, zero automatic asset requests and tab separation. Actual extension loading is separately subject to browser administrator policy.
+
+$ Theme-only source comparison with aa2ef19
+Runtime outside Dracula styles, the theme enum/option and Elements color-only span rendering is byte-identical to aa2ef19. Existing model/engine/panel files remain unchanged. Non-Dracula Elements labels use their original plain-text path.
+
+$ python3 chrome-extension/package.py --check
+Verified /workspace/Nous-dracula/chrome-extension/Nous-Chrome.zip (149913 bytes)

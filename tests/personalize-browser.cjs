@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const root=path.join(__dirname,'..'),source=fs.readFileSync(path.join(root,'Nous_Source.js'),'utf8');
 const baseline=process.env.NOUS_BASELINE?fs.readFileSync(process.env.NOUS_BASELINE,'utf8'):null;
 const output=process.env.NOUS_ARTIFACT_DIR;
-const keys=['scan','copy','save','previewcopy','inspectpage','sourcestab','minimize','maximize','Links','Images','Video','Audio','Scripts','Styles','Frames','Metadata','Network'];
+const keys=['scan','copy','save','previewcopy','inspectpage','sourcestab','elementstab','minimize','maximize','Links','Images','Video','Audio','Scripts','Styles','Frames','Metadata','Network'];
 const cats=keys.slice(keys.indexOf('Links')),prefKey='__nous_preferences_v1';
 const fixture='<!doctype html><link rel="icon" href="data:,"><title>Personalize fixture</title><meta name="description" content="Fixture details"><a href="/page">Page fixture</a><img src="/image.svg" alt="Image fixture"><audio src="/tone.wav" preload="none"></audio><script src="/fixture.js"></script><link rel="stylesheet" href="/fixture.css"><iframe src="/frame" title="Frame fixture"></iframe>';
 let requests=0;

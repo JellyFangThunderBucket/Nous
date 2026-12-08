@@ -1,6 +1,14 @@
 const fs=require('node:fs');
 let source=fs.readFileSync(__dirname+'/Nous_Source.js','utf8');
 for(const marker of ['NOUS_CONTENT_MODULE_START','NOUS_CONTENT_MODULE_END','NOUS_CONTENT_STYLE_START','NOUS_CONTENT_STYLE_END','NOUS_CONTENT_PANEL_START','NOUS_CONTENT_PANEL_END'])if(!source.includes(marker))throw Error('Missing build marker: '+marker);
+if(!source.includes('NOUS_DRACULA_STYLE_START'))throw Error('Missing Dracula build marker');
+source=source.replace(/    \/\* NOUS_DRACULA_STYLE_START \*\/[\s\S]*?    \/\* NOUS_DRACULA_STYLE_END \*\//,()=> '    /* NOUS_DRACULA_STYLE_START */\n/* Dracula palette.\n'+fs.readFileSync(__dirname+'/themes/DRACULA_LICENSE.txt','utf8')+'*/\n'+fs.readFileSync(__dirname+'/themes/dracula.css','utf8')+'    /* NOUS_DRACULA_STYLE_END */');
+const elementsLicense='/* Eruda Elements adaptation.\n'+fs.readFileSync(__dirname+'/elements/ERUDA_LICENSE.txt','utf8')+'*/\n';
+const elements=['elements/model.js','elements/ui.js'].map(name=>fs.readFileSync(__dirname+'/'+name,'utf8')).join('\n');
+for(const marker of ['MODULE','STYLE','PANEL'])for(const edge of ['START','END'])if(!source.includes('NOUS_ELEMENTS_'+marker+'_'+edge))throw Error('Missing Elements marker: '+marker+' '+edge);
+source=source.replace(/  \/\* NOUS_ELEMENTS_MODULE_START \*\/[\s\S]*?  \/\* NOUS_ELEMENTS_MODULE_END \*\//,()=> '  /* NOUS_ELEMENTS_MODULE_START */\n'+elementsLicense+elements+'  /* NOUS_ELEMENTS_MODULE_END */');
+source=source.replace(/    \/\* NOUS_ELEMENTS_STYLE_START \*\/[\s\S]*?    \/\* NOUS_ELEMENTS_STYLE_END \*\//,()=> '    /* NOUS_ELEMENTS_STYLE_START */\n'+fs.readFileSync(__dirname+'/elements/panel.css','utf8')+'    /* NOUS_ELEMENTS_STYLE_END */');
+source=source.replace(/      <!-- NOUS_ELEMENTS_PANEL_START -->[\s\S]*?      <!-- NOUS_ELEMENTS_PANEL_END -->/,()=> '      <!-- NOUS_ELEMENTS_PANEL_START -->\n'+fs.readFileSync(__dirname+'/elements/panel.html','utf8')+'      <!-- NOUS_ELEMENTS_PANEL_END -->');
 const fidelity=['fidelity/preservation.js','fidelity/interpreters.js','fidelity/engine.js','fidelity/package.js','fidelity/ui.js'].map(name=>fs.readFileSync(__dirname+'/'+name,'utf8')).join('\n');
 if(!source.includes('NOUS_FIDELITY_MODULE_START'))throw Error('Missing fidelity build marker');
 source=source.replace(/  \/\* NOUS_FIDELITY_MODULE_START \*\/[\s\S]*?  \/\* NOUS_FIDELITY_MODULE_END \*\//,()=> '  /* NOUS_FIDELITY_MODULE_START */\n'+fidelity+'  /* NOUS_FIDELITY_MODULE_END */');
