@@ -1,6 +1,9 @@
 const fs=require('node:fs');
 let source=fs.readFileSync(__dirname+'/Nous_Source.js','utf8');
 for(const marker of ['NOUS_CONTENT_MODULE_START','NOUS_CONTENT_MODULE_END','NOUS_CONTENT_STYLE_START','NOUS_CONTENT_STYLE_END','NOUS_CONTENT_PANEL_START','NOUS_CONTENT_PANEL_END'])if(!source.includes(marker))throw Error('Missing build marker: '+marker);
+const fidelity=['fidelity/preservation.js','fidelity/interpreters.js','fidelity/engine.js','fidelity/package.js','fidelity/ui.js'].map(name=>fs.readFileSync(__dirname+'/'+name,'utf8')).join('\n');
+if(!source.includes('NOUS_FIDELITY_MODULE_START'))throw Error('Missing fidelity build marker');
+source=source.replace(/  \/\* NOUS_FIDELITY_MODULE_START \*\/[\s\S]*?  \/\* NOUS_FIDELITY_MODULE_END \*\//,()=> '  /* NOUS_FIDELITY_MODULE_START */\n'+fidelity+'  /* NOUS_FIDELITY_MODULE_END */');
 const modules=['content/adapters/reddit.js','content/engine.js','content/ui.js'].map(name=>fs.readFileSync(__dirname+'/'+name,'utf8')).join('\n');
 source=source.replace(/  \/\* NOUS_CONTENT_MODULE_START \*\/[\s\S]*?  \/\* NOUS_CONTENT_MODULE_END \*\//,()=> '  /* NOUS_CONTENT_MODULE_START */\n'+modules+'  /* NOUS_CONTENT_MODULE_END */');
 source=source.replace(/    \/\* NOUS_CONTENT_STYLE_START \*\/[\s\S]*?    \/\* NOUS_CONTENT_STYLE_END \*\//,()=>fs.readFileSync(__dirname+'/content/panel.css','utf8').trimEnd());

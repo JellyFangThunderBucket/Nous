@@ -1,3 +1,12 @@
+# Nous 2.4 — Capture Fidelity Engine
+
+- Preserve bounded public DOM structure, rendered text, metadata/JSON-LD, resource references and timing alongside original Content observations.
+- Add nine versioned local interpreters, immutable originals, replay revisions, collection v4 interoperability and optional capture-integrity diagnostics. Retain existing v2/v3 imports.
+- Extend existing exports with inert HTML and self-contained ZIP capture packages; distinguish references/candidates from acquisition and verified downloads. Keep credential filtering, privacy boundaries and existing scanner/Peek behavior.
+- Regenerate bookmarklet, preview and Chrome distributions. Physical Safari/Orion validation of this new engine remains outstanding.
+
+[Architecture and bounds](docs/fidelity/ARCHITECTURE.md) · [Usage](docs/fidelity/USAGE.md).
+
 # Unreleased — Video discovery before playback
 
 - Read video/source declarations from inert HTML code examples and deferred templates, including syntax-highlighted code in open Shadow DOM. Distinguish source declarations from loaded or played media.

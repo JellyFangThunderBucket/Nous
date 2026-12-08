@@ -1,3 +1,14 @@
+NOUS 2.4 — CAPTURE FIDELITY
+
+  node tests/capture-fidelity.cjs
+  node tests/capture-fidelity-browser.cjs
+  NOUS_ENTRY=bookmarklet node tests/capture-fidelity-browser.cjs
+  NOUS_ENTRY=preview node tests/capture-fidelity-browser.cjs
+  NOUS_ENTRY=chrome node tests/capture-fidelity-browser.cjs
+
+Existing Content, media, workbench, export/redaction and distribution checks
+remain required. New usage/bounds: docs/fidelity/USAGE.md and ARCHITECTURE.md.
+
 VIDEO DISCOVERY BEFORE PLAYBACK — UNRELEASED
 
 Current regression evidence and physical-device limits:

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nous.local/schemas/capture-fidelity-v1",
+  "title": "Nous preserved source v1",
+  "type": "object",
+  "required": ["schema", "version", "documents", "resources", "timing"],
+  "properties": {
+    "schema": {"const": "nous-capture-fidelity"},
+    "version": {"const": 1},
+    "id": {"type": "string"},
+    "capturedAt": {"type": "string"},
+    "sourcePageUrl": {"type": "string"},
+    "documents": {"type": "array", "maxItems": 12, "items": {"type": "object", "required": ["id", "nodes", "metadata", "structured"], "properties": {"id": {"type": "string"}, "nodes": {"type": "array", "maxItems": 10000}, "metadata": {"type": "array"}, "structured": {"type": "array"}}}},
+    "resources": {"type": "array", "maxItems": 2500},
+    "timing": {"type": "array", "maxItems": 2500},
+    "diagnostics": {"type": "object"}
+  },
+  "additionalProperties": true,
+  "$comment": "Runtime validation additionally checks parent graphs, duplicate IDs, safe attribute names, payload sizes and redaction. Unknown schema versions are retained as sanitized opaque data rather than interpreted as v1."
+}
