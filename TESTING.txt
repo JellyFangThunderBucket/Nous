@@ -1,3 +1,9 @@
+COMPACT ELEMENTS FOLLOW-UP
+
+Current focused tests, source-preservation proof, geometry, screenshots and
+artifact checksums: docs/elements/COMPACT.md. Initial broader evidence remains
+historical in docs/elements/REPORT.md. No physical-device claim is made.
+
 EXPANDABLE ELEMENTS INSPECTOR
 
   node tests/elements.cjs

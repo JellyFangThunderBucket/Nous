@@ -2,11 +2,15 @@
 
 Launch Nous and tap **Elements**. Expand/collapse the arrows beside document nodes, or tap **Pick element** and select something on the page. Selection expands its ancestors and exposes breadcrumbs. Tap an ancestor to move upward.
 
-**Expand subtree** progressively opens a selected branch; **Continue expansion** resumes the next batch. **Show more children** pages wide branches. **Collapse** resets expansion. Use **CSS selector** search (for example `article p` or `#player`) or **Text / markup** search, then **Next** to cycle matches. CSS searches include accessible loaded scopes. Invalid selectors retain the previous selection and display an error.
+The compact toolbar provides **Pick**, **Refresh**, **Find**, **Copy redacted HTML**, **Highlight**, **Inspect**, and **Options (⋮)**. Icons have accessible labels and tooltips; Nous keeps its existing light/dark colors.
 
-The selected-node drawer shows sanitized attributes and a diagnostic locator. Expand **Computed layout and styles** for live dimensions and common computed properties. **Highlight** toggles the page outline. **Copy redacted HTML** copies a bounded reconstruction with private/editable fields, inline script/style bodies, sensitive values and active/session URL sources omitted/redacted. **Copy locator** copies the diagnostic path; shadow/frame paths are not a single standard CSS selector.
+Open **Options** for **Expand subtree** / **Continue expansion**, **Collapse**, **Text nodes**, **Live updates**, **Live page**, and **Show inspection status**. Wide branches still offer **Show more children**. Neutral statistics stay out of the way by default; errors and warnings appear automatically.
 
-Live updates run only while the view is active and enabled. Minimize, hide and Close suspend scanning/highlights and disconnect observers; Close removes all mode controls and picker listeners. **Refresh** reads the current DOM again. **Live page** explicitly switches to the host document when an inspected source is inaccessible or a saved tree is displayed. In Settings, the Elements visibility switch is saved with existing per-site preferences.
+Tap **Find** to reveal CSS/text search, then use **Find** or **Next**. CSS searches include accessible loaded scopes. Invalid selectors retain the previous selection and display an error. Attributes wrap within HTML-style rows; breadcrumb labels are short while their titles retain the full diagnostic labels.
+
+Tap **Inspect** for sanitized attributes and a diagnostic locator, then expand **Computed layout and styles** for live dimensions and common computed properties. Selecting a row no longer automatically opens this drawer. The toolbar's **Copy redacted HTML** copies the same bounded reconstruction with private/editable fields, inline script/style bodies, sensitive values and active/session URL sources omitted/redacted. **Copy locator** lives in the drawer; shadow/frame paths are not a single standard CSS selector.
+
+Live updates run only while the view is active and enabled. Minimize, hide and Close suspend scanning/highlights and disconnect observers; Close removes all mode controls and picker listeners. **Refresh** reads the current DOM again. **Options → Live page** explicitly switches to the host document when an inspected source is inaccessible or a saved tree is displayed. In Settings, the Elements visibility switch is saved with existing per-site preferences.
 
 For a saved capture: **Content → choose a capture → Capture integrity → View elements**. The tree reads preserved structure locally. Its status identifies saved source; live styles and picking are unavailable. Neither opening the saved tree nor expanding nodes revisits the website.
 
@@ -21,4 +25,4 @@ Install from the `codex/elements-inspector` branch, which includes Capture Fidel
 3. Visit the page to inspect, tap the saved **Nous** bookmark, then **Elements**. Expand an arrow or use **Pick element**. Run the bookmark again or use Close to dismiss Nous.
 4. For Chrome, download `chrome-extension/Nous-Chrome.zip`, extract it, visit `chrome://extensions`, enable Developer mode, choose Load unpacked and select the extracted directory containing `manifest.json`. To update an existing unpacked installation, replace that directory and click Reload. Pin Nous and click it on an ordinary webpage.
 
-Physical iPhone Safari and Orion require validation of this new build; Chromium emulation does not establish device compatibility. [Executed tests, sizes, performance and remaining checks](REPORT.md).
+Physical iPhone Safari and Orion require validation of this new build; Chromium emulation does not establish device compatibility. [Current compact layout, tests, screenshots and checksums](COMPACT.md).

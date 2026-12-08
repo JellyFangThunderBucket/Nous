@@ -1,4 +1,6 @@
-# Elements verification and delivery
+# Elements verification and delivery (initial build)
+
+This report records the initial `08db66a` verification. For the current compact interface, screenshots and builds, see [COMPACT.md](COMPACT.md). Capture Fidelity PR #21 has since merged.
 
 The prior Capture Fidelity Engine is completed on `codex/capture-fidelity-engine` in [PR #21](https://github.com/JellyFangThunderBucket/Nous/pull/21). This follow-up lives on `codex/elements-inspector`, based on its verified `52c6fdc` checkpoint. Neither branch was merged and no release was published. The Elements branch contains both upgrades.
 

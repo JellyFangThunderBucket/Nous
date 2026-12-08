@@ -1,3 +1,10 @@
+# Unreleased — Compact Elements layout
+
+- Match Eruda's compact layout with one icon toolbar, optional search/details, an options menu, tighter HTML-style rows and one breadcrumb strip. Keep Nous's colors and all existing actions.
+- Wrap long attributes within the mobile tree; preserve warnings, source context, capture/copy behavior, privacy and existing engine logic. Regenerate bookmarklet, preview and Chrome builds.
+
+[Current screenshots, verification and package sizes](docs/elements/COMPACT.md).
+
 # Unreleased — Expandable Elements inspector
 
 - Add an integrated read-only Elements tab with expandable DOM nodes, progressive subtree expansion, child paging, selector/text search, picking, highlights, breadcrumbs, sanitized attributes/copying and common computed styles.
