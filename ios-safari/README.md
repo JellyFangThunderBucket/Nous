@@ -1,0 +1,66 @@
+# Nous for iOS Safari
+
+A minimal SwiftUI iOS app embeds a Manifest V3 Safari Web Extension. After signing/installing the app and enabling the extension, **Nous appears beside other Safari extensions in the page menu**. Tapping it launches the existing local inspector on the active HTTP/HTTPS webpage; tapping again toggles it closed. Minimum iOS/iPadOS: **15.4**.
+
+## Download and build
+
+GitHub Actions → **iOS Safari unsigned IPA** → successful run → **Artifacts → Nous-unsigned-iOS**. Extract the downloaded ZIP to get `Nous.ipa`, `Nous.ipa.sha256` and `Nous-build.json`. This is a device build, not an iOS Simulator app.
+
+On a Mac with Xcode, build the same unsigned package:
+
+```sh
+node build.cjs
+./ios-safari/build-unsigned.sh
+```
+
+Output: `ios-safari/dist/Nous.ipa`. Open `ios-safari/Nous.xcodeproj`, scheme **Nous**, to build/sign in Xcode. No XcodeGen, CocoaPods, Swift package or backend is required. The checked-in project can be verified with `python3 ios-safari/generate-project.py --check`.
+
+## Third-party signing and installation
+
+**An unsigned IPA cannot install directly. Both the app and its embedded Safari extension require valid signing and provisioning.**
+
+1. Download the Actions artifact and extract `Nous.ipa`.
+2. Import it into a signing service or sideloading tool whose current version supports embedded Safari Web Extensions. Keep **Remove app extensions** (or similar) disabled.
+3. Sign `PlugIns/NousSafariExtension.appex`, its nested libraries if any, then the containing app. Both bundles must use compatible profiles from the same Apple team. Install the signed result using the tool's normal device workflow.
+4. Follow any iOS request to trust the developer/profile or enable Developer Mode; this depends on the signing method and iOS version.
+5. Open **Nous** once. Enable it in **Settings → Apps → Safari → Extensions → Nous**. On iOS 17 and earlier, start at **Settings → Safari**.
+6. Open a webpage in Safari, open its page menu and use **Manage Extensions** if needed, then tap **Nous**. Grant access to that website when Safari asks. If Safari keeps the launch panel visible, dismiss it to use the inspector.
+
+Tools such as AltStore/SideStore, Sideloadly and signing services have different extension-support policies; support by every provider is not guaranteed. No Apple account, certificate, profile or secret is included in the repository or required by CI.
+
+| Bundle | Default identifier |
+| --- | --- |
+| Containing app | `com.jellyfangthunderbucket.nous` |
+| Safari extension | `com.jellyfangthunderbucket.nous.SafariExtension` |
+| Extension point | `com.apple.Safari.web-extension` |
+
+A signer may replace the identifiers, but must preserve the relationship `appID.SafariExtension`, update both profiles/entitlements consistently and sign nested code before the app. The Xcode build setting `NOUS_BUNDLE_IDENTIFIER` changes the prefix. There are no app groups or native messaging entitlements.
+
+Free/development profiles may expire quickly and consume a separate App ID for the extension. Some services strip `.appex` bundles or cannot provision them: the app can then install without appearing in Safari. Certificate expiration/revocation can disable both bundles. Some signing methods require registered device IDs; others have separate eligibility/trust restrictions. None of these limits can be removed by an unsigned build. App Store/TestFlight distribution requires a separate properly signed submission and Apple Developer account/review.
+
+Before/after signing, the IPA must retain `Payload/Nous.app/PlugIns/NousSafariExtension.appex`, its executable and `Info.plist`, and local manifest/engine/resources. Packaging verifies matching identifiers/versions, the Safari entry point, arm64 iOS device executables, local assets and engine hash. It strips signatures/profiles from a staging copy, preserves executable modes and verifies ZIP CRCs.
+
+## Preserved features and boundaries
+
+The extension embeds **the identical tested engine** as Chromium, including Elements, Content/captures/collections, Extract/regex/CSS/JSONPath/XPath, presets/pipelines, all export formats, media/fonts/resources, Peek, Sources, Reveal, history and all themes. Bookmarklet, HTML preview, Chromium and Orion builds remain available and unchanged.
+
+Only `activeTab` and `scripting` are requested. No permanent host access, automatic content scripts, background process, native messaging, remote code, dependency or server is added. The native app only explains setup and does not inspect webpages or copy browsing data into native storage.
+
+Safari's launcher uses Promise-based `browser.*` (or compatible `chrome.*`) and a bundled `scripting.executeScript` file with literal `world: 'MAIN'`. It does not depend on the `ExecutionWorld` enum object, which older Safari versions do not expose even though they accept its string values. Only an explicit unsupported-world argument error permits one isolated-world fallback; permission/execution/unconfirmed-result failures never trigger an automatic second toggle. Isolated mode may lack page-defined player globals, and its launch panel explains that limit.
+
+The original engine's feature detection handles clipboard, downloads/share sheets, Blob URLs, media, storage, frames and terminable regex workers. Site CSP may still block workers/media/previews. Safari-protected pages, closed roots, inaccessible frames, CORS, authentication and DRM are not bypassed. Captures/preferences remain per-site and may be unavailable/ephemeral in private browsing; collection exports remain the cross-site transfer mechanism.
+
+A successful Xcode archive establishes packaging/compilation, not physical Safari behavior. Native-menu registration, permission prompts, popup dismissal, workers/CSP, file exports/share, clipboard, media and touch/keyboard/zoom still need a signed iPhone check. The build report records actual verification.
+
+## Source layout
+
+- `App/`: minimal SwiftUI setup app and icon assets.
+- `Extension/`: Safari's native request-handler entry point and local web resources.
+- `Shared/PrivacyInfo.xcprivacy`: no tracking/transmitted data or native required-reason API calls; the shell uses none.
+- `build.cjs`: shares/verifies the existing generated engine, notices and hash.
+- `generate-project.py`: optional deterministic project/scheme generator, standard-library only.
+- `build-unsigned.sh`: Xcode iPhoneOS archive without signing credentials.
+- `package.py`: validated unsigned device IPA; simulator products are rejected.
+- `.github/workflows/ios-safari.yml`: macOS/Xcode build and downloadable artifact.
+
+References: [Apple: creating a Safari Web Extension](https://developer.apple.com/documentation/safariservices/creating-a-safari-web-extension), [running it](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension), [packaging](https://developer.apple.com/documentation/safariservices/packaging-a-web-extension-for-safari), [Safari scripting compatibility](https://github.com/mdn/browser-compat-data/blob/main/webextensions/api/scripting.json). The macOS-only Safari app-extension point is intentionally not used.
