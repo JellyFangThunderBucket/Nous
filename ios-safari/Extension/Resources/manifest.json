@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Nous",
+  "version": "2.4.0",
+  "description": "Local page inspector: Elements, Extract, Content, resources, Peek, Sources and Reveal.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_title": "Nous",
+    "default_popup": "launcher.html",
+    "default_icon": {"16": "icons/16.png", "19": "icons/19.png", "32": "icons/32.png", "38": "icons/38.png"}
+  },
+  "icons": {"48": "icons/48.png", "64": "icons/64.png", "96": "icons/96.png", "128": "icons/128.png", "256": "icons/256.png", "512": "icons/512.png"},
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'"}
+}

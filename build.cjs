@@ -42,3 +42,5 @@ for(const [name,value] of [['code',source],['text',bookmarklet]]){
 fs.writeFileSync(__dirname+'/Nous_Preview.html',html);
 
 require('./chrome-extension/build.cjs');
+
+require('./ios-safari/build.cjs');
