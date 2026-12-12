@@ -4,7 +4,7 @@ A minimal SwiftUI iOS app embeds a Manifest V3 Safari Web Extension. After signi
 
 ## Download and build
 
-GitHub Actions → **iOS Safari unsigned IPA** → successful run → **Artifacts → Nous-unsigned-iOS**. Extract the downloaded ZIP to get `Nous.ipa`, `Nous.ipa.sha256` and `Nous-build.json`. This is a device build, not an iOS Simulator app.
+GitHub Actions → **iOS Safari unsigned IPA** → successful run → **Artifacts → Nous-unsigned-iOS**. Extract the downloaded ZIP to get `Nous.ipa`, `Nous.ipa.sha256` and `Nous-build.json`. This is a device build, not an iOS Simulator app. Verify the checksum with `shasum -a 256 -c Nous.ipa.sha256` before signing; signing changes the IPA's checksum.
 
 On a Mac with Xcode, build the same unsigned package:
 
@@ -13,7 +13,7 @@ node build.cjs
 ./ios-safari/build-unsigned.sh
 ```
 
-Output: `ios-safari/dist/Nous.ipa`. Open `ios-safari/Nous.xcodeproj`, scheme **Nous**, to build/sign in Xcode. No XcodeGen, CocoaPods, Swift package or backend is required. The checked-in project can be verified with `python3 ios-safari/generate-project.py --check`.
+Output: `ios-safari/dist/Nous.ipa`. To sign in Xcode, open `ios-safari/Nous.xcodeproj`, scheme **Nous**, select your team for both targets and set `NOUS_BUNDLE_IDENTIFIER` to an available app identifier. No XcodeGen, CocoaPods, Swift package or backend is required. The checked-in project can be verified with `python3 ios-safari/generate-project.py --check`.
 
 ## Third-party signing and installation
 
@@ -50,7 +50,7 @@ Safari's launcher uses Promise-based `browser.*` (or compatible `chrome.*`) and 
 
 The original engine's feature detection handles clipboard, downloads/share sheets, Blob URLs, media, storage, frames and terminable regex workers. Site CSP may still block workers/media/previews. Safari-protected pages, closed roots, inaccessible frames, CORS, authentication and DRM are not bypassed. Captures/preferences remain per-site and may be unavailable/ephemeral in private browsing; collection exports remain the cross-site transfer mechanism.
 
-A successful Xcode archive establishes packaging/compilation, not physical Safari behavior. Native-menu registration, permission prompts, popup dismissal, workers/CSP, file exports/share, clipboard, media and touch/keyboard/zoom still need a signed iPhone check. The build report records actual verification.
+A successful Xcode archive establishes packaging/compilation, not physical Safari behavior. Native-menu registration, permission prompts, popup dismissal, workers/CSP, file exports/share, clipboard, media and touch/keyboard/zoom still need a signed iPhone check. The [build report](../docs/safari/IOS_EXTENSION.md) records actual verification.
 
 ## Source layout
 
