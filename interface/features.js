@@ -3,7 +3,7 @@
 function createNousInterfaceFeatures(){
   const modes=Object.freeze(['standard','developer']),catalog=Object.freeze(Object.fromEntries([
     ['discovery',modes],['content',modes],['presets',modes],['copy',modes],['export',modes],['collections',modes],['themes',modes],
-    ['elements',['developer']],['sources',['developer']],['ruleEditor',['developer']],['pipelines',['developer']],['diagnostics',['developer']],['technical',['developer']],['customization',['developer']],['presetChooser',['standard']],['basicDetails',['standard']]
+    ['liveWorkspace',['developer']],['elements',['developer']],['sources',['developer']],['ruleEditor',['developer']],['pipelines',['developer']],['diagnostics',['developer']],['technical',['developer']],['customization',['developer']],['presetChooser',['standard']],['basicDetails',['standard']]
   ].map(([id,interfaces])=>[id,Object.freeze({id,interfaces:Object.freeze([...interfaces]),delivery:'bundled'})])));
   const normalize=mode=>modes.includes(mode)?mode:'standard',available=id=>Object.prototype.hasOwnProperty.call(catalog,id);
   return Object.freeze({version:1,modes,catalog,normalize,available,visible:(id,mode)=>available(id)&&catalog[id].interfaces.includes(normalize(mode)),

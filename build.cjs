@@ -9,7 +9,7 @@ for(const [marker,file] of [['FEATURES','features.js'],['UI','ui.js'],['STYLE','
   source=source.replace(pattern,()=> '  /* NOUS_INTERFACE_'+marker+'_START */\n'+fs.readFileSync(__dirname+'/interface/'+file,'utf8')+'  /* NOUS_INTERFACE_'+marker+'_END */');
 }
 const elementsLicense='/* Eruda Elements adaptation.\n'+fs.readFileSync(__dirname+'/elements/ERUDA_LICENSE.txt','utf8')+'*/\n';
-const elements=['elements/model.js','elements/ui.js'].map(name=>fs.readFileSync(__dirname+'/'+name,'utf8')).join('\n');
+const elements=['elements/pseudo.js','elements/model.js','elements/workspace.js','elements/workspace-ui.js','elements/ui.js'].map(name=>fs.readFileSync(__dirname+'/'+name,'utf8')).join('\n');
 for(const marker of ['MODULE','STYLE','PANEL'])for(const edge of ['START','END'])if(!source.includes('NOUS_ELEMENTS_'+marker+'_'+edge))throw Error('Missing Elements marker: '+marker+' '+edge);
 source=source.replace(/  \/\* NOUS_ELEMENTS_MODULE_START \*\/[\s\S]*?  \/\* NOUS_ELEMENTS_MODULE_END \*\//,()=> '  /* NOUS_ELEMENTS_MODULE_START */\n'+elementsLicense+elements+'  /* NOUS_ELEMENTS_MODULE_END */');
 source=source.replace(/    \/\* NOUS_ELEMENTS_STYLE_START \*\/[\s\S]*?    \/\* NOUS_ELEMENTS_STYLE_END \*\//,()=> '    /* NOUS_ELEMENTS_STYLE_START */\n'+fs.readFileSync(__dirname+'/elements/panel.css','utf8')+'    /* NOUS_ELEMENTS_STYLE_END */');
