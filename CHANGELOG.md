@@ -1,3 +1,13 @@
+# Nous 2.5 — Standard and Developer modes
+
+- Preserve the complete pre-change interface at release/tag [`v2.4.0-full-interface`](https://github.com/JellyFangThunderBucket/Nous/releases/tag/v2.4.0-full-interface), commit `502958e`.
+- Default to Standard: resource discovery/search, Content captures/collections, predefined extraction, result inspection, Copy, Peek, Reveal and all exports. Place the labeled Developer mode switch at the upper right, retaining it in short/compact layouts.
+- Developer mode reveals Elements, Sources, custom Regex/CSS/JSONPath/XPath rules, pipelines, technical categories, control customization and advanced diagnostics. Keep all engine capabilities bundled; interface exposure is separate from future capability availability.
+- Switch through a single engine without rescanning, clearing data or rebuilding workbench controls. Retain drafts, results, selections, captures, rules, themes and existing visibility preferences; cancel in-flight extraction safely. Save the mode in the existing per-site preference store and explain storage failures.
+- Regenerate bookmarklet, preview, Chromium/Orion package and local iOS resources; update native/web versions to 2.5.0. Rebuild the iOS IPA using the macOS workflow. Physical Safari/Orion and signed-device validation remain separate from Chromium fixtures and Xcode compilation.
+
+[Usage and architecture](docs/interface/MODES.md) · [Verification and package report](docs/interface/REPORT.md).
+
 # Unreleased — Native iOS Safari extension
 
 - Add a dedicated Manifest V3 Safari Web Extension inside a minimal SwiftUI app. Its native Safari menu action launches the identical local Nous engine, with only `activeTab` and `scripting` permissions.

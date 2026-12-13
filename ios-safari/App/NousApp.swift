@@ -23,7 +23,7 @@ private struct SetupView: View {
                 Divider()
                 Text("Elements · Content · Extract · Peek · Sources · Reveal")
                     .font(.footnote.weight(.semibold))
-                Text("Rules, captures, collections, exports and themes use the same local inspector engine. This app contains the extension; it does not browse or collect webpages itself.")
+                Text("Standard mode keeps discovery and preset extraction simple. Turn on Developer mode in Nous for all tools. Rules, captures, collections, exports and themes use the same local inspector engine. This app contains the extension; it does not browse or collect webpages itself.")
                     .font(.footnote).foregroundStyle(.secondary)
                 Text("Website access stays under Safari’s control. Protected Safari pages and inaccessible frames remain unavailable.")
                     .font(.footnote).foregroundStyle(.secondary)

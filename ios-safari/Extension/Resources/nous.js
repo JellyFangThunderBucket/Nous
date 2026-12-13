@@ -1,9 +1,9 @@
-/* Generated from Nous_Source.js; sha256: 92c5d71abcac0e4d792b22d1ece26d7e42bcd55ab89939e273139b570a770243. Do not edit. */
+/* Generated from Nous_Source.js; sha256: 1183d61b81a79f2dcae7290fb98cb9a30a396f39a0b6feeccba0d6017e97cada. Do not edit. */
 (() => {
   const id='nous-bookmarklet',previous=document.getElementById(id);
   try{
 /* NOUS_SOURCE_START */
-/* Nous 2.4 — Elements and Capture Fidelity Engine. Follow the thread. Standalone, local resource inspector. */
+/* Nous 2.5 — Standard and Developer interfaces. Follow the thread. Standalone, local resource inspector. */
 (() => {
   'use strict';
   const ID = 'nous-bookmarklet';
@@ -16,6 +16,20 @@
   host.id = ID;
   host.style.cssText = 'all:initial!important;position:fixed!important;inset:0!important;z-index:2147483647!important;pointer-events:none!important;display:block!important;isolation:isolate!important;';
   const root = host.attachShadow({mode:'open'});
+  /* NOUS_INTERFACE_FEATURES_START */
+/* Interface exposure is separate from capability availability. All shipped
+   capabilities are bundled; modes never change engines, data or export rights. */
+function createNousInterfaceFeatures(){
+  const modes=Object.freeze(['standard','developer']),catalog=Object.freeze(Object.fromEntries([
+    ['discovery',modes],['content',modes],['presets',modes],['copy',modes],['export',modes],['collections',modes],['themes',modes],
+    ['elements',['developer']],['sources',['developer']],['ruleEditor',['developer']],['pipelines',['developer']],['diagnostics',['developer']],['technical',['developer']],['customization',['developer']],['presetChooser',['standard']],['basicDetails',['standard']]
+  ].map(([id,interfaces])=>[id,Object.freeze({id,interfaces:Object.freeze([...interfaces]),delivery:'bundled'})])));
+  const normalize=mode=>modes.includes(mode)?mode:'standard',available=id=>Object.prototype.hasOwnProperty.call(catalog,id);
+  return Object.freeze({version:1,modes,catalog,normalize,available,visible:(id,mode)=>available(id)&&catalog[id].interfaces.includes(normalize(mode)),
+    css:()=>modes.map(mode=>Object.keys(catalog).filter(id=>!catalog[id].interfaces.includes(mode)).map(id=>'.dock[data-interface="'+mode+'"] [data-nous-feature="'+id+'"]{display:none!important}').join('')).join('\n')});
+}
+  /* NOUS_INTERFACE_FEATURES_END */
+  const interfaceFeatures=createNousInterfaceFeatures();
   const icons = {
     settings:'<path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
     search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/>',
@@ -412,14 +426,26 @@ SOFTWARE.
     .dock[data-theme=dracula] .sourcecode .sourcetag,.dock[data-theme=dracula] .elements-syntax-tag{color:#ff79c6}.dock[data-theme=dracula] .sourcecode .sourceattr,.dock[data-theme=dracula] .elements-syntax-attr{color:#50fa7b}.dock[data-theme=dracula] .elements-syntax-value,.dock[data-theme=dracula] .elementsrow[data-kind=text] .elements-node{color:#f1fa8c}
     .dock[data-theme=dracula] .elementsrow .elements-node{color:var(--text)}.dock[data-theme=dracula] .elementsrow[data-kind=notice] .elements-node{color:var(--muted)}.dock[data-theme=dracula] .elementshighlight{border-color:#bd93f9;background:#bd93f92b}
     /* NOUS_DRACULA_STYLE_END */
+    /* NOUS_INTERFACE_STYLE_START */
+    .pagecontext{padding:0 9px;min-height:44px}
+    .developermode{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:none;margin-left:auto;min-height:44px;cursor:pointer;white-space:nowrap;font-size:10px;font-weight:600;color:var(--text);touch-action:manipulation}
+    .developermode .switchwrap{flex:none}
+    .mode-description{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .preset-label{font-weight:600;flex:none}.wb-preset-note{margin:0;font-size:11px;color:var(--muted)}
+    .sheet.micro:not(.minimized)>.pagecontext{display:flex}
+    .sheet.micro .pagecontext #site,.sheet.micro .pagecontext .dot,.sheet.micro .pagecontext .totalpill{display:none}
+    .sheet.micro:not(.has-history):not(.minimized)>.pagecontext{position:absolute;top:14px;right:120px;min-height:44px;padding:0;border:0;background:transparent}
+    .sheet.micro:not(.has-history):not(.minimized) .brandblock{visibility:hidden}
+  /* NOUS_INTERFACE_STYLE_END */
+    ${interfaceFeatures.css()}
   </style>
-  <div class="dock">
+  <div class="dock" data-interface="standard">
     <section class="sheet" role="region" aria-label="Nous resource inspector">
       <div class="grab" id="grab" role="separator" tabindex="0" aria-label="Resize inspector" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" title="Drag or use arrow keys to resize"></div>
       <header class="bar"><span class="brandmark">${mark}</span><div class="brandblock"><div class="wordmark">nous</div><div class="brandtag">mobile inspector</div></div><div class="windowtools"><button class="iconbutton" id="minimize" aria-label="Minimize Nous" title="Minimize">${icon('minimize')}</button><button class="iconbutton" id="maximize" aria-label="Expand inspector" title="Expand">${icon('expand')}</button><button class="iconbutton" id="close" aria-label="Close Nous" title="Close">${icon('close')}</button></div></header>
-      <div class="pagecontext"><button type="button" id="inspectback" hidden aria-label="Previous inspected page">${icon('back')}Back</button><span class="dot"></span><span id="site"></span><span class="totalpill" id="total">0 found</span></div>
+      <div class="pagecontext"><button type="button" id="inspectback" hidden aria-label="Previous inspected page">${icon('back')}Back</button><span class="dot"></span><span id="site"></span><span class="totalpill" id="total">0 found</span><label class="developermode" title="Off: Standard mode. On: the complete developer interface."><span>Developer mode</span><span class="switchwrap"><input id="developer-mode" type="checkbox" role="switch" aria-describedby="mode-description"><span class="switchtrack" aria-hidden="true"></span></span></label><span id="mode-description" class="mode-description" role="status"></span></div>
       <div class="tools" role="toolbar" aria-label="Inspector actions"><button class="tool" id="scan" aria-label="Rescan page">${icon('refresh')}Rescan</button><button class="tool" id="copy" aria-label="Copy filtered list">${icon('copy')}Copy list</button><button class="tool" id="save" aria-label="Export filtered list as JSON">${icon('download')}Export JSON</button></div>
-      <div class="tabstrip"><nav class="tabs" id="tabs" aria-label="Resource categories"><button class="tab" id="elementstab" aria-controls="elementspanel" aria-pressed="false">Elements</button><button class="tab" id="contenttab" aria-controls="contentpanel" aria-pressed="false">Content <span class="num" id="contentcount"></span></button></nav><button class="tab settingstab" id="settingstab" aria-controls="settingspanel" aria-pressed="false">${icon('settings')}Settings</button><button class="tab settingstab" id="sourcestab" aria-controls="sourcespanel" aria-pressed="false">Sources</button></div>
+      <div class="tabstrip"><nav class="tabs" id="tabs" aria-label="Resource categories"><button class="tab" id="elementstab" data-nous-feature="elements" aria-controls="elementspanel" aria-pressed="false">Elements</button><button class="tab" id="contenttab" aria-controls="contentpanel" aria-pressed="false">Content <span class="num" id="contentcount"></span></button></nav><button class="tab settingstab" id="settingstab" aria-controls="settingspanel" aria-pressed="false">${icon('settings')}Settings</button><button class="tab settingstab" id="sourcestab" data-nous-feature="sources" aria-controls="sourcespanel" aria-pressed="false">Sources</button></div>
       <div class="searchline"><label class="searchbox">${icon('search')}<input id="find" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Search resources…" aria-label="Search resources"></label></div>
       <div class="listhead"><span id="count" role="status" aria-live="polite">RESOURCES</span><span id="hint">Tap to peek</span></div>
       <div class="items" id="items" aria-label="Resources"></div>
@@ -441,10 +467,10 @@ SOFTWARE.
         <div class="contenttools"><select id="content-history" aria-label="Capture to inspect"><option value="current">Current page</option></select><button class="actionpill" id="content-copy">Copy results</button><button class="actionpill" id="content-export">Export...</button></div>
         <div id="content-stats" class="contentstats" role="status" aria-live="polite"></div>
         <p id="content-health" class="contentnote"></p>
-        <details id="content-diagnostics" class="contentdiagnostics"><summary>Extraction diagnostics</summary><pre id="content-diagnostic-data" class="contentvalue"></pre></details>
-        <details id="fidelity-details" class="contentdiagnostics"><summary>Capture integrity</summary><p id="fidelity-status" class="contentnote"></p><div class="contenttools"><select id="fidelity-view" aria-label="Saved interpretation"><option value="original">Original observations</option></select><button class="actionpill" id="fidelity-interpret">Interpret saved capture</button><button class="actionpill" id="fidelity-source">View preserved source</button><button class="actionpill" id="fidelity-elements">View elements</button><button class="actionpill" id="fidelity-package">ZIP capture package</button></div><pre id="fidelity-report" class="contentvalue"></pre></details>
+        <details id="content-diagnostics" data-nous-feature="diagnostics" class="contentdiagnostics"><summary>Extraction diagnostics</summary><pre id="content-diagnostic-data" class="contentvalue"></pre></details>
+        <details id="fidelity-details" data-nous-feature="diagnostics" class="contentdiagnostics"><summary>Capture integrity</summary><p id="fidelity-status" class="contentnote"></p><div class="contenttools"><select id="fidelity-view" aria-label="Saved interpretation"><option value="original">Original observations</option></select><button class="actionpill" id="fidelity-interpret">Interpret saved capture</button><button class="actionpill" id="fidelity-source">View preserved source</button><button class="actionpill" id="fidelity-elements">View elements</button><button class="actionpill" id="fidelity-package">ZIP capture package</button></div><pre id="fidelity-report" class="contentvalue"></pre></details>
         <div id="content-records" class="contentrecords" aria-label="Extracted content"></div>
-        <details class="contentcollection"><summary>Captures and options</summary><label class="contentlive"><input id="content-technical" type="checkbox"> Include technical resources</label><p class="contentnote">Stored in this site's local storage, readable by its scripts. Collection files combine manually captured pages across websites.</p><div class="contenttools"><button class="actionpill" id="content-collection">Save collection</button><button class="actionpill" id="content-import">Import collection</button><button class="actionpill" id="content-clear">Clear captures</button><input type="file" id="content-file" accept="application/json,.json" hidden></div><div class="contenttools"><label>Pages <input id="content-pages" type="number" min="1" max="50" value="10"></label><label>Records <input id="content-limit" type="number" min="10" max="20000" value="5000"></label><label>MB <input id="content-bytes" type="number" min="0.01" max="4" step="0.1" value="1.5"></label><button class="actionpill" id="content-limits-save">Save limits</button></div></details>
+        <details class="contentcollection"><summary>Captures and options</summary><label class="contentlive" data-nous-feature="technical"><input id="content-technical" type="checkbox"> Include technical resources</label><p class="contentnote">Stored in this site's local storage, readable by its scripts. Collection files combine manually captured pages across websites.</p><div class="contenttools"><button class="actionpill" id="content-collection">Save collection</button><button class="actionpill" id="content-import">Import collection</button><button class="actionpill" id="content-clear">Clear captures</button><input type="file" id="content-file" accept="application/json,.json" hidden></div><div class="contenttools"><label>Pages <input id="content-pages" type="number" min="1" max="50" value="10"></label><label>Records <input id="content-limit" type="number" min="10" max="20000" value="5000"></label><label>MB <input id="content-bytes" type="number" min="0.01" max="4" step="0.1" value="1.5"></label><button class="actionpill" id="content-limits-save">Save limits</button></div></details>
       </section>
       <!-- NOUS_CONTENT_PANEL_END -->
       <!-- NOUS_WORKBENCH_PANEL_START -->
@@ -452,23 +478,24 @@ SOFTWARE.
         <div class="wb-tools"><select id="wb-source" aria-label="Extraction source"></select><button class="actionpill" id="wb-refresh">Refresh source</button><button class="actionpill" id="wb-file-button" hidden>Load file</button><input id="wb-file" type="file" accept=".txt,.json,.html,.htm,.md,.csv,.tsv,.xml,text/*,application/json" hidden></div>
         <textarea id="wb-input" class="wb-editor" aria-label="Pasted extraction source" placeholder="Paste text, HTML or JSON…" spellcheck="false" hidden></textarea>
         <p id="wb-source-note" class="contentnote"></p>
-        <details class="wb-editor-details" open><summary>Rule editor</summary>
+        <div class="wb-tools" data-nous-feature="presetChooser"><label class="preset-label" for="wb-preset">Find</label><select id="wb-preset" aria-label="Predefined extraction rule"></select><p class="wb-preset-note">Choose a preset, then Run.</p></div>
+        <details data-nous-feature="ruleEditor" class="wb-editor-details" open><summary>Rule editor</summary>
           <div class="wb-tools"><select id="wb-library" aria-label="Rule library"></select><button class="actionpill" id="wb-new">New</button><button class="actionpill" id="wb-rule-save">Save rule</button><button class="actionpill" id="wb-rule-copy">Duplicate</button><button class="actionpill" id="wb-rule-delete">Delete</button></div>
           <div class="wb-tools"><input id="wb-name" aria-label="Rule name" placeholder="Rule name"><input id="wb-category" aria-label="Rule category" placeholder="Category"><select id="wb-method" aria-label="Extraction method"></select></div>
           <textarea id="wb-pattern" class="wb-editor" aria-label="Extraction pattern" spellcheck="false"></textarea>
           <div class="wb-tools" id="wb-options"><label id="wb-flags-label">Flags <input id="wb-flags" aria-label="Regex flags" size="8"></label><label id="wb-group-label">Group <input id="wb-group" aria-label="Capture group" placeholder="Full match" size="9"></label><select id="wb-output" aria-label="DOM extraction output"></select><input id="wb-attribute" aria-label="Attribute name" placeholder="Attribute name"></div>
           <details class="wb-config"><summary>Import / export rule library</summary><div class="wb-tools"><button class="actionpill" id="wb-config-import">Import configuration</button><button class="actionpill" id="wb-config-export">Export configuration</button><button class="actionpill" id="wb-config-copy">Copy configuration</button><input id="wb-config-file" type="file" accept="application/json,.json" hidden></div><p class="contentnote">Rules save in this site's storage, readable by its scripts. Configurations contain patterns and pipelines; source data is not saved with them.</p></details>
         </details>
-        <details class="wb-pipeline"><summary>Pipeline <span id="wb-pipeline-count">0 stages</span></summary><div class="wb-tools"><select id="wb-pipeline-library" aria-label="Saved pipeline"></select><input id="wb-pipeline-name" aria-label="Pipeline name" placeholder="Pipeline name"><button class="actionpill" id="wb-pipeline-save">Save</button><button class="actionpill" id="wb-pipeline-copy">Duplicate</button><button class="actionpill" id="wb-pipeline-delete">Delete</button><button class="actionpill" id="wb-stage-add">Add stage</button></div><div id="wb-stages"></div></details>
-        <div class="wb-tools"><label><input id="wb-live" type="checkbox"> Live evaluation</label><button class="actionpill" id="wb-run">Run</button><button class="actionpill" id="wb-cancel" disabled>Cancel</button><button class="actionpill" id="wb-source-preview">Inspect source</button><select id="wb-stage-view" aria-label="Results stage"><option value="-1">Final results</option></select></div>
+        <details data-nous-feature="pipelines" class="wb-pipeline"><summary>Pipeline <span id="wb-pipeline-count">0 stages</span></summary><div class="wb-tools"><select id="wb-pipeline-library" aria-label="Saved pipeline"></select><input id="wb-pipeline-name" aria-label="Pipeline name" placeholder="Pipeline name"><button class="actionpill" id="wb-pipeline-save">Save</button><button class="actionpill" id="wb-pipeline-copy">Duplicate</button><button class="actionpill" id="wb-pipeline-delete">Delete</button><button class="actionpill" id="wb-stage-add">Add stage</button></div><div id="wb-stages"></div></details>
+        <div class="wb-tools"><label><input id="wb-live" type="checkbox"> Live evaluation</label><button class="actionpill" id="wb-run">Run</button><button class="actionpill" id="wb-cancel" disabled>Cancel</button><button class="actionpill" id="wb-source-preview" data-nous-feature="diagnostics">Inspect source</button><select id="wb-stage-view" data-nous-feature="pipelines" aria-label="Results stage"><option value="-1">Final results</option></select></div>
         <div id="wb-status" class="contentstats wb-status" data-status="info" role="status" aria-live="polite" aria-atomic="true"><svg class="wb-status-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="wb-status-symbol" d="M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0M10 9v5m0-8h.01"/></svg><span class="wb-status-body"><strong id="wb-status-label">Info:</strong> <span id="wb-status-message">Choose a source and rule.</span></span></div>
-        <pre id="wb-source-data" class="contentvalue" hidden></pre>
+        <pre id="wb-source-data" data-nous-feature="diagnostics" class="contentvalue" hidden></pre>
         <div class="wb-tools"><input id="wb-search" aria-label="Search extraction results" placeholder="Search results…"><select id="wb-sort" aria-label="Sort results"><option value="source">Source order</option><option value="value">Value A–Z</option><option value="url">Source URL</option><option value="offset">Character offset</option></select><label><input id="wb-unique" type="checkbox"> Unique</label></div>
         <div class="wb-tools"><button class="actionpill" id="wb-select-all">Select all</button><button class="actionpill" id="wb-select-none">Deselect all</button><button class="actionpill" id="wb-copy">Copy selected</button><button class="actionpill" id="wb-save">Save selected</button><button class="actionpill" id="wb-open-capture" hidden>Inspect saved</button><select id="wb-export-format" aria-label="Extraction export format"><option value="json">JSON</option><option value="text">Plain text</option><option value="csv">CSV</option><option value="tsv">TSV</option><option value="markdown">Markdown</option><option value="html">HTML</option></select><label><input id="wb-attribution" type="checkbox" checked> Attribution</label><button class="actionpill" id="wb-export">Export selected</button></div>
         <div id="wb-count" class="contentnote"></div><div id="wb-results" class="wb-results" aria-label="Extraction results"></div>
       </section>
       <!-- NOUS_WORKBENCH_PANEL_END -->
-      <section class="sourcespanel" id="sourcespanel" hidden aria-label="Current page HTML">
+      <section class="sourcespanel" id="sourcespanel" data-nous-feature="sources" hidden aria-label="Current page HTML">
         <div class="listhead"><span>Current page · live HTML</span><button class="iconbutton" id="sourcecopy" aria-label="Copy page HTML" title="Copy page HTML">${icon('copy')}</button></div>
         <pre class="sourcecode" id="sourcecode" tabindex="0" aria-label="Read-only page HTML"></pre>
       </section>
@@ -483,6 +510,7 @@ SOFTWARE.
         <div class="settingrow settingrange"><label for="setting-inspectorHeight">Inspector height</label><output id="inspectorHeight-value" for="setting-inspectorHeight">60%</output><input id="setting-inspectorHeight" type="range" min="30" max="95" step="1" aria-label="Inspector opening height"></div>
         <div class="settingrow settingrange"><label for="setting-previewHeight">Peek height</label><output id="previewHeight-value" for="setting-previewHeight">34%</output><input id="setting-previewHeight" type="range" min="18" max="65" step="1" aria-label="Preview opening height"></div>
         <label class="settingrow"><span>Remember resized panels</span><span class="switchwrap"><input id="setting-rememberSizes" type="checkbox" role="switch"><span class="switchtrack" aria-hidden="true"></span></span></label>
+        <div data-nous-feature="customization">
         <div class="settingsgroup">Customize controls</div>
         <div class="settingsgroup">Inspector toolbar</div>
         <label class="settingrow"><span>Rescan</span><span class="switchwrap"><input id="setting-visible-scan" type="checkbox" role="switch"><span class="switchtrack" aria-hidden="true"></span></span></label>
@@ -506,6 +534,7 @@ SOFTWARE.
         <label class="settingrow"><span>Frames</span><span class="switchwrap"><input id="setting-visible-Frames" type="checkbox" role="switch"><span class="switchtrack" aria-hidden="true"></span></span></label>
         <label class="settingrow"><span>Metadata</span><span class="switchwrap"><input id="setting-visible-Metadata" type="checkbox" role="switch"><span class="switchtrack" aria-hidden="true"></span></span></label>
         <label class="settingrow"><span>Network</span><span class="switchwrap"><input id="setting-visible-Network" type="checkbox" role="switch"><span class="switchtrack" aria-hidden="true"></span></span></label>
+        </div>
         <div class="settingsbottom"><button class="actionpill" id="settingsreset">Reset settings</button><p id="settingsnote" role="status">Saved for this website.</p></div>
       </section>
 
@@ -532,17 +561,17 @@ SOFTWARE.
   let currentScan=null, inspectedFrame=null, peekFrame=null, pendingScan=null, pendingScanTimer=null;
   const inspectionHistory=[];
   let previewActive=false, previewEntry=null, previewToken=0, returnFocus=null, toastTimer=0;
-  let sourceSnapshot='', sourceReturnScroll=0, readableRequest=null;
+  let sourceSnapshot='', sourceReturnScroll=0, sourceSuspension=null, readableRequest=null;
   const timers=new Set();
   const later=(fn,ms)=>{const id=setTimeout(()=>{timers.delete(id);if(!closed)fn();},ms);timers.add(id);return id;};
   const downloads=new Set();
   const vh=()=>Math.max(240,viewport?viewport.height:window.innerHeight);
   const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
-  const DEFAULTS=Object.freeze({theme:'light',accent:'mint',textSize:12,density:'compact',inspectorHeight:60,previewHeight:34,wrapUrls:false,rememberSizes:true,visibility:Object.freeze({scan:true,copy:true,save:true,previewcopy:true,inspectpage:true,sourcestab:true,elementstab:true,minimize:true,maximize:true,Links:true,Images:true,Video:true,Audio:true,Scripts:true,Styles:true,Frames:true,Metadata:true,Network:true})});
+  const DEFAULTS=Object.freeze({interfaceMode:'standard',theme:'light',accent:'mint',textSize:12,density:'compact',inspectorHeight:60,previewHeight:34,wrapUrls:false,rememberSizes:true,visibility:Object.freeze({scan:true,copy:true,save:true,previewcopy:true,inspectpage:true,sourcestab:true,elementstab:true,minimize:true,maximize:true,Links:true,Images:true,Video:true,Audio:true,Scripts:true,Styles:true,Frames:true,Metadata:true,Network:true})});
   const PREF_KEY='__nous_preferences_v1';
   function sanitizePreferences(input){
     const p=input&&typeof input==='object'?input:{}, out={...DEFAULTS,visibility:{...DEFAULTS.visibility}};
-    for(const [key,allowed] of Object.entries({theme:['light','dark','system','dracula'],accent:['mint','blue','violet','amber'],density:['compact','comfortable']})){
+    for(const [key,allowed] of Object.entries({interfaceMode:['standard','developer'],theme:['light','dark','system','dracula'],accent:['mint','blue','violet','amber'],density:['compact','comfortable']})){
       if(allowed.includes(p[key]))out[key]=p[key];
     }
     for(const [key,min,max] of [['textSize',11,16],['inspectorHeight',30,95],['previewHeight',18,65]]){
@@ -567,7 +596,7 @@ SOFTWARE.
     dock.dataset.accent=preferences.accent;dock.dataset.density=preferences.density;
     dock.style.setProperty('--resource-size',preferences.textSize+'px');
     dock.classList.toggle('wrapurls',preferences.wrapUrls);
-    applyVisibility();
+    applyInterfaceMode();applyVisibility();
   }
   function applyVisibility(){
     const visible=preferences.visibility;
@@ -575,7 +604,7 @@ SOFTWARE.
     if(!visible.minimize&&mini)toggleMini();
     for(const id of ['scan','copy','save','previewcopy','sourcestab','elementstab','minimize','maximize'])$('#'+id).hidden=!visible[id];
     $('#inspectpage').hidden=!visible.inspectpage||!peekFrame;
-    $('.tools').hidden=settingsOpen||sourcesOpen||!(visible.scan||visible.copy||visible.save);
+    $('.tools').hidden=settingsOpen||sourcesOpen||contentOpen||workbenchOpen||elementsOpen||!(visible.scan||visible.copy||visible.save);
     for(const [name,tab] of tabs)tab.button.hidden=name!=='All'&&!visible[name];
     if(category!=='All'&&!visible[category]){category='All';render();}
   }
@@ -639,7 +668,8 @@ SOFTWARE.
     }
     code.append(document.createTextNode(sourceSnapshot.slice(position)));
   }
-  function setSourcesView(open,redraw=true,source=null){
+  function setSourcesView(open,redraw=true,source=null,preserve=false){
+    if(open&&!interfaceVisible('sources'))return;
     if(open&&elementsOpen)setElementsView(false);
     if(open&&workbenchOpen)setWorkbenchView(false,false);
     if(open&&contentOpen)setContentView(false,false);
@@ -653,8 +683,9 @@ SOFTWARE.
     $('#sourcespanel').hidden=!open;$('#items').hidden=open;
     $('.tools').hidden=open||!(preferences.visibility.scan||preferences.visibility.copy||preferences.visibility.save);$('.searchline').hidden=open;$('.listhead').hidden=open;
     $('#sourcestab').classList.toggle('active',open);$('#sourcestab').setAttribute('aria-pressed',String(open));
-    if(open)showSources(source);
-    else{sourceSnapshot='';$('#sourcecode').textContent='';}
+    if(open){if(source||sourceSuspension!==currentScan)showSources(source);sourceSuspension=null;}
+    else if(preserve)sourceSuspension=currentScan;
+    else{sourceSuspension=null;sourceSnapshot='';$('#sourcecode').textContent='';}
     if(redraw){render();if(!open)$('#items').scrollTop=sourceReturnScroll;}
     layout();
   }
@@ -745,6 +776,29 @@ SOFTWARE.
     if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(()=>note('Copied. Take it with you.')).catch(()=>{if(!closed)fallback();});
     else fallback();
   }
+  /* NOUS_INTERFACE_UI_START */
+  function interfaceVisible(feature){return interfaceFeatures.visible(feature,preferences.interfaceMode);}
+  function applyInterfaceMode(){
+    $('.dock').dataset.interface=preferences.interfaceMode;
+    $('#developer-mode').checked=preferences.interfaceMode==='developer';
+    $('#mode-description').textContent=preferences.interfaceMode==='developer'?'Developer mode: all existing tools are available.':'Standard mode: discovery, content and predefined extraction. Turn on Developer mode for all tools.';
+    workbenchController?.setMode(preferences.interfaceMode);
+  }
+  function changeInterfaceMode(mode){
+    const next=interfaceFeatures.normalize(mode);if(next===preferences.interfaceMode)return;
+    preferences=sanitizePreferences({...preferences,interfaceMode:next});
+    /* Suspend advanced views through their existing cleanup paths. Records,
+       captures, rules and the workbench draft/result objects are never reset. */
+    if(!interfaceVisible('elements')&&elementsOpen)setElementsView(false);
+    if(!interfaceVisible('sources')&&sourcesOpen)setSourcesView(false,true,null,true);
+    if(!interfaceVisible('technical')&&['Scripts','Frames','Metadata','Network'].includes(category)){category='All';render();}
+    applyInterfaceMode();savePreferences();
+    note((next==='developer'?'Developer mode on. All tools available.':'Standard mode. Advanced controls hidden; data retained.')+(storageAvailable?'':' Preference could not be saved on this website.'));
+  }
+  function initializeInterface(){
+    on($('#developer-mode'),'change',event=>changeInterfaceMode(event.target.checked?'developer':'standard'));
+  }
+  /* NOUS_INTERFACE_UI_END */
   /* NOUS_ELEMENTS_MODULE_START */
 /* Eruda Elements adaptation.
 The MIT License (MIT)
@@ -940,6 +994,7 @@ function createNousElementsModel(options){
     return {open,syncContext(){if(active&&!model?.snapshot&&contextDocument!==contentContext().doc)open();},hide(){active=false;q('options').open=false;stopPick();offAll();ring.hidden=true;if(model?.snapshot){model.destroy();model=null;selected=null;tree.replaceChildren();rowNodes.clear();rowList=[];matches=[];expandQueue=[];expandSource=null;q('crumbs').replaceChildren();q('selected').textContent='Select an element';q('attributes').textContent='';q('styles').textContent='';}},destroy(){active=false;sheetWatch?.disconnect();stopPick();offAll();model?.destroy();model=null;selected=null;matches=[];rowNodes.clear();rowList=[];tree.replaceChildren();ring.remove();pickbar.remove();},isPicking:()=>picking,cancelPick:stopPick};
   }
   function setElementsView(open,source=null){
+    if(open&&!interfaceVisible('elements'))return;
     if(open&&!preferences.visibility.elementstab){note('Elements is hidden in Settings.');return;}
     if(open){if(workbenchOpen)setWorkbenchView(false,false);if(contentOpen)setContentView(false,false);if(sourcesOpen)setSourcesView(false,false);if(settingsOpen)setSettingsView(false,false);if(revealSession)endReveal(false);if(previewActive&&(currentScan?.mode==='host'||peekFrame!==inspectedFrame))closePreview();if(!elementsController)elementsController=createElementsController();}
     if(open&&!elementsOpen)elementsReturnScroll=$('#items').scrollTop;
@@ -2212,7 +2267,8 @@ function createNousContent(options={}){
       const populate=()=>{
         if(!detail.open||detail.dataset.loaded)return;detail.dataset.loaded='true';
         const value=document.createElement('pre');value.className='contentvalue';value.textContent=row.structured?JSON.stringify(row.structured,null,2):row.value;detail.append(value);
-        const dl=document.createElement('dl');
+        const brief=document.createElement('p');brief.className='contentnote';brief.dataset.nousFeature='basicDetails';brief.textContent=(row.permalink||row.sourceDocumentUrl||row.sourcePageUrl)+' · '+row.capturedAt+' · '+(row.attribution?.classification||'Unattributed');detail.append(brief);
+        const dl=document.createElement('dl');dl.dataset.nousFeature='diagnostics';
         for(const [key,item] of [['Record',row.id],['Parent',row.parentId],['Parent status',row.parentStatus],['Unresolved parent',row.unresolvedParent],['Truncation',row.truncation],['Declared canonical',row.declaredCanonicalUrl],['Source page',row.sourcePageUrl],['Document',row.sourceDocumentUrl],['Canonical',row.canonicalUrl],['Captured',row.capturedAt],['Element',row.sourceElement],['Username',row.username],['Display name',row.displayName],['Declared time',row.datetime],['Permalink',row.permalink],['Attribution',row.attribution?.classification],['Explanation',row.attribution?.explanation],['Extraction method',row.extractionMethod],['Observations',JSON.stringify(row.observations||[])],['Saved capture links',row.captures?.length?JSON.stringify(row.captures):contentSelection==='current'?'Live observation; use Capture page to save it.':'Saved record; combined view retains capture links.']])if(item){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=item;dl.append(dt,dd);}
         detail.append(dl);const actions=document.createElement('div');actions.className='contentactions';
         const copy=document.createElement('button');copy.className='actionpill';copy.textContent='Copy record';copy.onclick=()=>copyText(core.exportData([row],'json',{includeTechnical:true,stats}));actions.append(copy);
@@ -2720,7 +2776,7 @@ function createNousWorkbenchInterchange(options){
     on(button,'click',()=>setWorkbenchView(!workbenchOpen));
   }
   function createWorkbenchController(){
-    const spec=nousWorkbenchDefinitions(),core=contentCore(),state={spec,core,store:createNousWorkbenchStorage({window,spec}),engine:createNousWorkbench({window,spec}),source:null,result:null,selection:null,stages:[],selected:new Set(),ruleId:'builtin.urls',pipelineId:'',generation:0,debounce:0,abort:null,limit:60,savedCapture:'',fileName:'',view:null,sourceRevision:0};
+    const spec=nousWorkbenchDefinitions(),core=contentCore(),state={spec,core,store:createNousWorkbenchStorage({window,spec}),engine:createNousWorkbench({window,spec}),source:null,result:null,selection:null,stages:[],selected:new Set(),ruleId:'builtin.urls',standardRuleId:'builtin.urls',mode:preferences.interfaceMode,sourceFormat:'',pipelineId:'',generation:0,debounce:0,abort:null,limit:60,savedCapture:'',fileName:'',view:null,sourceRevision:0};
     state.sources=createNousWorkbenchSources({window,spec,core:()=>core,getContext:contentContext,resources:()=>records});
     state.io=createNousWorkbenchInterchange({core:()=>core,getContext:contentContext});
     const q=id=>$('#wb-'+id);
@@ -2731,6 +2787,7 @@ function createNousWorkbenchInterchange(options){
     function safe(action){try{return action();}catch(error){status(error.message||String(error),'error');}}
     function download(text,format,name='nous-extraction'){if(format==='html'){const url=URL.createObjectURL(new Blob([text],{type:'text/html;charset=utf-8'}));downloads.add(url);const a=document.createElement('a');a.href=url;a.download=name+'.html';root.append(a);a.click();a.remove();later(()=>{URL.revokeObjectURL(url);downloads.delete(url);},30000);}else contentDownload(text,format,name);}
     const names={visible:'Visible page text',html:'Page HTML (DOM snapshot)',selection:'Selected page text',links:'Discovered links',resources:'Resource URLs / observations',content:'Captured structured Content',json:'Available JSON documents',metadata:'Embedded metadata',collections:'Existing capture collections',pasted:'Manually pasted text',file:'Imported local file'};
+    for(const preset of spec.presets){const option=document.createElement('option');option.value=preset.id;option.textContent=preset.name;q('preset').append(option);}
     for(const value of spec.sources){const option=document.createElement('option');option.value=value;option.textContent=names[value];q('source').append(option);}
     for(const value of spec.methods){const option=document.createElement('option');option.value=value;option.textContent={regex:'Regex',css:'CSS selectors',jsonpath:'JSONPath',xpath:'XPath'}[value];q('method').append(option);}
     for(const [value,label]of [['text','Element text'],['innerHTML','Inner HTML'],['outerHTML','Outer HTML'],['attribute','Attribute value'],['link','Resolved link'],['image','Resolved image source'],['data','Data attributes'],['json','Parse selected JSON']]){const option=document.createElement('option');option.value=value;option.textContent=label;q('output').append(option);}
@@ -2742,7 +2799,7 @@ function createNousWorkbenchInterchange(options){
     }
     function sourceUI(){const kind=q('source').value;q('input').hidden=kind!=='pasted'&&kind!=='file';q('file-button').hidden=kind!=='file';q('input').setAttribute('aria-label',kind==='file'?'Imported file content':'Pasted extraction source');}
     function methodUI(){const regex=q('method').value==='regex',dom=['css','xpath'].includes(q('method').value);q('flags-label').hidden=!regex;q('group-label').hidden=!regex;q('output').hidden=!dom;q('attribute').hidden=!dom||q('output').value!=='attribute';}
-    function readRule(){return spec.rule({id:state.ruleId||state.store.id(),name:q('name').value||'Untitled rule',category:q('category').value||'Personal',method:q('method').value,source:q('source').value,pattern:q('pattern').value,flags:q('flags').value,output:q('output').value,attribute:q('attribute').value,group:q('group').value,stages:state.stages});}
+    function readRule(){if(!interfaceVisible('ruleEditor'))return spec.rule({...spec.presets.find(rule=>rule.id===state.standardRuleId),source:q('source').value,stages:[]});return spec.rule({id:state.ruleId||state.store.id(),name:q('name').value||'Untitled rule',category:q('category').value||'Personal',method:q('method').value,source:q('source').value,pattern:q('pattern').value,flags:q('flags').value,output:q('output').value,attribute:q('attribute').value,group:q('group').value,stages:state.stages});}
     function apply(rule){state.ruleId=rule.id;q('name').value=rule.name;q('category').value=rule.category;q('source').value=rule.source;q('method').value=rule.method;q('pattern').value=rule.pattern;q('flags').value=rule.flags;q('output').value=rule.output;q('attribute').value=rule.attribute;q('group').value=rule.group;state.stages=JSON.parse(JSON.stringify(rule.stages));q('rule-delete').disabled=rule.id.startsWith('builtin.');q('library').value=rule.id;state.source=null;sourceUI();methodUI();renderStages();changed(false);const warning=state.store.state().error;if(warning)status(warning,'warning');}
     function stop(message='Cancelled.'){state.generation++;state.abort?.abort();state.abort=null;state.engine.cancel();if(state.debounce){window.clearTimeout(state.debounce);timers.delete(state.debounce);state.debounce=0;}q('cancel').disabled=true;q('run').disabled=false;if(message)status(message);}
     function changed(clearSource=false){state.stale=true;q('count').textContent='Previous run; rule/source changed. Run to update.';stop('Rule/source changed. Run to refresh results.');if(clearSource)state.source=null;if(q('live').checked)state.debounce=later(()=>{state.debounce=0;execute(false);},350);}
@@ -2783,20 +2840,21 @@ function createNousWorkbenchInterchange(options){
         action('Copy',()=>copyText(core.redactText(row.value)));action('Save',()=>save([row]));
         if(href)action('Peek',()=>{const existing=records.find(record=>record.value===href),described=createNousMedia().describe(href,sourceContextURL(),'',false);showPreview(existing||{type:described?'Video':'Links',value:href,url:true,label:'Extracted URL',source:'Extraction rule · '+row.rule.name,...described},tools);});
         detail.append(tools);
-        detail.addEventListener('toggle',()=>{if(!detail.open||detail.dataset.loaded)return;detail.dataset.loaded='true';const data=document.createElement('pre');data.className='contentvalue';data.textContent=JSON.stringify(row,null,2);detail.append(data);const address=url(row.sourceDocumentUrl||row.sourcePageUrl);if(address){const a=document.createElement('a');a.textContent='Open source';a.href=address;a.target='_blank';a.rel='noopener noreferrer';detail.append(a);}});
+        detail.addEventListener('toggle',()=>{if(!detail.open||detail.dataset.loaded)return;detail.dataset.loaded='true';const basic=document.createElement('div');basic.dataset.nousFeature='basicDetails';const full=document.createElement('div');full.className='contentvalue';full.textContent=row.value;const provenance=document.createElement('p');provenance.className='contentnote';provenance.textContent=row.rule.name+' · '+row.capturedAt+' · '+(row.sourceDocumentUrl||row.sourcePageUrl);basic.append(full,provenance);detail.append(basic);const data=document.createElement('pre');data.className='contentvalue';data.dataset.nousFeature='diagnostics';data.textContent=JSON.stringify(row,null,2);detail.append(data);const address=url(row.sourceDocumentUrl||row.sourcePageUrl);if(address){const a=document.createElement('a');a.textContent='Open source';a.href=address;a.target='_blank';a.rel='noopener noreferrer';detail.append(a);}});
         list.append(detail);
       }
       if(rows.length>state.limit){const more=document.createElement('button');more.className='more';more.textContent='Show '+Math.min(60,rows.length-state.limit)+' more';more.onclick=()=>{state.limit+=60;renderResults();};list.append(more);}
     }
     function sourceContextURL(){return state.source?.baseUrl||contentContext().url;}
     async function captureSource(signal){
-      const kind=q('source').value;if(kind==='file'&&!state.fileName)throw Error('Load a local text/HTML/JSON file first.');const input={text:q('input').value,name:kind==='file'?state.fileName+(state.fileEdited?' (edited)':''):'Pasted text',selection:state.selection,format:q('method').value==='jsonpath'?'json':['css','xpath'].includes(q('method').value)?'html':undefined};
-      state.source=await state.sources.capture(kind,input,signal);q('source-note').textContent=state.source.name+' · '+state.source.characters+' characters · '+state.source.documents.length+' document(s) · '+state.source.capturedAt+(state.source.privacyRedacted?' · sensitive values redacted':'')+'. '+(state.source.warnings.join(' ')||'Snapshot only; no assets fetched.');
+      const method=readRule().method,format=method==='jsonpath'?'json':['css','xpath'].includes(method)?'html':undefined;
+      const kind=q('source').value;if(kind==='file'&&!state.fileName)throw Error('Load a local text/HTML/JSON file first.');const input={text:q('input').value,name:kind==='file'?state.fileName+(state.fileEdited?' (edited)':''):'Pasted text',selection:state.selection,format};
+      state.source=await state.sources.capture(kind,input,signal);state.sourceFormat=format;q('source-note').textContent=state.source.name+' · '+state.source.characters+' characters · '+state.source.documents.length+' document(s) · '+state.source.capturedAt+(state.source.privacyRedacted?' · sensitive values redacted':'')+'. '+(state.source.warnings.join(' ')||'Snapshot only; no assets fetched.');
       q('source-data').textContent=state.source.documents.map(doc=>'SOURCE: '+doc.name+'\n'+doc.text).join('\n\n').slice(0,10000)+(state.source.characters>10000?'\n[Preview limited to 10,000 characters]':'');return state.source;
     }
     async function execute(manual=true,refresh=false){
       stop('Preparing extraction…');const generation=state.generation,abort=new AbortController();state.abort=abort;q('run').disabled=true;q('cancel').disabled=false;
-      try{const rule=readRule();if(refresh||!state.source)await captureSource(abort.signal);const result=await state.engine.run(rule,state.source,{signal:abort.signal});if(generation!==state.generation||!workbenchOpen)return;
+      try{const rule=readRule(),format=rule.method==='jsonpath'?'json':['css','xpath'].includes(rule.method)?'html':undefined;if(refresh||!state.source||state.sourceFormat!==format)await captureSource(abort.signal);const result=await state.engine.run(rule,state.source,{signal:abort.signal});if(generation!==state.generation||!workbenchOpen)return;
         state.result=result;state.stale=false;state.selected=new Set(result.rows.map(row=>row.id));state.limit=60;
         q('stage-view').replaceChildren();for(const [value,label]of [[-1,'Final results'],...result.stages.map(stage=>[stage.index,stage.name+' · '+stage.input+' → '+stage.output])]){const option=document.createElement('option');option.value=String(value);option.textContent=label;q('stage-view').append(option);}q('stage-view').value='-1';
         renderStages();renderResults();const resultStatus=result.partial||result.warnings.length?'warning':result.counts.results?'success':'info';status(result.counts.results+' extracted values · '+result.counts.duplicates+' duplicates'+(result.partial?' · partial':'')+(result.warnings.length?' · '+result.warnings.join(' '):''),resultStatus);
@@ -2804,6 +2862,7 @@ function createNousWorkbenchInterchange(options){
       }catch(error){if(generation===state.generation)status(error.name==='AbortError'?'Cancelled.':error.message||String(error),error.name==='AbortError'?'info':'error');}
       finally{if(generation===state.generation){q('run').disabled=false;q('cancel').disabled=true;state.abort=null;}}
     }
+    on(q('preset'),'change',()=>{const preset=spec.presets.find(rule=>rule.id===q('preset').value);if(!preset)return;state.standardRuleId=preset.id;q('source').value=preset.source;sourceUI();changed(true);});
     on(q('source'),'change',()=>{sourceUI();changed(true);});
     for(const id of ['name','category','pattern','flags','group','attribute'])on(q(id),'input',()=>changed());
     on(q('method'),'change',()=>{methodUI();changed(true);});on(q('output'),'change',()=>{methodUI();changed();});
@@ -2826,6 +2885,7 @@ function createNousWorkbenchInterchange(options){
     on(q('copy'),'click',()=>safe(()=>{if(!selectedRows().length)throw Error('Select at least one result.');copyText(state.io.exportResults(selectedRows(),'text',false,state.result));}));on(q('save'),'click',()=>safe(()=>save()));on(q('export'),'click',()=>safe(()=>exportRows()));
     on(q('open-capture'),'click',()=>{setWorkbenchView(false,false);setContentView(true);contentSelection=state.savedCapture;contentTechnical=true;$('#content-technical').checked=true;refreshContentHistory();$('#content-history').value=state.savedCapture;$('#content-category').value='all';renderContent();});
     on(document,'visibilitychange',()=>{if(document.hidden&&workbenchOpen)stop('Paused while document is hidden.');});
+    state.setMode=mode=>{if(mode===state.mode)return;state.mode=mode;stop(null);q('preset').value=state.standardRuleId;status('Results and draft retained. Run '+(mode==='standard'?q('preset').selectedOptions[0].textContent:'the current rule')+' to update.');};
     state.stop=stop;state.render=renderResults;state.destroy=()=>{stop(null);state.engine.destroy();state.source=null;state.result=null;state.selection=null;q('input').value='';q('source-data').textContent='';};state.execute=execute;
     library();apply(spec.presets[0]);return state;
   }
@@ -3647,7 +3707,7 @@ function createNousMedia(options={}){
     if(filtered.length>limit){const more=document.createElement('button');more.className='more';more.textContent='Show '+Math.min(80,filtered.length-limit)+' more';more.onclick=()=>{const position=list.scrollTop;limit+=80;render();list.scrollTop=position;};list.append(more);}
   }
   for(const c of categories){
-    const button=document.createElement('button');button.type='button';button.className='tab';button.innerHTML=c==='All'?icon('grid'):'';
+    const button=document.createElement('button');button.type='button';button.className='tab';if(['Scripts','Frames','Metadata','Network'].includes(c))button.dataset.nousFeature='technical';button.innerHTML=c==='All'?icon('grid'):'';
     const title=document.createElement('span');title.textContent=c;const count=document.createElement('span');count.className='num';button.append(title,count);
     button.onclick=()=>{if(elementsOpen)setElementsView(false);if(workbenchOpen)setWorkbenchView(false,false);if(contentOpen)setContentView(false,false);if(settingsOpen)setSettingsView(false,false);if(sourcesOpen)setSourcesView(false,false);if(c==='Video'&&currentScan?.mode==='host')collect();category=c;limit=80;render();$('#items').scrollTop=0;button.scrollIntoView({block:'nearest',inline:'nearest'});};
     $('#tabs').append(button);tabs.set(c,{button,count});
@@ -3690,7 +3750,7 @@ function createNousMedia(options={}){
     function message(text){if(current()){info.textContent=text;status(text);}}
     function details(value){if(current()){metadata.textContent=JSON.stringify(value,null,2);entry.mediaInspection={...value,inspectedAt:new Date().toISOString()};}}
     function button(label,fn){const node=document.createElement('button');node.className='actionpill';node.textContent=label;node.onclick=fn;actions.append(node);return node;}
-    const sourceButton=button('Sources',()=>{if(work.text&&current())setSourcesView(true,true,{text:work.text,url:entry.inline?'Embedded media':work.result?.url||entry.value});});sourceButton.disabled=true;sourceButton.hidden=!preferences.visibility.sourcestab;
+    const sourceButton=button('Sources',()=>{if(work.text&&current())setSourcesView(true,true,{text:work.text,url:entry.inline?'Embedded media':work.result?.url||entry.value});});sourceButton.dataset.nousFeature='sources';sourceButton.disabled=true;sourceButton.hidden=!preferences.visibility.sourcestab;
     const copyButton=button('Copy details',()=>{const core=contentCore(),context=contentContext(),url=entry.mediaPageUrl||context.url,rows=core.resourceRecords([entry],{...context,url,doc:context.url===url?context.doc:null,resourceSourceUrl:url});for(const row of rows)row.sourceDocumentUrl=entry.mediaDocumentUrl||row.sourceDocumentUrl;copyText(core.exportData(rows,'json',{includeTechnical:true}));});
     copyButton.title='Copy sanitized inspection details; URL Copy remains exact';
     async function run(control,read){
@@ -4005,7 +4065,7 @@ function createNousMedia(options={}){
   });
   if(colorQuery&&colorQuery.addEventListener)on(colorQuery,'change',applyPreferences);
 
-  initializeContent();initializeWorkbench();initializeElements();
+  initializeContent();initializeWorkbench();initializeElements();initializeInterface();
   on($('#find'),'input',()=>{if(contentOpen){contentLimit=60;renderContent();$('#content-records').scrollTop=0;}else{limit=80;render();$('#items').scrollTop=0;}});
   on($('#scan'),'click',()=>contentOpen?rescanContent():rescanCurrent());
   on($('#inspectpage'),'click',inspectPreview);
@@ -4013,7 +4073,7 @@ function createNousMedia(options={}){
   on($('#copy'),'click',()=>{const core=contentCore();copyText(contentOpen?core.exportData(contentRendered,'text',{includeTechnical:contentTechnical}):core.exportData(core.resourceRecords(filtered,contentContext()),'tsv',{includeTechnical:true}));});
   function resourceExportPayload(input){
     const core=contentCore(),context=contentContext(),source=currentScan.url,rows=core.resourceRecords(input,context),publicSource=core.publicPageURL(source,context.doc),restricted=publicSource.endsWith('/[REDACTED]');
-    return core.sanitize({app:'Nous',version:'2.4',page:core.publicPageURL(source,context.doc),sourcePageUrl:core.publicPageURL(source,context.doc),canonicalUrl:core.publicPageURL(core.canonicalURL(context.doc),context.doc),capturedAt:new Date().toISOString(),stats:{scope:'resources',complete:!skipped&&!currentScan.mediaLimited&&!restricted&&rows.length===input.length,limited:!!skipped||!!currentScan.mediaLimited,omitted:input.length-rows.length,reasons:[...(skipped?['resource-budget']:[]),...(currentScan.mediaLimited?['media-budget']:[]),...(restricted?['restricted-source']:[])]},entries:rows});
+    return core.sanitize({app:'Nous',version:'2.5',page:core.publicPageURL(source,context.doc),sourcePageUrl:core.publicPageURL(source,context.doc),canonicalUrl:core.publicPageURL(core.canonicalURL(context.doc),context.doc),capturedAt:new Date().toISOString(),stats:{scope:'resources',complete:!skipped&&!currentScan.mediaLimited&&!restricted&&rows.length===input.length,limited:!!skipped||!!currentScan.mediaLimited,omitted:input.length-rows.length,reasons:[...(skipped?['resource-budget']:[]),...(currentScan.mediaLimited?['media-budget']:[]),...(restricted?['restricted-source']:[])]},entries:rows});
   }
   function downloadExport(data,filename){
     const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));downloads.add(url);

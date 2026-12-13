@@ -1,4 +1,6 @@
-# Nous 2.3 usage
+# Nous 2.5 usage
+
+Nous starts in **Standard**: discovery, search, Content capture, presets, copying and export. The upper-right **Developer mode** switch reveals Elements, Sources, custom extraction methods, pipelines and diagnostics; it preserves existing data/settings and saves for this website. [Mode details](../interface/MODES.md).
 
 ## Install or update
 
