@@ -2086,7 +2086,8 @@ function createNousContent(options={}){
     const visibility=()=>{if(page.document.hidden){cancelWork(true);for(const item of observers)item.observer.disconnect();if(timer)win.clearTimeout(timer);timer=0;if(idle&&win.cancelIdleCallback)win.cancelIdleCallback(idle);idle=0;}else{dirty.add(page.document);schedule();}};page.document.addEventListener('visibilitychange',visibility);listeners.push(()=>page.document.removeEventListener('visibilitychange',visibility));
   }
   function publish(){
-    const modifications=localModificationData(context?.liveWorkspace),originalRows=records(),extracted=modifications?originalRows.map(row=>({...row,sourceState:'locally-modified-live-dom'})):originalRows;if(modifications)lastStats.localModifications=modifications;else delete lastStats.localModifications;lastStats.restricted=extracted.reduce((count,record)=>count+(record.kind==='availability'&&record.category===C[9]&&record.availability==='restricted'?1+record.duplicateCount:0),0);
+    /* records() supplies fresh rows registered in rowOrigins; retain identity for export privacy rechecks. */
+    const modifications=localModificationData(context?.liveWorkspace),extracted=records();if(modifications){for(const row of extracted)row.sourceState='locally-modified-live-dom';lastStats.localModifications=modifications;}else delete lastStats.localModifications;lastStats.restricted=extracted.reduce((count,record)=>count+(record.kind==='availability'&&record.category===C[9]&&record.availability==='restricted'?1+record.duplicateCount:0),0);
     const diagnostics=extractionDiagnostics(extracted);for(const reason of ['document-loading','no-rendered-text'])lastStats.reasons?.delete(reason);
     if(diagnostics.state==='waiting-for-document')lastStats.reasons?.add('document-loading');
     if(['no-rendered-text','excluded-content','interface-only'].includes(diagnostics.state))lastStats.reasons?.add('no-rendered-text');
