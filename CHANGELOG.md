@@ -1,3 +1,11 @@
+# Unreleased — Native iOS Safari extension
+
+- Add a dedicated Manifest V3 Safari Web Extension inside a minimal SwiftUI app. Its native Safari menu action launches the identical local Nous engine, with only `activeTab` and `scripting` permissions.
+- Add an iPhone/iPad Xcode target, verified unsigned device IPA packaging and a macOS GitHub Actions artifact containing `Nous.ipa`, its checksum and build metadata. Document signing both the app and embedded extension, website access and signing-service limitations.
+- Preserve all existing browser builds byte-for-byte; verify launcher errors/fallbacks, package integrity and shared-engine regressions. Native Safari registration and execution still require a signed physical-device check.
+
+[Installation and signing](ios-safari/README.md) · [Build and verification report](docs/safari/IOS_EXTENSION.md).
+
 # Unreleased — Peek dark text-preview contrast
 
 - Match Peek's canvas background to Dark and Dracula so the read-only text fallback stays readable. Preserve Light, embedded pages, content and existing controls.
