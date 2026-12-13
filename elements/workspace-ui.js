@@ -4,7 +4,7 @@ function createNousWorkspaceUI(options){
   const safe=action=>{try{return action();}catch(error){message(error.message||String(error),'error');return null;}};
   const workspace=options.workspace;
   function history(){
-    const state=workspace.state();q('lw-count').textContent=state.applied+' active · '+state.changes+' changes · '+state.conflicts+' conflicts';q('lw-undo').disabled=!state.undo;q('lw-redo').disabled=!state.redo;q('lw-reset').disabled=!state.applied;q('lw-export').disabled=!state.changes&&!state.events;
+    const state=workspace.state();q('lw-count').textContent=state.applied+' active · '+state.changes+' changes · '+state.conflicts+' conflicts';q('lw-undo').disabled=!state.undo||getSelection().saved;q('lw-redo').disabled=!state.redo||getSelection().saved;q('lw-reset').disabled=!state.applied||getSelection().saved;q('lw-export').disabled=!state.changes&&!state.events;
     if(!q('lw-history').open)return;const list=q('lw-history-list');list.replaceChildren();for(const row of workspace.history().changes.slice(-30).reverse()){const detail=document.createElement('details'),summary=document.createElement('summary'),data=document.createElement('pre');summary.textContent=row.kind+' · '+row.state+' · '+row.sourceElement+(row.conflict?' · conflict':'');data.textContent=JSON.stringify(row,null,2);detail.append(summary,data);list.append(detail);}if(state.changes>30){const p=document.createElement('p');p.textContent='Showing the latest 30 changes; export includes all recorded changes.';list.append(p);}
   }
   function controls(){

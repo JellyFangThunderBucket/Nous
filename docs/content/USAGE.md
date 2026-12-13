@@ -1,4 +1,4 @@
-# Nous 2.5 usage
+# Nous 2.6 usage
 
 Nous starts in **Standard**: discovery, search, Content capture, presets, copying and export. The upper-right **Developer mode** switch reveals Elements, Sources, custom extraction methods, pipelines and diagnostics; it preserves existing data/settings and saves for this website. [Mode details](../interface/MODES.md).
 
@@ -84,3 +84,5 @@ Only the current rendered document, accessible open Shadow DOM, accessible same-
 Public availability cannot be proven by a generic DOM inspector. Known session/private routes and regions, editable controls and explicit private markers are excluded conservatively, but arbitrary site-specific access rules are not detectable. Run capture on public pages you intend to preserve. Closed Shadow DOM, inaccessible frames, canvas-only text, virtualized/unloaded comments and CSS-only text are unavailable. An open shadow root attached without an observable DOM change may require Rescan. Performance entries describe what the browser recorded, not what rendered or who owns it.
 
 Extraction is bounded; the inspector reports limits rather than claiming complete coverage. See [graph architecture and limits](../accuracy/ARCHITECTURE.md) and [current capture-pipeline checks, measurements and unresolved device work](../capture-diagnostics/REPORT.md). See the [scoped physical Safari report](../safari/PHYSICAL_VALIDATION.md) for completed checks. CSV/TSV/Markdown/HTML exports were not independently verified on-device; later status styling, large-page performance, file import, background/resume, SPA transitions and other site/security conditions remain separate device work.
+
+Developer **Elements → Live workspace** edits only the live document. Subsequent captures and extracted records carry `locally-modified-live-dom` provenance; saved originals stay unchanged. [Editing, undo lifetime and safety limits](../workspace/USAGE.md).

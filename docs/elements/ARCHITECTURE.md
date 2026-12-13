@@ -9,7 +9,7 @@ Nous adapts the MIT-licensed node-label/composed-parent breadcrumb approach into
 - [Detail pane](https://github.com/liriliri/eruda/blob/0c55928fec802fb2102934c4b5928686178b467b/src/Elements/Detail.js)
 - [MIT license](https://github.com/liriliri/eruda/blob/0c55928fec802fb2102934c4b5928686178b467b/LICENSE)
 
-No Eruda console, Luna runtime, Chobitsu, framework, runtime loader or dependency was added. Nous's implementation is a read-only DOM inspector; it does not add Eruda's editing/deletion/JavaScript execution or global event-proxy hooks.
+No Eruda console, Luna runtime, Chobitsu, framework, runtime loader or dependency was added. Nous retains its own DOM inspector and adds a bounded Live Workspace journal in 2.6. It does not import Eruda's editing code, JavaScript execution or global event-proxy hooks; no script evaluator is introduced.
 
 `elements/model.js` supplies live and preserved-capture adapters, identities, composed parents, safe labels, lazy child enumeration, bounded search, sanitized copying and explicit inaccessible-root notices. It reuses Content privacy/redaction and diagnostic locators. The capture adapter reads `nous-capture-fidelity` v1 without constructing or inserting captured HTML. Internal notice/paging objects are registered in a WeakSet so DOM named properties and untrusted preserved fields cannot impersonate controls.
 
@@ -20,3 +20,5 @@ Document/open-root observers and load listeners are bounded to accessible loaded
 `elements/panel.html` and `panel.css` use existing Nous controls and theme variables. Native view lifecycle integration closes competing panels, preserves resource filters/scroll position, restores existing workflows, and registers an optional Settings visibility control. Source/Content/Video/scanner behavior is reused. `build.cjs` bundles the modules, license and panel/style blocks through the existing source/bookmarklet/preview/Chrome build paths.
 
 Known limits and the practical workflow are documented in [USAGE.md](USAGE.md). This is an expandable inspection tool, not a full browser developer-tools backend. Closed roots, cross-origin frames, protected/private pages, exact original response bytes and opaque browser internals are unavailable. Copied HTML is a bounded, redacted reconstruction with root markers, not a verified standalone page archive.
+
+The 2.6 modules `pseudo.js`, `workspace.js` and `workspace-ui.js` separate CSSOM observation, local native-DOM transactions and explicit editing controls. Saved trees never become mutation targets; pseudo virtual objects are recognized by WeakSet identity and excluded from copied HTML/search/captures. [Design and safety decisions](../workspace/ARCHITECTURE.md).

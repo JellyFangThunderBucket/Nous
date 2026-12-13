@@ -2,7 +2,7 @@ function nousLiveRegistry(win,create=false){
   const key=Symbol.for('nous.live-workspace.provenance.v1');let value;try{value=Object.getOwnPropertyDescriptor(win,key)?.value;if(value){WeakMap.prototype.has.call(value,win);return value;}}catch{}
   if(!create)return null;const map=new WeakMap();try{Object.defineProperty(win,key,{value:map,configurable:true});return map;}catch{return map;}
 }
-function readNousLiveProvenance(win,doc){try{return nousLiveRegistry(win)?.get(doc)||null;}catch{return null;}}
+function readNousLiveProvenance(win,doc){try{const map=nousLiveRegistry(win),value=map&&WeakMap.prototype.get.call(map,doc);if(!value||value.schema!=='nous-live-workspace'||value.version!==1||value.scope!=='locally-modified-live-dom'||!/^workspace-[\w-]{1,110}$/.test(value.workspaceId)||!Number.isSafeInteger(value.revision)||value.revision<0||!Number.isSafeInteger(value.changes)||value.changes<1||value.changes>1000000)return null;return {schema:value.schema,version:1,workspaceId:value.workspaceId,revision:value.revision,scope:value.scope,changes:value.changes,priorEdits:!!value.priorEdits,historyAvailable:!!value.historyAvailable,notice:'Captured after local Nous edits; this is not an unmodified original page.'};}catch{return null;}}
 /* Local live-DOM transactions. No captured record is an editing target. */
 function createNousLiveWorkspace(options){
   const {core,host}=options,win=options.window,limits=Object.freeze({changes:100,nodes:5000,subtree:500,characters:32768,bytes:1048576,events:500});
@@ -14,7 +14,7 @@ function createNousLiveWorkspace(options){
   const id=node=>{if(!ids.has(node))ids.set(node,'live-node-'+(++serial));return ids.get(node);};
   const clean=value=>core.redactText(String(value)),publicURL=value=>core.redactURL(String(value)),now=()=>new Date().toISOString();
   function own(node){for(let n=node,depth=0;n&&depth++<100;n=n.parentNode||n.host)if(n===host)return true;return false;}
-  function remember(doc){if(!doc||prior.has(doc))return;prior.set(doc,registry.get(doc)||null);scopes.add(doc);}
+  function remember(doc){if(!doc||prior.has(doc))return;prior.set(doc,readNousLiveProvenance(win,doc));scopes.add(doc);}
   function rememberScope(doc){try{for(let depth=0;doc&&depth<10;depth++){remember(doc);doc=doc.defaultView?.frameElement?.ownerDocument;}}catch{}}
   function context(node){return {document:node.ownerDocument,url:node.ownerDocument?.URL||'',page:options.getContext().url};}
   function access(node,detached=false,anchor=false){
@@ -36,7 +36,7 @@ function createNousLiveWorkspace(options){
   function tree(node){
     access(node);const queue=[node];let count=0,chars=0;
     while(queue.length){const current=queue.pop();if(++count>limits.subtree)throw Error('Subtree exceeds 500 nodes; select a smaller target.');
-      if(current.nodeType===1){if(current.attributes.length>128)throw Error('Element has more than 128 attributes.');if(own(current)||blockedTags.test(current.localName)||current.localName.includes('-')||current.hasAttribute('is')||!core.workbenchAccess(current,false))throw Error('Subtree contains private, executable, embedded, custom or form content; use a smaller target.');for(const attr of current.attributes){if(sensitive.test(attr.name))throw Error('Subtree contains a sensitive attribute and cannot be structurally edited.');chars+=attr.value.length;}queue.push(...Array.from(current.childNodes));}
+      if(current.nodeType===1){if(current.attributes.length>128)throw Error('Element has more than 128 attributes.');if(own(current)||blockedTags.test(current.localName)||current.localName.includes('-')||current.hasAttribute('is')||!core.workbenchAccess(current,false))throw Error('Subtree contains private, executable, embedded, custom or form content; use a smaller target.');for(const attr of current.attributes){if(sensitive.test(attr.name))throw Error('Subtree contains a sensitive attribute and cannot be structurally edited.');chars+=attr.value.length;}if(count+queue.length+current.childNodes.length>limits.subtree)throw Error('Subtree exceeds 500 nodes; select a smaller target.');queue.push(...Array.from(current.childNodes));}
       else if(current.nodeType===3){if(/\S/.test(current.data)&&!core.workbenchAccess(current,true)&&!(current.parentElement?.localName==='title'&&core.workbenchAccess(current,false)))throw Error('Hidden/private text is not read or structurally edited.');chars+=current.data.length;}
       else if(current.nodeType===8&&current.data.trim())throw Error('Existing comment contents are not exposed by this editor; select a smaller target.');
       else if(current.nodeType!==8)throw Error('Unsupported node in editable subtree.');

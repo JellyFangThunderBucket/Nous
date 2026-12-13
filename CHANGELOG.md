@@ -1,3 +1,11 @@
+# Nous 2.6 — Live Workspace
+
+- Extend Developer Elements with explicit text, child HTML, attribute and inline CSS editing, element duplication/removal, Undo/Redo, conflict-aware Reset and exportable JSON modification history. Standard remains the default and saved captures remain read-only.
+- Display supported generated pseudo-elements as virtual tree nodes; expose CSSOM content/properties and explicit unsupported/unavailable states without claiming exact painted text or geometry.
+- Bound edit inputs, subtree traversal, retained nodes/bytes and history. Reject executable/private/form/custom/embedded editing targets and unsafe pasted markup; retain original node identities for feasible restoration and never overwrite newer conflicting page state.
+- Distinguish current local DOM modifications from saved original observations, including later captures, collection round-trips, retrospective interpretation and exports. Closing releases undo references while leaving explicit edits and a minimal per-document provenance marker in page memory.
+- Rebuild bookmarklet, preview, Chromium/Orion and iOS Safari runtimes, Chrome ZIP and unsigned iOS IPA at 2.6.0. Add native DOM/CSSOM, mobile, provenance/export, lifecycle and performance fixtures; see [verification and device limits](docs/workspace/REPORT.md).
+
 # Nous 2.5 — Standard and Developer modes
 
 - Preserve the complete pre-change interface at release/tag [`v2.4.0-full-interface`](https://github.com/JellyFangThunderBucket/Nous/releases/tag/v2.4.0-full-interface), commit `502958e`.
