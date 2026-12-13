@@ -1,4 +1,4 @@
-/* Generated from Nous_Source.js; sha256: 2d3a5ae3df4d7479cb3c4dd7c37d4f7dcdb7bfb4d61dc1a6f3bb2895cb44f9ed. Do not edit. */
+/* Generated from Nous_Source.js; sha256: 1183d61b81a79f2dcae7290fb98cb9a30a396f39a0b6feeccba0d6017e97cada. Do not edit. */
 (() => {
   const id='nous-bookmarklet',previous=document.getElementById(id);
   try{
@@ -428,10 +428,14 @@ SOFTWARE.
     /* NOUS_DRACULA_STYLE_END */
     /* NOUS_INTERFACE_STYLE_START */
     .pagecontext{padding:0 9px;min-height:44px}
-    .developermode{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:none;min-height:44px;cursor:pointer;white-space:nowrap;font-size:10px;font-weight:600;color:var(--text);touch-action:manipulation}
+    .developermode{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:none;margin-left:auto;min-height:44px;cursor:pointer;white-space:nowrap;font-size:10px;font-weight:600;color:var(--text);touch-action:manipulation}
     .developermode .switchwrap{flex:none}
     .mode-description{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
     .preset-label{font-weight:600;flex:none}.wb-preset-note{margin:0;font-size:11px;color:var(--muted)}
+    .sheet.micro:not(.minimized)>.pagecontext{display:flex}
+    .sheet.micro .pagecontext #site,.sheet.micro .pagecontext .dot,.sheet.micro .pagecontext .totalpill{display:none}
+    .sheet.micro:not(.has-history):not(.minimized)>.pagecontext{position:absolute;top:14px;right:120px;min-height:44px;padding:0;border:0;background:transparent}
+    .sheet.micro:not(.has-history):not(.minimized) .brandblock{visibility:hidden}
   /* NOUS_INTERFACE_STYLE_END */
     ${interfaceFeatures.css()}
   </style>
@@ -600,7 +604,7 @@ SOFTWARE.
     if(!visible.minimize&&mini)toggleMini();
     for(const id of ['scan','copy','save','previewcopy','sourcestab','elementstab','minimize','maximize'])$('#'+id).hidden=!visible[id];
     $('#inspectpage').hidden=!visible.inspectpage||!peekFrame;
-    $('.tools').hidden=settingsOpen||sourcesOpen||!(visible.scan||visible.copy||visible.save);
+    $('.tools').hidden=settingsOpen||sourcesOpen||contentOpen||workbenchOpen||elementsOpen||!(visible.scan||visible.copy||visible.save);
     for(const [name,tab] of tabs)tab.button.hidden=name!=='All'&&!visible[name];
     if(category!=='All'&&!visible[category]){category='All';render();}
   }
@@ -788,7 +792,7 @@ SOFTWARE.
     if(!interfaceVisible('elements')&&elementsOpen)setElementsView(false);
     if(!interfaceVisible('sources')&&sourcesOpen)setSourcesView(false,true,null,true);
     if(!interfaceVisible('technical')&&['Scripts','Frames','Metadata','Network'].includes(category)){category='All';render();}
-    applyInterfaceMode();applyVisibility();syncSettings();savePreferences();layout();
+    applyInterfaceMode();savePreferences();
     note((next==='developer'?'Developer mode on. All tools available.':'Standard mode. Advanced controls hidden; data retained.')+(storageAvailable?'':' Preference could not be saved on this website.'));
   }
   function initializeInterface(){

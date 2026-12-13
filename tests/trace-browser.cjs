@@ -1,3 +1,4 @@
+const developerScript=require('./developer-interface.cjs');
 // Optional rendered checks: use installed Playwright and Chromium, without app dependencies.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright');
@@ -29,7 +30,7 @@ const server=http.createServer((req,res)=>{
     page.on('pageerror',e=>errors.push(e.message));
     // Hold media responses to measure their initial status before a format error.
     await page.route(/\/(?:video\.mp4|audio\.mp3)$/,()=>{});
-    await page.goto(address+'/fixture');await page.evaluate(code);
+    await page.goto(address+'/fixture');await page.evaluate(developerScript(code));
     const q=s=>page.locator('#nous-bookmarklet '+s);
     await q('#items .resource').first().waitFor();
     const open=async (search,category='All')=>{await q('#tabs .tab').filter({hasText:category==='Network'?/^Network/:/^All/}).click();await q('#find').fill(search);await q('#items .resource').first().click();};
@@ -55,7 +56,7 @@ const server=http.createServer((req,res)=>{
     await q('#inspectpage').click();await q('#previewfoot').filter({hasText:/Browser access blocked/}).waitFor();
     assert(!(await q('#previewfoot').innerText()).includes('Discovered via'));
     await open('Mail fixture');assert.match(await q('#previewfoot').innerText(),/^Link scheme shown as text/);
-    await q('#close').click();await page.evaluate(code);await q('#items .resource').first().waitFor();
+    await q('#close').click();await page.evaluate(developerScript(code));await q('#items .resource').first().waitFor();
     assert.deepEqual(errors,[]);dimensions.push(measured);await page.close();
    }
    if(baseline){

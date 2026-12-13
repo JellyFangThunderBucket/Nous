@@ -1,4 +1,6 @@
-# Extraction Workbench — Nous 2.3
+# Extraction Workbench — Nous 2.5
+
+In **Standard**, choose what to find from the **Find** preset list, select a source and **Run**. Turn on the upper-right **Developer mode** switch for the rule editor, custom methods, pipelines and source diagnostics. Results, selections, saved rules and captures remain intact when switching; Standard runs the chosen built-in preset without applying hidden custom stages. [Modes and persistence](../interface/MODES.md).
 
 Launch Nous on a page, tap **Extract**, choose a source and a preset, then **Run**. Extracted values are individually selectable; expand a result for its full value, rule, offsets/groups or path, source, attribution and timestamp. HTTP(S) values open as links and can use the existing Peek workflow. Copy copies the selected value, with the same export privacy protection as Content.
 

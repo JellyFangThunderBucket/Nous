@@ -1,4 +1,4 @@
 # Nous for Chrome
 
-Extract **Nous-Chrome.zip**, open **chrome://extensions**, enable **Developer mode**, choose **Load unpacked** and select the extracted directory; pin Nous and click it on the page you want to inspect.
-Nous 2.4 uses the same local engine, including expandable Elements, preserved captures/reinterpretation, Extract rules/pipelines, Content, captures, exports, media, fonts, Sources, Peek and Reveal; access is granted only to the tab you click, and [usage and storage details](https://github.com/JellyFangThunderBucket/Nous/blob/main/docs/content/USAGE.md) live in the repository.
+Extract **Nous-Chrome.zip**, open **chrome://extensions**, enable Chrome's **Developer mode**, choose **Load unpacked** and select the extracted directory; pin Nous and click it on the page to inspect.
+Nous 2.5 starts in Standard; its own upper-right **Developer mode** switch reveals Elements, Sources, custom rules, pipelines and diagnostics over the same engine, captures, exports and themes, with access limited to the clicked tab and [mode/storage notes](https://github.com/JellyFangThunderBucket/Nous/blob/main/docs/interface/MODES.md) in the repository.

@@ -1,6 +1,6 @@
 # Nous for iOS Safari
 
-A minimal SwiftUI iOS app embeds a Manifest V3 Safari Web Extension. After signing/installing the app and enabling the extension, **Nous appears beside other Safari extensions in the page menu**. Tapping it launches the existing local inspector on the active HTTP/HTTPS webpage; tapping again toggles it closed. Minimum iOS/iPadOS: **15.4**.
+A minimal SwiftUI iOS app embeds a Manifest V3 Safari Web Extension. After signing/installing the app and enabling the extension, **Nous appears beside other Safari extensions in the page menu**. Tapping it launches the existing local inspector on the active HTTP/HTTPS webpage; tapping again toggles it closed. Nous 2.5 opens in Standard; its upper-right **Developer mode** switch reveals the complete toolset without changing the engine or saved data. Minimum iOS/iPadOS: **15.4**.
 
 ## Download and build
 
@@ -42,7 +42,9 @@ Before/after signing, the IPA must retain `Payload/Nous.app/PlugIns/NousSafariEx
 
 ## Preserved features and boundaries
 
-The extension embeds **the identical tested engine** as Chromium, including Elements, Content/captures/collections, Extract/regex/CSS/JSONPath/XPath, presets/pipelines, all export formats, media/fonts/resources, Peek, Sources, Reveal, history and all themes. Bookmarklet, HTML preview, Chromium and Orion builds remain available and unchanged.
+The extension embeds **the identical tested engine** as Chromium, including Elements, Content/captures/collections, Extract/regex/CSS/JSONPath/XPath, presets/pipelines, all export formats, media/fonts/resources, Peek, Sources, Reveal, history and all themes. Bookmarklet, HTML preview, Chromium and Orion builds retain their installation paths and use the same updated engine.
+
+Standard and Developer are interface profiles, with every existing capability still bundled. The mode uses existing per-site preferences; [mode usage and limits](../docs/interface/MODES.md) and the [current 2.5 verification report](../docs/interface/REPORT.md) cover this update. The earlier native-container [build report](../docs/safari/IOS_EXTENSION.md) remains a historical 2.4 checkpoint.
 
 Only `activeTab` and `scripting` are requested. No permanent host access, automatic content scripts, background process, native messaging, remote code, dependency or server is added. The native app only explains setup and does not inspect webpages or copy browsing data into native storage.
 
