@@ -23,6 +23,8 @@ The **All** inventory and search still include every discovered resource. Mode s
 2. Select results individually or together. Expand a result for its complete value and source context; URLs remain clickable and can use Peek.
 3. **Copy selected**, **Save selected** into native Content captures, or choose an export format and **Export selected**.
 
+Text-pattern presets initially read **Visible page text**; choose **Manually pasted text** or a local file to supply your own input. Structured/resource presets start with their appropriate existing source. Developer retains its original preset defaults.
+
 Presets remain heuristics backed by the existing bounded engines. Standard can use built-in structured presets without exposing their syntax. It never executes hidden custom rule edits or pipeline stages. All current sources, privacy filters, parser/worker fallbacks and error handling still apply.
 
 ## Switching and persistence
@@ -67,4 +69,4 @@ Browser checks require the existing local Playwright/Chromium test environment, 
 
 ## Preserved full version
 
-Before implementation, the full current interface at `502958e23558b5eb1a71f2a3bd846f1625366626` was published as the [v2.4.0-full-interface release](https://github.com/JellyFangThunderBucket/Nous/releases/tag/v2.4.0-full-interface). Its source archive contains the bookmarklet, preview, Chrome ZIP, native iOS target and complete source/tests. The release was created and its annotated tag verified before changing implementation files. Use that tagged distribution to inspect or restore the previous interface; no merge or new 2.5 release is performed by this update.
+Before implementation, the full current interface at `502958e23558b5eb1a71f2a3bd846f1625366626` was published as the [v2.4.0-full-interface release](https://github.com/JellyFangThunderBucket/Nous/releases/tag/v2.4.0-full-interface). Its source archive contains the bookmarklet, preview, Chrome ZIP, native iOS target and complete source/tests. The release was created and its annotated tag verified before changing implementation files. Use that tagged distribution to inspect or restore the previous interface.
