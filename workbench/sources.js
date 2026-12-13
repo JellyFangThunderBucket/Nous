@@ -4,13 +4,14 @@ function createNousWorkbenchSources(options){
   const check=signal=>{if(signal?.aborted)throw new DOMException('Source capture cancelled','AbortError');};
   const selector=el=>{const parts=[];for(let n=el,depth=0;n?.nodeType===1&&depth<6;n=n.parentElement,depth++){if(n.id&&/^[\w-]{1,80}$/.test(n.id)){parts.unshift((n.localName||'element')+'#'+n.id);break;}const long=n.localName.length>128;let index=1;for(let p=n.previousElementSibling;p;p=p.previousElementSibling)if(long||p.localName===n.localName)index++;parts.unshift((long?'*:nth-child(':n.localName+':nth-of-type(')+index+')');}return parts.join(' > ');};
   function source(kind,documents,context,warnings=[]){
+    const modified=!['pasted','file','collections'].includes(kind)&&context.liveWorkspace;if(modified)warnings.push('Source document has local Nous edits; this is not an unmodified original page.');
     let remaining=L.input,privacyRedacted=false;const at=new Date().toISOString(),out=[];
     for(const [index,item]of documents.slice(0,L.documents).entries()){
       const raw=String(item.text||''),text=core().redactText(raw);
       if(text!==raw)privacyRedacted=true;
       if(text.length>remaining){warnings.push('Source character bound reached; this snapshot is incomplete.');if(item.format==='json')break;}
       const bounded=text.slice(0,remaining);remaining-=bounded.length;
-      out.push({type:kind,name:item.name||kind,url:item.url||'',sourcePageUrl:item.sourcePageUrl||context.url,capturedAt:at,baseUrl:item.baseUrl||context.doc?.baseURI||context.url,format:item.format||'text',...item,text:bounded,id:'s-'+hash(kind+'|'+item.url+'|'+index+'|'+bounded)});
+      out.push({...(modified?{sourceState:'locally-modified-live-dom'}:{}),type:kind,name:item.name||kind,url:item.url||'',sourcePageUrl:item.sourcePageUrl||context.url,capturedAt:at,baseUrl:item.baseUrl||context.doc?.baseURI||context.url,format:item.format||'text',...item,text:bounded,id:'s-'+hash(kind+'|'+item.url+'|'+index+'|'+bounded)});
       if(!remaining)break;
     }
     if(!out.length)throw Error('This source cannot fit the bounded JSON/input snapshot. Filter it or use a smaller file/capture.');
@@ -20,9 +21,9 @@ function createNousWorkbenchSources(options){
   function rowsDocument(rows,name,ctx,warnings){
     const pieces=[],origins=[],ranges=[],contexts=[],known=new Map();let size=2;
     for(const row of rows){
-      const item={};for(const key of ['id','parentId','kind','category','value','type','label','font','format','href','structured','datetime','username','displayName','property','caption','sourcePageUrl','sourceDocumentUrl'])if(row[key]!==undefined)item[key]=row[key];
+      const item={};for(const key of ['id','parentId','kind','category','value','type','label','font','format','href','structured','datetime','username','displayName','property','caption','sourcePageUrl','sourceDocumentUrl','sourceState'])if(row[key]!==undefined)item[key]=row[key];
       const text=JSON.stringify(item);if(size+text.length+1>L.input){warnings.push('Record snapshot reached its character bound; '+(rows.length-pieces.length)+' rows were omitted. Filter the source in Content/resources first.');break;}
-      const attribution={...row.attribution};delete attribution.evidence;const context={sourcePageUrl:row.sourcePageUrl,sourceDocumentUrl:row.sourceDocumentUrl,capturedAt:row.capturedAt,category:row.category,attribution},key=JSON.stringify(context);let ref=known.get(key);if(ref===undefined){if(contexts.length>=512){warnings.push('Source provenance context bound reached.');break;}ref=contexts.length;known.set(key,ref);contexts.push(context);}
+      const attribution={...row.attribution};delete attribution.evidence;const context={sourcePageUrl:row.sourcePageUrl,sourceDocumentUrl:row.sourceDocumentUrl,capturedAt:row.capturedAt,category:row.category,attribution,...(row.sourceState?{sourceState:row.sourceState}:{})},key=JSON.stringify(context);let ref=known.get(key);if(ref===undefined){if(contexts.length>=512){warnings.push('Source provenance context bound reached.');break;}ref=contexts.length;known.set(key,ref);contexts.push(context);}
       ranges.push([size-1,size-1+text.length]);pieces.push(text);size+=text.length+1;origins.push({context:ref,sourceElement:row.sourceElement||'',sourceRecordId:row.id,sourceParentId:row.parentId||'',evidence:row.attribution?.evidence?.filter(value=>value!==row.sourceElement).slice(0,4)||[]});
     }
     return {text:'['+pieces.join(',')+']',format:'json',url:ctx.url,sourceElement:name,origins,ranges,contexts,name};

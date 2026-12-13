@@ -1,0 +1,1188 @@
+{
+  "schema": "nous.live-workspace.verification/1",
+  "verifiedAt": "2026-12-13",
+  "implementationCommit": "7b5a56eeb5335b52098eb698baf0a433d69b91dd",
+  "baselineCommit": "e4857b6e777950c9fa56d76ed74068f88d61f8c2",
+  "environment": {
+    "browser": "Chromium 156.0.8078.79 on Linux",
+    "node": "24.22.1",
+    "python": "3.12.14",
+    "mobile": "280/320/390px touch emulation; no physical Safari/Orion run"
+  },
+  "newChecks": {
+    "core": {
+      "passed": 22,
+      "environment": "Chromium mobile emulation with native DOM/CSSOM; not physical Safari",
+      "checks": [
+        "Element text editing preserves original child identity/listeners on undo and supports redo",
+        "Native text nodes are edited directly without replacing their parent",
+        "Safe child HTML is parsed inertly and undo restores original nodes",
+        "Attribute set/remove retains empty versus absent values through undo/redo",
+        "Inline CSS applies browser-parsed declarations and remains undoable after hiding",
+        "Duplication and removal restore exact DOM insertion gaps",
+        "Conflicting external edits are retained; Reset restores only feasible changes",
+        "Editor bindings reject stale values and route changes before applying",
+        "Private/forms/inspector/root/closed-shadow and hidden text are unavailable",
+        "Executable HTML/custom constructors, active URLs and unsafe CSS are rejected without execution",
+        "Same-origin frames and open shadows edit with their owning document",
+        "No-op edits retain nodes and do not claim modified provenance",
+        "Journal is bounded and redo branches remain explicit in history",
+        "Modification export redacts sensitive URL parameters, including relative URLs",
+        "Pseudo CSSOM observations expose virtual content/properties and unsupported states",
+        "Undo ignores attribute ordering while retaining node identity",
+        "Partial browser failures are recorded as uncertain modifications",
+        "Detached targets and changed insertion gaps never overwrite newer content",
+        "Developer scope is enforced independently from controls",
+        "Private transitions redact history and browser pseudo failures remain explicit",
+        "Large targets reject before constructing an unbounded traversal queue",
+        "Automatic pseudo observations are bounded and unsupported APIs degrade without DOM mutation"
+      ]
+    },
+    "mobile": {
+      "passed": 9,
+      "environment": "Chromium mobile/touch emulation; not physical iPhone",
+      "checks": [
+        "390x844 light: editing, error retention, contrast, scrollable controls and history",
+        "390x844 dark: editing, error retention, contrast, scrollable controls and history",
+        "390x844 dracula: editing, error retention, contrast, scrollable controls and history",
+        "320x568 light: editing, error retention, contrast, scrollable controls and history",
+        "320x568 dark: editing, error retention, contrast, scrollable controls and history",
+        "320x568 dracula: editing, error retention, contrast, scrollable controls and history",
+        "280x430 light: editing, error retention, contrast, scrollable controls and history",
+        "280x430 dark: editing, error retention, contrast, scrollable controls and history",
+        "280x430 dracula: editing, error retention, contrast, scrollable controls and history"
+      ]
+    },
+    "provenance": {
+      "passed": 8,
+      "environment": "Native DOM/CSSOM in local Chromium; no physical Safari claims",
+      "checks": [
+        "Immutable original and edited captures persist with separate source-state metadata",
+        "All six Content export formats retain local-source labeling and privacy",
+        "Retrospective interpretation preserves modification provenance without altering originals",
+        "ZIP capture package keeps original snapshots and marks normalized records",
+        "Workbench current-page matches are labeled while manual text stays independent",
+        "Combined capture deduplication retains each observation source state",
+        "Export and capture recheck privacy if an edited live source subsequently becomes private",
+        "Closing drops history references but validates minimal cross-relaunch provenance"
+      ]
+    }
+  },
+  "distributionChecks": [
+    {
+      "test": "live-workspace-browser",
+      "entry": "source",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "source",
+        "passed": 11,
+        "environment": "Chromium 390px touch/mobile emulation; not physical Safari/Orion",
+        "requests": 1,
+        "checks": [
+          "Standard stays unchanged and does not expose live editing",
+          "Live text Apply/Undo/Redo changes the page and labels the modified source",
+          "HTML, attribute and CSS editors use explicit Apply with live results",
+          "Duplicate/remove and history controls remain reversible",
+          "Pseudo-elements are virtual tree nodes with content/computed CSS and no DOM edit controls",
+          "Modification history exports a structured, non-executable audit trail",
+          "Original captures remain immutable while edited captures retain modification provenance",
+          "Saved Elements views disable every write action without changing the live document",
+          "Standard mode preserves live changes and the optional warning without exposing editing",
+          "Reset restores feasible DOM/CSS changes and clears the live-modified indicator",
+          "Closing releases undo history but subsequent captures can still identify the modified document"
+        ]
+      },
+      "runtimeCheckpoint": "7b5a56eeb5335b52098eb698baf0a433d69b91dd"
+    },
+    {
+      "test": "interface-modes-browser",
+      "entry": "source",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "source",
+        "passed": 14,
+        "environment": "Chromium mobile/touch emulation; native iPhone Safari/Orion not tested",
+        "checks": [
+          "Legacy preferences default to Standard without losing theme or control settings",
+          "Standard retains resource search and full signed-URL copy",
+          "Standard offers presets with no custom editor, syntax controls or pipeline",
+          "Standard URL preset executes real extraction and retains selectable results",
+          "Switching instantly keeps results, selections, source and preferences without a request",
+          "Custom drafts and pipeline stages survive Standard execution",
+          "Every Standard extraction export format works and both modes preserve result IDs",
+          "Saving preset results uses native captures and collections across mode switches",
+          "Mode persistence round-trips and never replaces legacy preferences",
+          "Developer Elements and Sources remain functional; Standard suspends advanced views",
+          "Content extraction, collections and exports remain available in Standard",
+          "Upper-right mode label and switch remain usable at 320px in every theme",
+          "Actual page reload preserves the chosen mode, theme, captures and rules",
+          "Storage denial still allows mode changes and reports that persistence is unavailable"
+        ]
+      },
+      "runtimeCheckpoint": "9c01d3095a5b3ba3a738817079c4c9c6098b4748"
+    },
+    {
+      "test": "live-workspace-browser",
+      "entry": "bookmarklet",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "bookmarklet",
+        "passed": 11,
+        "environment": "Chromium 390px touch/mobile emulation; not physical Safari/Orion",
+        "requests": 1,
+        "checks": [
+          "Standard stays unchanged and does not expose live editing",
+          "Live text Apply/Undo/Redo changes the page and labels the modified source",
+          "HTML, attribute and CSS editors use explicit Apply with live results",
+          "Duplicate/remove and history controls remain reversible",
+          "Pseudo-elements are virtual tree nodes with content/computed CSS and no DOM edit controls",
+          "Modification history exports a structured, non-executable audit trail",
+          "Original captures remain immutable while edited captures retain modification provenance",
+          "Saved Elements views disable every write action without changing the live document",
+          "Standard mode preserves live changes and the optional warning without exposing editing",
+          "Reset restores feasible DOM/CSS changes and clears the live-modified indicator",
+          "Closing releases undo history but subsequent captures can still identify the modified document"
+        ]
+      },
+      "runtimeCheckpoint": "7b5a56eeb5335b52098eb698baf0a433d69b91dd"
+    },
+    {
+      "test": "interface-modes-browser",
+      "entry": "bookmarklet",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "bookmarklet",
+        "passed": 14,
+        "environment": "Chromium mobile/touch emulation; native iPhone Safari/Orion not tested",
+        "checks": [
+          "Legacy preferences default to Standard without losing theme or control settings",
+          "Standard retains resource search and full signed-URL copy",
+          "Standard offers presets with no custom editor, syntax controls or pipeline",
+          "Standard URL preset executes real extraction and retains selectable results",
+          "Switching instantly keeps results, selections, source and preferences without a request",
+          "Custom drafts and pipeline stages survive Standard execution",
+          "Every Standard extraction export format works and both modes preserve result IDs",
+          "Saving preset results uses native captures and collections across mode switches",
+          "Mode persistence round-trips and never replaces legacy preferences",
+          "Developer Elements and Sources remain functional; Standard suspends advanced views",
+          "Content extraction, collections and exports remain available in Standard",
+          "Upper-right mode label and switch remain usable at 320px in every theme",
+          "Actual page reload preserves the chosen mode, theme, captures and rules",
+          "Storage denial still allows mode changes and reports that persistence is unavailable"
+        ]
+      },
+      "runtimeCheckpoint": "9c01d3095a5b3ba3a738817079c4c9c6098b4748"
+    },
+    {
+      "test": "live-workspace-browser",
+      "entry": "preview",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "preview",
+        "passed": 11,
+        "environment": "Chromium 390px touch/mobile emulation; not physical Safari/Orion",
+        "requests": 1,
+        "checks": [
+          "Standard stays unchanged and does not expose live editing",
+          "Live text Apply/Undo/Redo changes the page and labels the modified source",
+          "HTML, attribute and CSS editors use explicit Apply with live results",
+          "Duplicate/remove and history controls remain reversible",
+          "Pseudo-elements are virtual tree nodes with content/computed CSS and no DOM edit controls",
+          "Modification history exports a structured, non-executable audit trail",
+          "Original captures remain immutable while edited captures retain modification provenance",
+          "Saved Elements views disable every write action without changing the live document",
+          "Standard mode preserves live changes and the optional warning without exposing editing",
+          "Reset restores feasible DOM/CSS changes and clears the live-modified indicator",
+          "Closing releases undo history but subsequent captures can still identify the modified document"
+        ]
+      },
+      "runtimeCheckpoint": "7b5a56eeb5335b52098eb698baf0a433d69b91dd"
+    },
+    {
+      "test": "interface-modes-browser",
+      "entry": "preview",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "preview",
+        "passed": 14,
+        "environment": "Chromium mobile/touch emulation; native iPhone Safari/Orion not tested",
+        "checks": [
+          "Legacy preferences default to Standard without losing theme or control settings",
+          "Standard retains resource search and full signed-URL copy",
+          "Standard offers presets with no custom editor, syntax controls or pipeline",
+          "Standard URL preset executes real extraction and retains selectable results",
+          "Switching instantly keeps results, selections, source and preferences without a request",
+          "Custom drafts and pipeline stages survive Standard execution",
+          "Every Standard extraction export format works and both modes preserve result IDs",
+          "Saving preset results uses native captures and collections across mode switches",
+          "Mode persistence round-trips and never replaces legacy preferences",
+          "Developer Elements and Sources remain functional; Standard suspends advanced views",
+          "Content extraction, collections and exports remain available in Standard",
+          "Upper-right mode label and switch remain usable at 320px in every theme",
+          "Actual page reload preserves the chosen mode, theme, captures and rules",
+          "Storage denial still allows mode changes and reports that persistence is unavailable"
+        ]
+      },
+      "runtimeCheckpoint": "9c01d3095a5b3ba3a738817079c4c9c6098b4748"
+    },
+    {
+      "test": "live-workspace-browser",
+      "entry": "chrome",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "chrome",
+        "passed": 11,
+        "environment": "Chromium 390px touch/mobile emulation; not physical Safari/Orion",
+        "requests": 1,
+        "checks": [
+          "Standard stays unchanged and does not expose live editing",
+          "Live text Apply/Undo/Redo changes the page and labels the modified source",
+          "HTML, attribute and CSS editors use explicit Apply with live results",
+          "Duplicate/remove and history controls remain reversible",
+          "Pseudo-elements are virtual tree nodes with content/computed CSS and no DOM edit controls",
+          "Modification history exports a structured, non-executable audit trail",
+          "Original captures remain immutable while edited captures retain modification provenance",
+          "Saved Elements views disable every write action without changing the live document",
+          "Standard mode preserves live changes and the optional warning without exposing editing",
+          "Reset restores feasible DOM/CSS changes and clears the live-modified indicator",
+          "Closing releases undo history but subsequent captures can still identify the modified document"
+        ]
+      },
+      "runtimeCheckpoint": "7b5a56eeb5335b52098eb698baf0a433d69b91dd"
+    },
+    {
+      "test": "interface-modes-browser",
+      "entry": "chrome",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "chrome",
+        "passed": 14,
+        "environment": "Chromium mobile/touch emulation; native iPhone Safari/Orion not tested",
+        "checks": [
+          "Legacy preferences default to Standard without losing theme or control settings",
+          "Standard retains resource search and full signed-URL copy",
+          "Standard offers presets with no custom editor, syntax controls or pipeline",
+          "Standard URL preset executes real extraction and retains selectable results",
+          "Switching instantly keeps results, selections, source and preferences without a request",
+          "Custom drafts and pipeline stages survive Standard execution",
+          "Every Standard extraction export format works and both modes preserve result IDs",
+          "Saving preset results uses native captures and collections across mode switches",
+          "Mode persistence round-trips and never replaces legacy preferences",
+          "Developer Elements and Sources remain functional; Standard suspends advanced views",
+          "Content extraction, collections and exports remain available in Standard",
+          "Upper-right mode label and switch remain usable at 320px in every theme",
+          "Actual page reload preserves the chosen mode, theme, captures and rules",
+          "Storage denial still allows mode changes and reports that persistence is unavailable"
+        ]
+      },
+      "runtimeCheckpoint": "9c01d3095a5b3ba3a738817079c4c9c6098b4748"
+    },
+    {
+      "test": "live-workspace-browser",
+      "entry": "ios",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "ios",
+        "passed": 11,
+        "environment": "Chromium 390px touch/mobile emulation; not physical Safari/Orion",
+        "requests": 1,
+        "checks": [
+          "Standard stays unchanged and does not expose live editing",
+          "Live text Apply/Undo/Redo changes the page and labels the modified source",
+          "HTML, attribute and CSS editors use explicit Apply with live results",
+          "Duplicate/remove and history controls remain reversible",
+          "Pseudo-elements are virtual tree nodes with content/computed CSS and no DOM edit controls",
+          "Modification history exports a structured, non-executable audit trail",
+          "Original captures remain immutable while edited captures retain modification provenance",
+          "Saved Elements views disable every write action without changing the live document",
+          "Standard mode preserves live changes and the optional warning without exposing editing",
+          "Reset restores feasible DOM/CSS changes and clears the live-modified indicator",
+          "Closing releases undo history but subsequent captures can still identify the modified document"
+        ]
+      },
+      "runtimeCheckpoint": "7b5a56eeb5335b52098eb698baf0a433d69b91dd"
+    },
+    {
+      "test": "interface-modes-browser",
+      "entry": "ios",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "ios",
+        "passed": 14,
+        "environment": "Chromium mobile/touch emulation; native iPhone Safari/Orion not tested",
+        "checks": [
+          "Legacy preferences default to Standard without losing theme or control settings",
+          "Standard retains resource search and full signed-URL copy",
+          "Standard offers presets with no custom editor, syntax controls or pipeline",
+          "Standard URL preset executes real extraction and retains selectable results",
+          "Switching instantly keeps results, selections, source and preferences without a request",
+          "Custom drafts and pipeline stages survive Standard execution",
+          "Every Standard extraction export format works and both modes preserve result IDs",
+          "Saving preset results uses native captures and collections across mode switches",
+          "Mode persistence round-trips and never replaces legacy preferences",
+          "Developer Elements and Sources remain functional; Standard suspends advanced views",
+          "Content extraction, collections and exports remain available in Standard",
+          "Upper-right mode label and switch remain usable at 320px in every theme",
+          "Actual page reload preserves the chosen mode, theme, captures and rules",
+          "Storage denial still allows mode changes and reports that persistence is unavailable"
+        ]
+      },
+      "runtimeCheckpoint": "9c01d3095a5b3ba3a738817079c4c9c6098b4748"
+    }
+  ],
+  "existingNodeSuites": [
+    {
+      "test": "core",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "{\n  \"passed\": [\n    \"Scanner: categories, URL resolution, deduplication, metadata, data URLs, srcset, rescan, cap\",\n    \"Layout logic: viewport bounds, adjoining panels, independent resize, minimize\",\n    \"Preview routing: images, video, audio, iframe, literal metadata and unsupported schemes\"\n  ],\n  \"bookmarkletBytes\": 519131,\n  \"visualBrowserTest\": \"Node fixtures only; rendered browser checks are separate; iOS unverified\"\n}\n"
+    },
+    {
+      "test": "discovery",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed relative URLs, base paths, distinct queries and fragments, encoded characters, srcset/currentSrc deduplication, picture, audio/video source, empty and dynamic pages, and cap behavior.\n"
+    },
+    {
+      "test": "settings-touch",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "{\n  \"passed\": [\n    \"Preference validation and safe defaults\",\n    \"Live appearance and height changes\",\n    \"Per-site save and storage failures\",\n    \"Settings/list transitions\",\n    \"Title bar touch start and failed pointer capture\",\n    \"Tracking after capture loss; other fingers ignored\",\n    \"Independent Peek resizing; cancel and close cleanup\",\n    \"Touch-event fallback and keyboard resize\"\n  ],\n  \"visual_iPhone_test\": \"Not performed\"\n}\n"
+    },
+    {
+      "test": "inspection-history",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed live inspection, redirect and URL resolution, rescan, blocked access, HTML fallback, Back state, five-page history, and cancelled request isolation.\n"
+    },
+    {
+      "test": "refinement",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "{\n  \"source\": \"/workspace/Nous-live-workspace/Nous_Source.js\",\n  \"checks\": 25,\n  \"failures\": []\n}\n"
+    },
+    {
+      "test": "entrypoints",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed synthetic source entry-point interactions for filtering, copy fallback, JSON export, minimize, expand, settings, previews, both drag handles, short viewport, close and repeated launch.\n"
+    },
+    {
+      "test": "media-fonts",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed focused video/font discovery, CSS bases/imports, blocked CSSOM, signed URLs, MIME/context, deduplication, and exclusion checks.\n"
+    },
+    {
+      "test": "reveal",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed exact URL/source/srcset/style matching, media/picture deduplication, CSS bases, frame access boundaries, bounded matches/nodes/frames and unchanged normal scanner.\nPassed rendered/hidden/declaration/removed geometry, ancestor clipping and scaled frame offsets.\n"
+    },
+    {
+      "test": "content",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed content export contracts, sensitive/ordinary URL handling, CSV formula/quoting safety, category/resource selection, collection validation/import idempotence, limits and explicit storage errors.\n"
+    },
+    {
+      "test": "content-preservation",
+      "status": "skipped",
+      "exitCode": 0,
+      "output": "Content resource-preservation comparison skipped; set NOUS_BASELINE to the pre-2.0 source.\n"
+    },
+    {
+      "test": "accuracy-repro",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "{\n  \"mode\": \"regression\",\n  \"baseline\": \"/workspace/Nous-live-workspace\",\n  \"viewport\": \"390x844 desktop Chromium, not physical Safari\",\n  \"findings\": [\n    {\n      \"name\": \"Reddit canonical must not be the homepage\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Comment text resolves its own permalink\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Navigation/profile avatars are not authors\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"One body observation instead of wrapper/paragraph/span copies\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Flat Reddit replies preserve parent identity\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Promoted posts are advertisements\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Record identifiers survive an inserted sibling plus full Rescan\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Reddit record IDs survive sorting the same post\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Mirrored Reddit comments merge observations without collapsing distinct replies\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Unknown reply parents are explicitly unresolved\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Wikipedia article headings remain primary content\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Equal paragraphs with distinct elements remain distinct\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Accessibility helpers are interface content\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Nested block text is not repeated in ancestor list/quote records\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Transparent inline wrappers contribute one rendered text record\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Known Wikimedia infrastructure is not called an unrelated dependency\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"A public Analytics article reference is not advertising infrastructure\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"All exports redact AWS keys, signed envelopes and encoded redirects\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Capture IDs preserve source record identity\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Collection import retains structured provenance/observations\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Large articles continue incrementally past an initial batch\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Current main launches all original controls and Content\",\n      \"pass\": true\n    }\n  ],\n  \"passed\": 22,\n  \"failed\": 0\n}\n"
+    },
+    {
+      "test": "accuracy-integrity",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed 37 accuracy/data-integrity contracts: all formats, signed/encoded/session redaction, ordinary URLs, CSV/TSV roundtrips, compact v3/v2 migration, provenance, persistence, revision graph, conflict/cycle rejection and missing-reference safety.\n"
+    },
+    {
+      "test": "capture-fidelity",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "{\n  \"passed\": 11,\n  \"checks\": [\n    \"Known source validation retains a valid parent graph\",\n    \"Invalid graphs and executable/unsupported attributes are rejected\",\n    \"Unknown source schema data survives validation and reports observation-only replay\",\n    \"Legacy observations can replay with explicit source-not-preserved status\",\n    \"Compiled interpreter failures are isolated and original data is immutable\",\n    \"Native collection v4 round-trip and reinterpretation are local and non-destructive\",\n    \"Updated interpreters discover media directly from source even when its original inventory was empty\",\n    \"Malformed imported snapshots leave existing history unchanged\",\n    \"Repeated interpretation IDs and parent relationships are stable\",\n    \"Cancellation and ZIP path validation fail explicitly\",\n    \"HTML and CSV use escaped data and formula protections\"\n  ]\n}\n"
+    },
+    {
+      "test": "workbench",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "PASS Acceptance URLs / GitHub / domains / numeric values\nPASS Numbered and named groups retain exact value offsets\nPASS Syntax / flags / group errors are explicit\nPASS Zero-width Unicode matches advance by codepoint\nPASS Unicode and multiline matching\nPASS Duplicates remain separate until a dedupe stage\nPASS Pipeline order, domain filtering, normalization and original source\nPASS Literal / regex replace and prefix/suffix filters\nPASS Decoders preserve errors and original values\nPASS JSONPath nested/arrays/wildcards/paths/types\nPASS JSONPath scripts and malformed JSON are rejected\nPASS Resource field filter/projection preserves paths\nPASS Bounded large output and safe replacement growth\nPASS Configuration validation rejects versions/code/prototype/unknown ops\nPASS Rule storage round-trip, conflicts, mutation and memory fallback\nPASS Replacement flags respect a single replacement and validate once\nPASS JSONPath slices, unions and quoted names never evaluate scripts\nPASS Worker action stages retain the intermediate values they operate on\nPASS Storage quota and denied access retain validated rules in memory\nPASS Shipped examples and schema track supported versioned capabilities\nPASS Malformed property types, flags and prototype fields are rejected atomically\nPassed 21 workbench core scenarios.\n"
+    },
+    {
+      "test": "personalize",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed 24 Personalize preference checks: migration, sanitization, conditional controls, empty toolbar, critical actions, rapid changes, reset and unavailable storage.\n"
+    },
+    {
+      "test": "trace",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed 32 Trace checks (source): retained discovery metadata, duplicates, safe omission, preview warnings/errors, stale callbacks and reopen.\n"
+    },
+    {
+      "test": "trace-preservation",
+      "status": "skipped",
+      "exitCode": 0,
+      "output": "Trace preservation skipped; set NOUS_BASELINE to the stable 1.4 source.\n"
+    },
+    {
+      "test": "sources-preservation",
+      "status": "skipped",
+      "exitCode": 0,
+      "output": "Sources preservation skipped; set NOUS_BASELINE to the maintained 1.5 source.\n"
+    },
+    {
+      "test": "preservation",
+      "status": "skipped",
+      "exitCode": 0,
+      "output": "Preservation comparison skipped; set NOUS_BASELINE to the Nous 1.3 source path.\n"
+    },
+    {
+      "test": "chrome-extension",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed MV3 permissions/assets, exact engine provenance, protected-page filtering, main-frame launch/toggle, explicit errors and retry checks.\n"
+    },
+    {
+      "test": "ios-safari",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "{\n  \"passed\": 11,\n  \"checks\": [\n    \"Safari manifest has MV3, a native-menu popup and only activeTab/scripting\",\n    \"Safari and Chromium embed the identical source without modifying other builds\",\n    \"Opening the Safari menu action injects the bundled file in MAIN once\",\n    \"Explicit unsupported-world validation falls back once without world\",\n    \"Permission failures never trigger a second injection or broader access\",\n    \"An unconfirmed execution is not retried automatically\",\n    \"Restricted URLs, absent website grants and missing tabs do not inject\",\n    \"Overlapping attempts are coalesced while user retry remains available\",\n    \"Chrome namespace compatibility and toggle-close confirmations work\",\n    \"A Safari popover that cannot close reports a successful launch accurately\",\n    \"Unsupported scripting APIs get an actionable error and no evaluation fallback\"\n  ]\n}\n"
+    },
+    {
+      "test": "interface-modes",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed interface catalog: separate bundled availability and mode exposure, default validation, immutable declarations, unknown capabilities and core parity.\n"
+    },
+    {
+      "test": "elements",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "{\n  \"passed\": 9,\n  \"checks\": [\n    \"Preserved structure expands and copies as escaped data without a live document\",\n    \"DOM named controls cannot impersonate internal notices or paging callbacks\",\n    \"Internal paging notices are typed independently from captured fields\",\n    \"Copied attribute values cannot inject new markup attributes\",\n    \"Unsupported source versions fail explicitly\",\n    \"Destroy cancels pending bounded text search\",\n    \"An inaccessible document and empty selection have no native element\",\n    \"Bounded text searches report partial results even when nothing matches\",\n    \"Standalone and Chrome distributions retain the full Eruda permission notice\"\n  ]\n}\n"
+    },
+    {
+      "test": "personalize-preservation",
+      "status": "skipped",
+      "exitCode": 0,
+      "output": "Personalize preservation skipped; set NOUS_BASELINE to the maintained 1.5 source.\n"
+    }
+  ],
+  "existingBrowserSuites": [
+    {
+      "test": "accuracy-live-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed 16 live/mobile-emulation scenarios: recycled identities, changing roles/metadata/parents, cycle repair, stable hash navigation, shadow removal, immediate private-source exports, duplicate DOM IDs, background/resume, bounded cancellation and observer/timer/history cleanup.\n"
+    },
+    {
+      "test": "accuracy-exports-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed 12 mobile/desktop legacy resource export checks: raw row Copy preserved, redacted bulk Copy/JSON, ordinary encoded URLs, private page/canonical redaction and zero discovery requests.\n"
+    },
+    {
+      "test": "capture-diagnostics-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "source",
+        "environment": "Chromium 390x844 mobile/touch emulation, not physical Safari",
+        "passed": 16,
+        "checks": [
+          "Title provenance does not imply rendered extraction or a saved capture",
+          "Hydration, custom elements and bare body text use attributed fallback",
+          "whenIdle drains queued incremental mutations before capture",
+          "Fallback identity, diagnostics and text survive persistence/import/exports",
+          "Structured ownership prevents fallback duplication and excludes private/hidden/nonrendered text",
+          "Fallback display-contents exports stay visible and immediate privacy changes are redacted",
+          "Class changes and open Shadow DOM insertion are observed without polling",
+          "Loading document is diagnosed and readiness events resume extraction",
+          "Stylesheet readiness rediscovers text without changing its DOM",
+          "Access challenges are protected, not empty, and capture failures have causes",
+          "An accessible empty document differs from an inaccessible document",
+          "Storage failure preserves the in-memory capture and explains nonpersistence",
+          "Retention failure restores earlier captures instead of silently emptying the collection",
+          "Per-element failures are surfaced while unaffected rendered content continues",
+          "Large structured articles with whitespace do not acquire false fallback truncation",
+          "Actual UI distinguishes live observations, saved links and extraction diagnostics"
+        ]
+      }
+    },
+    {
+      "test": "content-engine-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed 26 content-engine browser scenarios: rendered hierarchy/privacy, metadata, frames/shadow, Reddit threads, dynamic/SPA/incremental updates, resource attribution, five safe exports, capture persistence/import/deduplication/limits and cleanup.\n"
+    },
+    {
+      "test": "content-ui-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed 54 Content UI checks (source) at mobile/desktop sizes: lazy activation, search/category/record copy, stable live expansion, all exports/redaction, history/import/limits, rescan, filters/settings restoration and cleanup.\n"
+    },
+    {
+      "test": "media-resolution-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "source",
+        "environment": "Chromium mobile/touch emulation 390x844; not physical iPhone Safari",
+        "passed": 30,
+        "checks": [
+          "HLS quality, codec, audio/subtitle groups and relative signed URLs",
+          "HLS segments, init ranges, encryption declarations and no key reads",
+          "DASH inherited templates, timeline/number formatting, tracks, ranges, DRM and single files",
+          "Malformed manifests, DTD rejection and missing declarations are explicit",
+          "Segment MIME declarations remain supporting evidence without file extensions",
+          "Large/live manifests yield and bound reference expansion",
+          "Data decoding is exact, bounded, asynchronous and rejects active MIME types",
+          "Streaming reads cancel over-limit bodies and preserve browser credential rules",
+          "Blob range inspection reports total size without reading the complete object",
+          "All discovery sources merge exact URLs without executing configuration",
+          "Inline discovery and configuration samples have explicit aggregate limits",
+          "Only the active URL inherits page playback evidence",
+          "Player-object sampling bounds serialization before creating JSON text",
+          "Opening and selecting media do not fetch or initiate playback",
+          "MP4 native metadata and actual playback, without autoplay",
+          "WebM and MOV metadata and actual playback",
+          "Native HLS capability gating and real clear-stream playback when advertised",
+          "Manifest inspection fetches one manifest and no tracks, segments, keys or licenses",
+          "Sources displays/copies the selected raw manifest and returns to ordinary HTML",
+          "Segments associate only with exact inspected declarations and cannot preview as full videos",
+          "DASH representations are inspectable without pretending MSE supplies a DASH player",
+          "Readable Blob preview is local and page-owned URLs survive closing",
+          "MediaSource and revoked blobs are distinguished conservatively without detaching the page",
+          "Data preview preserves raw Copy, excludes embedded bytes from shared exports and revokes owned URLs",
+          "Local manifests expose declarations without exporting inline payloads or local identifiers",
+          "Existing accessible players inspect locally; cross-origin frames stay inaccessible",
+          "Cross-origin manifest reads respect CORS without credential escalation",
+          "Malformed, expired, oversized and unsupported sources have meaningful failures",
+          "Selection changes cancel reads and stale native events cannot change the next inspection",
+          "No keys/licenses, extracted scripts, getters or unselected assets were executed/read"
+        ]
+      }
+    },
+    {
+      "test": "preplay-video-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "source",
+        "environment": "Chromium 390x844 mobile/touch emulation. Local fixtures modeled on MDN public code-example and sandbox runner sources; not a live MDN or physical Safari reproduction.",
+        "passed": 15,
+        "checks": [
+          "Highlighted HTML in a hidden open-shadow code example yields both flower URLs before playback or timing",
+          "Decorative component roots cannot consume the media declaration budget first",
+          "Unplayed native sources and deferred hidden media remain discoverable",
+          "Discovery does not play, load or fetch media, and cross-origin contents stay inaccessible",
+          "Inert source parsing resolves declared bases, relative/extensionless URLs, entities and signed fragments",
+          "Manifests and segments retain their existing media classification",
+          "Repeated declarations deduplicate exact URLs without claiming playback",
+          "Untrusted markup stays inert and private/editable examples are excluded",
+          "Deferred templates expose inert video declarations without accepting unusable blob examples",
+          "Markup sample and declaration caps report partial coverage",
+          "Page-level private restrictions also cover example declarations in open shadow roots",
+          "Malformed source examples do not stop other discoveries",
+          "Video rows expose pre-playback flower URLs and Copy returns the complete URL",
+          "Selecting a declaration opens its existing Peek without fetching or playing",
+          "Entering Video refreshes declarations added after Nous opened without requiring playback"
+        ]
+      }
+    },
+    {
+      "test": "workbench-safety-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "environment": "Chromium mobile emulation, real Worker/CSP behavior; no physical Orion/iOS claim",
+        "passed": 17,
+        "checks": [
+          "Catastrophic regex times out in a terminable worker while UI stays responsive",
+          "Cancellation and destroy terminate workers and revoke owned URLs exactly once",
+          "DOM preparation can be cancelled before a worker starts",
+          "Input, result, DOM and JSON bounds are explicit",
+          "CSS text, inner/outer HTML, attribute, image, data and JSON outputs are values",
+          "XPath node, attribute and scalar results carry actual types",
+          "Every export format redacts sensitive parameters and preserves ordinary URL encoding",
+          "Attribution-free exports omit provenance, protect CSV formulas and escape HTML",
+          "Long group selection uses source offsets rather than sampled previews",
+          "Unavailable XPath is explained without interfering with CSS",
+          "Historical JSONPath and regex matches retain original record source, parent and confidence",
+          "Workbench captures round-trip in native collections without losing rule or original data",
+          "Source batches cache document checks and recheck changed privacy boundaries",
+          "Source adapters bound HTML cloning and embedded JSON before retaining oversized DOM data",
+          "JSON source explains unavailable response bodies instead of fetching them",
+          "Real CSP worker blocking refuses custom regex without UI-thread execution",
+          "CSP-degraded CSS/basic JSONPath/literal pipelines remain usable"
+        ]
+      }
+    },
+    {
+      "test": "workbench-status-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "source",
+        "environment": "Chromium 390x844 mobile/touch emulation. Physical Safari report applies to build 72e9000; this updated styling needs a device recheck.",
+        "passed": 24,
+        "checks": [
+          "light: informational status has neutral styling and accessible text",
+          "light: completed extraction is green",
+          "light: regex error is red with an icon and preserves results, selection and inspector",
+          "light: CSS and JSON errors also retain the previous successful data",
+          "light: successful retry replaces the error state and empty matches are informational",
+          "light: bounded or partial extraction is amber",
+          "light: explicit cancellation is informational and keeps prior values",
+          "light: storage warnings and recovery use warning/success semantics",
+          "light: degraded worker-free extraction reports an amber warning",
+          "light: error messages remain text and cannot insert captured HTML",
+          "light: semantic colors and icons are distinguishable without relying on color alone",
+          "light: a saved-library read warning survives workbench initialization",
+          "dark: informational status has neutral styling and accessible text",
+          "dark: completed extraction is green",
+          "dark: regex error is red with an icon and preserves results, selection and inspector",
+          "dark: CSS and JSON errors also retain the previous successful data",
+          "dark: successful retry replaces the error state and empty matches are informational",
+          "dark: bounded or partial extraction is amber",
+          "dark: explicit cancellation is informational and keeps prior values",
+          "dark: storage warnings and recovery use warning/success semantics",
+          "dark: degraded worker-free extraction reports an amber warning",
+          "dark: error messages remain text and cannot insert captured HTML",
+          "dark: semantic colors and icons are distinguishable without relying on color alone",
+          "dark: a saved-library read warning survives workbench initialization"
+        ],
+        "minimumContrast": 6.67,
+        "contrast": [
+          {
+            "theme": "light",
+            "type": "info",
+            "foreground": "rgb(64, 83, 75)",
+            "background": "rgb(238, 242, 240)",
+            "ratio": 7.27
+          },
+          {
+            "theme": "light",
+            "type": "success",
+            "foreground": "rgb(23, 96, 59)",
+            "background": "rgb(230, 244, 235)",
+            "ratio": 6.67
+          },
+          {
+            "theme": "light",
+            "type": "error",
+            "foreground": "rgb(159, 32, 42)",
+            "background": "rgb(253, 235, 237)",
+            "ratio": 6.74
+          },
+          {
+            "theme": "light",
+            "type": "error",
+            "foreground": "rgb(159, 32, 42)",
+            "background": "rgb(253, 235, 237)",
+            "ratio": 6.74
+          },
+          {
+            "theme": "light",
+            "type": "error",
+            "foreground": "rgb(159, 32, 42)",
+            "background": "rgb(253, 235, 237)",
+            "ratio": 6.74
+          },
+          {
+            "theme": "light",
+            "type": "success",
+            "foreground": "rgb(23, 96, 59)",
+            "background": "rgb(230, 244, 235)",
+            "ratio": 6.67
+          },
+          {
+            "theme": "light",
+            "type": "info",
+            "foreground": "rgb(64, 83, 75)",
+            "background": "rgb(238, 242, 240)",
+            "ratio": 7.27
+          },
+          {
+            "theme": "light",
+            "type": "warning",
+            "foreground": "rgb(115, 70, 0)",
+            "background": "rgb(255, 241, 204)",
+            "ratio": 7.18
+          },
+          {
+            "theme": "light",
+            "type": "info",
+            "foreground": "rgb(64, 83, 75)",
+            "background": "rgb(238, 242, 240)",
+            "ratio": 7.27
+          },
+          {
+            "theme": "light",
+            "type": "warning",
+            "foreground": "rgb(115, 70, 0)",
+            "background": "rgb(255, 241, 204)",
+            "ratio": 7.18
+          },
+          {
+            "theme": "light",
+            "type": "success",
+            "foreground": "rgb(23, 96, 59)",
+            "background": "rgb(230, 244, 235)",
+            "ratio": 6.67
+          },
+          {
+            "theme": "light",
+            "type": "warning",
+            "foreground": "rgb(115, 70, 0)",
+            "background": "rgb(255, 241, 204)",
+            "ratio": 7.18
+          },
+          {
+            "theme": "light",
+            "type": "error",
+            "foreground": "rgb(159, 32, 42)",
+            "background": "rgb(253, 235, 237)",
+            "ratio": 6.74
+          },
+          {
+            "theme": "light",
+            "type": "warning",
+            "foreground": "rgb(115, 70, 0)",
+            "background": "rgb(255, 241, 204)",
+            "ratio": 7.18
+          },
+          {
+            "theme": "dark",
+            "type": "info",
+            "foreground": "rgb(207, 219, 213)",
+            "background": "rgb(39, 51, 45)",
+            "ratio": 9.23
+          },
+          {
+            "theme": "dark",
+            "type": "success",
+            "foreground": "rgb(169, 228, 190)",
+            "background": "rgb(22, 59, 41)",
+            "ratio": 8.59
+          },
+          {
+            "theme": "dark",
+            "type": "error",
+            "foreground": "rgb(255, 184, 189)",
+            "background": "rgb(71, 35, 43)",
+            "ratio": 8.32
+          },
+          {
+            "theme": "dark",
+            "type": "error",
+            "foreground": "rgb(255, 184, 189)",
+            "background": "rgb(71, 35, 43)",
+            "ratio": 8.32
+          },
+          {
+            "theme": "dark",
+            "type": "error",
+            "foreground": "rgb(255, 184, 189)",
+            "background": "rgb(71, 35, 43)",
+            "ratio": 8.32
+          },
+          {
+            "theme": "dark",
+            "type": "success",
+            "foreground": "rgb(169, 228, 190)",
+            "background": "rgb(22, 59, 41)",
+            "ratio": 8.59
+          },
+          {
+            "theme": "dark",
+            "type": "info",
+            "foreground": "rgb(207, 219, 213)",
+            "background": "rgb(39, 51, 45)",
+            "ratio": 9.23
+          },
+          {
+            "theme": "dark",
+            "type": "warning",
+            "foreground": "rgb(255, 214, 138)",
+            "background": "rgb(73, 52, 13)",
+            "ratio": 8.56
+          },
+          {
+            "theme": "dark",
+            "type": "info",
+            "foreground": "rgb(207, 219, 213)",
+            "background": "rgb(39, 51, 45)",
+            "ratio": 9.23
+          },
+          {
+            "theme": "dark",
+            "type": "warning",
+            "foreground": "rgb(255, 214, 138)",
+            "background": "rgb(73, 52, 13)",
+            "ratio": 8.56
+          },
+          {
+            "theme": "dark",
+            "type": "success",
+            "foreground": "rgb(169, 228, 190)",
+            "background": "rgb(22, 59, 41)",
+            "ratio": 8.59
+          },
+          {
+            "theme": "dark",
+            "type": "warning",
+            "foreground": "rgb(255, 214, 138)",
+            "background": "rgb(73, 52, 13)",
+            "ratio": 8.56
+          },
+          {
+            "theme": "dark",
+            "type": "error",
+            "foreground": "rgb(255, 184, 189)",
+            "background": "rgb(71, 35, 43)",
+            "ratio": 8.32
+          },
+          {
+            "theme": "dark",
+            "type": "warning",
+            "foreground": "rgb(255, 214, 138)",
+            "background": "rgb(73, 52, 13)",
+            "ratio": 8.56
+          }
+        ]
+      }
+    },
+    {
+      "test": "interface-lifecycle-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "passed": 5,
+        "checks": [
+          "Mode change cancels a catastrophic worker while retaining successful result IDs",
+          "Thirty switches cause no host document queries, fetches or new workers",
+          "Leaving Elements disconnects page observers",
+          "Keyboard toggle remains accessible at short/narrow sizes",
+          "Destroy removes the inspector and active observers/workers"
+        ],
+        "performance": {
+          "method": "30 synchronous switches including forced inspector layout; Chromium touch/mobile emulation on 3,000-link fixture; not iPhone timing",
+          "medianMs": 1.699999999254942,
+          "p95Ms": 2.199999999254942,
+          "maximumMs": 2.900000000372529,
+          "hostDocumentQueries": 0,
+          "networkRequestsDuringSwitches": 0,
+          "activeWorkers": 0
+        }
+      }
+    },
+    {
+      "test": "sources-preview-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed Sources/copy/state/large-page checks and working/XFO-denied/CSP-blocked/error/oversize/stale Peek checks at 320/390 CSS pixels. No page scripts or subresources executed by the text preview.\n"
+    },
+    {
+      "test": "trace-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed Chromium Trace interactions at 320/390 CSS pixels, live/repeated/failed inspection, Back, unsupported links, close/reopen, embedded demo; 0 baseline geometry comparisons.\n"
+    },
+    {
+      "test": "reveal-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed 72 Reveal browser checks (source) at 390/320/280 CSS pixels: on-demand DOM matching, exact signed URLs, shared/hidden/off-screen/declaration references, source mapping, frames, history, cleanup and zero discovery requests/playback.\n"
+    },
+    {
+      "test": "personalize-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed 47 Personalize browser scenarios and 0 exact default screenshot comparisons; themes, mobile sizes, persistence, media, history, Sources, exports and recovery.\n"
+    },
+    {
+      "test": "dracula-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "source",
+        "passed": 12,
+        "environment": "Chromium 320/390px mobile/touch emulation. Physical Safari/Orion unverified.",
+        "checks": [
+          "320: Dracula is the only added theme option and saves through existing settings",
+          "320: Existing panels and controls share the palette without layout changes",
+          "320: Elements syntax uses pink tags, green attributes and yellow values safely",
+          "320: Sources and semantic workbench statuses retain readable distinct colors",
+          "320: Theme persists on reload and does not recolor the webpage",
+          "320: Light, Dark, Device, accents and reset retain existing behavior",
+          "390: Dracula is the only added theme option and saves through existing settings",
+          "390: Existing panels and controls share the palette without layout changes",
+          "390: Elements syntax uses pink tags, green attributes and yellow values safely",
+          "390: Sources and semantic workbench statuses retain readable distinct colors",
+          "390: Theme persists on reload and does not recolor the webpage",
+          "390: Light, Dark, Device, accents and reset retain existing behavior"
+        ]
+      }
+    },
+    {
+      "test": "peek-contrast-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "source",
+        "reproduction": false,
+        "passed": 5,
+        "environment": "Chromium touch/mobile emulation; not physical Safari.",
+        "results": [
+          {
+            "theme": "light",
+            "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+            "fg": "rgb(54, 87, 66)",
+            "bg": "rgb(255, 255, 255)",
+            "canvas": "rgb(255, 255, 255)",
+            "ratio": 8.080648053729004
+          },
+          {
+            "theme": "dark",
+            "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+            "fg": "rgb(222, 236, 226)",
+            "bg": "rgb(32, 43, 36)",
+            "canvas": "rgb(32, 43, 36)",
+            "ratio": 12.009079437265207
+          },
+          {
+            "theme": "dracula",
+            "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+            "fg": "rgb(248, 248, 242)",
+            "bg": "rgb(33, 34, 44)",
+            "canvas": "rgb(33, 34, 44)",
+            "ratio": 14.81404048857085
+          },
+          {
+            "theme": "system",
+            "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+            "fg": "rgb(54, 87, 66)",
+            "bg": "rgb(255, 255, 255)",
+            "canvas": "rgb(255, 255, 255)",
+            "ratio": 8.080648053729004
+          },
+          {
+            "theme": "system-dark",
+            "text": "Public playlist notes\n\nReadable preview text. These public notes should remain easy to read in every theme.",
+            "fg": "rgb(222, 236, 226)",
+            "bg": "rgb(32, 43, 36)",
+            "canvas": "rgb(32, 43, 36)",
+            "ratio": 12.009079437265207
+          }
+        ]
+      }
+    },
+    {
+      "test": "chrome-extension-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "Passed desktop generated-engine fixtures: Video/font full-URL Copy, manifests, Reveal, Sources, Peek/live inspection/Back, export, preferences, toggle/bookmarklet interoperability, failure reporting, zero automatic asset requests and tab separation. Actual extension loading is separately subject to browser administrator policy.\n"
+    },
+    {
+      "test": "elements-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "source",
+        "environment": "Chromium 390/320px touch/mobile emulation, light/dark. Physical Safari/Orion not tested.",
+        "passed": 36,
+        "checks": [
+          "light: Elements opens a compact expandable DOM tree without fetching",
+          "light: Compact HTML rows wrap long attributes without rendering captured markup",
+          "light: CSS selection expands ancestor branches and exposes attributes/breadcrumbs",
+          "light: Native and shadow descendants can be expanded and inspected",
+          "light: Safe HTML copy redacts credentials and preserves nested structure",
+          "light: Computed layout comes from the selected live element",
+          "light: Interactive page picker selects without activating the page button",
+          "light: Inaccessible frames and private/closed content stay unavailable",
+          "light: Live mutation refresh preserves the selected node",
+          "light: Invalid selector reports an error and keeps the previous selection",
+          "light: Switching tabs preserves existing resource/Content/Extract/Sources workflows",
+          "light: Same-origin frame descendants are expandable and source picking can be cancelled",
+          "light: Elements follows Peek inspection and Back without stale cross-source selections",
+          "light: Saved captures open as expandable source with live-only controls disabled",
+          "light: Copy rechecks privacy changes before exposing markup",
+          "light: Minimize suspends page observation and restore resumes the tree",
+          "light: Large sibling sets are paged and selector selection reveals a distant child",
+          "light: Escape and repeated bookmarklet launch cleanly close the inspector",
+          "dark: Elements opens a compact expandable DOM tree without fetching",
+          "dark: Compact HTML rows wrap long attributes without rendering captured markup",
+          "dark: CSS selection expands ancestor branches and exposes attributes/breadcrumbs",
+          "dark: Native and shadow descendants can be expanded and inspected",
+          "dark: Safe HTML copy redacts credentials and preserves nested structure",
+          "dark: Computed layout comes from the selected live element",
+          "dark: Interactive page picker selects without activating the page button",
+          "dark: Inaccessible frames and private/closed content stay unavailable",
+          "dark: Live mutation refresh preserves the selected node",
+          "dark: Invalid selector reports an error and keeps the previous selection",
+          "dark: Switching tabs preserves existing resource/Content/Extract/Sources workflows",
+          "dark: Same-origin frame descendants are expandable and source picking can be cancelled",
+          "dark: Elements follows Peek inspection and Back without stale cross-source selections",
+          "dark: Saved captures open as expandable source with live-only controls disabled",
+          "dark: Copy rechecks privacy changes before exposing markup",
+          "dark: Minimize suspends page observation and restore resumes the tree",
+          "dark: Large sibling sets are paged and selector selection reveals a distant child",
+          "dark: Escape and repeated bookmarklet launch cleanly close the inspector"
+        ]
+      }
+    },
+    {
+      "test": "workbench-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "source",
+        "environment": "Chromium mobile/touch emulation 390x844; not physical Safari/Orion",
+        "passed": 25,
+        "checks": [
+          "Workbench opens without network, source interception or workers",
+          "Acceptance URL preset returns three selectable clickable values",
+          "GitHub, domain and numeric acceptance presets",
+          "Individual/bulk copy, selection, search and result inspector",
+          "Pipeline order, intermediate counts, inspection and original source preservation",
+          "Editable rule and pipeline libraries save, rename, duplicate and delete",
+          "Worker-isolated regex syntax errors do not erase last-run provenance",
+          "Live evaluation is debounced and cancellable",
+          "CSS and XPath query inert captured HTML with actual output modes",
+          "JSONPath queries already exposed JSON without requesting response bodies",
+          "Malformed JSON and selector syntax errors are clear",
+          "Visible sources exclude hidden/private/editable/inspector text and include open roots",
+          "Selected text uses rendered selection boundaries",
+          "Malicious imported HTML stays inert through CSS, inspection and HTML export",
+          "Pasted JSON numeric types and rule configuration import validation",
+          "Local files are bounded sources, not active HTML",
+          "Save integrates results into native Content captures and collection exports",
+          "Metadata, media and resource presets reuse captured DOM and scanner attribution",
+          "Links, metadata, Content and collection sources expose actual reconstructed values",
+          "Workbench preserves the accessible Peek inspection and Back source context",
+          "UI downloads all six result formats and value-only exports",
+          "Save and Export stages use their intermediate results only on explicit Run",
+          "Imported rule configurations survive closing and reinitializing Nous",
+          "Mobile layout, dark theme, density and short landscape remain usable",
+          "Presets/rules remain stored across reopen and original tabs still work"
+        ]
+      }
+    },
+    {
+      "test": "capture-fidelity-browser",
+      "status": "passed",
+      "exitCode": 0,
+      "outcome": {
+        "entry": "source",
+        "environment": "Chromium mobile/touch emulation 390x844; sanitized synthetic static/dynamic/article/metadata/frame fixtures; not physical Safari",
+        "passed": 12,
+        "checks": [
+          "Capture preserves bounded source data and native observations without fetching or playing",
+          "Snapshots retain DOM relationships, text, both shadow siblings, frames and unknown JSON-LD",
+          "Credentials, form values, private regions and closed/cross-origin contents are excluded",
+          "Integrity distinguishes declarations, inferred candidates, unsupported data and acquisition",
+          "Replay is offline, idempotent and leaves original source/observations unchanged",
+          "A newer compiled interpreter can use unfamiliar saved metadata without DOM access",
+          "Collection v4 round-trips source snapshots and interpretation history, including after reload",
+          "All readable exports use existing sanitization; HTML and CSV stay inert",
+          "ZIP packages contain importable original captures, readable exports, inventory and checksums",
+          "Capture cancellation and large input limits yield without altering saved history",
+          "Existing Content UI exposes optional integrity and saved-source replay without another tab",
+          "Reddit capture/replay retains comment parents, authors and valid permalinks"
+        ]
+      }
+    }
+  ],
+  "packageSizes": {
+    "Nous_Source.js": {
+      "beforeBytes": 492702,
+      "afterBytes": 536807,
+      "changeBytes": 44105,
+      "sha256": "17df45d5609a4d50ec1d3ffabe455718b236ee1e0e917de9ce2afe7eb6742d60"
+    },
+    "Nous_Bookmarklet.txt": {
+      "beforeBytes": 475911,
+      "afterBytes": 519132,
+      "changeBytes": 43221,
+      "sha256": "56734923ee68ab58cb427e0f78dcc6887b57ca2303b5b6859334051922376c9a"
+    },
+    "Nous_Preview.html": {
+      "beforeBytes": 985780,
+      "afterBytes": 1073676,
+      "changeBytes": 87896,
+      "sha256": "d5ab5fde09792e4f8a5f175011b99806d549208f3cecc4a33ddfbbdcd8dfb702"
+    },
+    "chrome-extension/nous.js": {
+      "beforeBytes": 493353,
+      "afterBytes": 537458,
+      "changeBytes": 44105,
+      "sha256": "6216c147dce993a899dfdaa99e52a6abb16b5e8594fe1a66d21eb71499042d38"
+    },
+    "chrome-extension/Nous-Chrome.zip": {
+      "beforeBytes": 152006,
+      "afterBytes": 164130,
+      "changeBytes": 12124,
+      "sha256": "4305d6c166b256072534ed00769ba304a574104072c94d127b205205d82649d3"
+    },
+    "ios-safari/Extension/Resources/nous.js": {
+      "beforeBytes": 493353,
+      "afterBytes": 537458,
+      "changeBytes": 44105,
+      "sha256": "6216c147dce993a899dfdaa99e52a6abb16b5e8594fe1a66d21eb71499042d38"
+    }
+  },
+  "packageChecks": {
+    "chrome": "Deterministic ZIP identity/CRC/checksum passed",
+    "nativeResources": "iOS/Chrome engine identity, generated-project checks passed",
+    "safariLauncherChecks": 11,
+    "ipaPackagingFixtureChecks": 8,
+    "unpackedChromeInstallation": "Skipped: administrator policy disables unpacked extensions; no override attempted"
+  },
+  "benchmark": "BENCHMARK.json",
+  "physicalDeviceValidation": "Unverified for 2.6; earlier 2.3 results are historical",
+  "bookmarkletURLChecks": {
+    "environment": "Chromium real javascript: URL navigation, 390 CSS-pixel touch/mobile viewport. This reproduces URL decoding, not physical Safari bookmark storage or Orion UI.",
+    "browser": "156.0.8078.79",
+    "passed": 11,
+    "checks": [
+      "URL normalization and exactly one decode preserve the complete executable source",
+      "Historical raw modulo payload reproduces an actual javascript URL syntax failure",
+      "Historical full unescaped bookmarklet fails before the inspector opens",
+      "installable file opens through actual javascript URL activation without discovery requests",
+      "installable file preserves exact signed video and font URLs for row Copy",
+      "installable file runs worker regex and CSS after URL decoding",
+      "installable file toggles and relaunches through javascript navigation",
+      "preview Copy payload opens through actual javascript URL activation without discovery requests",
+      "preview Copy payload preserves exact signed video and font URLs for row Copy",
+      "preview Copy payload runs worker regex and CSS after URL decoding",
+      "preview Copy payload toggles and relaunches through javascript navigation"
+    ]
+  },
+  "preservation": "PRESERVATION.json",
+  "nativeBuild": "IOS_BUILD.json",
+  "confirmedAndCorrectedRegression": {
+    "issue": "Initial local-source labeling cloned live rows and lost the row-origin WeakMap association, bypassing later privacy rechecks.",
+    "reproduction": "A rendered edited element is marked data-private after extraction; old exported/captured values must be omitted.",
+    "before": "Failed JSON privacy-transition assertion.",
+    "after": "Passed all six Content export formats and capture after retaining live row identity."
+  }
+}
