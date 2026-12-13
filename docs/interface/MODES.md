@@ -23,6 +23,8 @@ The **All** inventory and search still include every discovered resource. Mode s
 2. Select results individually or together. Expand a result for its complete value and source context; URLs remain clickable and can use Peek.
 3. **Copy selected**, **Save selected** into native Content captures, or choose an export format and **Export selected**.
 
+Text-pattern presets initially read **Visible page text**; choose **Manually pasted text** or a local file to supply your own input. Structured/resource presets start with their appropriate existing source. Developer retains its original preset defaults.
+
 Presets remain heuristics backed by the existing bounded engines. Standard can use built-in structured presets without exposing their syntax. It never executes hidden custom rule edits or pipeline stages. All current sources, privacy filters, parser/worker fallbacks and error handling still apply.
 
 ## Switching and persistence
