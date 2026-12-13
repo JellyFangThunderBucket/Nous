@@ -1,3 +1,4 @@
+const developerScript=require('./developer-interface.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright'),root=path.join(__dirname,'..'),fixtures=root+'/tests/fixtures/media',mode=process.env.NOUS_ENTRY||'source';
 const source=fs.readFileSync(root+'/Nous_Source.js','utf8'),core=fs.readFileSync(root+'/media/resolver.js','utf8'),content=fs.readFileSync(root+'/content/engine.js','utf8');
@@ -111,7 +112,7 @@ async function test(name,run){await run();checks.push(name);}
   await test('Player-object sampling bounds serialization before creating JSON text',async()=>{
    const result=await page.evaluate('(()=>{'+scanner+';const el=document.createElement("div");el.setAttribute("data-player","");el.playerConfig={sources:Array.from({length:26},()=>({url:"/"+ "x".repeat(100000)}))};document.body.append(el);const original=JSON.stringify;let largest=0;JSON.stringify=function(...args){const text=original.apply(this,args);largest=Math.max(largest,text.length);return text;};let result;try{result=scanDocument(document,location.href,performance);}finally{JSON.stringify=original;el.remove();}return {largest,limited:result.mediaLimited};})()');assert(result.limited);assert(result.largest<1000000);
   });
-  const beforeLaunch=requests.length;await page.evaluate(entry);
+  const beforeLaunch=requests.length;await page.evaluate(developerScript(entry));
   const q=selector=>page.locator('#nous-bookmarklet '+selector),tab=name=>q('#tabs .tab').filter({hasText:new RegExp('^'+name+'[0-9]+$')});
   await tab('Video').click();
   async function peek(query){await q('#find').fill(query);await q('#items .resource').first().click();await q('.mediapanel').waitFor();}

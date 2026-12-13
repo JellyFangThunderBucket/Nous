@@ -20,7 +20,7 @@ class PackagingTests(unittest.TestCase):
     def setUp(self):
         self.temporary=tempfile.TemporaryDirectory();self.base=Path(self.temporary.name);self.app=self.base/'Nous.app';self.extension=self.app/'PlugIns/NousSafariExtension.appex';self.extension.mkdir(parents=True)
         for name,ext in [(self.app,False),(self.extension,True)]:
-            info={'CFBundleIdentifier':'com.example.nous'+('.SafariExtension' if ext else ''),'CFBundleExecutable':'NousSafariExtension' if ext else 'Nous','CFBundlePackageType':'XPC!' if ext else 'APPL','CFBundleVersion':'1','CFBundleShortVersionString':'2.4.0','MinimumOSVersion':'15.4'}
+            info={'CFBundleIdentifier':'com.example.nous'+('.SafariExtension' if ext else ''),'CFBundleExecutable':'NousSafariExtension' if ext else 'Nous','CFBundlePackageType':'XPC!' if ext else 'APPL','CFBundleVersion':'1','CFBundleShortVersionString':'2.5.0','MinimumOSVersion':'15.4'}
             if ext:info['NSExtension']={'NSExtensionPointIdentifier':'com.apple.Safari.web-extension','NSExtensionPrincipalClass':'NousSafariExtension.SafariWebExtensionHandler'}
             (name/'Info.plist').write_bytes(plistlib.dumps(info));executable=name/info['CFBundleExecutable'];executable.write_bytes(binary());executable.chmod(0o755)
         for child in (ROOT/'ios-safari/Extension/Resources').iterdir():

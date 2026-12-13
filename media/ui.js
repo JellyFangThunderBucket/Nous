@@ -31,7 +31,7 @@
     function message(text){if(current()){info.textContent=text;status(text);}}
     function details(value){if(current()){metadata.textContent=JSON.stringify(value,null,2);entry.mediaInspection={...value,inspectedAt:new Date().toISOString()};}}
     function button(label,fn){const node=document.createElement('button');node.className='actionpill';node.textContent=label;node.onclick=fn;actions.append(node);return node;}
-    const sourceButton=button('Sources',()=>{if(work.text&&current())setSourcesView(true,true,{text:work.text,url:entry.inline?'Embedded media':work.result?.url||entry.value});});sourceButton.disabled=true;sourceButton.hidden=!preferences.visibility.sourcestab;
+    const sourceButton=button('Sources',()=>{if(work.text&&current())setSourcesView(true,true,{text:work.text,url:entry.inline?'Embedded media':work.result?.url||entry.value});});sourceButton.dataset.nousFeature='sources';sourceButton.disabled=true;sourceButton.hidden=!preferences.visibility.sourcestab;
     const copyButton=button('Copy details',()=>{const core=contentCore(),context=contentContext(),url=entry.mediaPageUrl||context.url,rows=core.resourceRecords([entry],{...context,url,doc:context.url===url?context.doc:null,resourceSourceUrl:url});for(const row of rows)row.sourceDocumentUrl=entry.mediaDocumentUrl||row.sourceDocumentUrl;copyText(core.exportData(rows,'json',{includeTechnical:true}));});
     copyButton.title='Copy sanitized inspection details; URL Copy remains exact';
     async function run(control,read){

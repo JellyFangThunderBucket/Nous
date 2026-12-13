@@ -12,6 +12,7 @@ on:
       - 'media/**'
       - 'workbench/**'
       - 'themes/**'
+      - 'interface/**'
       - 'THIRD_PARTY_NOTICES.txt'
       - 'chrome-extension/build.cjs'
       - 'tests/ios-safari*'
@@ -36,6 +37,7 @@ jobs:
           node build.cjs
           node ios-safari/build.cjs --check
           python3 ios-safari/generate-project.py --check
+          node tests/interface-modes.cjs
           node tests/ios-safari.cjs
           python3 tests/ios-safari-package.py
       - name: Build the iOS app and embedded Safari extension

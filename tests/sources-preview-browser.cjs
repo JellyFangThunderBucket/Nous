@@ -1,3 +1,4 @@
+const developerScript=require('./developer-interface.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright');
 const root=path.join(__dirname,'..');
@@ -30,7 +31,7 @@ const server=http.createServer((req,res)=>{
    await page.goto(address+'/fixture');
    await page.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copiedHTML=text;}}});});
    await page.evaluate(()=>{window.customConstructions=0;customElements.define('source-fixture-element',class extends HTMLElement{constructor(){super();window.customConstructions++;}});document.body.append(document.createElement('source-fixture-element'));});
-   await page.evaluate(source);
+   await page.evaluate(developerScript(source));
    const q=s=>page.locator('#nous-bookmarklet '+s);
    const open=async text=>{await q('#tabs .tab').filter({hasText:/^All\d+$/}).click();await q('#find').fill(text);await q('#items .resource').first().click();};
    const originalSize=await q('.sheet').boundingBox();
@@ -68,9 +69,9 @@ const server=http.createServer((req,res)=>{
    await open('Slow denied frame');await q('#previewfoot').filter({hasText:/Reading text preview/}).waitFor();await open('Working frame');await page.waitForTimeout(900);assert.equal(await q('#previewcanvas .plainpreview').count(),0);
    await open('Unavailable frame');await q('#previewfoot').filter({hasText:/Preview blocked or unavailable/}).waitFor();
    await open('Oversized frame');await q('#previewfoot').filter({hasText:/Page too large/}).waitFor();
-   await q('#close').click();assert.equal(await page.locator('#nous-bookmarklet').count(),0);await page.evaluate(source);await q('#sourcestab').click();assert(await q('#sourcespanel').isVisible());await q('#close').click();
+   await q('#close').click();assert.equal(await page.locator('#nous-bookmarklet').count(),0);await page.evaluate(developerScript(source));await q('#sourcestab').click();assert(await q('#sourcespanel').isVisible());await q('#close').click();
    assert.deepEqual(errors,[]);await page.close();
-   const csp=await browser.newPage({viewport:{width,height:844}});await csp.goto(address+'/csp');await csp.evaluate(source);
+   const csp=await browser.newPage({viewport:{width,height:844}});await csp.goto(address+'/csp');await csp.evaluate(developerScript(source));
    const cq=s=>csp.locator('#nous-bookmarklet '+s);await cq('#find').fill('Denied frame');await cq('#items .resource').first().click();await cq('#previewfoot').filter({hasText:/Read-only text preview/}).waitFor();
    assert.match(await cq('#previewcanvas .plainpreview').innerText(),/Safe readable page/);
    await cq('#find').fill('Cross origin frame');await cq('#items .resource').first().click();await cq('#previewfoot').filter({hasText:/If blocked, use Open|This site blocks the embedded preview/}).waitFor();assert.equal(await cq('#previewcanvas .plainpreview').count(),0);

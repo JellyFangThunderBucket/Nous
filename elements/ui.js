@@ -96,6 +96,7 @@
     return {open,syncContext(){if(active&&!model?.snapshot&&contextDocument!==contentContext().doc)open();},hide(){active=false;q('options').open=false;stopPick();offAll();ring.hidden=true;if(model?.snapshot){model.destroy();model=null;selected=null;tree.replaceChildren();rowNodes.clear();rowList=[];matches=[];expandQueue=[];expandSource=null;q('crumbs').replaceChildren();q('selected').textContent='Select an element';q('attributes').textContent='';q('styles').textContent='';}},destroy(){active=false;sheetWatch?.disconnect();stopPick();offAll();model?.destroy();model=null;selected=null;matches=[];rowNodes.clear();rowList=[];tree.replaceChildren();ring.remove();pickbar.remove();},isPicking:()=>picking,cancelPick:stopPick};
   }
   function setElementsView(open,source=null){
+    if(open&&!interfaceVisible('elements'))return;
     if(open&&!preferences.visibility.elementstab){note('Elements is hidden in Settings.');return;}
     if(open){if(workbenchOpen)setWorkbenchView(false,false);if(contentOpen)setContentView(false,false);if(sourcesOpen)setSourcesView(false,false);if(settingsOpen)setSettingsView(false,false);if(revealSession)endReveal(false);if(previewActive&&(currentScan?.mode==='host'||peekFrame!==inspectedFrame))closePreview();if(!elementsController)elementsController=createElementsController();}
     if(open&&!elementsOpen)elementsReturnScroll=$('#items').scrollTop;

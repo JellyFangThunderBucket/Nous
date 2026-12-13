@@ -7,7 +7,7 @@ function setup(stored=null,blocked=false){
  const nodes=new Map(),node=()=>({hidden:false,checked:false,value:'',textContent:'',dataset:{},style:{setProperty(){}},classList:{toggle(){}},setAttribute(){}});
  const state=vm.createContext({window:{localStorage:{getItem(){if(blocked)throw Error('blocked');return stored;},setItem(k,v){if(blocked)throw Error('blocked');state.saved=JSON.parse(v);}}},
   tabs:new Map(['All','Links','Frames'].map(name=>[name,{button:node()}])),category:'All',elementsOpen:false,setElementsView(open){state.elementsOpen=open;},peekFrame:null,mini:false,previewActive:false,
-  $:key=>{if(!nodes.has(key))nodes.set(key,node());return nodes.get(key);},render(){state.rendered=(state.rendered||0)+1;},layout(){},
+  $:key=>{if(!nodes.has(key))nodes.set(key,node());return nodes.get(key);},applyInterfaceMode(){},render(){state.rendered=(state.rendered||0)+1;},layout(){},
   toggleMini(){state.mini=!state.mini;},closePreview(){state.previewActive=false;},mainHeight:400,previewHeight:250,vh:()=>844});
  vm.runInContext(section,state);return {state,nodes,run:code=>vm.runInContext(code,state)};
 }
@@ -27,6 +27,6 @@ f.run("changeVisibility('All',false);changeVisibility('close',false)");assert(!f
 f.state.mini=true;f.run("changeVisibility('minimize',false)");assert(!f.state.mini);checks++;
 for(let i=0;i<100;i++)f.run(`changeVisibility('previewcopy',${i%2===0})`);assert.equal(f.state.saved.visibility.previewcopy,false);checks++;
 f.run('preferences={...DEFAULTS};applyPreferences();syncSettings();savePreferences()');assert(keys.every(k=>f.state.saved.visibility[k]===true));checks++;
-assert.equal(f.run('DEFAULTS.visibility.scan'),true);assert.equal(f.run('DEFAULTS.theme'),'light');assert.equal(f.run('DEFAULTS.wrapUrls'),false);checks++;
+assert.equal(f.run('DEFAULTS.visibility.scan'),true);assert.equal(f.run('DEFAULTS.interfaceMode'),'standard');assert.equal(setup(JSON.stringify({interfaceMode:'pro'})).run('preferences.interfaceMode'),'standard');assert.equal(setup(JSON.stringify({interfaceMode:'developer'})).run('preferences.interfaceMode'),'developer');assert.equal(f.run('DEFAULTS.theme'),'light');assert.equal(f.run('DEFAULTS.wrapUrls'),false);checks++;
 const noStorage=setup(null,true);noStorage.run("changeVisibility('copy',false)");assert(noStorage.nodes.get('#copy').hidden);assert.match(noStorage.nodes.get('#settingsnote').textContent,/unavailable/);checks++;
 console.log(`Passed ${checks} Personalize preference checks: migration, sanitization, conditional controls, empty toolbar, critical actions, rapid changes, reset and unavailable storage.`);
