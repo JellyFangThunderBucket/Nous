@@ -1,0 +1,59 @@
+{
+  "schema": "nous.live-workspace.checksums/1",
+  "runtimeCommit": "7b5a56eeb5335b52098eb698baf0a433d69b91dd",
+  "files": {
+    "Nous_Source.js": {
+      "beforeBytes": 492702,
+      "afterBytes": 536807,
+      "changeBytes": 44105,
+      "sha256": "17df45d5609a4d50ec1d3ffabe455718b236ee1e0e917de9ce2afe7eb6742d60"
+    },
+    "Nous_Bookmarklet.txt": {
+      "beforeBytes": 475911,
+      "afterBytes": 519132,
+      "changeBytes": 43221,
+      "sha256": "56734923ee68ab58cb427e0f78dcc6887b57ca2303b5b6859334051922376c9a"
+    },
+    "Nous_Preview.html": {
+      "beforeBytes": 985780,
+      "afterBytes": 1073676,
+      "changeBytes": 87896,
+      "sha256": "d5ab5fde09792e4f8a5f175011b99806d549208f3cecc4a33ddfbbdcd8dfb702"
+    },
+    "chrome-extension/nous.js": {
+      "beforeBytes": 493353,
+      "afterBytes": 537458,
+      "changeBytes": 44105,
+      "sha256": "6216c147dce993a899dfdaa99e52a6abb16b5e8594fe1a66d21eb71499042d38"
+    },
+    "chrome-extension/Nous-Chrome.zip": {
+      "beforeBytes": 152006,
+      "afterBytes": 164130,
+      "changeBytes": 12124,
+      "sha256": "4305d6c166b256072534ed00769ba304a574104072c94d127b205205d82649d3"
+    },
+    "ios-safari/Extension/Resources/nous.js": {
+      "beforeBytes": 493353,
+      "afterBytes": 537458,
+      "changeBytes": 44105,
+      "sha256": "6216c147dce993a899dfdaa99e52a6abb16b5e8594fe1a66d21eb71499042d38"
+    }
+  },
+  "nativeIPA": {
+    "beforeBytes": 235387,
+    "afterBytes": 247539,
+    "changeBytes": 12152,
+    "sha256": "ad57affb9ee49cc41793e7628ac09f31824ee623dc8074cc05b174006e59b3fa",
+    "artifact": "https://github.com/JellyFangThunderBucket/Nous/actions/runs/49164689923/artifacts/16697552472",
+    "verification": "macOS CI package validator; see IOS_BUILD.json"
+  },
+  "artifactZIP": {
+    "name": "Nous-unsigned-iOS",
+    "id": 16697552472,
+    "url": "https://github.com/JellyFangThunderBucket/Nous/actions/runs/49164689923/artifacts/16697552472",
+    "zipBytes": 244304,
+    "zipSHA256": "683ccd33078c8f7c4bd277251579d6efef5d24cd5d19ae74f234daa0d860c80b",
+    "retentionDays": 30,
+    "downloadReferenceRetrieved": true
+  }
+}
