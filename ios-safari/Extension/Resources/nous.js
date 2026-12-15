@@ -1,4 +1,4 @@
-/* Generated from Nous_Source.js; sha256: c6a64ded13a97e33f63190e697fc6aeef2b20d7803c99d4f66b0fb417e07b48e. Do not edit. */
+/* Generated from Nous_Source.js; sha256: 54a89cba4fe0ca96d0cf4f15d35b4e44cd23d48eaa010839d70320b7123b7b02. Do not edit. */
 (() => {
   const id='nous-bookmarklet',previous=document.getElementById(id);
   try{
@@ -450,10 +450,12 @@ SOFTWARE.
     .pagecontext{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:ns-resize;gap:4px}.pagecontext .developermode{margin-left:0}.pagecontext .headerutility{width:34px;height:44px;min-height:44px;color:var(--muted);touch-action:manipulation}.pagecontext .headerutility[aria-pressed=true],.pagecontext .headerutility[aria-expanded=true]{color:var(--accent-ink);background:var(--accent-soft)}
     .sheet{z-index:1}.inspectionshield{position:absolute;inset:0;z-index:0;pointer-events:auto;touch-action:none;background:transparent;-webkit-user-select:none;user-select:none}.grab{position:relative}.grab[data-snap]::after{content:attr(data-snap);position:absolute;right:10px;color:var(--accent-ink);font-size:9px;font-variant-numeric:tabular-nums}.frame-snapping{transition:height .1s ease-out,bottom .1s ease-out}.dock.dragging *{-webkit-user-select:none!important;user-select:none!important}.dock.dragging .sheet,.dock.dragging .preview{pointer-events:none}.dragshield{overscroll-behavior:none;-webkit-user-select:none;user-select:none}
     .notespanel{position:absolute;z-index:5;pointer-events:auto;display:flex;flex-direction:column;min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:var(--surface,#f6f9f7);color:var(--text);box-shadow:0 4px 16px #0002;font:11px/1.4 -apple-system,BlinkMacSystemFont,sans-serif}.notesheading{display:flex;align-items:center;gap:6px;padding:0 4px 0 8px;min-height:40px;border-bottom:1px solid var(--line);flex:none}.notesmark{display:grid;place-items:center;width:22px;height:22px;border-radius:5px;background:var(--mint);color:#16352f;flex:none}.notesmark svg{width:20px;height:20px}.notesheading strong{white-space:nowrap}.notesheading small{max-height:40px;overflow:auto;font-size:9px;flex:1;min-width:0;color:var(--muted);line-height:1.25;overflow-wrap:anywhere}.notesheading small[data-status=warning]{color:#805800}.dock[data-theme=dark] .notesheading small[data-status=warning]{color:#ffe2a3}.dock[data-theme=dracula] .notesheading small[data-status=warning]{color:#f1fa8c}.notespanel .iconbutton{width:32px;height:40px;min-height:40px;color:var(--muted)}.notesvolumes,.notespages{display:flex;align-items:center;gap:3px;padding:0 4px;flex:none}.notesvolumes{border-bottom:1px solid var(--line)}.notespages{border-top:1px solid var(--line)}.notespanel input,.notespanel select{font:16px -apple-system,sans-serif;min-width:0;max-width:100%;border:0;color:var(--text);background:var(--surface,#f6f9f7);padding:4px;border-radius:2px}.notesvolumes select,.notesvolumes input{flex:1;width:80px}.notespages select{width:105px;flex:1}.notespages small{color:var(--muted);white-space:nowrap;font-size:9px}.notespanel textarea{display:block;flex:1;min-height:48px;resize:none;width:100%;border:0;margin:0;padding:8px;background:transparent;color:var(--text);font:16px/1.45 -apple-system,sans-serif;outline:none;user-select:text;-webkit-user-select:text;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.notespanel textarea:focus{box-shadow:inset 0 0 0 1px var(--accent)}.notespanel textarea::placeholder{color:var(--muted)}.dock[data-theme=dark] .notespanel,.dock[data-theme=dark] .notespanel select,.dock[data-theme=dark] .notespanel input{background:#202b24}
-    .dock[data-interface=developer] .sheet.micro:not(.has-history):not(.minimized)>.pagecontext{top:8px}.sheet.micro .grab{min-height:16px;height:16px}.sheet.micro .elementstree{min-height:0}.sheet.micro>.tools{min-height:30px}.sheet.micro .tool{min-height:30px}
+    .dock[data-interface=developer] .sheet.micro:not(.has-history):not(.minimized)>.pagecontext{top:8px}.dock[data-interface=developer] .sheet.micro .grab{min-height:16px;height:16px}.dock[data-interface=developer] .sheet.micro .elementstree{min-height:0}.dock[data-interface=developer] .sheet.micro>.tools{min-height:30px}.dock[data-interface=developer] .sheet.micro .tool{min-height:30px}
     @media(max-width:389px){.dock[data-interface=developer] .pagecontext .totalpill{display:none}.dock[data-interface=developer] .pagecontext .dot{display:none}}@media(max-height:520px){.notespanel{max-height:calc(100% - 16px)}}
 
-    @media(max-width:359px){.dock[data-interface=developer] .sheet.micro:not(.minimized)>.pagecontext{position:static;min-height:44px;padding:0 5px;border-bottom:1px solid var(--line);background:var(--surface,#f6f9f7)}.dock[data-interface=developer] .sheet.micro:not(.minimized) .brandblock{visibility:visible}.sheet.micro .grab{display:none}.sheet.micro .bar{min-height:34px;padding-bottom:0}.sheet.micro .brandtag{display:none}.sheet.micro .tool{min-height:28px}.sheet.micro>.tools{min-height:28px}.sheet.micro .searchline{padding-top:3px;padding-bottom:3px}.sheet.micro .searchbox{height:32px}.sheet.micro .tab,.sheet.micro .settingstab{min-height:32px}.sheet.micro .tabs{min-height:33px}}
+    @media(max-width:359px){.dock[data-interface=developer] .sheet.micro:not(.minimized)>.pagecontext{position:static;min-height:44px;padding:0 5px;border-bottom:1px solid var(--line);background:var(--surface,#f6f9f7)}.dock[data-interface=developer] .sheet.micro:not(.minimized) .brandblock{visibility:visible}.dock[data-interface=developer] .sheet.micro .grab{display:none}.dock[data-interface=developer] .sheet.micro .bar{min-height:34px;padding-bottom:0}.dock[data-interface=developer] .sheet.micro .brandtag{display:none}.dock[data-interface=developer] .sheet.micro .tool{min-height:28px}.dock[data-interface=developer] .sheet.micro>.tools{min-height:28px}.dock[data-interface=developer] .sheet.micro .searchline{padding-top:3px;padding-bottom:3px}.dock[data-interface=developer] .sheet.micro .searchbox{height:32px}.dock[data-interface=developer] .sheet.micro .tab,.dock[data-interface=developer] .sheet.micro .settingstab{min-height:32px}.dock[data-interface=developer] .sheet.micro .tabs{min-height:33px}}
+
+    .dock.page-locked .sheet,.dock.page-locked .preview,.dock.page-locked .notespanel,.dock.page-locked .tools,.dock.page-locked .tabstrip{overscroll-behavior:contain}
   /* NOUS_INTERFACE_STYLE_END */
     ${interfaceFeatures.css()}
   </style>
@@ -777,7 +779,7 @@ SOFTWARE.
     host.style.setProperty('top',top+'px','important');host.style.setProperty('left',left+'px','important');
     host.style.setProperty('right','auto','important');host.style.setProperty('bottom','auto','important');
     host.style.setProperty('height',H+'px','important');host.style.setProperty('width',(viewport?viewport.width:window.innerWidth)+'px','important');
-    const boundedHeight=clamp(mainHeight,Math.min(180,H-12),H-12);
+    const boundedHeight=clamp(mainHeight,Math.min(preferences.interfaceMode==='developer'?180:280,H-12),H-12);
     let upper=boundedHeight;
     if(previewActive&&!mini){
       const available=H-12;
@@ -858,7 +860,14 @@ function createNousNotebook(win){
 function createNousInspectionLock(options){
   const win=options.window,shield=options.shield,host=options.host;let life=null,locked=false;
   const owns=event=>{const path=event.composedPath();return path.includes(host)&&!path.includes(shield);};
-  function block(event){if(!locked||owns(event))return;if(event.type==='keydown'&&event.key==='Escape')set(false);if(options.isPicking?.()&&((win.PointerEvent&&event.type==='pointerdown')||(!win.PointerEvent&&event.type==='touchstart'))){const touch=event.touches?.[0]||event;options.pick?.(targetAtPoint(touch.clientX,touch.clientY));}if(event.cancelable)event.preventDefault();event.stopImmediatePropagation();if(locked&&['focusin','keydown','beforeinput'].includes(event.type))options.focus?.();}
+  function canScroll(event){
+    const keys={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],PageUp:[0,-1],PageDown:[0,1],Home:[0,-1],End:[0,1],' ':[0,event.shiftKey?-1:1]},[dx,dy]=event.type==='wheel'?(event.shiftKey?[event.deltaY,event.deltaX]:[event.deltaX,event.deltaY]):keys[event.key]||[0,0];
+    for(const node of event.composedPath().slice(0,40)){if(node===host)break;if(node?.nodeType!==1)continue;let css;try{css=win.getComputedStyle(node);}catch{return false;}if(dy&&/auto|scroll/.test(css.overflowY)&&(dy<0?node.scrollTop>0:node.scrollTop+node.clientHeight<node.scrollHeight-1))return true;if(dx&&/auto|scroll/.test(css.overflowX)&&(dx<0?node.scrollLeft>0:node.scrollLeft+node.clientWidth<node.scrollWidth-1))return true;}return false;
+  }
+  function block(event){
+    if(!locked)return;if(owns(event)){const target=event.composedPath()[0],tag=target?.localName,editing=tag==='textarea'||tag==='select'||tag==='input'&&!['checkbox','radio','button','submit'].includes(target.type),spaceControl=event.key===' '&&(target?.closest?.('button,[role="button"]')||tag==='input');if((event.type==='wheel'&&!event.ctrlKey&&!canScroll(event))||(event.type==='keydown'&&!editing&&!spaceControl&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','PageUp','PageDown','Home','End',' '].includes(event.key)&&!canScroll(event))){if(event.cancelable)event.preventDefault();}return;}
+    if(event.type==='keydown'&&event.key==='Escape')set(false);if(options.isPicking?.()&&((win.PointerEvent&&event.type==='pointerdown')||(!win.PointerEvent&&event.type==='touchstart'))){const touch=event.touches?.[0]||event;options.pick?.(targetAtPoint(touch.clientX,touch.clientY));}if(event.cancelable)event.preventDefault();event.stopImmediatePropagation();if(locked&&['focusin','keydown','beforeinput'].includes(event.type))options.focus?.();
+  }
   function targetAtPoint(x,y){
     if(!Number.isFinite(x)||!Number.isFinite(y))return null;let doc=win.document,node=doc.elementsFromPoint(x,y).find(n=>n!==host);for(let depth=0;node&&depth<8;depth++){
       const shadow=node.shadowRoot;let deeper;try{deeper=shadow?.elementFromPoint?.(x,y);}catch{}if(deeper&&deeper!==node){node=deeper;continue;}
@@ -891,7 +900,7 @@ function createNousInspectionLock(options){
     if(!interfaceVisible('elements')&&elementsOpen)setElementsView(false);
     if(!interfaceVisible('sources')&&sourcesOpen)setSourcesView(false,true,null,true);
     if(!interfaceVisible('technical')&&['Scripts','Frames','Metadata','Network'].includes(category)){category='All';render();}
-    applyInterfaceMode();savePreferences();
+    applyInterfaceMode();layout();savePreferences();
     note((next==='developer'?'Developer mode on. All tools available.':'Standard mode. Advanced controls hidden; data retained.')+(storageAvailable?'':' Preference could not be saved on this website.'));
   }
   function initializeInterface(){
@@ -4330,7 +4339,7 @@ function createNousMedia(options={}){
     const consume=event=>{if(event.cancelable)event.preventDefault();event.stopImmediatePropagation();};
     const blocked=event=>{const target=event.composedPath?.()[0]||event.target;return target?.closest?.('button,input,select,a,textarea,label,summary,[role="button"],[contenteditable]:not([contenteditable="false"])');};
     const peek=()=>previewActive&&!mini?(parseFloat(viewer.style.height)||previewHeight):0;
-    function bounds(){const H=vh(),other=kind==='main'?peek():Math.min(260,H*.40),min=kind==='preview'?Math.min(150,H*.35):peek()?Math.min(260,H*.40):Math.min(180,H-12),max=H-12-other;return {min:Math.min(min,max),max};}
+    function bounds(){const H=vh(),other=kind==='main'?peek():Math.min(260,H*.40),min=kind==='preview'?Math.min(150,H*.35):peek()?Math.min(260,H*.40):Math.min(preferences.interfaceMode==='developer'?180:280,H-12),max=H-12-other;return {min:Math.min(min,max),max};}
     const shown=()=>parseFloat((kind==='preview'?viewer:sheet).style.height)||(kind==='preview'?previewHeight:mainHeight);
     function assign(value){const b=bounds(),next=clamp(value,b.min,b.max);if(kind==='preview')previewHeight=next;else{mainHeight=next+peek();full=false;}}
     function snap(value){const b=bounds(),H=vh(),marks=[...[25,50,75].map(n=>({height:H*n/100,label:n+'%'})),{height:b.max,label:'Max'}].filter(mark=>mark.height>=b.min&&mark.height<=b.max),nearest=marks.sort((a,b)=>Math.abs(a.height-value)-Math.abs(b.height-value))[0];return nearest&&Math.abs(nearest.height-value)<=Math.min(14,Math.max(6,H*.012))?nearest:null;}

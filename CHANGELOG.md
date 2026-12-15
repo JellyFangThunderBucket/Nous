@@ -1,3 +1,10 @@
+# Nous 2.6.1 — Developer interface refinements
+
+- Make the non-interactive brand/header and source/status row usable resize surfaces; protect controls, coalesce movement into animation frames, suspend Nous live observation/rendering during gestures, add gentle release snaps and retain deliberate heights across temporary viewport and advanced-view changes.
+- Add Developer-only Nous Notes beside the mode switch: a compact plain-text dropdown with numbered pages, named volumes, bounded per-site storage and automatic saving. Preserve unsaved drafts when storage is unavailable or changed elsewhere; exclude the notebook from captures and Sources.
+- Add temporary Inspection Lock with a transparent page shield, instant unlock and keyboard-focus protection. Keep Nous controls, scrolling and Elements picking available; release the lock on Standard mode, minimize or Close.
+- Preserve existing workflows, themes, permissions, captures and exports. Rebuild bookmarklet, preview, Chromium/Orion ZIP and iOS Safari resources/IPA at 2.6.1; see [usage and actual verification](docs/interface/REFINEMENTS.md).
+
 # Nous 2.6 — Live Workspace
 
 - Extend Developer Elements with explicit text, child HTML, attribute and inline CSS editing, element duplication/removal, Undo/Redo, conflict-aware Reset and exportable JSON modification history. Standard remains the default and saved captures remain read-only.

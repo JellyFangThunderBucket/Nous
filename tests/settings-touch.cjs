@@ -50,7 +50,7 @@ function setup(pointer=true,kind='main'){
  if(pointer)win.PointerEvent=function(){};
  const dock=new Target(),shield=new Target(),context=new Target();shield.hidden=true;const sheet=new Target(),viewer=new Target();sheet.style.height='480px';viewer.style.height='270px';let rafs=new Map(),rafId=0;win.requestAnimationFrame=fn=>{const id=++rafId;rafs.set(id,fn);return id;};win.cancelAnimationFrame=id=>rafs.delete(id);
  const c=vm.createContext({
- controller,window:win,AbortController,mainHeight:480,previewHeight:270,previewActive:kind==='preview',mini:false,closed:false,frameDragging:false,full:false,remembered:[],layouts:0,handle,title,sheet,viewer,vh:()=>800,clamp:(n,min,max)=>Math.max(min,Math.min(n,max)),later:fn=>{fn();return 1;},setFrameDragging:value=>{c.frameDragging=value;},
+ controller,window:win,AbortController,preferences:{interfaceMode:'developer'},mainHeight:480,previewHeight:270,previewActive:kind==='preview',mini:false,closed:false,frameDragging:false,full:false,remembered:[],layouts:0,handle,title,sheet,viewer,vh:()=>800,clamp:(n,min,max)=>Math.max(min,Math.min(n,max)),later:fn=>{fn();return 1;},setFrameDragging:value=>{c.frameDragging=value;},
  $:selector=>selector==='.dock'?dock:selector==='.pagecontext'?context:shield,
  on:(target,event,fn,opts={})=>target.addEventListener(event,fn,{...opts,signal:controller.signal}),
  layout(){c.layouts++;sheet.style.height=(c.previewActive?c.mainHeight-c.previewHeight:c.mainHeight)+'px';viewer.style.height=c.previewHeight+'px';},rememberPanelSize:kind=>c.remembered.push(kind)

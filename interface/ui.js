@@ -14,7 +14,7 @@
     if(!interfaceVisible('elements')&&elementsOpen)setElementsView(false);
     if(!interfaceVisible('sources')&&sourcesOpen)setSourcesView(false,true,null,true);
     if(!interfaceVisible('technical')&&['Scripts','Frames','Metadata','Network'].includes(category)){category='All';render();}
-    applyInterfaceMode();savePreferences();
+    applyInterfaceMode();layout();savePreferences();
     note((next==='developer'?'Developer mode on. All tools available.':'Standard mode. Advanced controls hidden; data retained.')+(storageAvailable?'':' Preference could not be saved on this website.'));
   }
   function initializeInterface(){
