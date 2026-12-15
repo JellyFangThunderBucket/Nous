@@ -1,7 +1,14 @@
 name: iOS Safari unsigned IPA
 on:
   workflow_dispatch:
+    inputs:
+      release_run_id:
+        description: 'Optional: publish an existing successful main build (requires its matching version tag)'
+        required: false
+        type: string
   push:
+    branches: ['**']
+    tags: ['v*']
     paths:
       - 'ios-safari/**'
       - 'Nous_Source.js'
@@ -25,6 +32,7 @@ concurrency:
 jobs:
   build:
     name: Build unsigned Nous.ipa
+    if: ${{ inputs.release_run_id == '' }}
     runs-on: macos-15
     timeout-minutes: 25
     steps:
@@ -40,6 +48,7 @@ jobs:
           node tests/interface-modes.cjs
           node tests/ios-safari.cjs
           python3 tests/ios-safari-package.py
+          python3 tests/ios-safari-release.py
       - name: Build the iOS app and embedded Safari extension
         env:
           NOUS_IOS_BUILD_ROOT: ${{ runner.temp }}/Nous-iOS-build
@@ -63,3 +72,43 @@ jobs:
           path: ${{ runner.temp }}/Nous-iOS-build/xcodebuild.log
           if-no-files-found: ignore
           retention-days: 7
+  release:
+    name: Publish unsigned IPA release assets
+    needs: build
+    if: ${{ !cancelled() && (needs.build.result == 'success' || needs.build.result == 'skipped') && (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_run_id != '')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SOURCE_RUN_ID: ${{ inputs.release_run_id || github.run_id }}
+      RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the compiled IPA, without rebuilding it
+        uses: actions/download-artifact@v4
+        with:
+          name: Nous-unsigned-iOS
+          run-id: ${{ env.SOURCE_RUN_ID }}
+          github-token: ${{ github.token }}
+          path: release
+      - name: Validate provenance, version, native bundles and checksum
+        run: python3 ios-safari/release.py --directory release --run-id "$SOURCE_RUN_ID" --tag "$RELEASE_TAG"
+      - name: Attach actual IPA and checksum, then publish
+        run: |
+          RELEASE_TAG="$(cat release/RELEASE_TAG)"
+          if gh release view "$RELEASE_TAG" --json isDraft --jq '.isDraft' > release/draft-state; then
+            test "$(cat release/draft-state)" = true || { echo 'An already published release will not be overwritten.'; exit 1; }
+          else
+            gh release create "$RELEASE_TAG" --verify-tag --draft --title "Nous $RELEASE_TAG" --notes-file release/RELEASE_NOTES.md
+          fi
+          gh release upload "$RELEASE_TAG" release/Nous.ipa release/Nous.ipa.sha256 --clobber
+          gh release download "$RELEASE_TAG" --pattern Nous.ipa --pattern Nous.ipa.sha256 --dir release/verify-draft
+          (cd release/verify-draft && sha256sum -c Nous.ipa.sha256)
+          gh release edit "$RELEASE_TAG" --draft=false --latest --notes-file release/RELEASE_NOTES.md
+          gh release download "$RELEASE_TAG" --pattern Nous.ipa --pattern Nous.ipa.sha256 --dir release/verify-published
+          (cd release/verify-published && sha256sum -c Nous.ipa.sha256)
+          gh release view "$RELEASE_TAG" --json url,tagName,isDraft,assets

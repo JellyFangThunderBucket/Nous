@@ -4,6 +4,8 @@ A minimal SwiftUI iOS app embeds a Manifest V3 Safari Web Extension. After signi
 
 ## Download and build
 
+Published versions provide **[Nous.ipa directly under Releases](https://github.com/JellyFangThunderBucket/Nous/releases/latest)**, plus `Nous.ipa.sha256`; no enclosing artifact ZIP is needed. Verify the checksum before signing. Both native bundles still require compatible signing/provisioning.
+
 GitHub Actions → **iOS Safari unsigned IPA** → successful run → **Artifacts → Nous-unsigned-iOS**. Extract the downloaded ZIP to get `Nous.ipa`, `Nous.ipa.sha256` and `Nous-build.json`. This is a device build, not an iOS Simulator app. Verify the checksum with `shasum -a 256 -c Nous.ipa.sha256` before signing; signing changes the IPA's checksum.
 
 On a Mac with Xcode, build the same unsigned package:
@@ -14,6 +16,12 @@ node build.cjs
 ```
 
 Output: `ios-safari/dist/Nous.ipa`. To sign in Xcode, open `ios-safari/Nous.xcodeproj`, scheme **Nous**, select your team for both targets and set `NOUS_BUNDLE_IDENTIFIER` to an available app identifier. No XcodeGen, CocoaPods, Swift package or backend is required. The checked-in project can be verified with `python3 ios-safari/generate-project.py --check`.
+
+## Version-tag releases
+
+The existing workflow still builds and uploads Actions artifacts for matching branch pushes and ordinary manual runs. Stable `vMAJOR.MINOR.PATCH` tags additionally compile the same app/extension and publish the actual `Nous.ipa` and checksum as release assets. Push the version tag after its matching app/extension version is on main; the tag must point into main history. The publisher verifies the native bundles, CRC, SHA-256, exact build commit and tagged engine hash before creating a draft, uploading/verifying both assets, then publishing. Existing published releases are not overwritten. Only the release job receives `contents: write`; ordinary builds retain read access. No signing credentials are added.
+
+To publish an already compiled successful main build without rebuilding it: create its matching version tag, then run **iOS Safari unsigned IPA → Run workflow** with `release_run_id` set to that main run's numeric ID. Leave it empty for a normal build. The version comes from the compiled package; tag, run commit and engine hash must match exactly. The workflow downloads the Actions artifact internally but attaches its IPA/checksum individually to Releases. Both draft and published asset downloads are checked against the original checksum. Release notes use that version's existing changelog entry and retain signing instructions.
 
 ## Third-party signing and installation
 
