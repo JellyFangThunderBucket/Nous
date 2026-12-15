@@ -445,13 +445,14 @@ SOFTWARE.
     .dock[data-theme=light][data-accent=mint] :is(.item,.settingrow,.contentrecord,.wb-row,.tool,.tab,.settingstab){border-color:var(--line-soft)}
     .dock[data-theme=light][data-accent=mint] :is(.searchbox,.actionpill,.more,.settingrow select,.notespanel,.copycard,.contentexportcard){border-color:var(--control-line)}
     .dock[data-theme=light][data-accent=mint] :is(.label,.peektitle strong,.settingrow,.empty strong,.plainpreview){color:var(--text)}
-    .dock[data-theme=light][data-accent=mint] :is(.brandtag,.iconbutton,.tool,.tab,.val,.eyebrow,.statecaption,.footbrand,.settingsgroup,.settingsbottom p,.peektitle small,.previewaddress span,.previewfoot,.empty,#hint,.tab .num){color:var(--muted)}
+    .dock[data-theme=light][data-accent=mint] :is(.brandtag,.iconbutton,.tool,.tab,.pagecontext,.listhead,.searchbox,.previewaddress>.icon,.val,.eyebrow,.statecaption,.footbrand,.settingsgroup,.settingsbottom p,.peektitle small,.previewaddress span,.previewfoot,.empty,#hint,.tab .num){color:var(--muted)}
     .dock[data-theme=light][data-accent=mint] :is(.totalpill,.miniicon,.peekmark,.copyitem,.actionpill,.more){color:var(--accent-ink)}
     .dock[data-theme=light][data-accent=mint] .tab.active{color:var(--accent-ink);background:var(--surface);border-bottom-color:var(--accent)}
     .dock[data-theme=light][data-accent=mint] .item.selected{background:var(--accent-soft);border-left-color:var(--accent)}
     @media(hover:hover){.dock[data-theme=light][data-accent=mint] .item:not(.selected):hover,.dock[data-theme=light][data-accent=mint] :is(button.tool,button.iconbutton):hover:not([aria-pressed=true]):not([aria-expanded=true]):not(.press-feedback){background:var(--hover-soft)}}
     .dock[data-theme=light][data-accent=mint] .grab::before{background:var(--control-line)}
     .dock[data-theme=light][data-accent=mint] .grab.held::before,.dock[data-theme=light][data-accent=mint] .pagecontext .dot{background:var(--accent)}
+    .dock[data-theme=light][data-accent=mint] #find{color:var(--text)}.dock[data-theme=light][data-accent=mint] #find::placeholder{color:var(--muted)}
     /* NOUS_LIGHT_MINT_STYLE_END */
     /* NOUS_INTERFACE_STYLE_START */
     .pagecontext{padding:0 9px;min-height:44px}
@@ -475,7 +476,7 @@ SOFTWARE.
     .sheet.peek-controls-collapsed>:is(.pagecontext,.tools,.tabstrip,.searchline,.listhead){display:none!important}#peek-controls .icon{transition:transform .1s ease-out}#peek-controls[aria-expanded=false] .icon{transform:rotate(180deg)}
     .sheet.split.micro:not(.minimized)>.pagecontext{position:static;min-height:44px;padding:0 6px;border-bottom:1px solid var(--line);background:var(--surface,#f6f9f7)}.sheet.split.micro:not(.minimized) .brandblock{visibility:visible}
     .dock[data-theme] :is(.iconbutton,.actionpill,.tool,.elements-menu>button):is([aria-pressed=true],[aria-expanded=true]),.dock[data-theme] .elements-options[open]>summary{background:var(--accent-soft);color:var(--accent-ink)}
-    .dock[data-theme] :is(.iconbutton,.actionpill,.tool,.copyitem,.more,.elements-menu>button):is(.press-feedback,:active:not(:disabled)){background:var(--accent-soft);color:var(--accent-ink)}
+    .dock[data-theme] :is(.iconbutton,.actionpill,.tool,.copyitem,.more,.elements-menu>button):is(.press-feedback,:active:not(:disabled)){background:var(--accent-soft);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
     @media(hover:none){.dock[data-theme] button.iconbutton:not([aria-pressed=true]):not([aria-expanded=true]):not(.press-feedback):not(:active),.dock[data-theme] button.copyitem:not(.press-feedback):not(:active){background:transparent}}
   /* NOUS_INTERFACE_STYLE_END */
     ${interfaceFeatures.css()}

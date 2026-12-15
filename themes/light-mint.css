@@ -9,10 +9,11 @@
     .dock[data-theme=light][data-accent=mint] :is(.item,.settingrow,.contentrecord,.wb-row,.tool,.tab,.settingstab){border-color:var(--line-soft)}
     .dock[data-theme=light][data-accent=mint] :is(.searchbox,.actionpill,.more,.settingrow select,.notespanel,.copycard,.contentexportcard){border-color:var(--control-line)}
     .dock[data-theme=light][data-accent=mint] :is(.label,.peektitle strong,.settingrow,.empty strong,.plainpreview){color:var(--text)}
-    .dock[data-theme=light][data-accent=mint] :is(.brandtag,.iconbutton,.tool,.tab,.val,.eyebrow,.statecaption,.footbrand,.settingsgroup,.settingsbottom p,.peektitle small,.previewaddress span,.previewfoot,.empty,#hint,.tab .num){color:var(--muted)}
+    .dock[data-theme=light][data-accent=mint] :is(.brandtag,.iconbutton,.tool,.tab,.pagecontext,.listhead,.searchbox,.previewaddress>.icon,.val,.eyebrow,.statecaption,.footbrand,.settingsgroup,.settingsbottom p,.peektitle small,.previewaddress span,.previewfoot,.empty,#hint,.tab .num){color:var(--muted)}
     .dock[data-theme=light][data-accent=mint] :is(.totalpill,.miniicon,.peekmark,.copyitem,.actionpill,.more){color:var(--accent-ink)}
     .dock[data-theme=light][data-accent=mint] .tab.active{color:var(--accent-ink);background:var(--surface);border-bottom-color:var(--accent)}
     .dock[data-theme=light][data-accent=mint] .item.selected{background:var(--accent-soft);border-left-color:var(--accent)}
     @media(hover:hover){.dock[data-theme=light][data-accent=mint] .item:not(.selected):hover,.dock[data-theme=light][data-accent=mint] :is(button.tool,button.iconbutton):hover:not([aria-pressed=true]):not([aria-expanded=true]):not(.press-feedback){background:var(--hover-soft)}}
     .dock[data-theme=light][data-accent=mint] .grab::before{background:var(--control-line)}
     .dock[data-theme=light][data-accent=mint] .grab.held::before,.dock[data-theme=light][data-accent=mint] .pagecontext .dot{background:var(--accent)}
+    .dock[data-theme=light][data-accent=mint] #find{color:var(--text)}.dock[data-theme=light][data-accent=mint] #find::placeholder{color:var(--muted)}
