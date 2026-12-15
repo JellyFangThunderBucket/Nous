@@ -55,3 +55,49 @@ python3 ios-safari/generate-project.py --check
 ```
 
 Use the entire raw `Nous_Bookmarklet.txt` line to replace an existing saved bookmark's URL; it must begin `javascript:`. Visit the webpage, tap the saved Nous bookmark and enable Developer mode. Chrome: replace/extract `chrome-extension/Nous-Chrome.zip`, then Reload the unpacked extension on `chrome://extensions`. Orion retains its existing installation path. Native Safari: download the successful Actions run's unsigned IPA, sign both app and `.appex`, install and enable Nous in Safari Extensions. [Exact native setup/signing instructions](../../ios-safari/README.md).
+
+## Verification actually performed
+
+Verified **2026-12-15**, runtime `697ed459678f80aeaf4495a4fab4ef23ba2760f3`, based on 2.6 main `0a97f2bac7becf7add8526f4402719a69ccfa828`. [Machine-readable results](refinements/TEST_RESULTS.json) · [Checksums](refinements/CHECKSUMS.json) · [Preservation comparison](refinements/PRESERVATION.json).
+
+| Check | Result |
+| --- | --- |
+| New touch/notes/lock integration in source, bookmarklet, preview, Chromium and iOS wrappers | 11 each; 55 passed |
+| Storage, composition, reload, cancellation, fallback, focus, scroll and draft-limit safety | 11 passed |
+| Light/Dark/Dracula at 390×844, 320×568, 280×430 | 9 passed |
+| Notebook model/validation/persistence scenarios | 7 passed |
+| Existing Standard/Developer integration, all five entry points | 14 each; 70 passed |
+| Existing browser regression suites, including Live Workspace | All 24 passed |
+| Existing Node suites plus notebook suite | 20 passed; 5 historical comparison suites skipped |
+| Actual javascript: URL activation / Safari launcher / IPA fixtures | 11 / 11 / 8 passed |
+| Chrome ZIP reproducibility, CRC, checksum and identical iOS runtime | Passed |
+| Real macOS/Xcode arm64 archive and unsigned IPA validation/upload | Passed |
+| Actual unpacked Chrome installation | Skipped: browser administrator policy disables it |
+
+The suites cover existing Content/captures/collections, all export formats/redaction, resource discovery, media/native Preview, Peek contrast, Reveal, Sources, themes, presets, workers/CSP, Elements, live editing, provenance, mode persistence and lifecycle cleanup. New checks confirm unchanged Workbench result IDs/selection after Notes, actual reload persistence, capture/source exclusion, pointer-capture failure, native touch and touch-event fallback, batched movement, cancellation, dynamic DOM catch-up, remembered advanced-view sizes, lock picking and restoration of page input after Close.
+
+The five historical skips require absent 1.3/1.4/1.5/pre-2.0 source baselines and are not counted as passes. No browser administrator policy was bypassed. Direct comparison against 2.6 confirms an unchanged scanner and 21 engine/theme/native modules; Content's engine differs only in its reported app version. Permissions and launchers are unchanged. New behavior is confined to the interface and its lifecycle hooks.
+
+Two real regressions caught during development now have coverage: a compact header could intercept Rescan on a short Standard viewport, and wheel/navigation scrolling over a Nous control could reach the underlying page while locked. The final suites verify both corrected behaviors. Notes also retain the previous volume and unsaved draft when creation/storage bounds are reached.
+
+## Measurements and packages
+
+| Distribution | Before: 2.6 | After: 2.6.1 | Difference |
+| --- | ---: | ---: | ---: |
+| Readable source | 536,807 B | 563,548 B | +26,741 B |
+| Bookmarklet | 519,132 B | 545,717 B | +26,585 B |
+| HTML preview, both payloads | 1,073,676 B | 1,127,401 B | +53,725 B |
+| Chromium/Orion ZIP | 164,130 B | 171,302 B | +7,172 B (4.4%) |
+| Unsigned iOS IPA | 247,539 B | 254,701 B | +7,162 B (2.9%) |
+
+The identical extension runtime is 564,199 bytes. Chrome ZIP SHA-256: `b458cfd750805a8cb81330d558cc0090e06c223eac5a104c90a59b43ac59cf69`.
+
+The [controlled benchmark](refinements/BENCHMARK.json) used a 3,000-link fixture, Chromium 390×844 touch/mobile emulation, 4× CPU throttle, two warmups and five measured bursts. **100 move events scheduled one resize callback per burst**, with zero host `querySelectorAll` calls or network requests during the measurement. Median dispatch time for 100 events was **1.6 ms**; the JavaScript resize callback was **1.7 ms**. This measures event coalescing and callback work, excluding browser painting/compositing; it is not physical iPhone timing or a 60fps guarantee. Notes are loaded lazily, auto-save is debounced and no polling/new observer/dependency is installed.
+
+[Successful native Actions run](https://github.com/JellyFangThunderBucket/Nous/actions/runs/49468723019) · [Download Nous-unsigned-iOS](https://github.com/JellyFangThunderBucket/Nous/actions/runs/49468723019/artifacts/16846981414) · [Native build metadata](refinements/IOS_BUILD.json).
+
+macOS-15 / Xcode 16.4 compiled the app and embedded Safari extension for arm64 iOS devices, version 2.6.1/build 1, minimum iOS 15.4. The existing validator confirmed both bundle identifiers, `com.apple.Safari.web-extension`, local assets, source hash, unchanged activeTab/scripting permissions, ZIP integrity and unsigned/unprovisioned state. The expected App Intents warnings reflect the absence of that optional framework. IPA SHA-256: `1face3b65a2a82b6a9f91c01cb3b2ef2c44cbdfca9e7c27e5a1ba31502827374`.
+
+The 251,440-byte artifact ZIP contains `Nous.ipa`, `Nous.ipa.sha256` and `Nous-build.json`; its digest is `f52335a1add86442c680e81f1d93116ca548092609630eb4a6e0a7fb647e8091`. Access requires repository permission; the artifact expires after 30 days and the workflow can rebuild it. Both bundles require compatible signing/provisioning before device installation. Signing changes the checksums.
+
+Screenshots: [Light](refinements/notes-light.png), [Dark](refinements/notes-dark.png), [Dracula](refinements/notes-dracula.png). No physical iPhone Safari/Orion 2.6.1 run was performed; keyboard, rotation, touch-selection/scroll boundaries and native installation/grants remain device checks.
