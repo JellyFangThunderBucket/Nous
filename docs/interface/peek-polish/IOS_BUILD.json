@@ -1,0 +1,39 @@
+{
+  "schema": "nous.peek-polish.ios-build/1",
+  "runtimeCommit": "9866a254b3dbd52578c1d72ec3c17cd71b416b93",
+  "runner": "macOS-15",
+  "xcode": "16.4",
+  "run": "https://github.com/JellyFangThunderBucket/Nous/actions/runs/49627554425",
+  "jobId": 152839429407,
+  "conclusion": "success",
+  "artifact": {
+    "id": 16920869966,
+    "name": "Nous-unsigned-iOS",
+    "url": "https://github.com/JellyFangThunderBucket/Nous/actions/runs/49627554425/artifacts/16920869966",
+    "zipBytes": 252976,
+    "zipSHA256": "5a24903072cd8a507a1198dff9d88667d735fb6893a72c0bc85364a0d14650dc",
+    "retentionDays": 30
+  },
+  "validation": {
+    "appBundleIdentifier": "com.jellyfangthunderbucket.nous",
+    "extensionBundleIdentifier": "com.jellyfangthunderbucket.nous.SafariExtension",
+    "extensionPoint": "com.apple.Safari.web-extension",
+    "minimumIOS": "15.4",
+    "version": "2.6.2",
+    "build": "1",
+    "architectures": {
+      "Nous.app": "arm64",
+      "NousSafariExtension.appex": "arm64"
+    },
+    "sourceSHA256": "fbff31fba59e9af412b4474e62a77ae70083cac6226a656f8567c4a7a4c859a1",
+    "permissions": [
+      "activeTab",
+      "scripting"
+    ],
+    "requiresSigning": true,
+    "provisioned": false,
+    "ipaBytes": 256225,
+    "ipaSHA256": "d41ca005fe9652389d8f1cee1ae09f7d8c7e473763e0e5fdfca97129a49af7a3"
+  },
+  "note": "Native bundle, engine, CRC and unsigned package checks ran on the macOS runner. No physical Safari/Orion validation was performed. Signing changes these hashes."
+}

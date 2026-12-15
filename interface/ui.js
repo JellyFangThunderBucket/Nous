@@ -17,7 +17,24 @@
     applyInterfaceMode();layout();savePreferences();
     note((next==='developer'?'Developer mode on. All tools available.':'Standard mode. Advanced controls hidden; data retained.')+(storageAvailable?'':' Preference could not be saved on this website.'));
   }
+  function syncPeekControls(){
+    const active=previewActive&&!mini,button=$('#peek-controls');button.hidden=!active;sheet.classList.toggle('peek-controls-collapsed',active&&peekControlsCollapsed);button.setAttribute('aria-expanded',String(!peekControlsCollapsed));const label=peekControlsCollapsed?'Restore inspector controls':'Collapse inspector controls';button.setAttribute('aria-label',label);button.title=label;
+  }
+  function setPeekControlsCollapsed(collapsed){
+    const next=!!collapsed&&previewActive;if(next===peekControlsCollapsed)return null;
+    const list=$('#items'),top=list.scrollTop;
+    const restore=!next&&peekControlsScroll&&Math.abs(top-peekControlsScroll.settled)<1?peekControlsScroll.before:top;
+    if(next){notesController?.close();peekControlsScroll={before:top,settled:top};}
+    peekControlsCollapsed=next;syncPeekControls();layout();list.scrollTop=restore;if(next)peekControlsScroll.settled=list.scrollTop;else peekControlsScroll=null;return restore;
+  }
+  function initializePressFeedback(){
+    let target=null,timer=0;on(root,'click',event=>{
+      const button=event.target.closest?.('button');if(closed||!button||button.disabled||!button.matches('.iconbutton,.actionpill,.tool,.copyitem,.more,.elements-menu>button')||button.hasAttribute('aria-pressed')||button.hasAttribute('aria-expanded'))return;
+      target?.classList.remove('press-feedback');if(timer){clearTimeout(timer);timers.delete(timer);}target=button;target.classList.add('press-feedback');timer=later(()=>{target?.classList.remove('press-feedback');target=null;timer=0;},150);
+    },{capture:true});
+  }
   function initializeInterface(){
+    initializePressFeedback();on($('#peek-controls'),'click',()=>{setPeekControlsCollapsed(!peekControlsCollapsed);$('#peek-controls').focus({preventScroll:true});});
     on($('#notes-toggle'),'click',()=>notes().toggle());on($('#inspection-lock'),'click',()=>setInspectionLock(!inspectionLock?.active()));
     on($('#developer-mode'),'change',event=>changeInterfaceMode(event.target.checked?'developer':'standard'));
   }

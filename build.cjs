@@ -3,6 +3,8 @@ let source=fs.readFileSync(__dirname+'/Nous_Source.js','utf8');
 for(const marker of ['NOUS_CONTENT_MODULE_START','NOUS_CONTENT_MODULE_END','NOUS_CONTENT_STYLE_START','NOUS_CONTENT_STYLE_END','NOUS_CONTENT_PANEL_START','NOUS_CONTENT_PANEL_END'])if(!source.includes(marker))throw Error('Missing build marker: '+marker);
 if(!source.includes('NOUS_DRACULA_STYLE_START'))throw Error('Missing Dracula build marker');
 source=source.replace(/    \/\* NOUS_DRACULA_STYLE_START \*\/[\s\S]*?    \/\* NOUS_DRACULA_STYLE_END \*\//,()=> '    /* NOUS_DRACULA_STYLE_START */\n/* Dracula palette.\n'+fs.readFileSync(__dirname+'/themes/DRACULA_LICENSE.txt','utf8')+'*/\n'+fs.readFileSync(__dirname+'/themes/dracula.css','utf8')+'    /* NOUS_DRACULA_STYLE_END */');
+if(!source.includes('NOUS_LIGHT_MINT_STYLE_START'))throw Error('Missing Light/Mint build marker');
+source=source.replace(/    \/\* NOUS_LIGHT_MINT_STYLE_START \*\/[\s\S]*?    \/\* NOUS_LIGHT_MINT_STYLE_END \*\//,()=> '    /* NOUS_LIGHT_MINT_STYLE_START */\n'+fs.readFileSync(__dirname+'/themes/light-mint.css','utf8')+'    /* NOUS_LIGHT_MINT_STYLE_END */');
 for(const [marker,file] of [['FEATURES','features.js'],['UI','ui.js'],['STYLE','panel.css']]){
   const pattern=new RegExp('  /\\* NOUS_INTERFACE_'+marker+'_START \\*/[\\s\\S]*?  /\\* NOUS_INTERFACE_'+marker+'_END \\*/');
   if(!pattern.test(source))throw Error('Missing interface marker: '+marker);

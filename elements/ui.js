@@ -64,9 +64,9 @@
     function select(node,reveal=true){
       if(!model)return;expansion++;selected=node;const chain=model.crumbs(node);for(let i=0;i<chain.length;i++){const item=chain[i];expanded.add(model.key(item.node));if(i+1<chain.length){const id=model.key(item.node),index=model.children(item.node,q('text').checked).indexOf(chain[i+1].node),start=windowStarts.get(id)||0,shown=windows.get(id)||100;if(index>=0&&(index<start||index>=start+shown)){windowStarts.set(id,Math.max(0,index-50));windows.set(id,100);}}}render();if(reveal)rowNodes.get(model.key(node))?.row.scrollIntoView({block:'nearest'});
     }
-    function stopPick(){for(const off of picker)off();picker=[];picking=false;pickbar.hidden=true;$('.dock').classList.remove('elements-picking');drawSoon();}
+    function stopPick(){for(const off of picker)off();picker=[];picking=false;q('pick').setAttribute('aria-pressed','false');pickbar.hidden=true;$('.dock').classList.remove('elements-picking');drawSoon();}
     function pick(){
-      if(!model||model.snapshot||!model.root)return;stopPick();picking=true;pickbar.hidden=false;$('.dock').classList.add('elements-picking');ring.hidden=true;status('Tap a page element to inspect it. Cancel returns without a selection.','info',true);
+      if(!model||model.snapshot||!model.root)return;stopPick();picking=true;q('pick').setAttribute('aria-pressed','true');pickbar.hidden=false;$('.dock').classList.add('elements-picking');ring.hidden=true;status('Tap a page element to inspect it. Cancel returns without a selection.','info',true);
       for(const doc of model.documents()){
         const capture=event=>{if(event.composedPath?.().some(modelOwn))return;const node=event.composedPath?.().find(n=>n?.nodeType===1)||event.target;if(modelOwn(node))return;event.preventDefault();event.stopImmediatePropagation();stopPick();select(node);};
         listen(doc,'click',capture,{capture:true,passive:false},picker);listen(doc,'keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();stopPick();}},{capture:true},picker);
