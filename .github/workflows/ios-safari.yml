@@ -101,7 +101,13 @@ jobs:
         run: |
           RELEASE_TAG="$(cat release/RELEASE_TAG)"
           if gh release view "$RELEASE_TAG" --json isDraft --jq '.isDraft' > release/draft-state; then
-            test "$(cat release/draft-state)" = true || { echo 'An already published release will not be overwritten.'; exit 1; }
+            if test "$(cat release/draft-state)" != true; then
+              gh release download "$RELEASE_TAG" --pattern Nous.ipa --pattern Nous.ipa.sha256 --dir release/verify-existing
+              (cd release/verify-existing && sha256sum -c ../Nous.ipa.sha256)
+              cmp release/Nous.ipa.sha256 release/verify-existing/Nous.ipa.sha256
+              echo 'Published assets match the source build; preserving the release unchanged.'
+              exit 0
+            fi
           else
             gh release create "$RELEASE_TAG" --verify-tag --draft --title "Nous $RELEASE_TAG" --notes-file release/RELEASE_NOTES.md
           fi
@@ -112,3 +118,11 @@ jobs:
           gh release download "$RELEASE_TAG" --pattern Nous.ipa --pattern Nous.ipa.sha256 --dir release/verify-published
           (cd release/verify-published && sha256sum -c Nous.ipa.sha256)
           gh release view "$RELEASE_TAG" --json url,tagName,isDraft,assets
+      - name: Verify direct release download URLs
+        run: |
+          RELEASE_TAG="$(cat release/RELEASE_TAG)"
+          mkdir -p release/verify-direct
+          curl --fail --silent --show-error --location --retry 3 --max-time 60 --write-out 'IPA HTTP %{http_code}\n' --output release/verify-direct/Nous.ipa "https://github.com/$GH_REPO/releases/download/$RELEASE_TAG/Nous.ipa"
+          curl --fail --silent --show-error --location --retry 3 --max-time 60 --write-out 'Checksum HTTP %{http_code}\n' --output release/verify-direct/Nous.ipa.sha256 "https://github.com/$GH_REPO/releases/download/$RELEASE_TAG/Nous.ipa.sha256"
+          (cd release/verify-direct && sha256sum -c ../Nous.ipa.sha256)
+          cmp release/Nous.ipa.sha256 release/verify-direct/Nous.ipa.sha256
