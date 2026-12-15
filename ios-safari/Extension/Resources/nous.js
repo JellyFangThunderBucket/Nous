@@ -1,9 +1,9 @@
-/* Generated from Nous_Source.js; sha256: 2932d3c7dd1302b52cb344285580372d5d824813f87a0403f4c4491ae8778be3. Do not edit. */
+/* Generated from Nous_Source.js; sha256: 87886bd4b5fbd5c5ee4ea3fca74420e47738b130c7acd21e12030bb541b0544c. Do not edit. */
 (() => {
   const id='nous-bookmarklet',previous=document.getElementById(id);
   try{
 /* NOUS_SOURCE_START */
-/* Nous 2.6.1 — Developer interface refinement. Follow the thread. Standalone, local resource inspector. */
+/* Nous 2.6.2 — Peek controls and interface polish. Follow the thread. Standalone, local resource inspector. */
 (() => {
   'use strict';
   const ID = 'nous-bookmarklet';
@@ -35,6 +35,7 @@ function createNousInterfaceFeatures(){
     lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
     unlock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.7-1.5M12 14v3"/>',
     plus:'<path d="M12 5v14M5 12h14"/>',
+    chevron:'<path d="m6 15 6-6 6 6"/>',
     edit:'<path d="m4 16-1 5 5-1L21 7l-4-4ZM14 6l4 4"/>',
     settings:'<path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
     search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/>',
@@ -437,6 +438,26 @@ SOFTWARE.
     .dock[data-theme=dracula] .sourcecode .sourcetag,.dock[data-theme=dracula] .elements-syntax-tag{color:#ff79c6}.dock[data-theme=dracula] .sourcecode .sourceattr,.dock[data-theme=dracula] .elements-syntax-attr{color:#50fa7b}.dock[data-theme=dracula] .elements-syntax-value,.dock[data-theme=dracula] .elementsrow[data-kind=text] .elements-node{color:#f1fa8c}
     .dock[data-theme=dracula] .elementsrow .elements-node{color:var(--text)}.dock[data-theme=dracula] .elementsrow[data-kind=notice] .elements-node{color:var(--muted)}.dock[data-theme=dracula] .elementshighlight{border-color:#bd93f9;background:#bd93f92b}
     /* NOUS_DRACULA_STYLE_END */
+    /* NOUS_LIGHT_MINT_STYLE_START */
+/* Default Light/Mint only. Central surface, line and ink tokens; other palettes retain their values. */
+    .dock[data-theme=light][data-accent=mint]{--mint:#70cfb8;--accent:#27876b;--accent-ink:#1e6650;--accent-soft:#d9eee3;--text:#203d32;--muted:#4b6859;--line:#adbfb3;--surface:#fff;--chrome:#e1ebe5;--chrome-deep:#d6e4db;--surface-soft:#f3f7f4;--line-soft:#d4e0d8;--control-line:#9eb5a6;--hover-soft:#e8f2eb}
+    .dock[data-theme=light][data-accent=mint] :is(.sheet,.preview){background:var(--surface-soft);border-color:var(--line)}
+    .dock[data-theme=light][data-accent=mint] :is(.grab,.bar,.peekbar){background:var(--chrome);border-color:var(--line)}
+    .dock[data-theme=light][data-accent=mint] :is(.tools,.tabs,.tabstrip,.listhead,.foot,.previewfoot,.settingsgroup){background:var(--chrome-deep);border-color:var(--line)}
+    .dock[data-theme=light][data-accent=mint] :is(.pagecontext,.searchline,.previewaddress,.imagestage,.audiostage){background:var(--surface-soft);border-color:var(--line)}
+    .dock[data-theme=light][data-accent=mint] :is(.items,.item,.settingspanel,.sourcespanel,.contentpanel,.wb-panel,.elementspanel,.elements-menu,.previewcanvas){background:var(--surface)}
+    .dock[data-theme=light][data-accent=mint] :is(.item:nth-child(even),.contentrecord:nth-child(even),.wb-row:nth-child(even)){background:var(--surface-soft)}
+    .dock[data-theme=light][data-accent=mint] :is(.item,.settingrow,.contentrecord,.wb-row,.tool,.tab,.settingstab){border-color:var(--line-soft)}
+    .dock[data-theme=light][data-accent=mint] :is(.searchbox,.actionpill,.more,.settingrow select,.notespanel,.copycard,.contentexportcard){border-color:var(--control-line)}
+    .dock[data-theme=light][data-accent=mint] :is(.label,.peektitle strong,.settingrow,.empty strong,.plainpreview){color:var(--text)}
+    .dock[data-theme=light][data-accent=mint] :is(.brandtag,.iconbutton,.tool,.tab,.val,.eyebrow,.statecaption,.footbrand,.settingsgroup,.settingsbottom p,.peektitle small,.previewaddress span,.previewfoot,.empty,#hint,.tab .num){color:var(--muted)}
+    .dock[data-theme=light][data-accent=mint] :is(.totalpill,.miniicon,.peekmark,.copyitem,.actionpill,.more){color:var(--accent-ink)}
+    .dock[data-theme=light][data-accent=mint] .tab.active{color:var(--accent-ink);background:var(--surface);border-bottom-color:var(--accent)}
+    .dock[data-theme=light][data-accent=mint] .item.selected{background:var(--accent-soft);border-left-color:var(--accent)}
+    @media(hover:hover){.dock[data-theme=light][data-accent=mint] .item:not(.selected):hover,.dock[data-theme=light][data-accent=mint] :is(button.tool,button.iconbutton):hover:not([aria-pressed=true]):not([aria-expanded=true]):not(.press-feedback){background:var(--hover-soft)}}
+    .dock[data-theme=light][data-accent=mint] .grab::before{background:var(--control-line)}
+    .dock[data-theme=light][data-accent=mint] .grab.held::before,.dock[data-theme=light][data-accent=mint] .pagecontext .dot{background:var(--accent)}
+    /* NOUS_LIGHT_MINT_STYLE_END */
     /* NOUS_INTERFACE_STYLE_START */
     .pagecontext{padding:0 9px;min-height:44px}
     .developermode{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:none;margin-left:auto;min-height:44px;cursor:pointer;white-space:nowrap;font-size:10px;font-weight:600;color:var(--text);touch-action:manipulation}
@@ -456,6 +477,11 @@ SOFTWARE.
     @media(max-width:359px){.dock[data-interface=developer] .sheet.micro:not(.minimized)>.pagecontext{position:static;min-height:44px;padding:0 5px;border-bottom:1px solid var(--line);background:var(--surface,#f6f9f7)}.dock[data-interface=developer] .sheet.micro:not(.minimized) .brandblock{visibility:visible}.dock[data-interface=developer] .sheet.micro .grab{display:none}.dock[data-interface=developer] .sheet.micro .bar{min-height:34px;padding-bottom:0}.dock[data-interface=developer] .sheet.micro .brandtag{display:none}.dock[data-interface=developer] .sheet.micro .tool{min-height:28px}.dock[data-interface=developer] .sheet.micro>.tools{min-height:28px}.dock[data-interface=developer] .sheet.micro .searchline{padding-top:3px;padding-bottom:3px}.dock[data-interface=developer] .sheet.micro .searchbox{height:32px}.dock[data-interface=developer] .sheet.micro .tab,.dock[data-interface=developer] .sheet.micro .settingstab{min-height:32px}.dock[data-interface=developer] .sheet.micro .tabs{min-height:33px}}
 
     .dock.page-locked .sheet,.dock.page-locked .preview,.dock.page-locked .notespanel,.dock.page-locked .tools,.dock.page-locked .tabstrip{overscroll-behavior:contain}
+    .sheet.peek-controls-collapsed>:is(.pagecontext,.tools,.tabstrip,.searchline,.listhead){display:none!important}#peek-controls .icon{transition:transform .1s ease-out}#peek-controls[aria-expanded=false] .icon{transform:rotate(180deg)}
+    .sheet.split.micro:not(.minimized)>.pagecontext{position:static;min-height:44px;padding:0 6px;border-bottom:1px solid var(--line);background:var(--surface,#f6f9f7)}.sheet.split.micro:not(.minimized) .brandblock{visibility:visible}
+    .dock[data-theme] :is(.iconbutton,.actionpill,.tool,.elements-menu>button):is([aria-pressed=true],[aria-expanded=true]),.dock[data-theme] .elements-options[open]>summary{background:var(--accent-soft);color:var(--accent-ink)}
+    .dock[data-theme] :is(.iconbutton,.actionpill,.tool,.copyitem,.more,.elements-menu>button):is(.press-feedback,:active:not(:disabled)){background:var(--accent-soft);color:var(--accent-ink)}
+    @media(hover:none){.dock[data-theme] button.iconbutton:not([aria-pressed=true]):not([aria-expanded=true]):not(.press-feedback):not(:active),.dock[data-theme] button.copyitem:not(.press-feedback):not(:active){background:transparent}}
   /* NOUS_INTERFACE_STYLE_END */
     ${interfaceFeatures.css()}
   </style>
@@ -463,18 +489,18 @@ SOFTWARE.
     <div id="inspection-shield" class="inspectionshield" hidden aria-hidden="true"></div>
     <section class="sheet" role="region" aria-label="Nous resource inspector">
       <div class="grab" id="grab" role="separator" tabindex="0" aria-label="Resize inspector" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" title="Drag or use arrow keys to resize"></div>
-      <header class="bar"><span class="brandmark">${mark}</span><div class="brandblock"><div class="wordmark">nous</div><div class="brandtag">mobile inspector</div></div><div class="windowtools"><button class="iconbutton" id="minimize" aria-label="Minimize Nous" title="Minimize">${icon('minimize')}</button><button class="iconbutton" id="maximize" aria-label="Expand inspector" title="Expand">${icon('expand')}</button><button class="iconbutton" id="close" aria-label="Close Nous" title="Close">${icon('close')}</button></div></header>
-      <div class="pagecontext"><button type="button" id="inspectback" hidden aria-label="Previous inspected page">${icon('back')}Back</button><span class="dot"></span><span id="site"></span><span class="totalpill" id="total">0 found</span><button id="notes-toggle" class="iconbutton headerutility" data-nous-feature="notes" aria-label="Nous Notes" title="Nous Notes" aria-controls="notes-panel" aria-expanded="false">${icon('notebook')}</button><button id="inspection-lock" class="iconbutton headerutility" data-nous-feature="inspectionLock" aria-label="Lock page interaction" title="Inspection lock · block page interaction" aria-pressed="false">${icon('unlock')}</button><label class="developermode" title="Off: Standard mode. On: the complete developer interface."><span>Developer mode</span><span class="switchwrap"><input id="developer-mode" type="checkbox" role="switch" aria-describedby="mode-description"><span class="switchtrack" aria-hidden="true"></span></span></label><span id="mode-description" class="mode-description" role="status"></span></div>
+      <header class="bar"><span class="brandmark">${mark}</span><div class="brandblock"><div class="wordmark">nous</div><div class="brandtag">mobile inspector</div></div><div class="windowtools"><button type="button" class="iconbutton" id="peek-controls" hidden aria-label="Collapse inspector controls" title="Collapse inspector controls" aria-expanded="true" aria-controls="page-controls action-toolbar category-controls resource-search resource-heading">${icon('chevron')}</button><button class="iconbutton" id="minimize" aria-pressed="false" aria-label="Minimize Nous" title="Minimize">${icon('minimize')}</button><button class="iconbutton" id="maximize" aria-pressed="false" aria-label="Expand inspector" title="Expand">${icon('expand')}</button><button class="iconbutton" id="close" aria-label="Close Nous" title="Close">${icon('close')}</button></div></header>
+      <div class="pagecontext" id="page-controls"><button type="button" id="inspectback" hidden aria-label="Previous inspected page">${icon('back')}Back</button><span class="dot"></span><span id="site"></span><span class="totalpill" id="total">0 found</span><button id="notes-toggle" class="iconbutton headerutility" data-nous-feature="notes" aria-label="Nous Notes" title="Nous Notes" aria-controls="notes-panel" aria-expanded="false">${icon('notebook')}</button><button id="inspection-lock" class="iconbutton headerutility" data-nous-feature="inspectionLock" aria-label="Lock page interaction" title="Inspection lock · block page interaction" aria-pressed="false">${icon('unlock')}</button><label class="developermode" title="Off: Standard mode. On: the complete developer interface."><span>Developer mode</span><span class="switchwrap"><input id="developer-mode" type="checkbox" role="switch" aria-describedby="mode-description"><span class="switchtrack" aria-hidden="true"></span></span></label><span id="mode-description" class="mode-description" role="status"></span></div>
       <div id="live-edits-notice" class="liveeditnotice" hidden role="status"></div>
-      <div class="tools" role="toolbar" aria-label="Inspector actions"><button class="tool" id="scan" aria-label="Rescan page">${icon('refresh')}Rescan</button><button class="tool" id="copy" aria-label="Copy filtered list">${icon('copy')}Copy list</button><button class="tool" id="save" aria-label="Export filtered list as JSON">${icon('download')}Export JSON</button></div>
-      <div class="tabstrip"><nav class="tabs" id="tabs" aria-label="Resource categories"><button class="tab" id="elementstab" data-nous-feature="elements" aria-controls="elementspanel" aria-pressed="false">Elements</button><button class="tab" id="contenttab" aria-controls="contentpanel" aria-pressed="false">Content <span class="num" id="contentcount"></span></button></nav><button class="tab settingstab" id="settingstab" aria-controls="settingspanel" aria-pressed="false">${icon('settings')}Settings</button><button class="tab settingstab" id="sourcestab" data-nous-feature="sources" aria-controls="sourcespanel" aria-pressed="false">Sources</button></div>
-      <div class="searchline"><label class="searchbox">${icon('search')}<input id="find" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Search resources…" aria-label="Search resources"></label></div>
-      <div class="listhead"><span id="count" role="status" aria-live="polite">RESOURCES</span><span id="hint">Tap to peek</span></div>
+      <div class="tools" id="action-toolbar" role="toolbar" aria-label="Inspector actions"><button class="tool" id="scan" aria-label="Rescan page">${icon('refresh')}Rescan</button><button class="tool" id="copy" aria-label="Copy filtered list">${icon('copy')}Copy list</button><button class="tool" id="save" aria-label="Export filtered list as JSON">${icon('download')}Export JSON</button></div>
+      <div class="tabstrip" id="category-controls"><nav class="tabs" id="tabs" aria-label="Resource categories"><button class="tab" id="elementstab" data-nous-feature="elements" aria-controls="elementspanel" aria-pressed="false">Elements</button><button class="tab" id="contenttab" aria-controls="contentpanel" aria-pressed="false">Content <span class="num" id="contentcount"></span></button></nav><button class="tab settingstab" id="settingstab" aria-controls="settingspanel" aria-pressed="false">${icon('settings')}Settings</button><button class="tab settingstab" id="sourcestab" data-nous-feature="sources" aria-controls="sourcespanel" aria-pressed="false">Sources</button></div>
+      <div class="searchline" id="resource-search"><label class="searchbox">${icon('search')}<input id="find" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Search resources…" aria-label="Search resources"></label></div>
+      <div class="listhead" id="resource-heading"><span id="count" role="status" aria-live="polite">RESOURCES</span><span id="hint">Tap to peek</span></div>
       <div class="items" id="items" aria-label="Resources"></div>
       <!-- NOUS_ELEMENTS_PANEL_START -->
       <section id="elementspanel" class="elementspanel" hidden aria-label="DOM Elements inspector">
         <div class="elements-toolbar" role="toolbar" aria-label="Elements controls">
-          <button id="elements-pick" class="iconbutton" aria-label="Pick element" title="Pick element">${icon('target')}</button><button id="elements-refresh" class="iconbutton" aria-label="Refresh elements" title="Refresh">${icon('refresh')}</button><span id="elements-mode" class="elements-mode">Live DOM</span>
+          <button id="elements-pick" class="iconbutton" aria-pressed="false" aria-label="Pick element" title="Pick element">${icon('target')}</button><button id="elements-refresh" class="iconbutton" aria-label="Refresh elements" title="Refresh">${icon('refresh')}</button><span id="elements-mode" class="elements-mode">Live DOM</span>
           <button id="elements-find-toggle" class="iconbutton" aria-label="Find elements" title="Find elements" aria-controls="elements-findbar" aria-expanded="false">${icon('search')}</button><button id="elements-copy" class="iconbutton" aria-label="Copy redacted HTML" title="Copy redacted HTML">${icon('copy')}</button><button id="elements-highlight" class="iconbutton" aria-label="Highlight selected element" title="Highlight selected element" aria-pressed="true">${icon('eye')}</button><button id="elements-workspace" class="iconbutton" data-nous-feature="liveWorkspace" aria-label="Live workspace" title="Edit live HTML, text, attributes and inline CSS" aria-controls="elements-workspace-panel" aria-expanded="false">${icon('edit')}</button><button id="elements-inspect" class="iconbutton" aria-label="Inspect selected element" title="Attributes and computed styles" aria-controls="elements-detail" aria-expanded="false">${icon('info')}</button>
           <details id="elements-options" class="elements-options"><summary class="iconbutton" aria-label="Elements options" title="Elements options"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v.01M12 12v.01M12 19v.01"/></svg></summary><div class="elements-menu"><button id="elements-live-page">Live page</button><button id="elements-expand">Expand subtree</button><button id="elements-collapse">Collapse</button><label><input id="elements-text" type="checkbox" checked> Text nodes</label><label><input id="elements-observe" type="checkbox" checked> Live updates</label><label><input id="elements-pseudo" type="checkbox" checked> Pseudo-elements</label><button id="elements-info" aria-pressed="false">Show inspection status</button></div></details>
         </div>
@@ -577,7 +603,7 @@ SOFTWARE.
     </section>
     <section id="notes-panel" class="notespanel" role="dialog" aria-label="Nous Notes" hidden>
       <header class="notesheading"><span class="notesmark">${mark}</span><strong>Nous Notes</strong><small id="notes-status" role="status" aria-live="polite"></small><button id="notes-close" class="iconbutton" aria-label="Close notes">${icon('close')}</button></header>
-      <div class="notesvolumes"><select id="notes-volume" aria-label="Volume"></select><input id="notes-name" aria-label="Volume name" maxlength="80" hidden><button id="notes-rename" class="iconbutton" title="Rename volume" aria-label="Rename volume">${icon('edit')}</button><button id="notes-add-volume" class="iconbutton" title="New volume" aria-label="New volume">${icon('plus')}</button></div>
+      <div class="notesvolumes"><select id="notes-volume" aria-label="Volume"></select><input id="notes-name" aria-label="Volume name" maxlength="80" hidden><button id="notes-rename" class="iconbutton" aria-expanded="false" aria-controls="notes-name" title="Rename volume" aria-label="Rename volume">${icon('edit')}</button><button id="notes-add-volume" class="iconbutton" title="New volume" aria-label="New volume">${icon('plus')}</button></div>
       <textarea id="notes-text" aria-label="Note text" maxlength="32768" placeholder="Follow the thread…" spellcheck="true"></textarea>
       <footer class="notespages"><button id="notes-previous" class="iconbutton" aria-label="Previous note page">${icon('back')}</button><select id="notes-page" aria-label="Note page"></select><small id="notes-count"></small><button id="notes-next" class="iconbutton" aria-label="Next note page">${icon('arrow')}</button><button id="notes-add-page" class="iconbutton" title="New page" aria-label="New note page">${icon('plus')}</button></footer>
     </section>
@@ -596,7 +622,7 @@ SOFTWARE.
   let records=[], filtered=[], category='All', limit=80, skipped=0, mini=false, full=false, closed=false,frameDragging=false,frameRenderPending=false;
   let currentScan=null, inspectedFrame=null, peekFrame=null, pendingScan=null, pendingScanTimer=null;
   const inspectionHistory=[];
-  let previewActive=false, previewEntry=null, previewToken=0, returnFocus=null, toastTimer=0;
+  let previewActive=false, previewEntry=null, previewToken=0, returnFocus=null, toastTimer=0,peekControlsCollapsed=false,peekControlsScroll=null;
   let sourceSnapshot='', sourceReturnScroll=0, sourceSuspension=null, readableRequest=null;
   const timers=new Set();
   const later=(fn,ms)=>{const id=setTimeout(()=>{timers.delete(id);if(!closed)fn();},ms);timers.add(id);return id;};
@@ -797,6 +823,7 @@ SOFTWARE.
     $('#previewgrab').setAttribute('aria-valuenow',String(Math.round((parseFloat(viewer.style.height)||previewHeight)/H*100)));
     $('#maximize').innerHTML=icon(full?'restore':'expand');
     $('#maximize').setAttribute('aria-label',full?'Restore inspector size':'Expand inspector');
+    $('#maximize').setAttribute('aria-pressed',String(full));$('#minimize').setAttribute('aria-pressed',String(mini));syncPeekControls();
     notesController?.position();
   }
   function manualCopy(text){
@@ -843,14 +870,14 @@ function createNousNotebook(win){
     function schedule(){if(timer){clearTimeout(timer);timers.delete(timer);}timer=later(()=>{timer=0;flush();},350);}
     function render(){const state=book.state();q('volume').replaceChildren();for(const v of state.volumes){const option=document.createElement('option');option.value=v.id;option.textContent=v.name;q('volume').append(option);}q('volume').value=state.volume;q('name').value=state.name;q('page').replaceChildren();for(let i=0;i<state.pages;i++){const option=document.createElement('option');option.value=String(i);option.textContent='Page '+(i+1);q('page').append(option);}q('page').value=String(state.page);q('previous').disabled=state.page===0;q('next').disabled=state.page===state.pages-1;q('text').value=state.text;q('count').textContent=state.pages+' page'+(state.pages===1?'':'s');unretained=false;status();}
     function position(){if(panel.hidden)return;const r=button.getBoundingClientRect(),h=host.getBoundingClientRect(),width=Math.min(360,h.width-16),below=h.bottom-r.bottom-8,above=r.top-h.top-8,height=Math.min(390,h.height-16);panel.style.width=width+'px';panel.style.left=clamp(r.right-h.left-width,8,h.width-width-8)+'px';panel.style.height=height+'px';panel.style.top=clamp(below>=height||below>=above?r.bottom-h.top+4:r.top-h.top-height-4,8,Math.max(8,h.height-height-8))+'px';}
-    function commitName(){if(q('name').hidden)return true;try{book.rename(q('name').value);renameDirty=false;q('name').hidden=true;q('volume').hidden=false;renderVolume();flush();return true;}catch(error){status(error.message);return false;}}
+    function commitName(){if(q('name').hidden)return true;try{book.rename(q('name').value);renameDirty=false;q('name').hidden=true;q('volume').hidden=false;q('rename').setAttribute('aria-expanded','false');renderVolume();flush();return true;}catch(error){status(error.message);return false;}}
     function renderVolume(){const state=book.state();for(const item of q('volume').options)if(item.value===state.volume)item.textContent=state.name;}
     function close(focus=false){if(panel.hidden)return;composing=false;commitName();flush();panel.hidden=true;button.setAttribute('aria-expanded','false');const active=root.activeElement;if(active&&panel.contains(active))active.blur();if(focus&&(returnFocus?.isConnected||button.isConnected))(returnFocus?.isConnected?returnFocus:button).focus({preventScroll:true});}
     function run(action){if(unretained){q('volume').value=book.state().volume;q('page').value=String(book.state().page);status('Shorten or copy the unsaved draft before changing pages.');return false;}if(!commitName())return false;flush();try{action();render();book.flush();status();return true;}catch(error){status(error.message);return false;}}
     on(q('text'),'input',()=>{try{book.text(q('text').value);unretained=false;status();schedule();}catch(error){unretained=true;status(error.message);}});on(q('text'),'compositionstart',()=>{composing=true;});on(q('text'),'compositionend',()=>{composing=false;schedule();});on(q('text'),'blur',()=>{if(!composing)flush();});
     on(q('volume'),'change',()=>{const id=q('volume').value;run(()=>{book.select(id);});});
     on(q('page'),'change',()=>{const page=Number(q('page').value);run(()=>book.select(book.state().volume,page));});for(const [name,delta]of [['previous',-1],['next',1]])on(q(name),'click',()=>run(()=>{const state=book.state();book.select(state.volume,state.page+delta);}));
-    on(q('add-page'),'click',()=>run(()=>book.addPage()));on(q('add-volume'),'click',()=>{if(run(()=>book.addVolume()))q('rename').click();});on(q('rename'),'click',()=>{q('name').value=book.state().name;q('name').hidden=false;q('volume').hidden=true;renameDirty=false;q('name').focus({preventScroll:true});q('name').select();});on(q('name'),'input',()=>{renameDirty=true;schedule();});on(q('name'),'compositionstart',()=>{composing=true;});on(q('name'),'compositionend',()=>{composing=false;schedule();});on(q('name'),'blur',commitName);on(q('name'),'keydown',event=>{if(event.isComposing){if(event.key==='Escape')event.stopPropagation();return;}if(event.key==='Enter'){event.preventDefault();commitName();q('text').focus({preventScroll:true});}else if(event.key==='Escape'){event.preventDefault();event.stopPropagation();q('name').hidden=true;q('volume').hidden=false;renameDirty=false;}});
+    on(q('add-page'),'click',()=>run(()=>book.addPage()));on(q('add-volume'),'click',()=>{if(run(()=>book.addVolume()))q('rename').click();});on(q('rename'),'click',()=>{q('name').value=book.state().name;q('name').hidden=false;q('volume').hidden=true;q('rename').setAttribute('aria-expanded','true');renameDirty=false;q('name').focus({preventScroll:true});q('name').select();});on(q('name'),'input',()=>{renameDirty=true;schedule();});on(q('name'),'compositionstart',()=>{composing=true;});on(q('name'),'compositionend',()=>{composing=false;schedule();});on(q('name'),'blur',commitName);on(q('name'),'keydown',event=>{if(event.isComposing){if(event.key==='Escape')event.stopPropagation();return;}if(event.key==='Enter'){event.preventDefault();commitName();q('text').focus({preventScroll:true});}else if(event.key==='Escape'){event.preventDefault();event.stopPropagation();q('name').hidden=true;q('volume').hidden=false;q('rename').setAttribute('aria-expanded','false');renameDirty=false;}});
     on(panel,'keydown',event=>{if(event.key==='Escape'&&event.isComposing)event.stopPropagation();});on(q('close'),'click',()=>close(true));on(document,'pointerdown',event=>{if(!panel.hidden&&!event.composedPath().includes(panel)&&!event.composedPath().includes(button))close();},{capture:true});
     on(window,'pagehide',()=>{composing=false;commitName();flush();});on(document,'visibilitychange',()=>{if(document.hidden){composing=false;commitName();flush();}});
     render();return {toggle(){if(!interfaceVisible('notes'))return;if(!panel.hidden){close(true);return;}returnFocus=root.activeElement;panel.hidden=false;button.setAttribute('aria-expanded','true');position();},close,position,destroy(){close();if(timer){clearTimeout(timer);timers.delete(timer);}book.flush();}};
@@ -880,7 +907,7 @@ function createNousInspectionLock(options){
   let inspectionLock=null;
   function setInspectionLock(active){
     if(active&&!interfaceVisible('inspectionLock'))return;
-    if(!inspectionLock)inspectionLock=createNousInspectionLock({window,host,shield:$('#inspection-shield'),focus:()=>$('#inspection-lock').focus({preventScroll:true}),isPicking:()=>elementsController?.isPicking(),pick:node=>elementsController?.pickLocked(node),onChange:locked=>{const button=$('#inspection-lock');button.setAttribute('aria-pressed',String(locked));button.setAttribute('aria-label',locked?'Unlock page interaction':'Lock page interaction');button.title=locked?'Inspection lock on · tap to unlock':'Inspection lock · block page interaction';button.innerHTML=icon(locked?'lock':'unlock');$('.dock').classList.toggle('page-locked',locked);}});
+    if(!inspectionLock)inspectionLock=createNousInspectionLock({window,host,shield:$('#inspection-shield'),focus:()=>(peekControlsCollapsed?$('#peek-controls'):$('#inspection-lock')).focus({preventScroll:true}),isPicking:()=>elementsController?.isPicking(),pick:node=>elementsController?.pickLocked(node),onChange:locked=>{const button=$('#inspection-lock');button.setAttribute('aria-pressed',String(locked));button.setAttribute('aria-label',locked?'Unlock page interaction':'Lock page interaction');button.title=locked?'Inspection lock on · tap to unlock':'Inspection lock · block page interaction';button.innerHTML=icon(locked?'lock':'unlock');$('.dock').classList.toggle('page-locked',locked);}});
     inspectionLock.set(active);if(active)$('#inspection-lock').focus({preventScroll:true});
   }
 
@@ -903,7 +930,24 @@ function createNousInspectionLock(options){
     applyInterfaceMode();layout();savePreferences();
     note((next==='developer'?'Developer mode on. All tools available.':'Standard mode. Advanced controls hidden; data retained.')+(storageAvailable?'':' Preference could not be saved on this website.'));
   }
+  function syncPeekControls(){
+    const active=previewActive&&!mini,button=$('#peek-controls');button.hidden=!active;sheet.classList.toggle('peek-controls-collapsed',active&&peekControlsCollapsed);button.setAttribute('aria-expanded',String(!peekControlsCollapsed));const label=peekControlsCollapsed?'Restore inspector controls':'Collapse inspector controls';button.setAttribute('aria-label',label);button.title=label;
+  }
+  function setPeekControlsCollapsed(collapsed){
+    const next=!!collapsed&&previewActive;if(next===peekControlsCollapsed)return null;
+    const list=$('#items'),top=list.scrollTop;
+    const restore=!next&&peekControlsScroll&&Math.abs(top-peekControlsScroll.settled)<1?peekControlsScroll.before:top;
+    if(next){notesController?.close();peekControlsScroll={before:top,settled:top};}
+    peekControlsCollapsed=next;syncPeekControls();layout();list.scrollTop=restore;if(next)peekControlsScroll.settled=list.scrollTop;else peekControlsScroll=null;return restore;
+  }
+  function initializePressFeedback(){
+    let target=null,timer=0;on(root,'click',event=>{
+      const button=event.target.closest?.('button');if(closed||!button||button.disabled||!button.matches('.iconbutton,.actionpill,.tool,.copyitem,.more,.elements-menu>button')||button.hasAttribute('aria-pressed')||button.hasAttribute('aria-expanded'))return;
+      target?.classList.remove('press-feedback');if(timer){clearTimeout(timer);timers.delete(timer);}target=button;target.classList.add('press-feedback');timer=later(()=>{target?.classList.remove('press-feedback');target=null;timer=0;},150);
+    },{capture:true});
+  }
   function initializeInterface(){
+    initializePressFeedback();on($('#peek-controls'),'click',()=>{setPeekControlsCollapsed(!peekControlsCollapsed);$('#peek-controls').focus({preventScroll:true});});
     on($('#notes-toggle'),'click',()=>notes().toggle());on($('#inspection-lock'),'click',()=>setInspectionLock(!inspectionLock?.active()));
     on($('#developer-mode'),'change',event=>changeInterfaceMode(event.target.checked?'developer':'standard'));
   }
@@ -1299,9 +1343,9 @@ function createNousWorkspaceUI(options){
     function select(node,reveal=true){
       if(!model)return;expansion++;selected=node;const chain=model.crumbs(node);for(let i=0;i<chain.length;i++){const item=chain[i];expanded.add(model.key(item.node));if(i+1<chain.length){const id=model.key(item.node),index=model.children(item.node,q('text').checked).indexOf(chain[i+1].node),start=windowStarts.get(id)||0,shown=windows.get(id)||100;if(index>=0&&(index<start||index>=start+shown)){windowStarts.set(id,Math.max(0,index-50));windows.set(id,100);}}}render();if(reveal)rowNodes.get(model.key(node))?.row.scrollIntoView({block:'nearest'});
     }
-    function stopPick(){for(const off of picker)off();picker=[];picking=false;pickbar.hidden=true;$('.dock').classList.remove('elements-picking');drawSoon();}
+    function stopPick(){for(const off of picker)off();picker=[];picking=false;q('pick').setAttribute('aria-pressed','false');pickbar.hidden=true;$('.dock').classList.remove('elements-picking');drawSoon();}
     function pick(){
-      if(!model||model.snapshot||!model.root)return;stopPick();picking=true;pickbar.hidden=false;$('.dock').classList.add('elements-picking');ring.hidden=true;status('Tap a page element to inspect it. Cancel returns without a selection.','info',true);
+      if(!model||model.snapshot||!model.root)return;stopPick();picking=true;q('pick').setAttribute('aria-pressed','true');pickbar.hidden=false;$('.dock').classList.add('elements-picking');ring.hidden=true;status('Tap a page element to inspect it. Cancel returns without a selection.','info',true);
       for(const doc of model.documents()){
         const capture=event=>{if(event.composedPath?.().some(modelOwn))return;const node=event.composedPath?.().find(n=>n?.nodeType===1)||event.target;if(modelOwn(node))return;event.preventDefault();event.stopImmediatePropagation();stopPick();select(node);};
         listen(doc,'click',capture,{capture:true,passive:false},picker);listen(doc,'keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();stopPick();}},{capture:true},picker);
@@ -2501,7 +2545,7 @@ function createNousContent(options={}){
     const stats={...(config.stats||{...lastStats,diagnostics:extractionDiagnostics(rows),reasons:Array.from(lastStats.reasons||[])})};if(rows.some(row=>row.currentSourceChanged)){stats.complete=false;stats.reasons=[...new Set([...(stats.reasons||[]),'changed-source-boundary'])];stats.diagnostics={...extractionDiagnostics(rows),state:'source-changed',message:'Current source boundaries changed; prior hidden/private values were omitted.'};}const ids=new Set(rows.map(row=>row.id)),references=[...new Set(rows.filter(row=>row.parentId&&!ids.has(row.parentId)).map(row=>row.parentId))].map(id=>({id,status:'not-in-selection-or-unavailable'}));
     if(format==='json'){
       const sourcePages=[...new Set(rows.map(row=>row.sourcePageUrl).filter(Boolean))],canonicalPages=[...new Set(rows.map(row=>row.canonicalUrl).filter(Boolean))];
-      return JSON.stringify({app:'Nous',version:'2.6.1',schema:'nous-records-v2.1',capturedAt:now(),sourcePageUrl:config.sourcePageUrl?redactURL(config.sourcePageUrl):sourcePages.length===1?sourcePages[0]:rows.length?'':publicPageURL(),canonicalUrl:canonicalPages.length===1?canonicalPages[0]:'',sourcePages,canonicalPages,stats:sanitize(stats),references,entries:rows.map(leanRecord)});
+      return JSON.stringify({app:'Nous',version:'2.6.2',schema:'nous-records-v2.1',capturedAt:now(),sourcePageUrl:config.sourcePageUrl?redactURL(config.sourcePageUrl):sourcePages.length===1?sourcePages[0]:rows.length?'':publicPageURL(),canonicalUrl:canonicalPages.length===1?canonicalPages[0]:'',sourcePages,canonicalPages,stats:sanitize(stats),references,entries:rows.map(leanRecord)});
     }
     if(format==='csv'||format==='tsv'){
       const separator=format==='csv'?',':'\t',cell=value=>{
@@ -4261,8 +4305,9 @@ function createNousMedia(options={}){
     }finally{clearTimeout(request.timer);request.controller.abort();if(readableRequest===request)readableRequest=null;}
   }
   function closePreview(focus=false){
+    const controlsScroll=peekControlsCollapsed?setPeekControlsCollapsed(false):null;
     if(previewActive)mainHeight=previewReturnHeight;
-    previewActive=false;previewEntry=null;releaseMedia();if(contentOpen){mainHeight=vh()-12;contentController?.scan(true);}layout();updateSelected();
+    previewActive=false;previewEntry=null;releaseMedia();if(contentOpen){mainHeight=vh()-12;contentController?.scan(true);}layout();if(controlsScroll!==null)$('#items').scrollTop=controlsScroll;updateSelected();
     if(focus&&returnFocus&&returnFocus.isConnected)returnFocus.focus({preventScroll:true});
   }
   function showPreview(entry,trigger){
@@ -4418,7 +4463,7 @@ function createNousMedia(options={}){
   on($('#copy'),'click',()=>{const core=contentCore();copyText(contentOpen?core.exportData(contentRendered,'text',{includeTechnical:contentTechnical}):core.exportData(core.resourceRecords(filtered,contentContext()),'tsv',{includeTechnical:true}));});
   function resourceExportPayload(input){
     const core=contentCore(),context=contentContext(),source=currentScan.url,rows=core.resourceRecords(input,context),publicSource=core.publicPageURL(source,context.doc),restricted=publicSource.endsWith('/[REDACTED]');
-    return core.sanitize({app:'Nous',version:'2.6.1',page:core.publicPageURL(source,context.doc),sourcePageUrl:core.publicPageURL(source,context.doc),canonicalUrl:core.publicPageURL(core.canonicalURL(context.doc),context.doc),capturedAt:new Date().toISOString(),stats:{scope:'resources',complete:!skipped&&!currentScan.mediaLimited&&!restricted&&rows.length===input.length,limited:!!skipped||!!currentScan.mediaLimited,omitted:input.length-rows.length,reasons:[...(skipped?['resource-budget']:[]),...(currentScan.mediaLimited?['media-budget']:[]),...(restricted?['restricted-source']:[])]},entries:rows});
+    return core.sanitize({app:'Nous',version:'2.6.2',page:core.publicPageURL(source,context.doc),sourcePageUrl:core.publicPageURL(source,context.doc),canonicalUrl:core.publicPageURL(core.canonicalURL(context.doc),context.doc),capturedAt:new Date().toISOString(),stats:{scope:'resources',complete:!skipped&&!currentScan.mediaLimited&&!restricted&&rows.length===input.length,limited:!!skipped||!!currentScan.mediaLimited,omitted:input.length-rows.length,reasons:[...(skipped?['resource-budget']:[]),...(currentScan.mediaLimited?['media-budget']:[]),...(restricted?['restricted-source']:[])]},entries:rows});
   }
   function downloadExport(data,filename){
     const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));downloads.add(url);

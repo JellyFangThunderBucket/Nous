@@ -1,3 +1,10 @@
+# Nous 2.6.2 — Peek controls and interface polish
+
+- Add a compact Peek-only header chevron that collapses/restores the website/Developer controls, toolbar, tabs/Settings, search and resource heading together. Give the recovered space to the list while preserving its nodes, category, search, selection and scroll; keep Peek selection, scrolling and resizing available. Closing Peek restores the normal interface.
+- Reuse actual pressed/expanded states for persistent button highlighting, including Elements search/workspace, options, picker, window controls and Notes rename. Add brief delegated press feedback for single actions, with touch hover cleanup and existing theme colors.
+- Refine only default Light/Mint through central palette tokens: deeper mint/ink, distinct surfaces and stronger separators while retaining white content areas. Leave alternative base palettes intact.
+- Preserve PR #29 gestures, Notes, Inspection Lock, data and all engines; regenerate bookmarklet, preview, Chromium/Orion and native iOS distributions at 2.6.2. See [before/after screenshots and verification](docs/interface/PEEK_POLISH.md).
+
 # Nous 2.6.1 — Developer interface refinements
 
 - Make the non-interactive brand/header and source/status row usable resize surfaces; protect controls, coalesce movement into animation frames, suspend Nous live observation/rendering during gestures, add gentle release snaps and retain deliberate heights across temporary viewport and advanced-view changes.
