@@ -1,4 +1,4 @@
-# Standard and Developer — Nous 2.6
+# Standard and Developer — Nous 2.6.1
 
 Nous starts in **Standard**. Use its upper-right **Developer mode** switch whenever you need the full inspector. This is an interface choice; both profiles use the existing engine, resource inventory, capture store and export/privacy code.
 
@@ -12,6 +12,7 @@ Nous starts in **Standard**. Use its upper-right **Developer mode** switch whene
 | Themes and ordinary appearance/panel settings | Available | Available |
 | Elements and Sources | Hidden | Available |
 | Live HTML/text/attribute/inline CSS editing, undo/history, pseudo inspection | Hidden | Available |
+| Nous Notes and Inspection Lock | Hidden | Available |
 | Custom Regex, CSS, JSONPath, XPath and rule configuration | Hidden | Available |
 | Pipelines, intermediate stages and source diagnostics | Hidden | Available |
 | Technical category tabs, detailed provenance/diagnostics, control customization | Hidden | Available |
@@ -73,3 +74,5 @@ Browser checks require the existing local Playwright/Chromium test environment, 
 Before implementation, the full current interface at `502958e23558b5eb1a71f2a3bd846f1625366626` was published as the [v2.4.0-full-interface release](https://github.com/JellyFangThunderBucket/Nous/releases/tag/v2.4.0-full-interface). Its source archive contains the bookmarklet, preview, Chrome ZIP, native iOS target and complete source/tests. The release was created and its annotated tag verified before changing implementation files. Use that tagged distribution to inspect or restore the previous interface.
 
 Live Workspace edits survive mode changes but cannot be applied while Standard is active. An optional modified-document notice remains visible in either mode after an explicit edit. Saved captures stay read-only; [undo lifetime, conflicts and provenance](../workspace/USAGE.md).
+
+[Frame gestures, Nous Notes and Inspection Lock (2.6.1)](REFINEMENTS.md) add compact Developer utilities over the same inspector. Notes stay separate from captures; the page lock is temporary and clears when leaving Developer mode.

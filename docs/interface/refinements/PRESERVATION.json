@@ -1,0 +1,31 @@
+{
+  "baselineCommit": "0a97f2bac7becf7add8526f4402719a69ccfa828",
+  "scannerIdentical": true,
+  "unchangedModules": [
+    "media/resolver.js",
+    "media/ui.js",
+    "fidelity/preservation.js",
+    "fidelity/interpreters.js",
+    "fidelity/engine.js",
+    "fidelity/package.js",
+    "workbench/rules.js",
+    "workbench/vendor/jsonpath.js",
+    "workbench/compute.js",
+    "workbench/sources.js",
+    "workbench/engine.js",
+    "workbench/storage.js",
+    "workbench/export.js",
+    "elements/model.js",
+    "elements/pseudo.js",
+    "elements/workspace.js",
+    "elements/workspace-ui.js",
+    "themes/dracula.css",
+    "ios-safari/App/NousApp.swift",
+    "chrome-extension/launcher.js",
+    "ios-safari/Extension/Resources/launcher.js"
+  ],
+  "contentEngineChange": "App version string only; algorithms unchanged",
+  "permissionsIdentical": true,
+  "extensionRuntimeIdentical": true,
+  "chromeZipCRCAndPayloadIdentity": true
+}

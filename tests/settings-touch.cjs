@@ -16,7 +16,7 @@ const obj=s=>JSON.parse(JSON.stringify(run(s)));
 assert.equal(obj('preferences').theme,'light');
 assert.equal(obj("sanitizePreferences({theme:'hacked',accent:'url(evil)',textSize:999,inspectorHeight:-100,previewHeight:NaN,wrapUrls:'true',density:'comfortable',rememberSizes:false})").textSize,16);
 const clean=obj("sanitizePreferences({theme:'hacked',accent:'url(evil)',textSize:999,inspectorHeight:-100,previewHeight:NaN,wrapUrls:'true',density:'comfortable',rememberSizes:false})");
-assert.equal(clean.theme,'light');assert.equal(clean.accent,'mint');assert.equal(clean.inspectorHeight,30);assert.equal(clean.previewHeight,34);assert.equal(clean.wrapUrls,false);assert.equal(clean.density,'comfortable');assert.equal(clean.rememberSizes,false);
+assert.equal(clean.theme,'light');assert.equal(clean.accent,'mint');assert.equal(clean.inspectorHeight,25);assert.equal(clean.previewHeight,34);assert.equal(clean.wrapUrls,false);assert.equal(clean.density,'comfortable');assert.equal(clean.rememberSizes,false);
 run("changePreference('theme','dark');savePreferences();applyPreferences();");
 assert.equal(nodeMap['.dock'].dataset.theme,'dark');
 run("changePreference('accent','blue');changePreference('wrapUrls',true);changePreference('textSize',15);savePreferences()");
@@ -40,7 +40,7 @@ vm.runInContext(psrc,blocked);assert.equal(vm.runInContext('preferences.textSize
 
 const dragSource=src.slice(src.indexOf('  function resizeHandle('),src.indexOf("  resizeHandle($('#grab')"));
 class Target extends EventTarget{
- constructor(){super();this.classList={add(){},remove(){}};this.captureFailed=false;this.captures=[];}
+ constructor(){super();this.classList={add(){},remove(){}};this.dataset={};this.style={};this.captureFailed=false;this.captures=[];}
  setPointerCapture(id){if(this.captureFailed)throw Error('capture unavailable');this.captures.push(id);}
  releasePointerCapture(){}
  closest(){return null;}
@@ -48,19 +48,19 @@ class Target extends EventTarget{
 function setup(pointer=true,kind='main'){
  const controller=new AbortController(),win=new Target(),handle=new Target(),title=new Target();
  if(pointer)win.PointerEvent=function(){};
- const dock=new Target(),shield={hidden:true};
+ const dock=new Target(),shield=new Target(),context=new Target();shield.hidden=true;const sheet=new Target(),viewer=new Target();sheet.style.height='480px';viewer.style.height='270px';let rafs=new Map(),rafId=0;win.requestAnimationFrame=fn=>{const id=++rafId;rafs.set(id,fn);return id;};win.cancelAnimationFrame=id=>rafs.delete(id);
  const c=vm.createContext({
- controller,window:win,AbortController,mainHeight:480,previewHeight:270,mini:false,full:false,remembered:[],layouts:0,handle,title,
- $:selector=>selector==='.dock'?dock:shield,
+ controller,window:win,AbortController,preferences:{interfaceMode:'developer'},mainHeight:480,previewHeight:270,previewActive:kind==='preview',mini:false,closed:false,frameDragging:false,full:false,remembered:[],layouts:0,handle,title,sheet,viewer,vh:()=>800,clamp:(n,min,max)=>Math.max(min,Math.min(n,max)),later:fn=>{fn();return 1;},setFrameDragging:value=>{c.frameDragging=value;},
+ $:selector=>selector==='.dock'?dock:selector==='.pagecontext'?context:shield,
  on:(target,event,fn,opts={})=>target.addEventListener(event,fn,{...opts,signal:controller.signal}),
- layout(){c.layouts++;},rememberPanelSize:kind=>c.remembered.push(kind)
+ layout(){c.layouts++;sheet.style.height=(c.previewActive?c.mainHeight-c.previewHeight:c.mainHeight)+'px';viewer.style.height=c.previewHeight+'px';},rememberPanelSize:kind=>c.remembered.push(kind)
  });
  vm.runInContext(dragSource,c);vm.runInContext("resizeHandle(handle,'"+kind+"',title)",c);
- return {c,controller,win,handle,title,shield};
+ for(const target of [win,handle,title,context])target.flush=()=>{const jobs=[...rafs.values()];rafs.clear();jobs.forEach(fn=>fn());};return {c,controller,win,handle,title,shield,context};
 }
 function fire(target,type,properties={}){
  const e=new Event(type,{cancelable:true});for(const [k,v]of Object.entries(properties))Object.defineProperty(e,k,{value:v});
- target.dispatchEvent(e);return e;
+ target.dispatchEvent(e);target.flush?.();return e;
 }
 let d=setup();d.handle.captureFailed=true;
 fire(d.title,'pointerdown',{pointerType:'touch',button:-1,pointerId:7,clientY:400,isPrimary:true});

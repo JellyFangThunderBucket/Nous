@@ -1,6 +1,6 @@
 # Nous for iOS Safari
 
-A minimal SwiftUI iOS app embeds a Manifest V3 Safari Web Extension. After signing/installing the app and enabling the extension, **Nous appears beside other Safari extensions in the page menu**. Tapping it launches the existing local inspector on the active HTTP/HTTPS webpage; tapping again toggles it closed. Nous 2.6 opens in Standard; its upper-right **Developer mode** switch reveals the complete toolset without changing the engine or saved data. Minimum iOS/iPadOS: **15.4**.
+A minimal SwiftUI iOS app embeds a Manifest V3 Safari Web Extension. After signing/installing the app and enabling the extension, **Nous appears beside other Safari extensions in the page menu**. Tapping it launches the existing local inspector on the active HTTP/HTTPS webpage; tapping again toggles it closed. Nous 2.6.1 opens in Standard; its upper-right **Developer mode** switch reveals the complete toolset without changing the engine or saved data. Minimum iOS/iPadOS: **15.4**.
 
 ## Download and build
 

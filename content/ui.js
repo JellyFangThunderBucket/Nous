@@ -1,4 +1,4 @@
-  let contentController=null,contentOpen=false,contentLimit=60,contentSelection='current',contentTechnical=false;
+  let contentController=null,contentOpen=false,contentCapturing=false,contentLimit=60,contentSelection='current',contentTechnical=false;
   let contentSearchQuery='',contentResourceQuery='',contentResourceScroll=0,contentReturnHeight=0,contentReturnFull=false,contentReturnPreviewHeight=0;
   let contentCombinedKey='',contentCombinedCache=null;
   let contentRenderTimer=0;
@@ -34,7 +34,7 @@
     if(open){
       const core=contentCore(),select=$('#content-category');
       if(select.options.length===1)for(const name of core.categories){const option=document.createElement('option');option.value=name;option.textContent=name;select.append(option);}
-      refreshContentHistory();core.setActive(true);for(const {button} of tabs.values()){button.classList.remove('active');button.setAttribute('aria-pressed','false');}
+      refreshContentHistory();core.setActive(!frameDragging);for(const {button} of tabs.values()){button.classList.remove('active');button.setAttribute('aria-pressed','false');}
     }else contentController?.setActive(false);
     if(redraw)render();if(!open){$('#items').scrollTop=contentResourceScroll;setScan(currentScan,inspectedFrame);}layout();
   }
@@ -53,7 +53,7 @@
     return {duplicates,stats:selectedStats,rows:rows.filter(row=>(contentTechnical||!core.technical(row))&&(category==='all'||row.category===category)&&(!query||[row.id,row.parentId,row.value,row.sourcePageUrl,row.sourceElement,row.permalink,row.kind,row.category,row.attribution?.classification,row.property,row.structured?JSON.stringify(row.structured):''].join(' ').toLowerCase().includes(query)))};
   }
   function renderContent(){
-    if(!contentController)return;
+    if(frameDragging){frameRenderPending=true;return;}if(!contentController)return;
     const core=contentController,result=chosenContentRows(),state=core.state(),history=core.history();contentRendered=result.rows;
     const displayed=contentSelection==='current'?state.url:history.captures.find(capture=>capture.id===contentSelection)?.sourcePageUrl;if(contentSelection==='combined'){$('#site').textContent='Combined saved captures · '+history.captures.length+' pages';$('#site').title=history.captures.map(capture=>capture.sourcePageUrl).join('\n');}else if(displayed){const address=new URL(displayed);$('#site').textContent=address.host+address.pathname+address.search+address.hash;$('#site').title=displayed;}
     const stats=result.stats||{},list=$('#content-records'),scroll=list.scrollTop,expanded=new Set(Array.from(list.querySelectorAll('details[open]'),node=>node.dataset.recordId));list.replaceChildren();
@@ -124,7 +124,7 @@
     on($('#content-live'),'change',()=>contentCore().setLive($('#content-live').checked));
     on($('#content-copy'),'click',()=>copyText(contentCore().exportData(contentRendered,'text',{includeTechnical:contentTechnical,stats:chosenContentRows().stats})));
     on($('#content-export'),'click',openContentExport);
-    on($('#content-capture'),'click',async()=>{const core=contentCore();let timeout=0;try{$('#content-capture').disabled=true;const current=contentContext();if(current.doc){const mode=currentScan?.mode==='host'?'host':'live';setScan({...scanDocument(current.doc,current.url,current.doc.defaultView?.performance),mode},mode==='host'?null:inspectedFrame);}core.scan(true);await Promise.race([core.whenIdle(),new Promise((_,reject)=>{timeout=later(()=>{const error=Error('Capture timed out while page changes were still pending. Pause Live, then Rescan and retry.');core.captureFailure('capture-timeout',error.message);reject(error);},12000);})]);if(closed)return;core.setActive(false);try{await core.capturePreserved(records,{signal:controller.signal});}finally{if(!closed&&contentOpen)core.setActive(true);}if(closed)return;refreshContentHistory();renderContent();note(core.history().error||core.history().capture.message);}catch(error){if(!closed){renderContent();note(error.message);}}finally{if(timeout){window.clearTimeout(timeout);timers.delete(timeout);}if(!closed)$('#content-capture').disabled=!!core.state().stats?.pending||!!core.state().stats?.unavailable||!!core.state().stats?.restrictedPage||!!core.state().stats?.protectedPage;}});
+    on($('#content-capture'),'click',async()=>{const core=contentCore();let timeout=0;try{contentCapturing=true;$('#content-capture').disabled=true;const current=contentContext();if(current.doc){const mode=currentScan?.mode==='host'?'host':'live';setScan({...scanDocument(current.doc,current.url,current.doc.defaultView?.performance),mode},mode==='host'?null:inspectedFrame);}core.scan(true);await Promise.race([core.whenIdle(),new Promise((_,reject)=>{timeout=later(()=>{const error=Error('Capture timed out while page changes were still pending. Pause Live, then Rescan and retry.');core.captureFailure('capture-timeout',error.message);reject(error);},12000);})]);if(closed)return;core.setActive(false);try{await core.capturePreserved(records,{signal:controller.signal});}finally{if(!closed&&contentOpen&&!frameDragging)core.setActive(true);}if(closed)return;refreshContentHistory();renderContent();note(core.history().error||core.history().capture.message);}catch(error){if(!closed){renderContent();note(error.message);}}finally{contentCapturing=false;if(timeout){window.clearTimeout(timeout);timers.delete(timeout);}if(!closed)$('#content-capture').disabled=!!core.state().stats?.pending||!!core.state().stats?.unavailable||!!core.state().stats?.restrictedPage||!!core.state().stats?.protectedPage;}});
     on($('#content-collection'),'click',()=>contentDownload(JSON.stringify(contentCore().collection(),null,2),'json','nous-captures'));
     on($('#content-clear'),'click',()=>{contentCore().clearHistory();contentSelection='current';refreshContentHistory();renderContent();note('Saved captures cleared for this website.');});
     on($('#content-import'),'click',()=>$('#content-file').click());

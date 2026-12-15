@@ -6,7 +6,7 @@ source=source.replace(/    \/\* NOUS_DRACULA_STYLE_START \*\/[\s\S]*?    \/\* NO
 for(const [marker,file] of [['FEATURES','features.js'],['UI','ui.js'],['STYLE','panel.css']]){
   const pattern=new RegExp('  /\\* NOUS_INTERFACE_'+marker+'_START \\*/[\\s\\S]*?  /\\* NOUS_INTERFACE_'+marker+'_END \\*/');
   if(!pattern.test(source))throw Error('Missing interface marker: '+marker);
-  source=source.replace(pattern,()=> '  /* NOUS_INTERFACE_'+marker+'_START */\n'+fs.readFileSync(__dirname+'/interface/'+file,'utf8')+'  /* NOUS_INTERFACE_'+marker+'_END */');
+  source=source.replace(pattern,()=> '  /* NOUS_INTERFACE_'+marker+'_START */\n'+(file==='ui.js'?['notes.js','lock.js','ui.js'].map(name=>fs.readFileSync(__dirname+'/interface/'+name,'utf8')).join('\n'):fs.readFileSync(__dirname+'/interface/'+file,'utf8'))+'  /* NOUS_INTERFACE_'+marker+'_END */');
 }
 const elementsLicense='/* Eruda Elements adaptation.\n'+fs.readFileSync(__dirname+'/elements/ERUDA_LICENSE.txt','utf8')+'*/\n';
 const elements=['elements/pseudo.js','elements/model.js','elements/workspace.js','elements/workspace-ui.js','elements/ui.js'].map(name=>fs.readFileSync(__dirname+'/'+name,'utf8')).join('\n');
