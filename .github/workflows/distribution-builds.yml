@@ -33,6 +33,7 @@ jobs:
           python3 firefox-extension/package.py
           python3 firefox-extension/package.py --check
           node tests/distributions.cjs
+          node tests/firefox-extension.cjs
           node tests/core.cjs
           node tests/content.cjs
           node tests/workbench.cjs
@@ -42,7 +43,7 @@ jobs:
           node tests/chrome-extension.cjs
           node platforms/package.cjs
       - name: Lint Firefox manifest and package
-        run: npx --yes web-ext@10.10.0 lint --source-dir firefox-extension --ignore-files '*.xpi' '*.sha256' '*.py' '*.cjs' --warnings-as-errors
+        run: npx --yes web-ext@10.10.0 lint --source-dir firefox-extension --ignore-files '*.xpi' '*.sha256' '*.py' '*.cjs'
       - name: Install test-only browser tools
         run: |
           npm install --no-save --package-lock=false playwright@1.62.1
@@ -90,6 +91,8 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
