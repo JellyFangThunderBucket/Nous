@@ -1,9 +1,9 @@
-/* Generated from Nous_Source.js; sha256: fbff31fba59e9af412b4474e62a77ae70083cac6226a656f8567c4a7a4c859a1. Do not edit. */
+/* Generated from Nous_Source.js; sha256: b19e3ab328109d968589cde8d608c0f0e8339b37ff83020c37b8350586a34cc3. Do not edit. */
 (() => {
   const id='nous-bookmarklet',previous=document.getElementById(id);
   try{
 /* NOUS_SOURCE_START */
-/* Nous 2.6.2 — Peek controls and interface polish. Follow the thread. Standalone, local resource inspector. */
+/* Nous 2.6.3 — Video downloads. Follow the thread. Standalone, local resource inspector. */
 (() => {
   'use strict';
   const ID = 'nous-bookmarklet';
@@ -2546,7 +2546,7 @@ function createNousContent(options={}){
     const stats={...(config.stats||{...lastStats,diagnostics:extractionDiagnostics(rows),reasons:Array.from(lastStats.reasons||[])})};if(rows.some(row=>row.currentSourceChanged)){stats.complete=false;stats.reasons=[...new Set([...(stats.reasons||[]),'changed-source-boundary'])];stats.diagnostics={...extractionDiagnostics(rows),state:'source-changed',message:'Current source boundaries changed; prior hidden/private values were omitted.'};}const ids=new Set(rows.map(row=>row.id)),references=[...new Set(rows.filter(row=>row.parentId&&!ids.has(row.parentId)).map(row=>row.parentId))].map(id=>({id,status:'not-in-selection-or-unavailable'}));
     if(format==='json'){
       const sourcePages=[...new Set(rows.map(row=>row.sourcePageUrl).filter(Boolean))],canonicalPages=[...new Set(rows.map(row=>row.canonicalUrl).filter(Boolean))];
-      return JSON.stringify({app:'Nous',version:'2.6.2',schema:'nous-records-v2.1',capturedAt:now(),sourcePageUrl:config.sourcePageUrl?redactURL(config.sourcePageUrl):sourcePages.length===1?sourcePages[0]:rows.length?'':publicPageURL(),canonicalUrl:canonicalPages.length===1?canonicalPages[0]:'',sourcePages,canonicalPages,stats:sanitize(stats),references,entries:rows.map(leanRecord)});
+      return JSON.stringify({app:'Nous',version:'2.6.3',schema:'nous-records-v2.1',capturedAt:now(),sourcePageUrl:config.sourcePageUrl?redactURL(config.sourcePageUrl):sourcePages.length===1?sourcePages[0]:rows.length?'':publicPageURL(),canonicalUrl:canonicalPages.length===1?canonicalPages[0]:'',sourcePages,canonicalPages,stats:sanitize(stats),references,entries:rows.map(leanRecord)});
     }
     if(format==='csv'||format==='tsv'){
       const separator=format==='csv'?',':'\t',cell=value=>{
@@ -4148,6 +4148,21 @@ function createNousMedia(options={}){
     function message(text){if(current()){info.textContent=text;status(text);}}
     function details(value){if(current()){metadata.textContent=JSON.stringify(value,null,2);entry.mediaInspection={...value,inspectedAt:new Date().toISOString()};}}
     function button(label,fn){const node=document.createElement('button');node.className='actionpill';node.textContent=label;node.onclick=fn;actions.append(node);return node;}
+    function syncDownload(){
+      const reason=entry.mediaKind==='segment'?'A segment is not a complete video.':entry.manifest?'A streaming manifest is not a video file.':entry.mediaKind==='player'?'This is an embedded player, not a video file.':entry.objectKind==='MediaSource'?'MediaSource streams cannot be downloaded as a file.':entry.protectedMedia?'Protected media requires its original player.':entry.mediaRole==='audio'?'This is an audio track, not a video file.':entry.session&&entry.objectKind!=='Blob'?'Inspect first to identify a readable ordinary Blob.':! /^(https?:|blob:|data:)/i.test(entry.value)?'No downloadable video URL is available.':'';
+      download.disabled=!!reason;download.title=reason||'Download the detected video file';
+    }
+    const download=button('Download',async()=>{
+      if(!current()||download.disabled)return;
+      try{
+        if(resolver.privateDocument(mediaDocument(),currentScan.url))throw Error('This private/session page is excluded from media downloads.');
+        let url=entry.value;
+        if(entry.inline){download.disabled=true;const data=await resolver.data(url,work.life.signal);if(!current())return;url=URL.createObjectURL(new Blob([data.bytes],{type:data.mime}));downloads.add(url);const owned=url;later(()=>{URL.revokeObjectURL(owned);downloads.delete(owned);},30000);}
+        const link=document.createElement('a');link.href=url;link.download='nous-video'+(/^(mp4|m4v|mov|webm|ogv|ogg|mkv|avi|3gp|mpeg|mpg)$/.test(entry.format)?'.'+entry.format:'');link.target='_blank';link.rel='noopener noreferrer';root.append(link);link.click();link.remove();
+        message('Download requested. The browser or server may open the video instead; use its native Save or Share control if needed.');
+      }catch(error){if(current())message(error.message||'The browser could not request this download.');}
+      finally{if(current())syncDownload();}
+    });syncDownload();
     const sourceButton=button('Sources',()=>{if(work.text&&current())setSourcesView(true,true,{text:work.text,url:entry.inline?'Embedded media':work.result?.url||entry.value});});sourceButton.dataset.nousFeature='sources';sourceButton.disabled=true;sourceButton.hidden=!preferences.visibility.sourcestab;
     const copyButton=button('Copy details',()=>{const core=contentCore(),context=contentContext(),url=entry.mediaPageUrl||context.url,rows=core.resourceRecords([entry],{...context,url,doc:context.url===url?context.doc:null,resourceSourceUrl:url});for(const row of rows)row.sourceDocumentUrl=entry.mediaDocumentUrl||row.sourceDocumentUrl;copyText(core.exportData(rows,'json',{includeTechnical:true}));});
     copyButton.title='Copy sanitized inspection details; URL Copy remains exact';
@@ -4193,6 +4208,7 @@ function createNousMedia(options={}){
         record.associations=record.associations||[];if(record.associations.length<4&&!record.associations.some(old=>old.manifestUrl===entry.value))record.associations.push(association);
       }
       if(out.kind==='HLS'||out.kind==='DASH'){entry.format=out.kind==='HLS'?'m3u8':'mpd';entry.protectedMedia=!!out.encryption?.some(item=>out.kind==='DASH'||item.keyFormat&&item.keyFormat!=='identity');preview.disabled=entry.protectedMedia||!resolver.native(entry.format);preview.title=entry.protectedMedia?'Protected declarations require the original player/key context.':preview.disabled?'Native manifest playback is not advertised.':'';}
+      syncDownload();
       details({kind:out.kind,requestedUrl:entry.inline?'Embedded manifest':entry.value,resolvedUrl:entry.inline?'Embedded manifest':out.url,live:out.live,duration:out.duration,representations:out.representations,tracks:out.tracks,declaredSegments:out.segmentCount,encryption:out.encryption?.map(({uri,...item})=>({...item,...(uri?{uri:'Key URI declared; see raw Sources'}:{})})),partial:out.partial,warnings:out.warnings});
       references(out);
       message(out.kind==='player'?'Read existing accessible player declarations; no player was loaded.':(out.partial?'Partial ':'')+out.kind+' declarations inspected. '+(out.encryption?.length?'Encryption declared; no keys or licenses were read. ':'')+(out.warnings?.join(' ')||'Playback remains unverified.'));
@@ -4210,6 +4226,7 @@ function createNousMedia(options={}){
         if(entry.objectKind==='MediaSource'){details({objectKind:'MediaSource',availability:'Attached to page player',playback:'Cannot duplicate or reattach page-owned buffers'});throw Error('Exposed MediaSource stream: use the original page player. Nous will not detach it or read its buffers.');}
         let local;try{local=await resolver.read(entry.value,signal,true);}catch(error){if(signal.aborted)throw error;throw Error('Opaque blob URL: revoked, unavailable or MediaSource. Its type cannot be inferred from a failed read.');}
         entry.objectKind='Blob';entry.blobVerified=true;
+        syncDownload();
         if(entry.manifest){const response=await resolver.read(entry.value,signal);if(!current())return;work.text=response.text;sourceButton.disabled=false;resolved(await resolver.parse(response.text,entry.value,entry.format,signal));}
         else{details({objectKind:'Blob',mime:local.mime,byteLength:local.size,container:local.container,playback:'Unverified'});message('Readable ordinary Blob · Session only. Native decoding remains unverified.');}return local;
       }
@@ -4256,7 +4273,7 @@ function createNousMedia(options={}){
     message(entry.mediaKind==='segment'?'Media segment · supporting evidence only. No complete video is established.':entry.session?'Session only. Inspect first; opaque URLs may be revoked or belong to MediaSource.':entry.manifest?(resolver.native(entry.format)?'Native manifest playback is advertised. Inspect declarations or Preview explicitly.':'Native manifest playback is not advertised here. Inspect declarations or use the original player.'):entry.declaration?entry.declaration+'. Source markup exposes this candidate; loading and playback are unverified. Preview or Inspect explicitly.':'Candidate media. Preview or Inspect explicitly; decoding/playback is unverified.');
     if(entry.source)status('Discovered via '+entry.source+' · '+info.textContent);
     document.addEventListener('visibilitychange',()=>{if(document.hidden&&current()){work.request?.abort();clearTimeout(work.timer);clearTimeout(work.nativeTimer);}},{signal:work.life.signal});
-    actions.insertBefore(preview,sourceButton);actions.insertBefore(inspectButton,sourceButton);
+    actions.insertBefore(preview,download);actions.insertBefore(inspectButton,sourceButton);
   }
   /* NOUS_MEDIA_UI_END */
   function cancelReadablePreview(){
@@ -4464,7 +4481,7 @@ function createNousMedia(options={}){
   on($('#copy'),'click',()=>{const core=contentCore();copyText(contentOpen?core.exportData(contentRendered,'text',{includeTechnical:contentTechnical}):core.exportData(core.resourceRecords(filtered,contentContext()),'tsv',{includeTechnical:true}));});
   function resourceExportPayload(input){
     const core=contentCore(),context=contentContext(),source=currentScan.url,rows=core.resourceRecords(input,context),publicSource=core.publicPageURL(source,context.doc),restricted=publicSource.endsWith('/[REDACTED]');
-    return core.sanitize({app:'Nous',version:'2.6.2',page:core.publicPageURL(source,context.doc),sourcePageUrl:core.publicPageURL(source,context.doc),canonicalUrl:core.publicPageURL(core.canonicalURL(context.doc),context.doc),capturedAt:new Date().toISOString(),stats:{scope:'resources',complete:!skipped&&!currentScan.mediaLimited&&!restricted&&rows.length===input.length,limited:!!skipped||!!currentScan.mediaLimited,omitted:input.length-rows.length,reasons:[...(skipped?['resource-budget']:[]),...(currentScan.mediaLimited?['media-budget']:[]),...(restricted?['restricted-source']:[])]},entries:rows});
+    return core.sanitize({app:'Nous',version:'2.6.3',page:core.publicPageURL(source,context.doc),sourcePageUrl:core.publicPageURL(source,context.doc),canonicalUrl:core.publicPageURL(core.canonicalURL(context.doc),context.doc),capturedAt:new Date().toISOString(),stats:{scope:'resources',complete:!skipped&&!currentScan.mediaLimited&&!restricted&&rows.length===input.length,limited:!!skipped||!!currentScan.mediaLimited,omitted:input.length-rows.length,reasons:[...(skipped?['resource-budget']:[]),...(currentScan.mediaLimited?['media-budget']:[]),...(restricted?['restricted-source']:[])]},entries:rows});
   }
   function downloadExport(data,filename){
     const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));downloads.add(url);
