@@ -27,6 +27,8 @@ on:
       - 'android/**'
       - 'platforms/**'
       - 'tests/distributions*'
+      - 'tests/firefox-extension.cjs'
+      - 'tests/android-adapter-browser.cjs'
       - '.github/workflows/distribution-builds.yml'
       - '.github/workflows/ios-safari.yml'
 permissions:

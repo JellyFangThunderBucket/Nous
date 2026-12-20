@@ -99,8 +99,10 @@ public final class MainActivity extends Activity {
     }
     private void connectPort()throws Exception{
         invalidatePort();Uri uri=Uri.parse(web.getUrl());Uri origin=new Uri.Builder().scheme(uri.getScheme()).encodedAuthority(uri.getEncodedAuthority()).build();
+        final int current=epoch;
         web.evaluateJavascript(asset("adapter.js"),ignored->{
-            WebMessagePort[] ports=web.createWebMessageChannel();port=ports[0];final int current=epoch;
+            if(current!=epoch)return;
+            WebMessagePort[] ports=web.createWebMessageChannel();port=ports[0];
             port.setWebMessageCallback(new WebMessagePort.WebMessageCallback(){@Override public void onMessage(WebMessagePort p,WebMessage message){if(current==epoch)receive(message.getData(),current);}});
             web.postWebMessage(new WebMessage("nous-native-port",new WebMessagePort[]{ports[1]}),origin);
         });
@@ -109,6 +111,7 @@ public final class MainActivity extends Activity {
         try{
             if(raw==null||raw.length()>90000)throw new IOException("Invalid save message");
             JSONObject message=new JSONObject(raw);String type=message.optString("type");
+            if(type.equals("closed")){invalidatePort();return;}
             if(type.equals("url")){confirmDownload(message.getString("url"),message.optString("name"));reply(current,null);return;}
             if(type.equals("cancel")){closeOutput();return;}
             if(type.equals("begin")){
@@ -127,7 +130,7 @@ public final class MainActivity extends Activity {
     private void reply(int current,String error){if(current!=epoch||port==null)return;try{JSONObject response=new JSONObject();if(error!=null)response.put("error",error);else response.put("ok",true);port.postMessage(new WebMessage(response.toString()));}catch(Exception ignored){}}
     private void closeOutput(){OutputStream old=output;output=null;saveUri=null;if(old!=null)io.execute(()->{try{old.close();}catch(IOException ignored){}});}
     private void invalidatePort(){epoch++;if(port!=null){port.close();port=null;}closeOutput();}
-    private static String fileName(String value){String name=value.replaceAll("[\\\\/\\p{Cntrl}]","_").trim();return name.isEmpty()?"nous-export":name.substring(0,Math.min(name.length(),160));}
+    private static String fileName(String value){String name=value.replaceAll("[\\\\/\\p{Cntrl}]","_").trim();return name.isEmpty()||name.equals(".")||name.equals("..")?"nous-export":name.substring(0,Math.min(name.length(),160));}
     private void confirmDownload(String url,String name){Uri uri=Uri.parse(url);if(!isWeb(uri)){notice("This download needs the Nous local-file save control.");return;}
         new AlertDialog.Builder(this).setTitle("Download file?").setMessage("Save "+fileName(name)+" from "+uri.getHost()+"? Website login credentials are not forwarded.").setNegativeButton("Cancel",null).setPositiveButton("Download",(d,which)->{
             try{DownloadManager.Request request=new DownloadManager.Request(uri).setTitle(fileName(name)).setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED).setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS,fileName(name));((DownloadManager)getSystemService(DOWNLOAD_SERVICE)).enqueue(request);}

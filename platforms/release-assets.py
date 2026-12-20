@@ -15,7 +15,7 @@ ipa=directory.parent/'Nous-build.json'
 if ipa.exists():
     native=json.loads(ipa.read_text())
     # The existing release validator independently verifies IPA/tag provenance.
-    assert version in json.dumps(native),'IPA version differs from platforms'
+    assert native['version']==version and native['sourceSHA256']==source['sha256'],'IPA source/version differs from platforms'
 files=[]
 required=['Nous_Bookmarklet.txt','Nous_Universal_Bookmarklet.txt','Nous-Chrome.zip','Nous-Firefox-unsigned.xpi','Nous-Android-unsigned.apk','Nous-Android-debug.apk']
 optional=['Nous-Firefox.xpi','Nous-Android.apk']

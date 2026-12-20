@@ -53,6 +53,7 @@ jobs:
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: |
           node tests/distributions-browser.cjs
+          node tests/android-adapter-browser.cjs
           NOUS_BROWSER=firefox node tests/distributions-browser.cjs
           node tests/bookmarklet-url-browser.cjs
           node tests/insights-browser.cjs

@@ -5,8 +5,8 @@
   let port=null,busy=false,pending=null,closed=false;
   const limit=16*1024*1024;
   const receive=event=>{
-    if(event.source!==window||event.origin!==location.origin||event.data!=='nous-native-port'||!event.ports[0]||port)return;
-    port=event.ports[0];port.onmessage=event=>{if(pending){const resolve=pending;pending=null;resolve(JSON.parse(event.data));}};port.start();
+    if((event.source!==window&&event.source!==null)||event.origin!==location.origin||event.data!=='nous-native-port'||!event.ports[0]||port)return;
+    port=event.ports[0];port.onmessage=event=>{if(pending){const resolve=pending;pending=null;resolve(JSON.parse(event.data));}};port.start();host.dataset.nousNativeSave='ready';
   };
   const request=data=>new Promise((resolve,reject)=>{
     const timer=setTimeout(()=>{pending=null;reject(Error('Native save timed out'));},120000);
@@ -33,6 +33,6 @@
       }finally{await reader.cancel().catch(()=>{});reader.releaseLock();}
     }catch(error){if(port)port.postMessage(JSON.stringify({type:'cancel'}));alert('Nous: '+error.message);}finally{busy=false;}
   };
-  const observer=new MutationObserver(()=>{if(!host.isConnected){closed=true;observer.disconnect();host.shadowRoot.removeEventListener('click',click,true);window.removeEventListener('message',receive);if(port)port.close();}});
+  const observer=new MutationObserver(()=>{if(!host.isConnected){closed=true;observer.disconnect();host.shadowRoot.removeEventListener('click',click,true);window.removeEventListener('message',receive);if(port){port.postMessage(JSON.stringify({type:'closed'}));port.close();}delete host.dataset.nousNativeSave;}});
   observer.observe(host.parentNode,{childList:true});host.shadowRoot.addEventListener('click',click,true);window.addEventListener('message',receive);
 })();

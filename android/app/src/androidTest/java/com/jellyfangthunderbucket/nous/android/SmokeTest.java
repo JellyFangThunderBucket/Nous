@@ -19,6 +19,7 @@ public final class SmokeTest extends Instrumentation {
         Intent intent=new Intent(getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);activity=(MainActivity)startActivitySync(intent);
         runOnMainSync(()->activity.web.loadDataWithBaseURL("https://fixture.nous.invalid/","<!doctype html><meta name='viewport' content='width=device-width,initial-scale=1'><title>Android fixture</title><h1>Local test article</h1><p>Public rendered article text.</p><video preload='none' src='/flower.mp4?sig=a%2Bb#t=1'></video><a href='https://example.org/'>Example</a>","text/html","UTF-8",null));
         waitFor("document.title==='Android fixture'");runOnMainSync(()->activity.nous.performClick());waitFor("document.getElementById('nous-bookmarklet')?.shadowRoot?.querySelector('#workbenchtab')");
+        waitFor("document.getElementById('nous-bookmarklet').dataset.nousNativeSave==='ready'");
         js("window.q=s=>document.getElementById('nous-bookmarklet').shadowRoot.querySelector(s);q('#developer-mode').click();q('#workbenchtab').click();q('#wb-input').value='Repository: https://github.com/JellyFangThunderBucket\\nAPI: https://api.github.com\\nWebsite: https://chatgpt.com';q('#wb-input').dispatchEvent(new Event('input'));q('#wb-run').click();");
         waitFor("document.getElementById('nous-bookmarklet').shadowRoot.querySelectorAll('.wb-row').length===3");
         if(!"true".equals(js("!!q('#elementstab')&&!!q('#sourceTab') || !!q('#elementstab')")))throw new Exception("Developer Elements unavailable");
