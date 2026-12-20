@@ -40,8 +40,13 @@ const decodedSource=decodeURIComponent(new URL(bookmarklet).href.slice(11));
 if(decodedSource!==compactSource)throw Error('Bookmarklet URL normalization changed the source.');
 new (require('node:vm').Script)(decodedSource,{filename:'Nous_Bookmarklet.txt'});
 fs.writeFileSync(__dirname+'/Nous_Bookmarklet.txt',bookmarklet+'\n');
+const universalCode='void function(){if(!document.documentElement||!Element.prototype.attachShadow||typeof AbortController==="undefined"){alert("Nous requires a modern browser and an accessible webpage.");return;}'+compactSource+'}()';
+const universal='javascript:'+encodeURIComponent(universalCode).replace(/[!'()*]/g,char=>'%'+char.charCodeAt(0).toString(16).toUpperCase());
+if(decodeURIComponent(new URL(universal).href.slice(11))!==universalCode)throw Error('Universal bookmarklet transport changed source');
+new (require('node:vm').Script)(universalCode);
+fs.writeFileSync(__dirname+'/Nous_Universal_Bookmarklet.txt',universal+'\n');
 let html=fs.readFileSync(__dirname+'/Nous_Preview.html','utf8');
-for(const [name,value] of [['code',source],['text',bookmarklet]]){
+for(const [name,value] of [['code',source],['text',bookmarklet],['universal',universal]]){
   const pattern=new RegExp('const '+name+'=("(?:\\\\.|[^"\\\\])*");');
   if(!pattern.test(html))throw Error('Missing preview payload: '+name);
   html=html.replace(pattern,()=> 'const '+name+'='+JSON.stringify(value)+';');
@@ -51,3 +56,6 @@ fs.writeFileSync(__dirname+'/Nous_Preview.html',html);
 require('./chrome-extension/build.cjs');
 
 require('./ios-safari/build.cjs');
+
+require('./firefox-extension/build.cjs');
+require('./android/build.cjs');

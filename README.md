@@ -18,7 +18,7 @@
 
 # Nous
 
-Nous is a local-first webpage inspector for Safari, Chromium and Orion. It runs on the current page to discover resource URLs, extract rendered content and metadata, and save structured records with source information.
+Nous is a local-first webpage inspector for Safari, Chromium, Orion and Firefox, with a standalone Android WebView build. It runs on the current page to discover resource URLs, extract rendered content and metadata, and save structured records with source information.
 
 Resource discovery covers links, images, video and audio references, font files, stylesheets and scripts. Results can be searched, copied, opened or inspected in Peek. Media playback depends on the formats and capabilities available in the browser.
 
@@ -27,8 +27,10 @@ Resource discovery covers links, images, video and audio references, font files,
 
 Content exports support JSON, plain text, Markdown, CSV and TSV. Extract also supports HTML. Captures, rules, Notes and preferences are stored locally per website; collection files can be exported and imported between sites. Browser permissions and page access restrictions apply.
 
-Available as a [bookmarklet](Nous_Bookmarklet.txt), [HTML preview](Nous_Preview.html), [Chrome extension](chrome-extension/README.md) and [iOS Safari extension](ios-safari/README.md). The iOS IPA requires signing both the app and its embedded extension before installation. [Nous v2.6.2 release](https://github.com/JellyFangThunderBucket/Nous/releases/tag/v2.6.2).
+Available as a [bookmarklet](Nous_Bookmarklet.txt), [HTML preview](Nous_Preview.html), [Chrome extension](chrome-extension/README.md) [iOS Safari extension](ios-safari/README.md), [Firefox extension](firefox-extension/README.md), [Android app](android/README.md) and [universal bookmarklet](platforms/README.md). The iOS IPA requires signing both the app and its embedded extension before installation. [Nous v2.6.2 release](https://github.com/JellyFangThunderBucket/Nous/releases/tag/v2.6.2).
 
 Documentation: [usage and installation](docs/content/USAGE.md), [interface modes](docs/interface/MODES.md), [extraction rules and pipelines](docs/workbench/USAGE.md), [Live Workspace](docs/workspace/USAGE.md), [Notes, Lock and frame controls](docs/interface/REFINEMENTS.md), [Peek and interface refinements](docs/interface/PEEK_POLISH.md).
 
 Build with `node build.cjs`; package Chrome with `python3 chrome-extension/package.py`. Native iOS build and signing instructions are in [ios-safari/README.md](ios-safari/README.md).
+
+Additional distribution installation, signing and compatibility boundaries: [platform guide](platforms/README.md).

@@ -1,0 +1,87 @@
+{
+  "environment": "Cloud Linux; build wall time only, not mobile runtime performance",
+  "node": "v24.22.1",
+  "baselineCommit": "378a351",
+  "buildSeconds": {
+    "before": {
+      "runs": [
+        0.2425,
+        0.2368,
+        0.1266,
+        0.1091,
+        0.1111
+      ],
+      "median": 0.1266
+    },
+    "after": {
+      "runs": [
+        0.1956,
+        0.1669,
+        0.1363,
+        0.1379,
+        0.12
+      ],
+      "median": 0.1379
+    }
+  },
+  "unchanged": [
+    {
+      "file": "Nous_Source.js",
+      "bytes": 601446,
+      "sha256": "a7afdae9b906ec5dca9008d1a9a1d502b0b30bca2f21dc71b3d9347277bcb742"
+    },
+    {
+      "file": "Nous_Bookmarklet.txt",
+      "bytes": 582975,
+      "sha256": "dbca7bfda94d2712b3e0377544075a1f3e9154a9a728269a8b86107c0299c337"
+    },
+    {
+      "file": "chrome-extension/nous.js",
+      "bytes": 602097,
+      "sha256": "0f6e794a64d002f7314765dd0bf73dddf82a2450aa855a3914240413825fcd20"
+    },
+    {
+      "file": "chrome-extension/Nous-Chrome.zip",
+      "bytes": 182435,
+      "sha256": "3fdf2f4d981d54bfc29aa1e725e36eb9d447d8fad1989a8456dcd65e5ad96ae9"
+    },
+    {
+      "file": "ios-safari/Extension/Resources/nous.js",
+      "bytes": 602097,
+      "sha256": "0f6e794a64d002f7314765dd0bf73dddf82a2450aa855a3914240413825fcd20"
+    }
+  ],
+  "assets": [
+    {
+      "file": "Nous_Universal_Bookmarklet.txt",
+      "bytes": 827002,
+      "sha256": "d0d3d2a7d6d74898d6b14b3a2b879f2a51d8e1842d3aec62b31771753a54e22e"
+    },
+    {
+      "file": "firefox-extension/Nous-Firefox-unsigned.xpi",
+      "bytes": 182981,
+      "sha256": "02aab02aae998e4de6896ccfc30691a6e01a64658a379395d2cb7aec50e20795"
+    }
+  ],
+  "nativeAndroid": {
+    "runId": 50645999741,
+    "sourceCommit": "7d2a3df",
+    "emulator": "Android 35 x86_64",
+    "webView": "124.0.6367.219",
+    "smokeTest": "passed",
+    "assets": [
+      {
+        "file": "Nous-Android-unsigned.apk",
+        "bytes": 208951,
+        "sha256": "0a322879d8a7b905abeb98b9c36481515a8b4a7075dcb782fbad48d07bad4d20",
+        "signed": false
+      },
+      {
+        "file": "Nous-Android-debug.apk",
+        "bytes": 254196,
+        "sha256": "f3f91c5efe3c253dd6044ed14fbc339e37c963a089c4ac44a20766e2fe5c4e9b",
+        "signed": "temporary development key"
+      }
+    ]
+  }
+}
