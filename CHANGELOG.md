@@ -1,3 +1,9 @@
+# Draft on Nous 2.6.3 — Compare, Audit and Learn
+
+- Add optional comparison of original saved captures, with explicit coverage/matching uncertainty, Before/After values and existing sanitized comparison copying.
+- Add a local, bounded audit of the displayed Sources text. Show exact, unmasked matched values with reasons and source locations; preserve the existing raw Copy and sanitized export behavior.
+- Add an independent contextual Learn toggle with built-in explanations and explicit unknowns. See [draft usage, screenshots and limits](docs/interface/INSIGHTS_DRAFT.md).
+
 # Nous 2.6.3 — Video downloads
 
 - Add Download alongside existing video preview actions. Hand direct file URLs to the browser unchanged, without buffering remote videos or starting playback. Preserve the browser’s native Save/Share fallback when direct saving is unavailable.
