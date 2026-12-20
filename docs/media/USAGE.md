@@ -1,5 +1,7 @@
 # Media resolution
 
+**Video downloads:** tap **Download** beside Preview to request the selected video file using the browser’s native download handling. Remote videos are not buffered in Nous; the original URL, including signed parameters and fragments, stays intact. Browsers may open cross-origin media instead of saving it; use their native Save/Share controls in that case. A streaming manifest, segment, player address, protected source or MediaSource stream is not offered as a complete video download. Ordinary Blob URLs require identification through Inspect first; embedded video decoding retains the existing 2 MiB bound. No download occurs until you tap Download.
+
 Open a page normally, launch Nous and choose **Video**. No media request is made
 by discovery or by selecting a result. Existing row Copy keeps the complete
 original resolved URL, including signed parameters and fragments.

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Nous",
-  "version": "2.6.2",
+  "version": "2.6.3",
   "description": "Local page inspector: Elements, Extract, Content, resources, Peek, Sources and Reveal.",
   "permissions": ["activeTab", "scripting"],
   "action": {

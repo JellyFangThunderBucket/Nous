@@ -1,3 +1,8 @@
+# Nous 2.6.3 — Video downloads
+
+- Add Download alongside existing video preview actions. Hand direct file URLs to the browser unchanged, without buffering remote videos or starting playback. Preserve the browser’s native Save/Share fallback when direct saving is unavailable.
+- Keep manifests, segments, embedded players, protected media and MediaSource streams distinct from downloadable video files. Support identified ordinary Blobs and bounded embedded video data using existing inspection and cleanup.
+
 # Nous 2.6.2 — Peek controls and interface polish
 
 - Add a compact Peek-only header chevron that collapses/restores the website/Developer controls, toolbar, tabs/Settings, search and resource heading together. Give the recovered space to the list while preserving its nodes, category, search, selection and scroll; keep Peek selection, scrolling and resizing available. Closing Peek restores the normal interface.
