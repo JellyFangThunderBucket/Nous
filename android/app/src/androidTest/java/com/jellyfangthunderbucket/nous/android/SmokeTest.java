@@ -20,17 +20,20 @@ public final class SmokeTest extends Instrumentation {
     @Override public void onStart(){Bundle result=new Bundle();try{
         Intent intent=new Intent(getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);activity=(MainActivity)startActivitySync(intent);
         runOnMainSync(()->activity.web.setWebChromeClient(new android.webkit.WebChromeClient(){@Override public boolean onConsoleMessage(android.webkit.ConsoleMessage message){console.set(message.message()+" at "+message.lineNumber());return true;}}));
+        CountDownLatch ready=new CountDownLatch(1);
         runOnMainSync(()->{
+            activity.web.stopLoading();
             android.webkit.WebViewClient delegate=activity.web.getWebViewClient();
             activity.web.setWebViewClient(new android.webkit.WebViewClient(){
                 @Override public android.webkit.WebResourceResponse shouldInterceptRequest(android.webkit.WebView view,android.webkit.WebResourceRequest request){
                     return new android.webkit.WebResourceResponse("text/html","UTF-8",new java.io.ByteArrayInputStream(FIXTURE.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
                 }
                 @Override public void onPageStarted(android.webkit.WebView view,String url,android.graphics.Bitmap icon){delegate.onPageStarted(view,url,icon);}
-                @Override public void onPageFinished(android.webkit.WebView view,String url){delegate.onPageFinished(view,url);}
+                @Override public void onPageFinished(android.webkit.WebView view,String url){delegate.onPageFinished(view,url);if(url.equals("https://fixture.nous.invalid/"))ready.countDown();}
             });
             activity.web.loadUrl("https://fixture.nous.invalid/");
         });
+        if(!ready.await(45,TimeUnit.SECONDS))throw new Exception("Fixture page did not finish loading");
         waitFor("document.title==='Android fixture'");runOnMainSync(()->activity.nous.performClick());waitFor("document.getElementById('nous-bookmarklet')?.shadowRoot?.querySelector('#workbenchtab')");
         waitFor("document.getElementById('nous-bookmarklet').dataset.nousNativeSave==='ready'");
         js("window.q=s=>document.getElementById('nous-bookmarklet').shadowRoot.querySelector(s);q('#developer-mode').click();q('#workbenchtab').click();q('#wb-input').value='Repository: https://github.com/JellyFangThunderBucket\\nAPI: https://api.github.com\\nWebsite: https://chatgpt.com';q('#wb-input').dispatchEvent(new Event('input'));q('#wb-run').click();");

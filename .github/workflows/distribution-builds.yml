@@ -122,8 +122,9 @@ jobs:
             adb install android/app/build/outputs/apk/debug/app-debug.apk
             adb install android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
             timeout 180s adb shell am instrument -w com.jellyfangthunderbucket.nous.android.debug.test/com.jellyfangthunderbucket.nous.android.SmokeTest | tee android/dist/smoke-test.txt
+            adb logcat -d -t 1000 > android/dist/emulator-logcat.txt
+            adb pull /sdcard/Android/data/com.jellyfangthunderbucket.nous.android.debug/files/validation android/dist/validation || true
             grep -q 'NOUS_ANDROID_SMOKE_PASS' android/dist/smoke-test.txt
-            adb pull /sdcard/Android/data/com.jellyfangthunderbucket.nous.android.debug/files/validation android/dist/validation
       - name: Optionally sign release APK with owner key
         env:
           ANDROID_SIGNING_KEYSTORE_B64: ${{ secrets.ANDROID_SIGNING_KEYSTORE_B64 }}
@@ -143,6 +144,6 @@ jobs:
         with:
           name: Nous-Android-diagnostics
           path: |
-            android/dist/smoke-test.txt
+            android/dist/
             android/app/build/reports/
           if-no-files-found: ignore
