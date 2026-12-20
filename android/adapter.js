@@ -32,8 +32,8 @@
           for(let offset=0;offset<next.value.length;offset+=65536){const chunk=next.value.subarray(offset,offset+65536);let binary='';for(let i=0;i<chunk.length;i++)binary+=String.fromCharCode(chunk[i]);await request({type:'chunk',data:btoa(binary)});}}
         if(closed)throw Error('The inspector closed before saving completed.');await request({type:'finish'});
       }finally{await reader.cancel().catch(()=>{});reader.releaseLock();}
-    }catch(error){if(port)port.postMessage(JSON.stringify({type:'cancel'}));alert('Nous: '+error.message);}finally{busy=false;}
+    }catch(error){if(port)port.postMessage(JSON.stringify({type:'cancel'}));if(!closed)alert('Nous: '+error.message);}finally{busy=false;}
   };
-  const observer=new MutationObserver(()=>{if(!host.isConnected){closed=true;observer.disconnect();host.shadowRoot.removeEventListener('click',click,true);window.removeEventListener('message',receive);if(port){port.postMessage(JSON.stringify({type:'closed'}));port.close();}delete host.dataset.nousNativeSave;}});
+  const observer=new MutationObserver(()=>{if(!host.isConnected){closed=true;observer.disconnect();host.shadowRoot.removeEventListener('click',click,true);window.removeEventListener('message',receive);const active=port;port=null;if(pending){const finish=pending;pending=null;finish({error:'Inspector closed before saving completed'});}if(active){active.postMessage(JSON.stringify({type:'closed'}));active.close();}delete host.dataset.nousNativeSave;}});
   observer.observe(host.parentNode,{childList:true});host.shadowRoot.addEventListener('click',click,true);window.addEventListener('message',receive);
 })();

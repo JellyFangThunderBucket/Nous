@@ -21,7 +21,7 @@ on:
       - 'themes/**'
       - 'interface/**'
       - 'THIRD_PARTY_NOTICES.txt'
-      - 'chrome-extension/build.cjs'
+      - 'chrome-extension/**'
       - 'tests/ios-safari*'
       - 'firefox-extension/**'
       - 'android/**'
