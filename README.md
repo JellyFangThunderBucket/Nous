@@ -2,7 +2,17 @@
   <img src="./nous.PNG" width="200" alt="Nous">
 </p>
 
-
+<p align="center">
+  <a href="https://github.com/JellyFangThunderBucket/Nous/releases/latest/download/Nous.ipa">
+    <img src="https://img.shields.io/badge/Safari-IPA-84E1CF?logo=safari&logoColor=white" alt="Download Safari IPA">
+  </a>
+  <a href="https://github.com/JellyFangThunderBucket/Nous/raw/refs/heads/main/chrome-extension/Nous-Chrome.zip">
+    <img src="https://img.shields.io/badge/Chromium-ZIP-84E1CF?logo=googlechrome&logoColor=white" alt="Download Chromium ZIP">
+  </a>
+  <a href="https://github.com/JellyFangThunderBucket/Nous/archive/refs/heads/main.zip">
+    <img src="https://img.shields.io/badge/Source-ZIP-84E1CF?logo=github&logoColor=white" alt="Download Source">
+  </a>
+</p>
 
 
 
