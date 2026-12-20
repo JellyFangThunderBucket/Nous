@@ -64,8 +64,8 @@
     }
   ],
   "nativeAndroid": {
-    "runId": 50644995400,
-    "sourceCommit": "d0c5e51",
+    "runId": 50645999741,
+    "sourceCommit": "7d2a3df",
     "emulator": "Android 35 x86_64",
     "webView": "124.0.6367.219",
     "smokeTest": "passed",
@@ -79,7 +79,7 @@
       {
         "file": "Nous-Android-debug.apk",
         "bytes": 254196,
-        "sha256": "4deffcecb9e6be0075295e655da73de66df302d018eca39cf0803f0fdfd622a3",
+        "sha256": "f3f91c5efe3c253dd6044ed14fbc339e37c963a089c4ac44a20766e2fe5c4e9b",
         "signed": "temporary development key"
       }
     ]
