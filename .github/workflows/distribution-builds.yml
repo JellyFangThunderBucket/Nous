@@ -1,0 +1,141 @@
+name: Additional Nous distributions
+on:
+  workflow_call:
+    secrets:
+      AMO_JWT_ISSUER:
+        required: false
+      AMO_JWT_SECRET:
+        required: false
+      ANDROID_SIGNING_KEYSTORE_B64:
+        required: false
+      ANDROID_KEY_ALIAS:
+        required: false
+      ANDROID_KEYSTORE_PASSWORD:
+        required: false
+      ANDROID_KEY_PASSWORD:
+        required: false
+permissions:
+  contents: read
+jobs:
+  browsers:
+    name: Firefox, universal bookmarklet and browser regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and verify browser packages
+        run: |
+          node build.cjs
+          python3 chrome-extension/package.py
+          python3 firefox-extension/package.py
+          python3 firefox-extension/package.py --check
+          node tests/distributions.cjs
+          node tests/core.cjs
+          node tests/content.cjs
+          node tests/workbench.cjs
+          node tests/insights.cjs
+          node tests/interface-modes.cjs
+          node tests/ios-safari.cjs
+          node tests/chrome-extension.cjs
+          node platforms/package.cjs
+      - name: Lint Firefox manifest and package
+        run: npx --yes web-ext@10.10.0 lint --source-dir firefox-extension --ignore-files '*.xpi' '*.sha256' '*.py' '*.cjs' --warnings-as-errors
+      - name: Install test-only browser tools
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium firefox
+      - name: Browser integration and existing regressions
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: |
+          node tests/distributions-browser.cjs
+          NOUS_BROWSER=firefox node tests/distributions-browser.cjs
+          node tests/bookmarklet-url-browser.cjs
+          node tests/insights-browser.cjs
+          node tests/video-download-browser.cjs
+          node tests/workbench-safety-browser.cjs
+      - name: Optionally request Mozilla unlisted signing on version tags
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          if test -z "$AMO_JWT_ISSUER" && test -z "$AMO_JWT_SECRET"; then
+            echo 'Mozilla signing not configured; unsigned development XPI only.'
+            exit 0
+          fi
+          test -n "$AMO_JWT_ISSUER" && test -n "$AMO_JWT_SECRET"
+          WEB_EXT_API_KEY="$AMO_JWT_ISSUER" WEB_EXT_API_SECRET="$AMO_JWT_SECRET" npx --yes web-ext@10.10.0 sign --source-dir firefox-extension --channel unlisted --artifacts-dir "$RUNNER_TEMP/amo" --ignore-files '*.xpi' '*.sha256' '*.py' '*.cjs'
+          python3 platforms/signed-xpi.py "$RUNNER_TEMP/amo" platforms/dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nous-browser-distributions
+          path: platforms/dist/*
+          if-no-files-found: error
+          retention-days: 30
+  android:
+    name: Native Android APK and WebView smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Build native app and instrumentation
+        run: |
+          node build.cjs
+          gradle -p android --no-daemon :app:assembleRelease :app:assembleDebug :app:assembleDebugAndroidTest
+          python3 android/package.py --input android/app/build/outputs/apk/release/app-release-unsigned.apk --name Nous-Android-unsigned.apk
+          python3 android/package.py --input android/app/build/outputs/apk/debug/app-debug.apk --name Nous-Android-debug.apk
+          python3 android/verify-apks.py
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run real Android WebView smoke test
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            adb install android/app/build/outputs/apk/debug/app-debug.apk
+            adb install android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+            adb shell am instrument -w com.jellyfangthunderbucket.nous.android.debug.test/com.jellyfangthunderbucket.nous.android.SmokeTest | tee android/dist/smoke-test.txt
+            grep -q 'NOUS_ANDROID_SMOKE_PASS' android/dist/smoke-test.txt
+      - name: Optionally sign release APK with owner key
+        env:
+          ANDROID_SIGNING_KEYSTORE_B64: ${{ secrets.ANDROID_SIGNING_KEYSTORE_B64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: python3 android/sign.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nous-Android
+          path: android/dist/*
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nous-Android-diagnostics
+          path: |
+            android/dist/smoke-test.txt
+            android/app/build/reports/
+          if-no-files-found: ignore

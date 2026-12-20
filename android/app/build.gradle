@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+def nousVersion = new Properties()
+file('../nous-version.properties').withInputStream { nousVersion.load(it) }
+android {
+    namespace 'com.jellyfangthunderbucket.nous.android'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.jellyfangthunderbucket.nous.android'
+        minSdk 29
+        targetSdk 35
+        versionCode nousVersion.code.toInteger()
+        versionName nousVersion.name
+        testInstrumentationRunner 'com.jellyfangthunderbucket.nous.android.SmokeTest'
+    }
+    buildFeatures { buildConfig true }
+    buildTypes {
+        debug { applicationIdSuffix '.debug'; resValue 'string', 'app_name', 'Nous (Debug)' }
+        release { minifyEnabled false; resValue 'string', 'app_name', 'Nous' }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

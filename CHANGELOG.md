@@ -1,3 +1,10 @@
+## Additional distributions (unreleased)
+
+- Add Firefox desktop/Android MV3 packaging around the existing engine; explicit unsigned XPI and optional Mozilla unlisted signing.
+- Add a minimal native Android WebView browser with a Nous toolbar button, system file pickers and bounded local export handling. Separate unsigned release and development-signed debug APKs; optional owner signing.
+- Add a fully encoded universal bookmarklet alongside the existing Safari-tested transport.
+- Build, test and attach actual packages/checksums on future version tags through the existing release publisher. Existing platforms and engine remain unchanged.
+
 # Draft on Nous 2.6.3 — Compare, Audit and Learn
 
 - Add optional comparison of original saved captures, with explicit coverage/matching uncertainty, Before/After values and existing sanitized comparison copying.

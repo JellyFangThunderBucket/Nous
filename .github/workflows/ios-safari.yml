@@ -23,6 +23,11 @@ on:
       - 'THIRD_PARTY_NOTICES.txt'
       - 'chrome-extension/build.cjs'
       - 'tests/ios-safari*'
+      - 'firefox-extension/**'
+      - 'android/**'
+      - 'platforms/**'
+      - 'tests/distributions*'
+      - '.github/workflows/distribution-builds.yml'
       - '.github/workflows/ios-safari.yml'
 permissions:
   contents: read
@@ -72,10 +77,15 @@ jobs:
           path: ${{ runner.temp }}/Nous-iOS-build/xcodebuild.log
           if-no-files-found: ignore
           retention-days: 7
+  distributions:
+    name: Additional platforms
+    if: ${{ inputs.release_run_id == '' }}
+    uses: ./.github/workflows/distribution-builds.yml
+    secrets: inherit
   release:
     name: Publish unsigned IPA release assets
-    needs: build
-    if: ${{ !cancelled() && (needs.build.result == 'success' || needs.build.result == 'skipped') && (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_run_id != '')) }}
+    needs: [build, distributions]
+    if: ${{ !cancelled() && (needs.build.result == 'success' || needs.build.result == 'skipped') && (needs.distributions.result == 'success' || needs.distributions.result == 'skipped') && (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_run_id != '')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -95,8 +105,24 @@ jobs:
           run-id: ${{ env.SOURCE_RUN_ID }}
           github-token: ${{ github.token }}
           path: release
+      - name: Download new platform packages
+        if: needs.distributions.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: Nous-browser-distributions
+          path: release/platforms
+          merge-multiple: true
+      - name: Download native Android packages
+        if: needs.distributions.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: Nous-Android
+          path: release/platforms
       - name: Validate provenance, version, native bundles and checksum
         run: python3 ios-safari/release.py --directory release --run-id "$SOURCE_RUN_ID" --tag "$RELEASE_TAG"
+      - name: Verify additional packages before publishing
+        if: needs.distributions.result == 'success'
+        run: python3 platforms/release-assets.py --verify release/platforms
       - name: Attach actual IPA and checksum, then publish
         run: |
           RELEASE_TAG="$(cat release/RELEASE_TAG)"
@@ -105,6 +131,7 @@ jobs:
               gh release download "$RELEASE_TAG" --pattern Nous.ipa --pattern Nous.ipa.sha256 --dir release/verify-existing
               (cd release/verify-existing && sha256sum -c ../Nous.ipa.sha256)
               cmp release/Nous.ipa.sha256 release/verify-existing/Nous.ipa.sha256
+              if test -d release/platforms; then python3 platforms/release-assets.py --publish release/platforms --tag "$RELEASE_TAG"; fi
               echo 'Published assets match the source build; preserving the release unchanged.'
               exit 0
             fi
@@ -114,6 +141,7 @@ jobs:
           gh release upload "$RELEASE_TAG" release/Nous.ipa release/Nous.ipa.sha256 --clobber
           gh release download "$RELEASE_TAG" --pattern Nous.ipa --pattern Nous.ipa.sha256 --dir release/verify-draft
           (cd release/verify-draft && sha256sum -c Nous.ipa.sha256)
+          if test -d release/platforms; then python3 platforms/release-assets.py --publish release/platforms --tag "$RELEASE_TAG"; fi
           gh release edit "$RELEASE_TAG" --draft=false --latest --notes-file release/RELEASE_NOTES.md
           gh release download "$RELEASE_TAG" --pattern Nous.ipa --pattern Nous.ipa.sha256 --dir release/verify-published
           (cd release/verify-published && sha256sum -c Nous.ipa.sha256)
@@ -126,3 +154,6 @@ jobs:
           curl --fail --silent --show-error --location --retry 3 --max-time 60 --write-out 'Checksum HTTP %{http_code}\n' --output release/verify-direct/Nous.ipa.sha256 "https://github.com/$GH_REPO/releases/download/$RELEASE_TAG/Nous.ipa.sha256"
           (cd release/verify-direct && sha256sum -c ../Nous.ipa.sha256)
           cmp release/Nous.ipa.sha256 release/verify-direct/Nous.ipa.sha256
+      - name: Verify additional direct download URLs
+        if: needs.distributions.result == 'success'
+        run: python3 platforms/release-assets.py --direct release/platforms --tag "$(cat release/RELEASE_TAG)"
