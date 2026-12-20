@@ -4,13 +4,23 @@
 
 <p align="center">
   <a href="https://github.com/JellyFangThunderBucket/Nous/releases/latest/download/Nous.ipa">
-    <img src="https://img.shields.io/badge/Safari-IPA-84E1CF?logo=safari&logoColor=white" alt="Download Safari IPA">
+    <img src="https://img.shields.io/badge/Safari-IPA-84E1CF?logo=safari&logoColor=white">
   </a>
   <a href="https://github.com/JellyFangThunderBucket/Nous/raw/refs/heads/main/chrome-extension/Nous-Chrome.zip">
-    <img src="https://img.shields.io/badge/Chromium-ZIP-84E1CF?logo=googlechrome&logoColor=white" alt="Download Chromium ZIP">
+    <img src="https://img.shields.io/badge/Chromium-ZIP-84E1CF?logo=googlechrome&logoColor=white">
+  </a>
+  <a href="https://github.com/JellyFangThunderBucket/Nous/raw/refs/heads/main/firefox-extension/Nous-Firefox-unsigned.xpi">
+    <img src="https://img.shields.io/badge/Firefox-XPI_unsigned-84E1CF?logo=firefoxbrowser&logoColor=white">
+  </a>
+  <br>
+  <a href="https://github.com/JellyFangThunderBucket/Nous/raw/refs/heads/main/Nous_Universal_Bookmarklet.txt">
+    <img src="https://img.shields.io/badge/Universal-TXT-84E1CF?logo=javascript&logoColor=white">
+  </a>
+  <a href="https://github.com/JellyFangThunderBucket/Nous/raw/refs/heads/main/Nous_Preview.html">
+    <img src="https://img.shields.io/badge/Preview-HTML-84E1CF?logo=html5&logoColor=white">
   </a>
   <a href="https://github.com/JellyFangThunderBucket/Nous/archive/refs/heads/main.zip">
-    <img src="https://img.shields.io/badge/Source-ZIP-84E1CF?logo=github&logoColor=white" alt="Download Source">
+    <img src="https://img.shields.io/badge/Source-ZIP-84E1CF?logo=github&logoColor=white">
   </a>
 </p>
 
