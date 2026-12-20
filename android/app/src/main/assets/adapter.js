@@ -2,10 +2,18 @@
 (() => {
   const host=document.getElementById('nous-bookmarklet');
   if(!host||!host.shadowRoot)return;
+  const channelToken="NOUS_ANDROID_CHANNEL_TOKEN";
   let port=null,busy=false,pending=null,closed=false;
   const limit=16*1024*1024;
   const receive=event=>{
-    if((event.source!==window&&event.source!==null)||event.origin!==location.origin||event.data!=='nous-native-port'||!event.ports[0]||port)return;
+    /* Android native messages have an opaque source origin. Native delivery is
+       constrained to the exact main-frame origin; this nonce correlates launches,
+       and is not a confidentiality boundary against the inspected page. */
+    const pageSource=event.source===window&&event.origin===location.origin;
+    const nativeSource=event.source===null&&['','null',location.origin].includes(event.origin);
+    if((!pageSource&&!nativeSource)||typeof event.data!=='string'||event.data.length>512||!event.ports[0]||port)return;
+    let message;try{message=JSON.parse(event.data);}catch{return;}
+    if(message.type!=='nous-native-port'||message.token!==channelToken)return;
     port=event.ports[0];port.onmessage=event=>{if(pending){const resolve=pending;pending=null;resolve(JSON.parse(event.data));}};port.start();host.dataset.nousNativeSave='ready';
   };
   const request=data=>new Promise((resolve,reject)=>{

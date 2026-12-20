@@ -35,7 +35,7 @@ GitHub Actions builds these automatically, validates package identity/permission
 
 ## Boundaries
 
-Only the Internet permission is requested. File import uses Android's document picker. Local Blob/data exports use a user-selected document destination and a main-frame, exact-origin WebMessagePort; no `addJavascriptInterface`. Transfers have one 64 KiB chunk in flight and a **16 MiB** total limit. Larger local video downloads display an explanation; use Open/Copy URL instead. Cancelling or navigating during a save can leave a partial file at the selected destination.
+Only the Internet permission is requested. File import uses Android's document picker. Local Blob/data exports use a user-selected document destination and a main-frame, exact-origin WebMessagePort; no `addJavascriptInterface`. Android native messages use an opaque source origin, so the adapter correlates each handshake with a per-launch nonce; the native target remains the exact current main-frame origin. Transfers have one 64 KiB chunk in flight and a **16 MiB** total limit. Larger local video downloads display an explanation; use Open/Copy URL instead. Cancelling or navigating during a save can leave a partial file at the selected destination.
 
 HTTP/HTTPS downloads use a confirmation and Android DownloadManager. Nous does not forward Cookie, Authorization or Referer headers. Login-dependent files can therefore fail even if playback works. Signed URL strings are preserved. Downloads and externally opened pages follow Android/browser policies.
 

@@ -99,12 +99,13 @@ public final class MainActivity extends Activity {
     }
     private void connectPort()throws Exception{
         invalidatePort();Uri uri=Uri.parse(web.getUrl());Uri origin=new Uri.Builder().scheme(uri.getScheme()).encodedAuthority(uri.getEncodedAuthority()).build();
-        final int current=epoch;
-        web.evaluateJavascript(asset("adapter.js"),ignored->{
+        final int current=epoch;String token=java.util.UUID.randomUUID().toString();
+        String handshake=new JSONObject().put("type","nous-native-port").put("token",token).toString();
+        web.evaluateJavascript(asset("adapter.js").replace("\"NOUS_ANDROID_CHANNEL_TOKEN\"",JSONObject.quote(token)),ignored->{
             if(current!=epoch)return;
             WebMessagePort[] ports=web.createWebMessageChannel();port=ports[0];
             port.setWebMessageCallback(new WebMessagePort.WebMessageCallback(){@Override public void onMessage(WebMessagePort p,WebMessage message){if(current==epoch)receive(message.getData(),current);}});
-            web.postWebMessage(new WebMessage("nous-native-port",new WebMessagePort[]{ports[1]}),origin);
+            web.postWebMessage(new WebMessage(handshake,new WebMessagePort[]{ports[1]}),origin);
         });
     }
     private void receive(String raw,int current){
