@@ -62,5 +62,26 @@
       "bytes": 182981,
       "sha256": "02aab02aae998e4de6896ccfc30691a6e01a64658a379395d2cb7aec50e20795"
     }
-  ]
+  ],
+  "nativeAndroid": {
+    "runId": 50644995400,
+    "sourceCommit": "d0c5e51",
+    "emulator": "Android 35 x86_64",
+    "webView": "124.0.6367.219",
+    "smokeTest": "passed",
+    "assets": [
+      {
+        "file": "Nous-Android-unsigned.apk",
+        "bytes": 208951,
+        "sha256": "0a322879d8a7b905abeb98b9c36481515a8b4a7075dcb782fbad48d07bad4d20",
+        "signed": false
+      },
+      {
+        "file": "Nous-Android-debug.apk",
+        "bytes": 254196,
+        "sha256": "4deffcecb9e6be0075295e655da73de66df302d018eca39cf0803f0fdfd622a3",
+        "signed": "temporary development key"
+      }
+    ]
+  }
 }

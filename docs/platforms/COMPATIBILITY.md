@@ -14,7 +14,24 @@ Base: main `378a351`. The shared engine, original bookmarklet, Chromium runtime/
 - Existing content-engine (26), Content UI (54) and Elements (36) browser scenarios also pass in Chromium mobile/desktop emulation.
 - The existing `tests/entrypoints.cjs` mock test fails because its mock element lacks `prepend`. Reproduced with the unchanged main engine from `378a351`; it is a pre-existing test-harness issue. Real browser integration tests above pass. No claim that every historical test was run or passed.
 
-Native Android compilation/emulator and final artifact details are recorded below after the completed build.
+## Native build and artifacts
+
+[Successful Actions run 50644995400](https://github.com/JellyFangThunderBucket/Nous/actions/runs/50644995400), source commit `d0c5e51`: all three build jobs passed. Release publication was intentionally skipped on this feature branch.
+
+- Android 35 x86_64 emulator, WebView **124.0.6367.219**: native toolbar injection, correlated native save-channel handshake, Developer mode, real worker extraction (three URL results), capture persistence through close/relaunch. An actual emulator screenshot is included in the Android artifact. System document-picker interactions and physical-device behavior were not exercised.
+- Initial test failures exposed an `about:blank` synthetic-fixture URL and a page-readiness race; the fixture now uses an intercepted HTTPS document and waits for page load. A subsequent check confirmed Android native messages have an opaque origin; the adapter handles that with exact-origin native delivery and a per-launch handshake nonce. These failures were resolved before delivery.
+- Xcode/macOS built and validated the existing unsigned iOS IPA successfully; its signing requirements are unchanged.
+
+| Package | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Firefox unsigned XPI | 182,981 | `02aab02aae998e4de6896ccfc30691a6e01a64658a379395d2cb7aec50e20795` |
+| Android unsigned release APK | 208,951 | `0a322879d8a7b905abeb98b9c36481515a8b4a7075dcb782fbad48d07bad4d20` |
+| Android debug APK | 254,196 | `4deffcecb9e6be0075295e655da73de66df302d018eca39cf0803f0fdfd622a3` |
+| Chromium ZIP (unchanged) | 182,435 | `3fdf2f4d981d54bfc29aa1e725e36eb9d447d8fad1989a8456dcd65e5ad96ae9` |
+
+All APKs passed ZIP CRC, embedded-asset identity, actual binary package/version/permission checks and expected signature-state checks. Owner signing was not configured. The debug signature is development-only; unsigned release APKs need a keystore signature to install. The unsigned XPI needs Mozilla signing for normal Firefox installation.
+
+Download and unzip the Actions artifact containers (30-day retention): [Android APKs/checksums/screenshot](https://github.com/JellyFangThunderBucket/Nous/actions/runs/50644995400/artifacts/17374195234), [Firefox/Chrome/bookmarklets/checksums](https://github.com/JellyFangThunderBucket/Nous/actions/runs/50644995400/artifacts/17373981403), [unsigned iOS IPA](https://github.com/JellyFangThunderBucket/Nous/actions/runs/50644995400/artifacts/17373274987). The workflow attaches the actual package files directly on future matching version tags; that live release upload was not invoked for this branch.
 
 ## Installation and behavior still requiring checks
 

@@ -24,7 +24,7 @@ Actions artifacts are download containers; unzip them to obtain the actual packa
 
 ## Verification scope
 
-`tests/distributions.cjs` checks shared-engine identity, manifest permissions, bookmarklet transport, native messaging boundaries and generated asset hashes. `tests/distributions-browser.cjs` tests real javascript-URL activation, pre-play video/font discovery, exact signed URL copy, worker extraction, close/relaunch and per-origin preferences in Chromium and desktop Firefox at a narrow viewport. This does not emulate Firefox Android.
+`tests/distributions.cjs` checks shared-engine identity, manifest permissions, bookmarklet transport, native messaging boundaries and generated asset hashes. `tests/distributions-browser.cjs` tests real javascript-URL activation, pre-play video/font discovery, exact signed URL copy, worker extraction, close/relaunch and per-origin preferences in Chromium and desktop Firefox at a narrow viewport. This does not emulate Firefox Android. WebKit is also tested as a desktop engine, independently of physical Safari bookmark storage.
 
 Android instrumentation runs the bundled engine in an actual emulator WebView and checks the native button, Standard/Developer launch, worker extraction, close and relaunch. No physical Android, Firefox Android, new Safari universal-bookmarklet or Mozilla-approved signed install is claimed unless separately recorded in the compatibility report.
 
