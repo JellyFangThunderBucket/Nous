@@ -1,3 +1,11 @@
+<p align="center">
+  <img src="./nous.PNG" width="200" alt="Nous">
+</p>
+
+
+
+
+
 # Nous
 
 Nous is a local-first webpage inspector for Safari, Chromium and Orion. It runs on the current page to discover resource URLs, extract rendered content and metadata, and save structured records with source information.
