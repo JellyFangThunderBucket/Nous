@@ -1,8 +1,0 @@
-build/
-dist/
-DerivedData/
-*.xcarchive
-*.ipa
-*.log
-xcuserdata/
-__pycache__/
