@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a100f">
+<meta name="theme-color" content="#f3f7f4">
 <title>Nous — Mobile web inspector</title>
 <meta name="description" content="Inspect elements, extract content and edit live webpages from your phone. Get Nous for Safari or Chromium.">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--mint:#87e5ca;--line:#293533;--muted:#afbfbb;--ink:#0a100f}
-body{margin:0;background:var(--ink);color:#f6faf8;font:16px/1.55 system-ui,sans-serif}
+:root{color-scheme:light;--mint:#70cfb8;--accent:#27876b;--accent-ink:#1e6650;--line:#d4e0d8;--muted:#4b6859;--ink:#203d32;--surface:#f3f7f4}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
 main,header,footer{width:min(1180px,90%);margin:auto}
 header,nav,.brand,.actions,footer,.row,.switch{display:flex;align-items:center;gap:22px}
 header,footer,.row{justify-content:space-between}
@@ -17,31 +17,31 @@ header{height:86px;border-bottom:1px solid var(--line)}
 .brand{gap:10px;font-size:26px;font-weight:650;letter-spacing:-1px}
 a{color:inherit;text-decoration:none}
 nav,footer{font-size:14px;color:var(--muted)}
-nav a:hover,footer a:hover,.doc:hover{color:var(--mint)}
+nav a:hover,footer a:hover,.doc:hover{color:var(--accent-ink)}
 .hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding:72px 0 84px;min-height:min(74vh,760px)}
 h1,h2,h3,p{margin:0}
-h1{font-size:clamp(56px,6.7vw,94px);letter-spacing:-.073em;line-height:1.01;font-weight:590;margin:22px 0 26px}
-em{font-style:normal;color:var(--mint)}
+h1{font-size:clamp(56px,6.7vw,94px);letter-spacing:-.055em;line-height:1.01;font-weight:590;margin:22px 0 26px}
+em{font-style:normal;color:var(--accent-ink)}
 .label,output,button{font:13px/1.5 ui-monospace,monospace}
-.label{letter-spacing:.11em;color:var(--mint);text-transform:uppercase}
+.label{letter-spacing:.11em;color:var(--accent-ink);text-transform:uppercase}
 .intro{font-size:clamp(18px,1.5vw,21px);max-width:395px;color:var(--muted);letter-spacing:-.02em}
 .actions{gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid #43504d;border-radius:9px;padding:13px 21px;font-size:15px;font-weight:570}
-.btn:hover{border-color:var(--mint);background:#182925}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid #9eb5a6;border-radius:9px;padding:13px 21px;font-size:15px;font-weight:570}
+.btn:hover{border-color:var(--accent-ink);background:#e8f2eb}
 .primary,.primary:hover{background:var(--mint);color:var(--ink);border-color:transparent}
-.primary:hover{background:#aeffea}
+.primary:hover{background:#87e5ca}
 figure{margin:0;min-width:0}
-.art{position:relative;aspect-ratio:1.4;background:radial-gradient(ellipse,#122f29,transparent 70%)}
-.art:before{content:"";position:absolute;inset:0;background:radial-gradient(#56736a 1px,transparent 1px) center/19px 19px;opacity:.54;mask-image:radial-gradient(ellipse,black 38%,transparent 75%)}
+.art{position:relative;aspect-ratio:1.4;background:radial-gradient(ellipse,#d9eee3,transparent 70%)}
+.art:before{content:"";position:absolute;inset:0;background:radial-gradient(#9eb5a6 1px,transparent 1px) center/19px 19px;opacity:.54;mask-image:radial-gradient(ellipse,black 38%,transparent 75%)}
 canvas{position:absolute;width:100%;height:100%;inset:0}
-.box{position:absolute;inset:24% 15% 19% 21%;border:1px solid var(--mint);pointer-events:none}
-.box:before,.box:after{position:absolute;content:"";width:7px;height:7px;left:-4px;top:-4px;background:var(--mint);box-shadow:var(--w,0px) 0 var(--mint)}
+.box{position:absolute;inset:24% 15% 19% 21%;border:1px solid var(--accent);pointer-events:none}
+.box:before,.box:after{position:absolute;content:"";width:7px;height:7px;left:-4px;top:-4px;background:var(--accent);box-shadow:var(--w,0px) 0 var(--accent)}
 .box:after{top:auto;bottom:-4px}
-.tag{position:absolute;bottom:calc(100% + 10px);left:-1px;background:var(--mint);color:#081510;font:600 12px monospace;padding:5px 9px;border-radius:4px;white-space:nowrap}
-.cursor{position:absolute;right:7%;bottom:9%;filter:drop-shadow(0 2px 3px #000)}
+.tag{position:absolute;bottom:calc(100% + 10px);left:-1px;background:var(--mint);color:#123630;font:600 12px monospace;padding:5px 9px;border-radius:4px;white-space:nowrap}
+.cursor{position:absolute;right:7%;bottom:9%;filter:drop-shadow(0 2px 3px #203d3240)}
 .switch{justify-content:center;gap:6px}
 button{cursor:pointer;color:var(--muted);padding:9px 15px;border:1px solid transparent;background:none;border-radius:7px;font-size:14px}
-button[aria-pressed=true],button:hover{background:#152a24;color:var(--mint);border-color:#305046}
+button[aria-pressed=true],button:hover{background:#d9eee3;color:var(--accent-ink);border-color:#9eb5a6}
 output{display:block;text-align:center;color:var(--muted);margin-top:12px;min-height:3em}
 #download{padding:55px 0 66px;border-top:1px solid var(--line)}
 h2{font-size:clamp(36px,4vw,56px);font-weight:550;letter-spacing:-.055em;margin-bottom:25px}
@@ -53,7 +53,7 @@ h3{font-size:21px;font-weight:550;letter-spacing:-.025em}
 footer{border-top:1px solid var(--line);padding:28px 0}
 @media(max-width:820px){
 .hero{grid-template-columns:1fr;gap:28px;padding:48px 0 38px}
-h1{font-size:clamp(52px,12vw,76px);margin:15px 0 18px}
+h1{font-size:clamp(44px,12vw,76px);margin:15px 0 18px}
 header{height:70px}nav{gap:16px}main,header,footer{width:89%}
 figure{width:min(100%,550px);margin:auto}
 .actions{margin-top:24px}.art{aspect-ratio:1.28}
@@ -68,12 +68,12 @@ figure{width:min(100%,550px);margin:auto}
 <main>
 <section class="hero">
 <div><div class="label">Mobile web inspector</div>
-<h1>See beneath<br><em>the web.</em></h1>
+<h1>Follow<br><em>the thread.</em></h1>
 <p class="intro">Inspect elements, extract content, and edit live pages from your phone. Everything runs locally.</p>
 <div class="actions"><a class="btn primary" href="#download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Get Nous</a><a class="btn" href="https://github.com/JellyFangThunderBucket/Nous">View source</a></div></div>
 <figure aria-label="Interactive illustration of Nous tools">
 <div class="art"><canvas id="terrain" aria-label="Mint wireframe mountain landscape"></canvas>
-<div class="box"><span class="tag">canvas#terrain</span><svg class="cursor" width="26" height="31" viewBox="0 0 26 31" aria-hidden="true"><path d="M2 2L23 16 14 17 10 27Z" stroke="#0a100f" stroke-width="2" fill="white"/></svg></div></div>
+<div class="box"><span class="tag">canvas#terrain</span><svg class="cursor" width="26" height="31" viewBox="0 0 26 31" aria-hidden="true"><path d="M2 2L23 16 14 17 10 27Z" stroke="#f3f7f4" stroke-width="2" fill="white"/></svg></div></div>
 <figcaption><div class="switch"><button aria-pressed="true">Inspect</button><button aria-pressed="false">Extract</button><button aria-pressed="false">Edit</button></div>
 <output aria-live="polite"></output></figcaption></figure>
 </section>
@@ -90,7 +90,7 @@ function draw(){
  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio||1,2);
  canvas.width=w*d;canvas.height=h*d;ctx.scale(d*w/640,d*h/460);
  box.style.setProperty('--w',box.offsetWidth-1+'px');
- canvas.style.filter=mode===2?'hue-rotate(100deg)':'none';const tone='124,244,203';
+ canvas.style.filter=mode===2?'hue-rotate(100deg)':'none';const tone='26,124,100';
  const peak=(x,z,a,b,r,s)=>Math.exp(-(((x-a)/r)**2+((z-b)/s)**2));
  for(let j=0;j<=76;j++){
  const z=j/76,pts=[];
@@ -103,7 +103,7 @@ function draw(){
  const gradient=ctx.createLinearGradient(0,0,640,0);
  [0,.12,.49,.88,1].forEach((t,k)=>gradient.addColorStop(t,'rgba('+tone+','+[0,.28,.92,.32,0][k]*(1-.8*z**5)+')'));
  ctx.beginPath();pts.forEach(([x,y])=>ctx.lineTo(x,y));ctx.strokeStyle=gradient;ctx.lineWidth=mode===1?1.7:1;ctx.stroke();
- if(mode!==1&&j<76){ctx.lineTo(pts[100][0],460);ctx.lineTo(pts[0][0],460);ctx.closePath();ctx.fillStyle='#0a100f';ctx.fill()}
+ if(mode!==1&&j<76){ctx.lineTo(pts[100][0],460);ctx.lineTo(pts[0][0],460);ctx.closePath();ctx.fillStyle='#f3f7f4';ctx.fill()}
  if(mode!==1){ctx.beginPath();pts.forEach(([x,y],i)=>{if(i%2===0){ctx.moveTo(x,y);ctx.lineTo(x+.6+(i/100-.5)*1.6,y+4)}});ctx.globalAlpha=.47;ctx.stroke();ctx.globalAlpha=1}
  }
  ctx.globalCompositeOperation='destination-in';
