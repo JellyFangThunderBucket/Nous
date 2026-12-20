@@ -14,7 +14,7 @@ The existing Expand control gives these panels more room on a phone. No major ta
 
 - Audit is a source-text heuristic, not a full HTML/JavaScript parser or an exhaustive secret scanner. Markup can occur in examples, comments or embedded strings. A format match is not a verified credential or proof of confidentiality.
 - Audit processes up to 524,288 UTF-16 source characters and 200 findings. Long encoded-looking values and bounded matches are labeled samples; full displayed source remains available. Cancellation and source changes discard stale work.
-- Comparison examines up to 6,000 records per capture and displays up to 200 differences. It compares exact source-page URLs ignoring only fragments; query strings remain meaningful. It compares original records, not interpretation revisions or arbitrary files.
+- Comparison examines up to 6,000 records per capture and displays up to 200 differences. It compares exact source-page URLs ignoring only fragments; query strings remain meaningful. It compares original records, not interpretation revisions or arbitrary files. Auxiliary observation/attribution fields are retained in record details but are not all diffed in this draft.
 - Learn has a small static explanation library. It does not execute scripts, call an AI service or infer arbitrary site-specific behavior.
 - The tools operate on browser-exposed information already available to Nous. They do not read live password inputs, cookies or unrelated browser storage. Source audit intentionally exposes exact source values locally; copying them is an explicit user action.
 - Physical Safari/Orion validation remains necessary. Automated results below use Chromium mobile/touch emulation.
@@ -32,3 +32,5 @@ Screenshots use synthetic data and fake credential-shaped strings:
 [Learn in Dark](insights-draft/learn-dark.png).
 
 Build with `node build.cjs`, then `python3 chrome-extension/package.py`. New tests: `node tests/insights.cjs` and `node tests/insights-browser.cjs`. Browser entry modes use the existing `NOUS_ENTRY=bookmarklet|preview|chrome|ios` convention. Verification results are recorded in [TEST_RESULTS.json](insights-draft/TEST_RESULTS.json).
+
+Verified: 10 core scenarios, 40 browser checks across five entry modes, seven relevant existing browser suites, core fixtures, Safari launcher and package checks. The [native build](https://github.com/JellyFangThunderBucket/Nous/actions/runs/50636479337) succeeded; [unsigned iOS artifact](https://github.com/JellyFangThunderBucket/Nous/actions/runs/50636479337/artifacts/17370431875) requires signing both bundles. Its embedded source hash matches this draft. The Chrome ZIP grows from 173,314 to 182,435 bytes (+9,121 bytes). No physical device result is claimed.

@@ -1,0 +1,94 @@
+{
+  "schema": "nous.insights-draft.verification/1",
+  "at": "2026-12-20T14:21:30.213692+00:00",
+  "baseCommit": "ebfde108d66158171c26111833584a4bd156e469",
+  "runtimeCommit": "769b5231b72a39213867d718fee87653560680a9",
+  "newCoreScenarios": 10,
+  "newBrowserChecks": {
+    "source": 8,
+    "bookmarklet": 8,
+    "preview": 8,
+    "chrome": 8,
+    "ios": 8
+  },
+  "browserEnvironment": "Chromium mobile/touch emulation at 390x844 and 320x568, Light/Dark/Dracula; physical Safari/Orion not run",
+  "regressions": {
+    "content-ui-browser": {
+      "status": "passed",
+      "summary": "Passed 54 Content UI checks (source) at mobile/desktop sizes: lazy activation, search/category/record copy, stable live expansion, all exports/redaction, history/import/limits, rescan, filters/settings restoration and cleanup."
+    },
+    "sources-preview-browser": {
+      "status": "passed",
+      "summary": "Passed Sources/copy/state/large-page checks and working/XFO-denied/CSP-blocked/error/oversize/stale Peek checks at 320/390 CSS pixels. No page scripts or subresources executed by the text preview."
+    },
+    "peek-polish-browser": {
+      "status": "passed",
+      "checks": 13
+    },
+    "interface-modes-browser": {
+      "status": "passed",
+      "checks": 14
+    },
+    "interface-refinement-browser": {
+      "status": "passed",
+      "checks": 11
+    },
+    "elements-browser": {
+      "status": "passed",
+      "checks": 36
+    },
+    "video-download-browser": {
+      "status": "passed",
+      "checks": 10
+    }
+  },
+  "additionalChecks": {
+    "coreFixtures": "passed",
+    "SafariLauncher": 11,
+    "ChromeZipReproducibilityCRCAndChecksum": "passed"
+  },
+  "files": {
+    "Nous_Source.js": {
+      "beforeBytes": 572882,
+      "draftBytes": 601446,
+      "changeBytes": 28564,
+      "sha256": "a7afdae9b906ec5dca9008d1a9a1d502b0b30bca2f21dc71b3d9347277bcb742"
+    },
+    "Nous_Bookmarklet.txt": {
+      "beforeBytes": 554829,
+      "draftBytes": 582975,
+      "changeBytes": 28146,
+      "sha256": "dbca7bfda94d2712b3e0377544075a1f3e9154a9a728269a8b86107c0299c337"
+    },
+    "Nous_Preview.html": {
+      "beforeBytes": 1145982,
+      "draftBytes": 1202939,
+      "changeBytes": 56957,
+      "sha256": "67a86e38f37f296ff144f7cc8c01608c38529a736cb5bfe039246ab5464cbaef"
+    },
+    "chrome-extension/Nous-Chrome.zip": {
+      "beforeBytes": 173314,
+      "draftBytes": 182435,
+      "changeBytes": 9121,
+      "sha256": "3fdf2f4d981d54bfc29aa1e725e36eb9d447d8fad1989a8456dcd65e5ad96ae9"
+    }
+  },
+  "privacy": "Audit shows exact matched source values locally; raw Sources Copy remains exact; captured collections and comparison copying retain existing sanitization; no network or credential verification initiated by the new tools",
+  "limitations": [
+    "First draft, not a published release",
+    "Static source heuristics and a small learning library; no exhaustive secret detection or arbitrary-code interpretation",
+    "Comparison uses original saved observations only; ambiguous and incomplete evidence is labeled",
+    "Character, finding, record and displayed-change bounds are explicit"
+  ],
+  "nativeBuild": {
+    "run": "https://github.com/JellyFangThunderBucket/Nous/actions/runs/50636479337",
+    "conclusion": "success",
+    "artifact": "https://github.com/JellyFangThunderBucket/Nous/actions/runs/50636479337/artifacts/17370431875",
+    "version": "2.6.3 draft",
+    "ipaBytes": 265845,
+    "ipaSHA256": "49c135d1e7c5b55bd3cb14cc666db4f19d2cc34b021db429a33cedab8d0b8a09",
+    "sourceSHA256": "a7afdae9b906ec5dca9008d1a9a1d502b0b30bca2f21dc71b3d9347277bcb742",
+    "signingRequired": true,
+    "physicalDeviceValidated": false
+  }
+}
