@@ -37,7 +37,8 @@ Resource discovery covers links, images, video and audio references, font files,
 
 Content exports support JSON, plain text, Markdown, CSV and TSV. Extract also supports HTML. Captures, rules, Notes and preferences are stored locally per website; collection files can be exported and imported between sites. Browser permissions and page access restrictions apply.
 
-Available as a [bookmarklet](Nous_Bookmarklet.txt), [HTML preview](Nous_Preview.html), [Chrome extension](chrome-extension/README.md) [iOS Safari extension](ios-safari/README.md), [Firefox extension](firefox-extension/README.md), [Android app](android/README.md) and [universal bookmarklet](platforms/README.md). The iOS IPA requires signing both the app and its embedded extension before installation. [Nous v2.6.2 release](https://github.com/JellyFangThunderBucket/Nous/releases/tag/v2.6.2).
+Available as a [bookmarklet](Nous_Bookmarklet.txt), [HTML preview](Nous_Preview.html), [Chrome extension](chrome-extension/README.md) [iOS Safari extension](ios-safari/README.md), [Firefox extension](firefox-extension/README.md), [Android app](android/README.md) and [universal bookmarklet](platforms/README.md). The iOS IPA requires signing both the app and its embedded extension before installation. 
+[Latest release](https://github.com/JellyFangThunderBucket/Nous/releases/latest).
 
 Documentation: [usage and installation](docs/content/USAGE.md), [interface modes](docs/interface/MODES.md), [extraction rules and pipelines](docs/workbench/USAGE.md), [Live Workspace](docs/workspace/USAGE.md), [Notes, Lock and frame controls](docs/interface/REFINEMENTS.md), [Peek and interface refinements](docs/interface/PEEK_POLISH.md).
 
