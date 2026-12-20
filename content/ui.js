@@ -19,6 +19,7 @@
     option('current','Current page');option('combined','Combined saved captures ('+history.captures.length+')');
     for(const capture of history.captures){let address;try{const url=new URL(capture.sourcePageUrl);address=url.host+url.pathname;}catch{address='Saved page';}option(capture.id,address+' · '+capture.capturedAt);}
     contentSelection=previous==='current'||previous==='combined'||history.captures.some(capture=>capture.id===previous)?previous:'current';select.value=contentSelection;
+    insightsController?.refreshComparisons(history.captures);
     $('#content-pages').value=history.limits.pages;$('#content-limit').value=history.limits.records;$('#content-bytes').value=history.limits.bytes/1000000;
   }
   function setContentView(open,redraw=true){
