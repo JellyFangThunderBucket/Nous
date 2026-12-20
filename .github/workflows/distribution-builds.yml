@@ -42,6 +42,7 @@ jobs:
           node tests/ios-safari.cjs
           node tests/chrome-extension.cjs
           node platforms/package.cjs
+          python3 tests/distribution-packaging.py
       - name: Lint Firefox manifest and package
         run: npx --yes web-ext@10.10.0 lint --source-dir firefox-extension --ignore-files '*.xpi' '*.sha256' '*.py' '*.cjs'
       - name: Install test-only browser tools
@@ -119,8 +120,9 @@ jobs:
           script: |
             adb install android/app/build/outputs/apk/debug/app-debug.apk
             adb install android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-            adb shell am instrument -w com.jellyfangthunderbucket.nous.android.debug.test/com.jellyfangthunderbucket.nous.android.SmokeTest | tee android/dist/smoke-test.txt
+            timeout 180s adb shell am instrument -w com.jellyfangthunderbucket.nous.android.debug.test/com.jellyfangthunderbucket.nous.android.SmokeTest | tee android/dist/smoke-test.txt
             grep -q 'NOUS_ANDROID_SMOKE_PASS' android/dist/smoke-test.txt
+            adb pull /sdcard/Android/data/com.jellyfangthunderbucket.nous.android.debug/files/validation android/dist/validation
       - name: Optionally sign release APK with owner key
         env:
           ANDROID_SIGNING_KEYSTORE_B64: ${{ secrets.ANDROID_SIGNING_KEYSTORE_B64 }}

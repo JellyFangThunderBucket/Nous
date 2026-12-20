@@ -8,6 +8,7 @@ import java.util.concurrent.atomic.*;
 /** SDK-only instrumentation, no application test dependencies. */
 public final class SmokeTest extends Instrumentation {
     private MainActivity activity;
+    private final AtomicReference<String> console=new AtomicReference<>("no console errors");
     private String js(String script)throws Exception{
         CountDownLatch latch=new CountDownLatch(1);AtomicReference<String> result=new AtomicReference<>();
         runOnMainSync(()->activity.web.evaluateJavascript(script,value->{result.set(value);latch.countDown();}));
@@ -17,13 +18,20 @@ public final class SmokeTest extends Instrumentation {
     @Override public void onCreate(Bundle arguments){super.onCreate(arguments);start();}
     @Override public void onStart(){Bundle result=new Bundle();try{
         Intent intent=new Intent(getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);activity=(MainActivity)startActivitySync(intent);
+        runOnMainSync(()->activity.web.setWebChromeClient(new android.webkit.WebChromeClient(){@Override public boolean onConsoleMessage(android.webkit.ConsoleMessage message){console.set(message.message()+" at "+message.lineNumber());return true;}}));
         runOnMainSync(()->activity.web.loadDataWithBaseURL("https://fixture.nous.invalid/","<!doctype html><meta name='viewport' content='width=device-width,initial-scale=1'><title>Android fixture</title><h1>Local test article</h1><p>Public rendered article text.</p><video preload='none' src='/flower.mp4?sig=a%2Bb#t=1'></video><a href='https://example.org/'>Example</a>","text/html","UTF-8",null));
         waitFor("document.title==='Android fixture'");runOnMainSync(()->activity.nous.performClick());waitFor("document.getElementById('nous-bookmarklet')?.shadowRoot?.querySelector('#workbenchtab')");
         waitFor("document.getElementById('nous-bookmarklet').dataset.nousNativeSave==='ready'");
         js("window.q=s=>document.getElementById('nous-bookmarklet').shadowRoot.querySelector(s);q('#developer-mode').click();q('#workbenchtab').click();q('#wb-input').value='Repository: https://github.com/JellyFangThunderBucket\\nAPI: https://api.github.com\\nWebsite: https://chatgpt.com';q('#wb-input').dispatchEvent(new Event('input'));q('#wb-run').click();");
         waitFor("document.getElementById('nous-bookmarklet').shadowRoot.querySelectorAll('.wb-row').length===3");
-        if(!"true".equals(js("!!q('#elementstab')&&!!q('#sourceTab') || !!q('#elementstab')")))throw new Exception("Developer Elements unavailable");
+        if(!"true".equals(js("q('#developer-mode').checked&&!!q('#elementstab')&&!!q('#sourcestab')")))throw new Exception("Developer Elements unavailable");
+        js("q('#contenttab').click()");waitFor("!q('#content-capture').disabled");js("q('#content-capture').click()");waitFor("q('#content-history').querySelectorAll('option[value^=capture-]').length===1");
         js("q('#close').click()");waitFor("!document.getElementById('nous-bookmarklet')");runOnMainSync(()->activity.nous.performClick());waitFor("document.getElementById('nous-bookmarklet')");
-        result.putString("stream","NOUS_ANDROID_SMOKE_PASS: native toolbar; WebView injection; Developer mode; worker URL extraction (3 results); close/relaunch\n");finish(Activity.RESULT_OK,result);
-    }catch(Throwable error){result.putString("stream","NOUS_ANDROID_SMOKE_FAIL: "+error+"\n");finish(Activity.RESULT_CANCELED,result);}}
+        js("q('#contenttab').click()");waitFor("q('#content-history').querySelectorAll('option[value^=capture-]').length===1");
+        android.graphics.Bitmap image=getUiAutomation().takeScreenshot();
+        java.io.File folder=new java.io.File(getTargetContext().getExternalFilesDir(null),"validation");folder.mkdirs();
+        if(image!=null){try(java.io.FileOutputStream file=new java.io.FileOutputStream(new java.io.File(folder,"android-nous.png"))){image.compress(android.graphics.Bitmap.CompressFormat.PNG,100,file);}image.recycle();}
+        result.putString("stream","NOUS_ANDROID_SMOKE_PASS: native toolbar; WebView injection; Developer mode; worker URL extraction (3 results); capture persistence; close/relaunch; WebView "+android.webkit.WebView.getCurrentWebViewPackage().versionName+"\n");finish(Activity.RESULT_OK,result);
+    }catch(Throwable error){AtomicReference<String> url=new AtomicReference<>();runOnMainSync(()->url.set(activity==null?"no activity":activity.web.getUrl()));
+        result.putString("stream","NOUS_ANDROID_SMOKE_FAIL: "+error+"; URL="+url.get()+"; console="+console.get()+"\n");finish(Activity.RESULT_CANCELED,result);}}
 }

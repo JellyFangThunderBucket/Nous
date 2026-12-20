@@ -21,6 +21,7 @@
     try{
       if(/^https?:/i.test(url)){await request({type:'url',url,name:anchor.download});return;}
       /* Local object reads only. Remote assets are never fetched through this adapter. */
+      if(/^data:/i.test(url)&&url.length>Math.ceil(limit*4/3)+1024)throw Error('Embedded file exceeds the 16 MiB save limit.');
       const response=await fetch(url),reader=response.body&&response.body.getReader();
       if(!reader)throw Error('This WebView cannot stream local downloads. Copy the result instead.');
       const declared=Number(response.headers.get('content-length')||0);if(declared>limit){await reader.cancel();throw Error('Local file save is limited to 16 MiB. Use Open for larger videos.');}
