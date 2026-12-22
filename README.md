@@ -28,7 +28,13 @@
   </a>
 </p>
 
-
+<p align="center">
+  <img src="./IMG_1850.png" width="15%" />
+  <img src="./IMG_1867.png" width="15%" />
+  <img src="./IMG_1868.png" width="15%" />
+  <img src="./IMG_1920.png" width="15%" />
+  <img src="./IMG_1921.png" width="15%" />
+</p>
 
 # Nous
 
