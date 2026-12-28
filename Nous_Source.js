@@ -493,7 +493,7 @@ SOFTWARE.
 .dock.nous-focus-active .nous-focus-editor,.dock.nous-focus-active .nous-focus-editor *,.dock.nous-focus-active [data-nous-focus-field],.dock.nous-focus-active [data-nous-focus-field] *,.dock.nous-focus-active [data-nous-focus-frame]{visibility:visible!important;pointer-events:auto!important}
 .dock.nous-focus-active [data-nous-focus-field]{position:fixed!important;inset:auto!important;left:calc(var(--nous-focus-left,0px) + max(12px,env(safe-area-inset-left)))!important;top:calc(var(--nous-focus-top,0px) + var(--nous-focus-header,56px) + max(8px,env(safe-area-inset-top)) + 12px)!important;width:calc(var(--nous-focus-width,100%) - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right)))!important;min-width:0!important;max-width:none!important;height:52px!important;min-height:0!important;max-height:none!important;z-index:2147483647!important;margin:0!important;padding:12px!important;font-size:16px!important;font-family:var(--nous-focus-font,inherit)!important;line-height:1.5!important;letter-spacing:normal!important;color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;caret-color:var(--text)!important;background:var(--surface,#fff)!important;border:1px solid var(--line)!important;border-radius:5px!important;box-shadow:none!important;resize:none!important;overflow:auto!important;overscroll-behavior:contain!important;touch-action:auto!important;-webkit-user-select:text!important;user-select:text!important;scroll-margin:0!important;-webkit-text-size-adjust:100%}
 .dock[data-theme=dark].nous-focus-active [data-nous-focus-field]{background:#202b24!important}.dock[data-theme=dracula].nous-focus-active [data-nous-focus-field]{background:#282a36!important}
-.dock.nous-focus-active.nous-focus-multiline [data-nous-focus-field]{height:calc(var(--nous-focus-height,100%) - var(--nous-focus-header,56px) - max(8px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)) - 24px)!important;white-space:pre-wrap}
+.dock.nous-focus-active.nous-focus-multiline [data-nous-focus-field]{height:calc(var(--nous-focus-height,100%) - var(--nous-focus-header,56px) - max(8px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)) - 24px)!important}
 .dock.nous-focus-active [data-nous-focus-frame]{position:fixed!important;inset:auto!important;left:var(--nous-focus-left,0px)!important;top:var(--nous-focus-top,0px)!important;width:var(--nous-focus-width,100%)!important;height:var(--nous-focus-height,100%)!important;min-height:0!important;max-height:none!important;max-width:none!important;margin:0!important;border:0!important;z-index:2147483647!important;display:block!important}
 .dock .nous-focus-editor.nous-focus-tight{padding:max(0px,env(safe-area-inset-top)) 8px max(4px,env(safe-area-inset-bottom))}
 .dock .nous-focus-tight header{min-height:44px;padding-bottom:0}.dock .nous-focus-tight strong{font-size:12px}
@@ -954,21 +954,22 @@ function createNousFocusEditor(options){
     const current=session;if(!current)return;const node=current.node;
     if(current.composing&&!keepFocus){current.completion=commit;node.blur();return;}
     if(dismissTimer){win.clearTimeout(dismissTimer);dismissTimer=0;}
+    const finalRange=commit?selection(node):current.range;
     if(!commit&&!current.external&&node.isConnected&&value(node)!==current.original){
       if('value'in node)node.value=current.original;else node.textContent=current.original;
-      node.dispatchEvent(new win.Event('input',{bubbles:true,composed:true}));select(node,current.range);
+      node.dispatchEvent(new win.Event('input',{bubbles:true,composed:true}));
     }
     if(!keepFocus&&!current.external&&activeElement()===node)node.blur();
     session=null;observer.disconnect();remote=null;chrome.hidden=true;chrome.removeAttribute('aria-owns');dock.classList.remove('nous-focus-active','nous-focus-multiline','nous-focus-tight');
     restoreAttr(node,'data-nous-focus-field',current.fieldAttr);restoreAttr(node,'data-nous-focus-frame',current.frameAttr);restoreAttr(node,'id',current.id);
     for(const [parent,old]of current.paths)restoreAttr(parent,'data-nous-focus-path',old);
     for(const [el,top,left]of current.scroll)if(el.isConnected){el.scrollTop=top;el.scrollLeft=left;}
-    current.lock.restore();options.change?.(false,current.external);schedule();
+    if(!current.external&&node.isConnected)select(node,finalRange);current.lock.restore();options.change?.(false,current.external);schedule();
   }
   function prevent(event){if(event.cancelable)event.preventDefault();event.stopImmediatePropagation();}
   function buttonFor(event){return (event.composedPath?.()||[event.target]).find(node=>node===cancel||node===done);}
-  on(root,'pointerdown',event=>{const node=target(event);if(node&&!session&&options.enabled()&&event.button===0){activate(node);node.focus({preventScroll:true});if(event.cancelable)event.preventDefault();}},{capture:true});
-  if(!win.PointerEvent)on(root,'touchstart',event=>{const node=target(event);if(node&&!session&&options.enabled()){activate(node);node.focus({preventScroll:true});}},{capture:true,passive:true});
+  on(root,'pointerdown',event=>{const node=target(event);if(node&&!session&&options.enabled()&&event.button===0){activate(node);node.focus({preventScroll:true});if(session?.node===node)select(node,session.range);if(event.cancelable)event.preventDefault();}},{capture:true});
+  if(!win.PointerEvent)on(root,'touchstart',event=>{const node=target(event);if(node&&!session&&options.enabled()){activate(node);node.focus({preventScroll:true});if(session?.node===node)select(node,session.range);}},{capture:true,passive:true});
   on(root,'focusin',event=>{const node=target(event);if(node&&options.enabled())activate(node);},{capture:true});
   on(root,'focusout',()=>{if(blurTimer)win.clearTimeout(blurTimer);const current=session;blurTimer=win.setTimeout(()=>{blurTimer=0;if(session===current&&current&&!current.external&&!chrome.contains(activeElement())&&activeElement()!==current.node)finish(true);},0);},{capture:true});
   on(root,'compositionstart',()=>{if(session)session.composing=true;},{capture:true});

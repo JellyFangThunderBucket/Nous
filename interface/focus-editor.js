@@ -85,21 +85,22 @@ function createNousFocusEditor(options){
     const current=session;if(!current)return;const node=current.node;
     if(current.composing&&!keepFocus){current.completion=commit;node.blur();return;}
     if(dismissTimer){win.clearTimeout(dismissTimer);dismissTimer=0;}
+    const finalRange=commit?selection(node):current.range;
     if(!commit&&!current.external&&node.isConnected&&value(node)!==current.original){
       if('value'in node)node.value=current.original;else node.textContent=current.original;
-      node.dispatchEvent(new win.Event('input',{bubbles:true,composed:true}));select(node,current.range);
+      node.dispatchEvent(new win.Event('input',{bubbles:true,composed:true}));
     }
     if(!keepFocus&&!current.external&&activeElement()===node)node.blur();
     session=null;observer.disconnect();remote=null;chrome.hidden=true;chrome.removeAttribute('aria-owns');dock.classList.remove('nous-focus-active','nous-focus-multiline','nous-focus-tight');
     restoreAttr(node,'data-nous-focus-field',current.fieldAttr);restoreAttr(node,'data-nous-focus-frame',current.frameAttr);restoreAttr(node,'id',current.id);
     for(const [parent,old]of current.paths)restoreAttr(parent,'data-nous-focus-path',old);
     for(const [el,top,left]of current.scroll)if(el.isConnected){el.scrollTop=top;el.scrollLeft=left;}
-    current.lock.restore();options.change?.(false,current.external);schedule();
+    if(!current.external&&node.isConnected)select(node,finalRange);current.lock.restore();options.change?.(false,current.external);schedule();
   }
   function prevent(event){if(event.cancelable)event.preventDefault();event.stopImmediatePropagation();}
   function buttonFor(event){return (event.composedPath?.()||[event.target]).find(node=>node===cancel||node===done);}
-  on(root,'pointerdown',event=>{const node=target(event);if(node&&!session&&options.enabled()&&event.button===0){activate(node);node.focus({preventScroll:true});if(event.cancelable)event.preventDefault();}},{capture:true});
-  if(!win.PointerEvent)on(root,'touchstart',event=>{const node=target(event);if(node&&!session&&options.enabled()){activate(node);node.focus({preventScroll:true});}},{capture:true,passive:true});
+  on(root,'pointerdown',event=>{const node=target(event);if(node&&!session&&options.enabled()&&event.button===0){activate(node);node.focus({preventScroll:true});if(session?.node===node)select(node,session.range);if(event.cancelable)event.preventDefault();}},{capture:true});
+  if(!win.PointerEvent)on(root,'touchstart',event=>{const node=target(event);if(node&&!session&&options.enabled()){activate(node);node.focus({preventScroll:true});if(session?.node===node)select(node,session.range);}},{capture:true,passive:true});
   on(root,'focusin',event=>{const node=target(event);if(node&&options.enabled())activate(node);},{capture:true});
   on(root,'focusout',()=>{if(blurTimer)win.clearTimeout(blurTimer);const current=session;blurTimer=win.setTimeout(()=>{blurTimer=0;if(session===current&&current&&!current.external&&!chrome.contains(activeElement())&&activeElement()!==current.node)finish(true);},0);},{capture:true});
   on(root,'compositionstart',()=>{if(session)session.composing=true;},{capture:true});
