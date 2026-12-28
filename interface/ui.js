@@ -34,6 +34,9 @@
     },{capture:true});
   }
   function initializeInterface(){
+    focusEditor=createNousFocusEditor({window,root,dock:$('.dock'),host,enabled:()=>preferences.focusEditor,
+      change(active){elementsController?.pauseForFrame(active);if(contentOpen&&!contentCapturing)contentController?.setActive(!active&&!mini&&!document.hidden);if(!active){workbenchController?.resumeFocus?.();if(frameRenderPending){frameRenderPending=false;render();}layout();}},
+      geometry(_geometry,external){if(external)workbenchController?.updateFocusViewport?.();}});
     initializeInsights();initializePressFeedback();on($('#peek-controls'),'click',()=>{setPeekControlsCollapsed(!peekControlsCollapsed);$('#peek-controls').focus({preventScroll:true});});
     on($('#notes-toggle'),'click',()=>notes().toggle());on($('#inspection-lock'),'click',()=>setInspectionLock(!inspectionLock?.active()));
     on($('#developer-mode'),'change',event=>changeInterfaceMode(event.target.checked?'developer':'standard'));

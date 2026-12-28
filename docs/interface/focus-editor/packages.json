@@ -1,0 +1,44 @@
+[
+  {
+    "path": "Nous_Source.js",
+    "beforeBytes": 614266,
+    "bytes": 635414,
+    "changePercent": 3.44,
+    "sha256": "a7987c4dcd18502ee029869da690a6f6171b5c1e981c628d947672e3be373762"
+  },
+  {
+    "path": "Nous_Bookmarklet.txt",
+    "beforeBytes": 595669,
+    "bytes": 616431,
+    "changePercent": 3.49,
+    "sha256": "66da88deef69485006a3f51775ab63c53a1df29ffdc33cbb8e3ef8961a431876"
+  },
+  {
+    "path": "Nous_Universal_Bookmarklet.txt",
+    "beforeBytes": 844508,
+    "bytes": 872800,
+    "changePercent": 3.35,
+    "sha256": "4719ee90824d4c791cac1e0f43adbd3d903694f511db433dd7d1d56192e4e8aa"
+  },
+  {
+    "path": "Nous_Preview.html",
+    "beforeBytes": 2073446,
+    "bytes": 2143848,
+    "changePercent": 3.4,
+    "sha256": "85e448922f703a48f520487594c506d49f063540abed246a08187fce51d749d3"
+  },
+  {
+    "path": "chrome-extension/Nous-Chrome.zip",
+    "beforeBytes": 281604,
+    "bytes": 292045,
+    "changePercent": 3.71,
+    "sha256": "e9a14e52ca84150629aae0dfa45638e468ab06e875d70c408be71ade5c0e23af"
+  },
+  {
+    "path": "firefox-extension/Nous-Firefox-unsigned.xpi",
+    "beforeBytes": 282049,
+    "bytes": 292495,
+    "changePercent": 3.7,
+    "sha256": "d75783e47c308f4154eb34a8b9b141adf225e5b50c92cd8af4730e28b47bc94e"
+  }
+]

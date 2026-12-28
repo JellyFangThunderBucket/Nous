@@ -36,6 +36,7 @@
     function stop(message='Cancelled.'){state.generation++;state.abort?.abort();state.abort=null;state.engine.cancel();if(state.debounce){window.clearTimeout(state.debounce);timers.delete(state.debounce);state.debounce=0;}q('cancel').disabled=true;q('run').disabled=false;if(message)status(message);}
     function changed(clearSource=false){state.draftDirty=true;state.pipelineDirty=true;state.stale=true;q('count').textContent='Previous run; rule/source changed. Run to update.';stop('Rule/source changed. Run to refresh results.');if(clearSource)state.source=null;if(q('live').checked)state.debounce=later(()=>{state.debounce=0;execute(false);},350);}
     function renderStages(){
+      if(typeof focusEditor!=='undefined'&&focusEditor?.active()&&q('stages').contains(focusEditor.field())){state.pendingStages=true;return;}
       q('stages').replaceChildren();q('pipeline-count').textContent=state.stages.length+' stages';
       for(const [index,stage]of state.stages.entries()){
         const row=document.createElement('div');row.className='wb-stage';const label=document.createElement('span');label.textContent=String(index+1);row.append(label);
@@ -120,6 +121,7 @@
     on(document,'visibilitychange',()=>{if(document.hidden&&workbenchOpen)stop('Paused while document is hidden.');});
     state.setMode=mode=>{if(mode===state.mode)return;state.mode=mode;stop(null);q('preset').value=state.standardRuleId;status('Results and draft retained. Run '+(mode==='standard'?q('preset').selectedOptions[0].textContent:'the current rule')+' to update.');};
     const unsubscribeLibrary=state.store.subscribe(()=>{library();const saved=state.store.state().rules.find(rule=>rule.id===state.ruleId);if(saved&&!state.draftDirty&&JSON.stringify(saved)!==JSON.stringify(state.ruleBase)){apply(saved);status('Saved rule updated from another Nous instance.');}else if(!saved&&state.ruleBase&&!state.draftDirty){apply(spec.presets[0]);status('Rule removed in another Nous instance.');}const pipeline=state.store.state().pipelines.find(item=>item.id===state.pipelineId);if(pipeline&&!state.pipelineDirty&&JSON.stringify(pipeline)!==JSON.stringify(state.pipelineBase)){state.pipelineBase=JSON.parse(JSON.stringify(pipeline));state.stages=JSON.parse(JSON.stringify(pipeline.stages));q('pipeline-name').value=pipeline.name;renderStages();}else if(!pipeline&&state.pipelineId&&!state.pipelineDirty){state.pipelineId='';state.pipelineBase=null;state.stages=[];renderStages();}});
+    state.resumeFocus=()=>{if(state.pendingStages){state.pendingStages=false;renderStages();}};
     state.stop=stop;state.render=renderResults;state.destroy=()=>{unsubscribeLibrary();stop(null);state.engine.destroy();state.source=null;state.result=null;state.selection=null;q('input').value='';q('source-data').textContent='';};state.execute=execute;
     library();apply(spec.presets[0]);if(!interfaceVisible('ruleEditor')){q('source').value='visible';sourceUI();}return state;
   }

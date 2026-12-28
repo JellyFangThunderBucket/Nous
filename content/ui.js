@@ -54,6 +54,7 @@
     return {duplicates,stats:selectedStats,rows:rows.filter(row=>(contentTechnical||!core.technical(row))&&(category==='all'||row.category===category)&&(!query||[row.id,row.parentId,row.value,row.sourcePageUrl,row.sourceElement,row.permalink,row.kind,row.category,row.attribution?.classification,row.property,row.structured?JSON.stringify(row.structured):''].join(' ').toLowerCase().includes(query)))};
   }
   function renderContent(){
+    if(focusEditor?.active()){frameRenderPending=true;return;}
     if(frameDragging){frameRenderPending=true;return;}if(!contentController)return;
     const core=contentController,result=chosenContentRows(),state=core.state(),history=core.history();contentRendered=result.rows;
     const displayed=contentSelection==='current'?state.url:history.captures.find(capture=>capture.id===contentSelection)?.sourcePageUrl;if(contentSelection==='combined'){$('#site').textContent='Combined saved captures · '+history.captures.length+' pages';$('#site').title=history.captures.map(capture=>capture.sourcePageUrl).join('\n');}else if(displayed){const address=new URL(displayed);$('#site').textContent=address.host+address.pathname+address.search+address.hash;$('#site').title=displayed;}

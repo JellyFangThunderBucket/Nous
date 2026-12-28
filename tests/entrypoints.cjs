@@ -131,6 +131,7 @@ doc.documentElement=new Element('html');
 doc.documentElement.appendChild=element=>{activeHost=element;element.parentNode=doc.documentElement;return element;};
 const browser=new EventTarget();
 Object.assign(browser,{
+  document:doc,AbortController,MutationObserver:class{observe(){}disconnect(){}},
   innerWidth:390,innerHeight:844,visualViewport:null,requestAnimationFrame:fn=>setTimeout(fn,0),cancelAnimationFrame:clearTimeout,isSecureContext:false,PointerEvent:function(){},
   localStorage:{getItem(){return null;},setItem(){}}
 });
@@ -171,7 +172,7 @@ function open(){vm.runInContext(source,context);assert(activeHost);return active
   root.querySelector('#save').click();
   assert.equal(downloads.at(-1).name,'nous-resources.json');
   const exported=JSON.parse(await blobs.get(downloads.at(-1).url).text());
-  assert.equal(exported.version,'2.6.4');
+  assert.equal(exported.version,'2.6.5');
   assert.equal(exported.page,'https://example.test/root');
   assert.equal(exported.entries.length,1);
   assert.equal(exported.entries[0].value,'https://example.test/first');
