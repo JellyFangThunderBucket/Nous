@@ -1,5 +1,7 @@
 # Reproduce the checks
 
+For 2.6.4's persistent library, run `node tests/global-library.cjs`, `node tests/private-workbench-browser.cjs` and `node tests/global-library-extension.cjs` after building. The last command requires an unpacked-extension-capable Chromium browser. CI sets `NOUS_LIBRARY_BUNDLED_BROWSER=1 NOUS_REQUIRE_EXTENSION_TEST=1` to require a real run rather than a policy skip. See [current results, full regression inventory and native artifacts](GLOBAL_LIBRARY_REPORT.md). The original 2.3 verification and benchmark instructions below remain historical context.
+
 The repository still has no package-install/build dependency. Node runs the fixture scripts; browser scripts use an existing Playwright/Chromium installation (the same test tooling used by the prior suites). Set CHROMIUM_PATH if the binary is not /usr/bin/chromium. This is test tooling, not shipped application code.
 
 From the repository root:

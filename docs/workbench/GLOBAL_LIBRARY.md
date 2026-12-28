@@ -34,4 +34,4 @@ The standalone Android WebView browser is not a WebExtension and retains this ex
 
 Only `storage` is added to existing `activeTab`/`scripting` permissions; no host permission, automatic content script or remote service is added. Chromium uses a service worker, Firefox a non-persistent extension background script, and Safari its non-persistent background-script API. Safari versions that reject the explicit world option use the API's default isolated context; there is no MAIN-world fallback for private data.
 
-Automated coverage and known device limitations are recorded in the delivery report. Real browser-private-world tests require a test browser that permits unpacked extensions. A managed browser that blocks them is reported as a skip; CI requires the real acceptance test to run. No administrator policy is overridden.
+Automated coverage and known device limitations are recorded in the [delivery report](GLOBAL_LIBRARY_REPORT.md). Real browser-private-world tests require a test browser that permits unpacked extensions. A managed browser that blocks them is reported as a skip; CI requires the real acceptance test to run. No administrator policy is overridden.

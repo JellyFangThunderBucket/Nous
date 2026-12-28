@@ -1,5 +1,7 @@
 # Workbench architecture and decisions
 
+The repository assessment below records the original 2.3 starting point. In 2.6.4, extensions use an isolated parent inspector, protected extension-origin Extract document, static worker and extension-owned rule repository. See [current persistence and isolation design](GLOBAL_LIBRARY.md) and [verification](GLOBAL_LIBRARY_REPORT.md).
+
 ## Repository assessment
 
 The standalone Nous IIFE owns scanner records, URL resolution/deduplication, resource tabs, Peek/Sources/Reveal, settings, inspection Back history and lifecycle. Content is a lazy module with incremental observation, adapters, attributed records, compact version-3 history, version-2 import and five redacted export formats. Media is a separate readable module embedded by the same no-install build. The Chrome launcher wraps the entire source in MAIN world using only activeTab/scripting. No framework or package-install workflow is present.
@@ -15,7 +17,9 @@ The feature branch starts at cf000ad (Content capture diagnostics, PR #14), pres
 | workbench/vendor/jsonpath.js | Pinned JSONPath-Plus path parser/traversal with evaluation removed; license/update notes accompany it. |
 | workbench/compute.js | Independently testable worker kernel: regex/JSON traversal, normalized results, duplicate marking, transformations and stage snapshots/actions. |
 | workbench/engine.js | Inert DOM/XPath preparation, yielded traversal, Worker execution, timeouts, aborts, feature fallback and cleanup. |
-| workbench/storage.js | Validated origin-local rule/pipeline configuration; atomic import/conflict errors and in-memory quota fallback. |
+| workbench/storage.js | Validated persistence facade; extension-wide repository or explicitly labeled site/session fallback, migration and change subscriptions. |
+| workbench/repository.js | Privileged serialized, versioned rule/pipeline storage, stale-edit checks, import deduplication and migration receipts. |
+| workbench/private-host.js, extension/ | Protected Extract document, source/runtime transport, storage events and bounded page-player evidence. |
 | workbench/export.js | Map to native Content records/captures; reuse sanitization/export; safe value-oriented and HTML interchange. |
 | workbench/ui.js, panel.html, panel.css | Lazy compact view, controls, stage/result inspection, selection, libraries and explicit save/download actions. |
 | workbench/config.schema.json | Documented version-1 configuration interchange; runtime validation is authoritative. |
@@ -30,10 +34,10 @@ Action stages are computation descriptors, not kernel side effects. The interfac
 
 ## Safety and lifecycle
 
-A Blob Worker contains only trusted checked-in function bodies. Patterns, documents and stages cross as data. No eval, Function constructor, remote script, script-expression JSONPath, backend, tracking or extra Chrome permissions are introduced. Upstream JSONPath's evaluators are physically removed and path-expression operators rejected; the maintained path-selection implementation is vendored deliberately, not fetched at runtime. Normal builds require only the repository's existing Node/Python commands.
+A worker contains only trusted checked-in function bodies: a bundled static worker for extension pages, or the existing Blob worker for standalone execution. Patterns, documents and stages cross as data. No eval, Function constructor, remote script, script-expression JSONPath, backend or tracking is introduced. The global library adds only the `storage` permission to existing `activeTab`/`scripting`. Upstream JSONPath's evaluators are physically removed and path-expression operators rejected; the maintained path-selection implementation is vendored deliberately, not fetched at runtime. Normal builds require only the repository's existing Node/Python commands.
 
 Untrusted HTML is parsed into an inert document and never adopted into the active inspector. Interface values use textContent; exported HTML is escaped/static with a restrictive CSP. Existing Content privacy/access checks are exposed by two narrow helpers for source capture. Source cloning counts attribute/tag/text data before retaining it, bounds attributes per element and exposed JSON documents, and refreshes document privacy checks between yielded batches. An actively inspected same-origin Peek frame is retained while the workbench uses it. Central redaction sanitizes values, regex groups/context, provenance and saved results. Existing exact raw resource/Sources Copy behavior remains intact.
 
-Each run supersedes/cancels the previous one. Abort signals cover source capture, DOM preparation and worker execution. Tab changes/backgrounding cancel active work; full close destroys workers and clears source/result/input buffers. Owned Worker/download URLs are revoked through existing lifecycle controls. Sources/results are initialized only on first workbench use; no additional DOM observer or polling loop is installed. Query caches are cleared after each JSONPath evaluation.
+Each run supersedes/cancels the previous one. Abort signals cover source capture, DOM preparation and worker execution. Tab changes/backgrounding cancel active work; full close destroys workers and clears source/result/input buffers. Owned Worker/download URLs are revoked through existing lifecycle controls. Source snapshots are acquired on capture/run; the private extension library and document initialize with Nous. Storage synchronization uses browser events, and view synchronization observes only inspector state. No new page-content polling loop is installed. Query caches are cleared after each JSONPath evaluation.
 
 Bounds and yielded traversal protect normal large captures. Worker computation is terminable; native parsing/query calls are bounded but not interruptible. Stage snapshots are intentionally retained for inspection, so the memory cost grows with retained values/stages within the documented caps. A browser heap measurement and physical iOS responsiveness remain separate validation work. See REPORT for measured browser timings and package growth.
