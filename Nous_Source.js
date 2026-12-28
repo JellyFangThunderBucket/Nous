@@ -3251,13 +3251,13 @@ function createNousWorkbenchStorage(options={}){
     try{const raw=win.localStorage.getItem(KEY);if(raw)data=spec.configuration(raw);}catch(reason){scope='memory';error='Rule library unavailable: '+reason.message;}
   }
   function state(){load();return {...clone(data),error,scope,revision};}
-  function persist(next,command){const validated=spec.configuration(next);
+  function persist(next,command){
     if(platform)return platform.commit(command).then(value=>{adopt(value);notify();return state();},reason=>{error='Global save was not confirmed; your editor draft was retained. '+reason.message;notify();throw reason;});
-    data=validated;try{win.localStorage.setItem(KEY,JSON.stringify(data));scope='site';error='';}catch(reason){scope='memory';error='Rules remain in memory; export configuration before leaving. '+reason.message;}notify();return state();
+    data=spec.configuration(next);try{win.localStorage.setItem(KEY,JSON.stringify(data));scope='site';error='';}catch(reason){scope='memory';error='Rules remain in memory; export configuration before leaving. '+reason.message;}notify();return state();
   }
   function save(kind,item,base){load();if(!['rules','pipelines'].includes(kind))throw Error('Unknown library category.');const valid=kind==='rules'?spec.rule(item):spec.pipeline(item),next=clone(data),index=next[kind].findIndex(row=>row.id===valid.id);if(index<0)next[kind].push(valid);else next[kind][index]=valid;return persist(next,{op:'save',kind,item:valid,base:base===undefined?(index<0?null:data[kind][index]):base});}
   function remove(kind,id,base){load();if(!['rules','pipelines'].includes(kind))throw Error('Unknown library category.');if(typeof id!=='string'||!/^user[.-][\w.-]+$/.test(id))throw Error('Built-in definitions are read-only.');return persist({...data,[kind]:data[kind].filter(row=>row.id!==id)},{op:'remove',kind,id,base:base===undefined?data[kind].find(item=>item.id===id)||null:base});}
-  function importConfig(raw){load();const incoming=spec.configuration(raw),next=clone(data);for(const kind of ['rules','pipelines'])for(const item of incoming[kind]){const index=next[kind].findIndex(row=>row.id===item.id);if(index>=0&&JSON.stringify(next[kind][index])!==JSON.stringify(item))throw Error('Conflicting imported ID: '+item.id+'. Duplicate or rename the source item first.');if(index<0)next[kind].push(item);}return persist(next,{op:'import',config:incoming});}
+  function importConfig(raw){load();const incoming=spec.configuration(raw);if(platform)return persist(data,{op:'import',config:incoming});const next=clone(data);for(const kind of ['rules','pipelines'])for(const item of incoming[kind]){const index=next[kind].findIndex(row=>row.id===item.id);if(index>=0&&JSON.stringify(next[kind][index])!==JSON.stringify(item))throw Error('Conflicting imported ID: '+item.id+'. Duplicate or rename the source item first.');if(index<0)next[kind].push(item);}return persist(next,{op:'import',config:incoming});}
   load();
   const unsubscribe=platform?platform.subscribe(update=>{try{if(update.value)adopt(update.value);if(update.error)error=update.error;}catch(reason){error=reason.message;}notify();}):null;
   const siteChange=event=>{if(event.key!==KEY||platform||!event.newValue)return;try{data=spec.configuration(event.newValue);error='';scope='site';}catch(reason){error='Site library update rejected: '+reason.message;}notify();};
@@ -3311,6 +3311,7 @@ function createPrivateWorkbenchController(){
     if(action==='collection'){if(typeof payload.text!=='string'||payload.text.length>2000000)throw Error('Invalid result collection.');contentCore().importCollection(payload.text);return {error:contentCore().history().error};}
     if(action==='peek'){if(typeof payload.url!=='string'||!/^https?:\/\//i.test(payload.url)||payload.url.length>20000)throw Error('Unsupported preview URL.');const record=records.find(row=>row.value===payload.url);const described=createNousMedia().describe(payload.url,contentContext().url,'',false);showPreview(record||{type:described?'Video':'Links',url:true,value:payload.url,label:'Extracted URL',source:'User-selected extraction result',...described},panel);return true;}
     if(action==='capture'){if(typeof payload.id!=='string')throw Error('Invalid saved capture.');setWorkbenchView(false,false);setContentView(true);contentSelection=payload.id;contentTechnical=true;$('#content-technical').checked=true;refreshContentHistory();$('#content-history').value=payload.id;$('#content-category').value='all';renderContent();return true;}
+    if(action==='escape'){root.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return true;}
     if(action==='count'){if(Number.isInteger(payload.count)&&payload.count>=0&&payload.count<=1000)$('#total').textContent=payload.count+' results';return true;}
     throw Error('Unsupported private workbench action.');
   }
@@ -3394,7 +3395,7 @@ function createPrivateWorkbenchController(){
         const tools=document.createElement('div');tools.className='contentactions';
         function action(label,fn){const button=document.createElement('button');button.className='actionpill';button.textContent=label;button.onclick=()=>safe(fn);tools.append(button);}
         action('Copy',()=>copyText(core.redactText(row.value)));action('Save',()=>save([row]));
-        if(href)action('Peek',()=>{const existing=records.find(record=>record.value===href),described=createNousMedia().describe(href,sourceContextURL(),'',false);showPreview(existing||{type:described?'Video':'Links',value:href,url:true,label:'Extracted URL',source:'Extraction rule · '+row.rule.name,...described},tools);});
+        if(href)action('Peek',()=>{const existing=records.find(record=>record.value===href),described=createNousMedia().describe(href,sourceContextURL(),'',false);return showPreview(existing||{type:described?'Video':'Links',value:href,url:true,label:'Extracted URL',source:'Extraction rule · '+row.rule.name,...described},tools);});
         detail.append(tools);
         detail.addEventListener('toggle',()=>{if(!detail.open||detail.dataset.loaded)return;detail.dataset.loaded='true';const basic=document.createElement('div');basic.dataset.nousFeature='basicDetails';const full=document.createElement('div');full.className='contentvalue';full.textContent=row.value;const provenance=document.createElement('p');provenance.className='contentnote';provenance.textContent=row.rule.name+' · '+row.capturedAt+' · '+(row.sourceDocumentUrl||row.sourcePageUrl);basic.append(full,provenance);detail.append(basic);const data=document.createElement('pre');data.className='contentvalue';data.dataset.nousFeature='diagnostics';data.textContent=JSON.stringify(row,null,2);detail.append(data);const address=url(row.sourceDocumentUrl||row.sourcePageUrl);if(address){const a=document.createElement('a');a.textContent='Open source';a.href=address;a.target='_blank';a.rel='noopener noreferrer';detail.append(a);}});
         list.append(detail);
@@ -4230,7 +4231,7 @@ function createNousMedia(options={}){
   function render(){
     if(frameDragging){frameRenderPending=true;return;}
     if(elementsOpen){elementsController?.syncContext();return;}
-    if(workbenchOpen)return;
+    if(workbenchOpen){if(typeof platformContext!=='undefined'&&platformContext)workbenchController?.render();return;}
     if(contentOpen){renderContent();return;}
     if(revealSession)endReveal(false);
     if(category!=='All'&&!preferences.visibility[category])category='All';

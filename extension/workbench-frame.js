@@ -17,5 +17,6 @@
   view(frameView);initializePressFeedback();workbenchController=createWorkbenchController({openCapture:id=>relay('capture',{id})});
   const total=$('#total'),counts=new MutationObserver(()=>relay('count',{count:parseInt(total.textContent)||0}).catch(()=>{}));counts.observe(total,{childList:true,characterData:true,subtree:true});
   function receive(message,sender){if(sender?.id!==api.runtime.id||message?.channel!=='nous-private-workbench-view'||message.session!==identity.session)return false;if(message.event==='pause'||message.event==='closed')workbenchController.stop('Source inspection paused; saved rules remain available.');view(message.view);return false;}
+  on(document,'keydown',event=>{if(event.key==='Escape'&&!event.isComposing){event.preventDefault();relay('escape').catch(()=>{});}});
   api.runtime.onMessage.addListener(receive);view(await relay('context'));addEventListener('pagehide',()=>{counts.disconnect();api.runtime.onMessage.removeListener(receive);workbenchController.destroy();workbenchLibrary.destroy();platformContext.destroy();baseCore.destroy();controller.abort();for(const timer of timers)clearTimeout(timer);for(const url of downloads)URL.revokeObjectURL(url);},{once:true});
 })().catch(error=>{const note=document.createElement('p');note.textContent=error.message;document.body.replaceChildren(note);});
