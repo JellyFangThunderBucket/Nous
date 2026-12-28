@@ -3,9 +3,10 @@ function createPrivateWorkbenchController(){
   const api=platformContext.api,session=Array.from(crypto.getRandomValues(new Uint32Array(4)),value=>value.toString(16).padStart(8,'0')).join(''),panel=$('#wb-panel'),frame=document.createElement('iframe'),message=document.createElement('p'),open=document.createElement('button');
   frame.title='Nous private Extract';frame.style.cssText='width:100%;height:100%;min-height:260px;border:0;flex:1';frame.allow='clipboard-write';message.className='contentnote';message.textContent='Loading private extension library…';open.className='actionpill';open.hidden=true;open.textContent='Open private Extract';open.title='Use an extension page if this website blocks embedded extension frames.';panel.replaceChildren(message,open,frame);
   const sources=createNousWorkbenchSources({window,spec:nousWorkbenchDefinitions(),core:()=>contentCore(),getContext:contentContext,resources:()=>records});let url='',gone=false,ready=false,pendingCapture=null;
-  const view=()=>({url:contentContext().url,theme:preferences.theme,mode:preferences.interfaceMode,density:preferences.density});
+  const view=()=>({url:contentContext().url,theme:preferences.theme,mode:preferences.interfaceMode,density:preferences.density,migrationWarning:workbenchLibrary?.state().error||''});
   function notify(event='view'){if(gone)return;api.runtime.sendMessage({channel:'nous-private-workbench-view',session,event,view:view()}).catch(()=>{});}
-  const state={selection:null,sources,view:null,setMode:()=>notify(),render:()=>notify(),stop:()=>notify('pause'),destroy(){gone=true;pendingCapture?.abort();api.runtime.onMessage.removeListener(receive);api.runtime.sendMessage({channel:'nous-private-workbench-view',session,event:'closed'}).catch(()=>{});frame.remove();}};
+  const unsubscribeLibrary=workbenchLibrary.subscribe(()=>notify());
+  const state={selection:null,sources,view:null,setMode:()=>notify(),render:()=>notify(),stop:()=>notify('pause'),destroy(){gone=true;unsubscribeLibrary();pendingCapture?.abort();api.runtime.onMessage.removeListener(receive);api.runtime.sendMessage({channel:'nous-private-workbench-view',session,event:'closed'}).catch(()=>{});frame.remove();}};
   async function handle(action,payload={}){
     if(action==='context'){ready=true;message.hidden=true;open.hidden=true;return view();}
     if(action==='cancel'){if(pendingCapture?.id===payload.requestId)pendingCapture.abort();return true;}

@@ -47,7 +47,7 @@ public final class SmokeTest extends Instrumentation {
         CountDownLatch fixturePaint=new CountDownLatch(1);
         runOnMainSync(()->activity.web.postVisualStateCallback(2,new android.webkit.WebView.VisualStateCallback(){@Override public void onComplete(long id){fixturePaint.countDown();}}));
         if(!fixturePaint.await(45,TimeUnit.SECONDS))throw new Exception("Fixture WebView paint did not complete");
-        waitFor("document.title==='Android fixture'");runOnMainSync(()->activity.nous.performClick());waitFor("document.getElementById('nous-bookmarklet')?.shadowRoot?.querySelector('#workbenchtab')");
+        waitFor("document.title==='Android fixture'");js("window.addEventListener('message',e=>console.log('Native port origin='+e.origin+'; source='+(e.source===null?'null':e.source===window?'window':'frame')))");runOnMainSync(()->activity.nous.performClick());waitFor("document.getElementById('nous-bookmarklet')?.shadowRoot?.querySelector('#workbenchtab')");
         waitFor("document.getElementById('nous-bookmarklet').dataset.nousNativeSave==='ready'");
         js("window.q=s=>document.getElementById('nous-bookmarklet').shadowRoot.querySelector(s);q('#developer-mode').click();q('#workbenchtab').click();q('#wb-input').value='Repository: https://github.com/JellyFangThunderBucket\\nAPI: https://api.github.com\\nWebsite: https://chatgpt.com';q('#wb-input').dispatchEvent(new Event('input'));q('#wb-run').click();");
         waitFor("document.getElementById('nous-bookmarklet').shadowRoot.querySelectorAll('.wb-row').length===3");
@@ -59,6 +59,6 @@ public final class SmokeTest extends Instrumentation {
         java.io.File folder=new java.io.File(getTargetContext().getExternalFilesDir(null),"validation");folder.mkdirs();
         if(image!=null){try(java.io.FileOutputStream file=new java.io.FileOutputStream(new java.io.File(folder,"android-nous.png"))){image.compress(android.graphics.Bitmap.CompressFormat.PNG,100,file);}image.recycle();}
         result.putString("stream","NOUS_ANDROID_SMOKE_PASS: native toolbar; WebView injection; Developer mode; worker URL extraction (3 results); capture persistence; close/relaunch; WebView "+android.webkit.WebView.getCurrentWebViewPackage().versionName+"\n");finish(Activity.RESULT_OK,result);
-    }catch(Throwable error){AtomicReference<String> url=new AtomicReference<>();runOnMainSync(()->url.set(activity==null?"no activity":activity.web.getUrl()));
+    }catch(Throwable error){AtomicReference<String> url=new AtomicReference<>();runOnMainSync(()->url.set(activity==null?"no activity":activity.web.getUrl()+"; destroyed="+activity.isDestroyed()+"; finishing="+activity.isFinishing()+"; focus="+activity.hasWindowFocus()+"; progress="+activity.web.getProgress()));
         result.putString("stream","NOUS_ANDROID_SMOKE_FAIL: "+error+"; URL="+url.get()+"; console="+console.get()+"\n");finish(Activity.RESULT_CANCELED,result);}}
 }
