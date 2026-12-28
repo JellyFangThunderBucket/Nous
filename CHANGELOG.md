@@ -1,4 +1,4 @@
-## Global extraction library (unreleased)
+## 2.6.4 — Global extraction library (unreleased)
 
 - Store custom rules and pipelines in extension-owned local storage with live cross-tab/window updates, serialized writes, conflict detection and schema validation.
 - Run the extension inspector in an isolated world, with the existing Extract UI in a protected extension-origin frame and static worker; keep page-only player discovery in a separate bounded read-only collector.

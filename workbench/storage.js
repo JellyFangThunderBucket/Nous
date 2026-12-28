@@ -10,7 +10,7 @@ function createNousWorkbenchStorage(options={}){
   }
   function state(){load();return {...clone(data),error,scope,revision};}
   function persist(next,command){const validated=spec.configuration(next);
-    if(platform)return platform.commit(command).then(value=>{adopt(value);notify();return state();},reason=>{error='Not saved globally; your editor draft was retained. '+reason.message;notify();throw reason;});
+    if(platform)return platform.commit(command).then(value=>{adopt(value);notify();return state();},reason=>{error='Global save was not confirmed; your editor draft was retained. '+reason.message;notify();throw reason;});
     data=validated;try{win.localStorage.setItem(KEY,JSON.stringify(data));scope='site';error='';}catch(reason){scope='memory';error='Rules remain in memory; export configuration before leaving. '+reason.message;}notify();return state();
   }
   function save(kind,item,base){load();if(!['rules','pipelines'].includes(kind))throw Error('Unknown library category.');const valid=kind==='rules'?spec.rule(item):spec.pipeline(item),next=clone(data),index=next[kind].findIndex(row=>row.id===valid.id);if(index<0)next[kind].push(valid);else next[kind][index]=valid;return persist(next,{op:'save',kind,item:valid,base:base===undefined?(index<0?null:data[kind][index]):base});}
