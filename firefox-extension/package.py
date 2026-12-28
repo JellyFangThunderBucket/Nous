@@ -8,7 +8,7 @@ import io
 
 ROOT = Path(__file__).resolve().parent
 FILES = ['manifest.json', 'launcher.html', 'launcher.css', 'launcher.js', 'nous.js',
-         'source.json', 'THIRD_PARTY_NOTICES.txt', 'README.md'] + ['icons/'+str(n)+'.png' for n in [16,32,48,128]]
+         'source.json', 'background.js', 'page-evidence.js', 'THIRD_PARTY_NOTICES.txt', 'README.md'] + ['icons/'+str(n)+'.png' for n in [16,32,48,128]]
 
 
 def main():
@@ -16,7 +16,7 @@ def main():
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     manifest = json.loads((ROOT/'manifest.json').read_text())
-    if manifest['permissions'] != ['activeTab', 'scripting'] or manifest.get('host_permissions') or manifest.get('content_scripts'):
+    if manifest['permissions'] != ['activeTab', 'scripting', 'storage'] or manifest.get('host_permissions') or manifest.get('content_scripts'):
         raise ValueError('Unexpected Firefox permissions or automatic injection')
     if 'gecko_android' not in manifest.get('browser_specific_settings', {}):
         raise ValueError('Firefox Android declaration is missing')

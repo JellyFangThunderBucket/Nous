@@ -5,7 +5,8 @@
   "description": "Local resource, content and extraction workbench with reusable rules, pipelines, provenance and redacted exports.",
   "permissions": [
     "activeTab",
-    "scripting"
+    "scripting",
+    "storage"
   ],
   "action": {
     "default_title": "Toggle Nous on this page",
@@ -20,6 +21,11 @@
     "32": "icons/32.png",
     "48": "icons/48.png",
     "128": "icons/128.png"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
   },
   "browser_specific_settings": {
     "gecko": {

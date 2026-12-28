@@ -37,6 +37,7 @@ jobs:
           node tests/core.cjs
           node tests/content.cjs
           node tests/workbench.cjs
+          node tests/global-library.cjs
           node tests/insights.cjs
           node tests/interface-modes.cjs
           node tests/ios-safari.cjs
@@ -55,6 +56,7 @@ jobs:
         run: |
           node tests/distributions-browser.cjs
           node tests/android-adapter-browser.cjs
+          NOUS_LIBRARY_BUNDLED_BROWSER=1 NOUS_REQUIRE_EXTENSION_TEST=1 node tests/global-library-extension.cjs
           NOUS_BROWSER=firefox node tests/distributions-browser.cjs
           NOUS_BROWSER=webkit node tests/distributions-browser.cjs
           node tests/bookmarklet-url-browser.cjs

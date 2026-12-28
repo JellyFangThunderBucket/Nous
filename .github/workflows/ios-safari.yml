@@ -18,6 +18,8 @@ on:
       - 'fidelity/**'
       - 'media/**'
       - 'workbench/**'
+      - 'extension/**'
+      - 'tests/global-library*'
       - 'themes/**'
       - 'interface/**'
       - 'THIRD_PARTY_NOTICES.txt'

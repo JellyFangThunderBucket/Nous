@@ -6,10 +6,10 @@ async function scenario({url='https://example.org/page',result=[{result:{ok:true
  await new Promise(resolve=>setImmediate(resolve));return{nodes,calls,closed,args};
 }
 (async()=>{
- let value=await scenario();assert.equal(value.calls,1);assert(value.closed);assert.equal(value.args.world,'MAIN');assert.deepEqual(Array.from(value.args.files),['nous.js']);
+ let value=await scenario();assert.equal(value.calls,1);assert(value.closed);assert.equal(value.args.world,'ISOLATED');assert.deepEqual(Array.from(value.args.files),['nous.js']);
  value=await scenario({result:[{result:{ok:true,opened:false}}]});assert(value.closed);
  for(const url of ['about:config','file:///tmp/page','https://addons.mozilla.org/en-US/firefox/']){value=await scenario({url});assert.equal(value.calls,0);assert(!value.closed);}
  value=await scenario({missing:true});assert.equal(value.calls,0);
  for(const options of [{error:'Missing host permission'},{result:[]},{result:[{result:{ok:false,error:'Fixture failure'}}]}]){value=await scenario(options);assert.equal(value.calls,1);assert(!value.closed);assert(!value.nodes.retry.hidden);assert(!value.nodes.retry.disabled);assert(!value.nodes.details.hidden);}
- console.log('PASS Firefox Promise API launch/toggle, MAIN world, restricted pages, missing tab, explicit failures without duplicate injection');
+ console.log('PASS Firefox Promise API launch/toggle, ISOLATED world, restricted pages, missing tab, explicit failures without duplicate injection');
 })().catch(error=>{console.error(error);process.exitCode=1;});
