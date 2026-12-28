@@ -44,7 +44,9 @@ jobs:
   build:
     name: Build unsigned Nous.ipa
     if: ${{ inputs.release_run_id == '' }}
-    runs-on: macos-15
+    # macos-15 now selects ARM hosts; pin Intel to avoid that pool's capacity failures.
+    # Xcode still archives the same arm64 iPhoneOS app and embedded extension.
+    runs-on: macos-15-intel
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
