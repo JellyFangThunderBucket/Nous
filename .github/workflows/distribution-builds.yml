@@ -57,6 +57,14 @@ jobs:
           node tests/distributions-browser.cjs
           node tests/android-adapter-browser.cjs
           node tests/private-workbench-browser.cjs
+          NOUS_FOCUS_EDITOR=1 node tests/private-workbench-browser.cjs
+          node tests/focus-editor-browser.cjs
+          NOUS_ENTRY=bookmarklet node tests/focus-editor-browser.cjs
+          NOUS_ENTRY=preview node tests/focus-editor-browser.cjs
+          NOUS_ENTRY=chrome node tests/focus-editor-browser.cjs
+          NOUS_ENTRY=ios node tests/focus-editor-browser.cjs
+          NOUS_BROWSER=firefox node tests/focus-editor-browser.cjs
+          NOUS_BROWSER=webkit node tests/focus-editor-browser.cjs
           NOUS_LIBRARY_BUNDLED_BROWSER=1 NOUS_REQUIRE_EXTENSION_TEST=1 node tests/global-library-extension.cjs
           NOUS_BROWSER=firefox node tests/distributions-browser.cjs
           NOUS_BROWSER=webkit node tests/distributions-browser.cjs

@@ -1,3 +1,9 @@
+## Unreleased — Focus Editor
+
+- Add one shared, in-place editor for Nous text controls, enabled automatically on mobile/touch-first devices with an optional Settings override. Preserve desktop inline editing.
+- Use actual Visual Viewport geometry, safe-area padding, native control attributes/events, composition-aware completion and Done/Cancel/native-dismissal handling. Retain panels, selections, scroll and original fields while editing.
+- Coordinate the protected Extract iframe through private editing-state/viewport messages without exposing rule text or keyboard events to the inspected page. Rebuild shared distributions and add focused mobile/browser regressions. Physical Safari keyboard verification remains separate from emulation.
+
 ## 2.6.4 — Global extraction library (unreleased)
 
 - Store custom rules and pipelines in extension-owned local storage with live cross-tab/window updates, serialized writes, conflict detection and schema validation.
