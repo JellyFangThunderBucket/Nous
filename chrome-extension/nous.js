@@ -1,4 +1,4 @@
-/* Generated from Nous_Source.js; sha256: 9816df317f7a406da2513cc04a7ded6596990dc2ab8d760f203aff80aff49650. Do not edit. */
+/* Generated from Nous_Source.js; sha256: a7987c4dcd18502ee029869da690a6f6171b5c1e981c628d947672e3be373762. Do not edit. */
 (() => {
   const api=globalThis.browser||globalThis.chrome;
 /* Private isolated-world transport. Never send rules through webpage messages. */
@@ -940,7 +940,7 @@ function createNousFocusEditor(options){
   }
   function paint(){
     frame=0;const m=metrics();if(!session){if(Date.now()>=rotationUntil){const previous=idle.get(m.orientation);idle.set(m.orientation,{height:previous&&Math.abs(previous.scale-m.scale)<.01?Math.max(previous.height,m.height):m.height,scale:m.scale});}return;}
-    if(!session.node.isConnected){finish(true);return;}
+    if(!session.node.isConnected){session.composing=false;finish(true);return;}
     options.geometry?.(m,session.external);
     if(options.host){const host=options.host;for(const [key,next]of Object.entries({top:m.top,left:m.left,width:m.width,height:m.height}))host.style.setProperty(key,next+'px','important');}
     chrome.classList.toggle('nous-focus-tight',m.height<160);
@@ -1002,7 +1002,7 @@ function createNousFocusEditor(options){
   on(viewport,'scroll',()=>{if(session)schedule();},{passive:true});on(viewport,'resize',schedule,{passive:true});on(win,'resize',schedule,{passive:true});
   on(win,'orientationchange',()=>{remote=null;settleRotation();},{passive:true});
   on(win,'pagehide',()=>{if(session){session.composing=false;finish(true);}});
-  const observer=new win.MutationObserver(()=>{if(session&&!session.node.isConnected)finish(true);});
+  const observer=new win.MutationObserver(()=>{if(session&&!session.node.isConnected){session.composing=false;finish(true);}});
   idle.set(orientation(),{height:metrics().height,scale:metrics().scale});
   return {active:()=>!!session,field:()=>session?.node||null,external:()=>!!session?.external,geometry:metrics,openFrame:node=>activate(node,true),finish,layout:schedule,remoteViewport(value){remote=value||null;if(session&&remote){if(remote.orientation!==session.remoteOrientation){if(session.remoteOrientation)settleRotation();else if(options.externalViewport)session.scale=remote.scale;session.remoteOrientation=remote.orientation;session.keyboardSeen=false;if(dismissTimer){win.clearTimeout(dismissTimer);dismissTimer=0;}}observeKeyboard(remote);}},refresh(){if(session&&!options.enabled())finish(true);},destroy(){if(destroyed)return;if(session){session.composing=false;finish(true);}destroyed=true;life.abort();observer.disconnect();if(frame)win.cancelAnimationFrame(frame);if(blurTimer)win.clearTimeout(blurTimer);if(dismissTimer)win.clearTimeout(dismissTimer);if(rotationTimer)win.clearTimeout(rotationTimer);chrome.remove();}};
 }
