@@ -5,11 +5,11 @@ const keys=['scan','copy','save','previewcopy','inspectpage','sourcestab','eleme
 let checks=0;
 function setup(stored=null,blocked=false){
  const nodes=new Map(),node=()=>({hidden:false,checked:false,value:'',textContent:'',dataset:{},style:{setProperty(){}},classList:{toggle(){}},setAttribute(){}});
- const state=vm.createContext({window:{localStorage:{getItem(){if(blocked)throw Error('blocked');return stored;},setItem(k,v){if(blocked)throw Error('blocked');state.saved=JSON.parse(v);}}},
+ const state=vm.createContext({focusEditor:null,workbenchController:null,window:{localStorage:{getItem(){if(blocked)throw Error('blocked');return stored;},setItem(k,v){if(blocked)throw Error('blocked');state.saved=JSON.parse(v);}}},
   tabs:new Map(['All','Links','Frames'].map(name=>[name,{button:node()}])),category:'All',workbenchOpen:false,contentOpen:false,elementsOpen:false,setElementsView(open){state.elementsOpen=open;},peekFrame:null,mini:false,previewActive:false,
   $:key=>{if(!nodes.has(key))nodes.set(key,node());return nodes.get(key);},applyInterfaceMode(){},updateLiveWorkspaceNotice(){},render(){state.rendered=(state.rendered||0)+1;},layout(){},
   toggleMini(){state.mini=!state.mini;},closePreview(){state.previewActive=false;},mainHeight:400,previewHeight:250,vh:()=>844});
- vm.runInContext(section,state);return {state,nodes,run:code=>vm.runInContext(code,state)};
+ vm.runInContext(fs.readFileSync(path.join(__dirname,'../interface/focus-editor.js'),'utf8'),state);vm.runInContext(section,state);return {state,nodes,run:code=>vm.runInContext(code,state)};
 }
 for(const raw of [null,'{bad','null','[]','false','"hello"',JSON.stringify({theme:'dark',textSize:15}),...['bad',null,[],true,{scan:'false',Links:0,close:false,All:false}].map(visibility=>JSON.stringify({visibility}))]){
  const f=setup(raw);const p=JSON.parse(f.run('JSON.stringify(preferences)'));

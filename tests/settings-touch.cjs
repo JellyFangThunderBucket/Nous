@@ -4,13 +4,13 @@ const psrc=src.slice(src.indexOf('  const DEFAULTS='),src.indexOf('  let mainHei
 const nodeMap={};
 function node(){return {value:'',checked:false,textContent:'',hidden:false,dataset:{},style:{setProperty(k,v){this[k]=v}},classList:{toggle(){}},setAttribute(){}}}
 const stored={data:null,writes:0,fail:false};
-const ctxt=vm.createContext({tabs:new Map(),category:'All',contentOpen:false,workbenchOpen:false,elementsOpen:false,peekFrame:null,mini:false,
+const ctxt=vm.createContext({focusEditor:null,workbenchController:null,tabs:new Map(),category:'All',contentOpen:false,workbenchOpen:false,elementsOpen:false,peekFrame:null,mini:false,
  window:{localStorage:{getItem(){if(stored.fail)throw Error('blocked');return stored.data;},setItem(k,v){if(stored.fail)throw Error('blocked');stored.data=v;stored.writes++;}}},
  $:s=>nodeMap[s]||(nodeMap[s]=node()),Number,Object,JSON,Math,
  mainHeight:500,previewHeight:280,rememberedHeight:500,previewReturnHeight:500,full:false,previewActive:false,closed:false,
  applyInterfaceMode(){},updateLiveWorkspaceNotice(){},vh:()=>800,render(){},layout(){},setWorkbenchView(open){ctxt.workbenchOpen=open;},setElementsView(open){ctxt.elementsOpen=open;},closePreview(){ctxt.previewActive=false}
 });
-vm.runInContext(psrc,ctxt);
+vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../interface/focus-editor.js'),'utf8'),ctxt);vm.runInContext(psrc,ctxt);
 const run=s=>vm.runInContext(s,ctxt);
 const obj=s=>JSON.parse(JSON.stringify(run(s)));
 assert.equal(obj('preferences').theme,'light');

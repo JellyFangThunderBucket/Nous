@@ -22,6 +22,7 @@ on:
       - 'tests/global-library*'
       - 'tests/private-workbench-browser.cjs'
       - 'tests/focus-editor-browser.cjs'
+      - 'tests/core.cjs'
       - 'themes/**'
       - 'interface/**'
       - 'THIRD_PARTY_NOTICES.txt'

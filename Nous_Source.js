@@ -499,6 +499,7 @@ SOFTWARE.
 .dock .nous-focus-tight header{min-height:44px;padding-bottom:0}.dock .nous-focus-tight strong{font-size:12px}
 .dock.nous-focus-active [data-nous-focus-field]{top:calc(var(--nous-focus-top,0px) + var(--nous-focus-fieldTop,68px))!important;height:min(52px,var(--nous-focus-room,52px))!important}
 .dock.nous-focus-active.nous-focus-multiline [data-nous-focus-field]{height:var(--nous-focus-room,100%)!important}
+.dock.nous-focus-active [data-nous-focus-field]{font-size:var(--nous-focus-size,16px)!important}
   /* NOUS_INTERFACE_STYLE_END */
     ${interfaceFeatures.css()}
   </style>
@@ -903,23 +904,23 @@ function createNousFocusEditor(options){
     const labels=Array.from(node.labels||[]).map(item=>Array.from(item.childNodes).filter(child=>child!==node).map(child=>child.textContent||'').join(' ')).join(' ').trim();
     return (aria||byId||labels||node.getAttribute('placeholder')||node.getAttribute('title')||node.name||'Edit text').replace(/\s+/g,' ').trim().slice(0,160);
   }
-  function saveStyle(node,property,next){const old=node.style.getPropertyValue(property),priority=node.style.getPropertyPriority(property);node.style.setProperty(property,next,'important');return()=>old?node.style.setProperty(property,old,priority):node.style.removeProperty(property);}
+  function saveStyle(node,property,next){const old=node.style.getPropertyValue(property),priority=node.style.getPropertyPriority(property);node.style.setProperty(property,next,'important');return()=>{if(node.style.getPropertyValue(property)!==next||node.style.getPropertyPriority(property)!=='important')return;old?node.style.setProperty(property,old,priority):node.style.removeProperty(property);};}
   function lockPage(){
-    const x=win.scrollX,y=win.scrollY,undo=[];
-    for(const node of [doc.documentElement,doc.body].filter(Boolean))for(const [key,next]of [['overflow','hidden'],['overscroll-behavior','none']])undo.push(saveStyle(node,key,next));
-    return {x,y,restore(){for(const fn of undo.reverse())fn();if(win.scrollX!==x||win.scrollY!==y)win.scrollTo(x,y);}};
+    const x=win.scrollX,y=win.scrollY,undo=[],nodes=[doc.documentElement,doc.body].filter(Boolean),empty=nodes.filter(node=>!node.hasAttribute('style'));
+    for(const node of nodes)for(const [key,next]of [['overflow','hidden'],['overscroll-behavior','none']])undo.push(saveStyle(node,key,next));
+    return {x,y,restore(){for(const fn of undo.reverse())fn();for(const node of empty)if(!node.style.length)node.removeAttribute('style');if(win.scrollX!==x||win.scrollY!==y)win.scrollTo(x,y);}};
   }
   function schedule(){if(!frame&&!destroyed)frame=win.requestAnimationFrame(paint);}
   function observeKeyboard(m){
     if(!session||session.external||Math.abs(m.scale-session.scale)>.05||Date.now()<rotationUntil)return;
     const gap=Math.max(64,m.baseline*.18),reduced=m.height<m.baseline-gap;
-    if(reduced){session.keyboardSeen=true;if(dismissTimer){win.clearTimeout(dismissTimer);dismissTimer=0;}}
-    else if(session.keyboardSeen&&m.height>=m.baseline-Math.min(40,m.baseline*.06)&&!dismissTimer){
+    if(reduced){session.keyboardSeen=true;session.keyboardMin=Math.min(session.keyboardMin??Infinity,m.height);if(dismissTimer){win.clearTimeout(dismissTimer);dismissTimer=0;}}
+    else if(session.keyboardSeen&&m.height-session.keyboardMin>=gap&&!dismissTimer){
       const current=session;dismissTimer=win.setTimeout(()=>{dismissTimer=0;if(session===current&&!session.composing)finish(true);},100);
     }
   }
   function paint(){
-    frame=0;const m=metrics();if(!session){idle.set(m.orientation,m.height);return;}
+    frame=0;const m=metrics();if(!session){idle.set(m.orientation,Math.max(idle.get(m.orientation)||0,m.height));return;}
     if(!session.node.isConnected){finish(true);return;}
     options.geometry?.(m,session.external);
     if(options.host){const host=options.host;for(const [key,next]of Object.entries({top:m.top,left:m.left,width:m.width,height:m.height}))host.style.setProperty(key,next+'px','important');}
@@ -932,7 +933,7 @@ function createNousFocusEditor(options){
   function activate(node,external=false){
     if(destroyed||session?.node===node||!external&&(!options.enabled()||!eligible(node)))return;
     if(session)finish(true,{keepFocus:true});
-    const m=metrics(),font=win.getComputedStyle(node).fontFamily,paths=[];for(let parent=node.parentElement;parent&&parent!==dock;parent=parent.parentElement){paths.push([parent,parent.getAttribute('data-nous-focus-path')]);parent.setAttribute('data-nous-focus-path','');}
+    const m=metrics(),computed=win.getComputedStyle(node),font=computed.fontFamily,size=Math.max(16,parseFloat(computed.fontSize)||16),paths=[];for(let parent=node.parentElement;parent&&parent!==dock;parent=parent.parentElement){paths.push([parent,parent.getAttribute('data-nous-focus-path')]);parent.setAttribute('data-nous-focus-path','');}
     const scroll=Array.from(dock.querySelectorAll('*')).filter(el=>el.scrollTop||el.scrollLeft).map(el=>[el,el.scrollTop,el.scrollLeft]);
     const fieldAttr=node.getAttribute('data-nous-focus-field'),frameAttr=node.getAttribute('data-nous-focus-frame'),id=node.getAttribute('id');
     session={node,external,original:value(node),range:selection(node),paths,scroll,fieldAttr,frameAttr,id,lock:lockPage(),scale:m.scale,keyboardSeen:false,composing:false};
@@ -941,6 +942,7 @@ function createNousFocusEditor(options){
       if(!node.id)node.id='nous-focus-control-'+(++sequence);chrome.setAttribute('aria-owns',node.id);label.textContent=describe(node);chrome.hidden=false;
       const technical=/mono/i.test(font)||/regex|flags|capture group|selector|xpath|json|html|css|javascript|attribute|pattern|source material|pasted|url/i.test(label.textContent);
       dock.style.setProperty('--nous-focus-font',technical?'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace':font);
+      dock.style.setProperty('--nous-focus-size',size+'px');
       dock.classList.toggle('nous-focus-multiline',node.matches('textarea,[contenteditable]'));
     }
     observer.observe(dock,{childList:true,subtree:true});options.change?.(true,external);paint();
@@ -975,8 +977,8 @@ function createNousFocusEditor(options){
   on(win,'click',event=>{if(!session)return;const button=buttonFor(event);if(button){prevent(event);finish(button===done);}},{capture:true});
   on(win,'touchmove',event=>{if(!session)return;const path=event.composedPath?.()||[];if(!path.includes(session.node))event.preventDefault();},{capture:true,passive:false});
   on(win,'wheel',event=>{if(session&&!(event.composedPath?.()||[]).includes(session.node))event.preventDefault();},{capture:true,passive:false});
-  on(win,'scroll',()=>{if(session&&(win.scrollX!==session.lock.x||win.scrollY!==session.lock.y))win.scrollTo(session.lock.x,session.lock.y);schedule();},{passive:true});
-  for(const type of ['resize','scroll'])on(viewport,type,schedule,{passive:true});on(win,'resize',schedule,{passive:true});
+  on(win,'scroll',()=>{if(!session)return;if(win.scrollX!==session.lock.x||win.scrollY!==session.lock.y)win.scrollTo(session.lock.x,session.lock.y);schedule();},{passive:true});
+  on(viewport,'scroll',()=>{if(session)schedule();},{passive:true});on(viewport,'resize',schedule,{passive:true});on(win,'resize',schedule,{passive:true});
   on(win,'orientationchange',()=>{rotationUntil=Date.now()+700;remote=null;if(session)session.keyboardSeen=false;schedule();},{passive:true});
   on(win,'pagehide',()=>{if(session){session.composing=false;finish(true);}});
   const observer=new win.MutationObserver(()=>{if(session&&!session.node.isConnected)finish(true);});
