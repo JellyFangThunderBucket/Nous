@@ -1,4 +1,4 @@
-## Unreleased — Focus Editor
+## 2.6.5 — Focus Editor (unreleased)
 
 - Add one shared, in-place editor for Nous text controls, enabled automatically on mobile/touch-first devices with an optional Settings override. Preserve desktop inline editing.
 - Use actual Visual Viewport geometry, safe-area padding, native control attributes/events, composition-aware completion and Done/Cancel/native-dismissal handling. Retain panels, selections, scroll and original fields while editing.

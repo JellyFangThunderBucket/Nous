@@ -5,7 +5,7 @@ function nousFocusEditorDefault(win){
 }
 function createNousFocusEditor(options){
   const win=options.window,doc=win.document,root=options.root,dock=options.dock,life=new win.AbortController();
-  let session=null,frame=0,blurTimer=0,dismissTimer=0,rotationUntil=0,remote=null,destroyed=false,sequence=0;
+  let session=null,frame=0,blurTimer=0,dismissTimer=0,rotationTimer=0,rotationUntil=0,remote=null,destroyed=false,sequence=0;
   const viewport=win.visualViewport,orientation=()=>win.screen?.orientation?.type?.startsWith('landscape')||typeof win.orientation==='number'&&Math.abs(win.orientation)===90?'landscape':'portrait',idle=new Map();
   const chrome=doc.createElement('section'),heading=doc.createElement('header'),label=doc.createElement('strong');
   chrome.className='nous-focus-editor';chrome.hidden=true;chrome.setAttribute('role','dialog');chrome.setAttribute('aria-modal','true');
@@ -43,6 +43,7 @@ function createNousFocusEditor(options){
     return {x,y,restore(){for(const fn of undo.reverse())fn();for(const node of empty)if(!node.style.length)node.removeAttribute('style');if(win.scrollX!==x||win.scrollY!==y)win.scrollTo(x,y);}};
   }
   function schedule(){if(!frame&&!destroyed)frame=win.requestAnimationFrame(paint);}
+  function settleRotation(){rotationUntil=Date.now()+700;idle.delete(orientation());if(session){session.keyboardSeen=false;session.keyboardMin=undefined;}if(rotationTimer)win.clearTimeout(rotationTimer);rotationTimer=win.setTimeout(()=>{rotationTimer=0;schedule();},720);schedule();}
   function observeKeyboard(m){
     if(!session||session.external||Math.abs(m.scale-session.scale)>.05||Date.now()<rotationUntil)return;
     const gap=Math.max(64,m.baseline*.18),reduced=m.height<m.baseline-gap;
@@ -52,11 +53,12 @@ function createNousFocusEditor(options){
     }
   }
   function paint(){
-    frame=0;const m=metrics();if(!session){idle.set(m.orientation,Math.max(idle.get(m.orientation)||0,m.height));return;}
+    frame=0;const m=metrics();if(!session){if(Date.now()>=rotationUntil)idle.set(m.orientation,Math.max(idle.get(m.orientation)||0,m.height));return;}
     if(!session.node.isConnected){finish(true);return;}
     options.geometry?.(m,session.external);
     if(options.host){const host=options.host;for(const [key,next]of Object.entries({top:m.top,left:m.left,width:m.width,height:m.height}))host.style.setProperty(key,next+'px','important');}
     chrome.classList.toggle('nous-focus-tight',m.height<160);
+    dock.classList.toggle('nous-focus-tight',m.height<160);
     const header=session.external?0:heading.getBoundingClientRect().height,style=dock.style,padding=win.getComputedStyle(chrome),gap=m.height<160?4:12;
     const fieldTop=(parseFloat(padding.paddingTop)||0)+header+gap,room=Math.max(1,m.height-fieldTop-(parseFloat(padding.paddingBottom)||0));
     for(const [key,next]of Object.entries({left:m.left,top:m.top,width:m.width,height:m.height,header,fieldTop,room}))style.setProperty('--nous-focus-'+key,next+'px');
@@ -88,7 +90,7 @@ function createNousFocusEditor(options){
       node.dispatchEvent(new win.Event('input',{bubbles:true,composed:true}));select(node,current.range);
     }
     if(!keepFocus&&!current.external&&activeElement()===node)node.blur();
-    session=null;observer.disconnect();remote=null;chrome.hidden=true;chrome.removeAttribute('aria-owns');dock.classList.remove('nous-focus-active','nous-focus-multiline');
+    session=null;observer.disconnect();remote=null;chrome.hidden=true;chrome.removeAttribute('aria-owns');dock.classList.remove('nous-focus-active','nous-focus-multiline','nous-focus-tight');
     restoreAttr(node,'data-nous-focus-field',current.fieldAttr);restoreAttr(node,'data-nous-focus-frame',current.frameAttr);restoreAttr(node,'id',current.id);
     for(const [parent,old]of current.paths)restoreAttr(parent,'data-nous-focus-path',old);
     for(const [el,top,left]of current.scroll)if(el.isConnected){el.scrollTop=top;el.scrollLeft=left;}
@@ -111,11 +113,11 @@ function createNousFocusEditor(options){
   on(win,'wheel',event=>{if(session&&!(event.composedPath?.()||[]).includes(session.node))event.preventDefault();},{capture:true,passive:false});
   on(win,'scroll',()=>{if(!session)return;if(win.scrollX!==session.lock.x||win.scrollY!==session.lock.y)win.scrollTo(session.lock.x,session.lock.y);schedule();},{passive:true});
   on(viewport,'scroll',()=>{if(session)schedule();},{passive:true});on(viewport,'resize',schedule,{passive:true});on(win,'resize',schedule,{passive:true});
-  on(win,'orientationchange',()=>{rotationUntil=Date.now()+700;remote=null;if(session)session.keyboardSeen=false;schedule();},{passive:true});
+  on(win,'orientationchange',()=>{remote=null;settleRotation();},{passive:true});
   on(win,'pagehide',()=>{if(session){session.composing=false;finish(true);}});
   const observer=new win.MutationObserver(()=>{if(session&&!session.node.isConnected)finish(true);});
   idle.set(orientation(),metrics().height);
-  return {active:()=>!!session,field:()=>session?.node||null,external:()=>!!session?.external,geometry:metrics,openFrame:node=>activate(node,true),finish,layout:schedule,remoteViewport(value){remote=value||null;if(session&&remote){if(remote.orientation!==session.remoteOrientation){session.remoteOrientation=remote.orientation;session.keyboardSeen=false;}observeKeyboard(remote);}},refresh(){if(session&&!options.enabled())finish(true);},destroy(){if(destroyed)return;if(session){session.composing=false;finish(true);}destroyed=true;life.abort();observer.disconnect();if(frame)win.cancelAnimationFrame(frame);if(blurTimer)win.clearTimeout(blurTimer);if(dismissTimer)win.clearTimeout(dismissTimer);chrome.remove();}};
+  return {active:()=>!!session,field:()=>session?.node||null,external:()=>!!session?.external,geometry:metrics,openFrame:node=>activate(node,true),finish,layout:schedule,remoteViewport(value){remote=value||null;if(session&&remote){if(remote.orientation!==session.remoteOrientation){if(session.remoteOrientation)settleRotation();session.remoteOrientation=remote.orientation;session.keyboardSeen=false;}observeKeyboard(remote);}},refresh(){if(session&&!options.enabled())finish(true);},destroy(){if(destroyed)return;if(session){session.composing=false;finish(true);}destroyed=true;life.abort();observer.disconnect();if(frame)win.cancelAnimationFrame(frame);if(blurTimer)win.clearTimeout(blurTimer);if(dismissTimer)win.clearTimeout(dismissTimer);if(rotationTimer)win.clearTimeout(rotationTimer);chrome.remove();}};
 }
 
 function nousRedditAdapter(){
@@ -1036,7 +1038,7 @@ function createNousContent(options={}){
     const stats={...(config.stats||{...lastStats,diagnostics:extractionDiagnostics(rows),reasons:Array.from(lastStats.reasons||[])})};if(rows.some(row=>row.currentSourceChanged)){stats.complete=false;stats.reasons=[...new Set([...(stats.reasons||[]),'changed-source-boundary'])];stats.diagnostics={...extractionDiagnostics(rows),state:'source-changed',message:'Current source boundaries changed; prior hidden/private values were omitted.'};}const ids=new Set(rows.map(row=>row.id)),references=[...new Set(rows.filter(row=>row.parentId&&!ids.has(row.parentId)).map(row=>row.parentId))].map(id=>({id,status:'not-in-selection-or-unavailable'}));
     if(format==='json'){
       const sourcePages=[...new Set(rows.map(row=>row.sourcePageUrl).filter(Boolean))],canonicalPages=[...new Set(rows.map(row=>row.canonicalUrl).filter(Boolean))];
-      return JSON.stringify({app:'Nous',version:'2.6.4',schema:'nous-records-v2.1',capturedAt:now(),sourcePageUrl:config.sourcePageUrl?redactURL(config.sourcePageUrl):sourcePages.length===1?sourcePages[0]:rows.length?'':publicPageURL(),canonicalUrl:canonicalPages.length===1?canonicalPages[0]:'',sourcePages,canonicalPages,stats:sanitize(stats),references,entries:rows.map(leanRecord)});
+      return JSON.stringify({app:'Nous',version:'2.6.5',schema:'nous-records-v2.1',capturedAt:now(),sourcePageUrl:config.sourcePageUrl?redactURL(config.sourcePageUrl):sourcePages.length===1?sourcePages[0]:rows.length?'':publicPageURL(),canonicalUrl:canonicalPages.length===1?canonicalPages[0]:'',sourcePages,canonicalPages,stats:sanitize(stats),references,entries:rows.map(leanRecord)});
     }
     if(format==='csv'||format==='tsv'){
       const separator=format==='csv'?',':'\t',cell=value=>{

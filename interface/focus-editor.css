@@ -15,3 +15,4 @@
 .dock.nous-focus-active [data-nous-focus-field]{top:calc(var(--nous-focus-top,0px) + var(--nous-focus-fieldTop,68px))!important;height:min(52px,var(--nous-focus-room,52px))!important}
 .dock.nous-focus-active.nous-focus-multiline [data-nous-focus-field]{height:var(--nous-focus-room,100%)!important}
 .dock.nous-focus-active [data-nous-focus-field]{font-size:var(--nous-focus-size,16px)!important}
+.dock.nous-focus-active.nous-focus-tight [data-nous-focus-field]{padding:2px 6px!important;line-height:1.2!important}

@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const src=fs.readFileSync(process.env.NOUS_SOURCE || require('node:path').join(__dirname,'..','Nous_Source.js'),'utf8');
-const psrc=src.slice(src.indexOf('  const DEFAULTS='),src.indexOf('  let mainHeight='));
+const psrc=fs.readFileSync(require('node:path').join(__dirname,'../interface/focus-editor.js'),'utf8')+'\n'+src.slice(src.indexOf('  const DEFAULTS='),src.indexOf('  let mainHeight='));
 const nodeMap={};
 function node(){return {value:'',checked:false,textContent:'',hidden:false,dataset:{},style:{setProperty(k,v){this[k]=v}},classList:{toggle(){}},setAttribute(){}}}
 const stored={data:null,writes:0,fail:false};
@@ -10,7 +10,7 @@ const ctxt=vm.createContext({focusEditor:null,workbenchController:null,tabs:new 
  mainHeight:500,previewHeight:280,rememberedHeight:500,previewReturnHeight:500,full:false,previewActive:false,closed:false,
  applyInterfaceMode(){},updateLiveWorkspaceNotice(){},vh:()=>800,render(){},layout(){},setWorkbenchView(open){ctxt.workbenchOpen=open;},setElementsView(open){ctxt.elementsOpen=open;},closePreview(){ctxt.previewActive=false}
 });
-vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../interface/focus-editor.js'),'utf8'),ctxt);vm.runInContext(psrc,ctxt);
+vm.runInContext(psrc,ctxt);
 const run=s=>vm.runInContext(s,ctxt);
 const obj=s=>JSON.parse(JSON.stringify(run(s)));
 assert.equal(obj('preferences').theme,'light');
