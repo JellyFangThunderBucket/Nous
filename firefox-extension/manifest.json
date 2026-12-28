@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Nous",
-  "version": "2.6.3",
+  "version": "2.6.4",
   "description": "Local resource, content and extraction workbench with reusable rules, pipelines, provenance and redacted exports.",
   "permissions": [
     "activeTab",
-    "scripting"
+    "scripting",
+    "storage"
   ],
   "action": {
     "default_title": "Toggle Nous on this page",
@@ -21,6 +22,24 @@
     "48": "icons/48.png",
     "128": "icons/128.png"
   },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "workbench.html",
+        "workbench-frame.js",
+        "workbench-frame.css"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ],
   "browser_specific_settings": {
     "gecko": {
       "id": "nous@jellyfangthunderbucket.github.io",

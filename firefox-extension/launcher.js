@@ -9,7 +9,7 @@ async function launch(){
     if(!tab||!Number.isInteger(tab.id)){fail('No active webpage is available.');return;}
     if(!/^https?:\/\//i.test(tab.url||'')){fail('Nous opens on HTTP and HTTPS webpages.');return;}
     if(new URL(tab.url).hostname==='addons.mozilla.org'){fail('Firefox protects its add-on store from extensions.');return;}
-    const results=await browser.scripting.executeScript({target:{tabId:tab.id},world:'MAIN',files:['nous.js']});
+    const results=await browser.scripting.executeScript({target:{tabId:tab.id},world:'ISOLATED',files:['nous.js']});
     if(!results?.[0]?.result?.ok){fail('Firefox did not confirm that Nous changed state.',results?.[0]?.result?.error||'Check website access before retrying; no second injection was attempted.');return;}
     status.textContent=results[0].result.opened?'Nous is open. Close this panel if it remains visible.':'Nous closed.';window.close();
   }catch(error){fail('Firefox could not run Nous on this page.',String(error?.message||error));}

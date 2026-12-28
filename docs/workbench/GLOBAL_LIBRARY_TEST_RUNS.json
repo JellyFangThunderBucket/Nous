@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 1,
+  "codeCommit": "532e9ba467dc31f7d953239bcd02428861082602",
+  "sourceSHA256": "1b65b0d2bb7d93f9c4ae0cc939d44265612e1099936995608313b69d7315791e",
+  "localSummary": {
+    "scripts": 70,
+    "passed": 69,
+    "skipped": 1,
+    "failed": 0,
+    "exclusions": [
+      "developer-interface.cjs (shared test helper)",
+      "benchmark scripts",
+      "global-library-extension.cjs (run separately; managed local browser policy skip, CI required pass)"
+    ]
+  },
+  "localScripts": [
+    {
+      "test": "accuracy-exports-browser.cjs",
+      "exit": 0,
+      "seconds": 6.61,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "accuracy-integrity.cjs",
+      "exit": 0,
+      "seconds": 0.14,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "accuracy-live-browser.cjs",
+      "exit": 0,
+      "seconds": 9.16,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "accuracy-repro.cjs",
+      "exit": 0,
+      "seconds": 4.74,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "android-adapter-browser.cjs",
+      "exit": 0,
+      "seconds": 4.57,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "bookmarklet-url-browser.cjs",
+      "exit": 0,
+      "seconds": 8.83,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "capture-diagnostics-browser.cjs",
+      "exit": 0,
+      "seconds": 9.56,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "capture-fidelity-browser.cjs",
+      "exit": 0,
+      "seconds": 9.12,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "capture-fidelity.cjs",
+      "exit": 0,
+      "seconds": 0.19,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "chrome-extension-browser.cjs",
+      "exit": 0,
+      "seconds": 8.43,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "chrome-extension-install.cjs",
+      "exit": 0,
+      "seconds": 2.28,
+      "skip": true,
+      "tail": ""
+    },
+    {
+      "test": "chrome-extension.cjs",
+      "exit": 0,
+      "seconds": 0.13,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "content-engine-browser.cjs",
+      "exit": 0,
+      "seconds": 12.27,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "content-preservation.cjs",
+      "exit": 0,
+      "seconds": 0.04,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "content-ui-browser.cjs",
+      "exit": 0,
+      "seconds": 20.93,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "content.cjs",
+      "exit": 0,
+      "seconds": 0.07,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "core.cjs",
+      "exit": 0,
+      "seconds": 0.19,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "discovery.cjs",
+      "exit": 0,
+      "seconds": 0.09,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "distribution-packaging.py",
+      "exit": 0,
+      "seconds": 1.44,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "distributions-browser.cjs",
+      "exit": 0,
+      "seconds": 9.41,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "distributions.cjs",
+      "exit": 0,
+      "seconds": 0.25,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "dracula-browser.cjs",
+      "exit": 0,
+      "seconds": 7.33,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "elements-browser.cjs",
+      "exit": 0,
+      "seconds": 19.44,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "elements.cjs",
+      "exit": 0,
+      "seconds": 0.18,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "entrypoints.cjs",
+      "exit": 0,
+      "seconds": 0.13,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "firefox-extension.cjs",
+      "exit": 0,
+      "seconds": 0.05,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "global-library.cjs",
+      "exit": 0,
+      "seconds": 0.09,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "insights-browser.cjs",
+      "exit": 0,
+      "seconds": 6.03,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "insights.cjs",
+      "exit": 0,
+      "seconds": 0.11,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "inspection-history.cjs",
+      "exit": 0,
+      "seconds": 0.06,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "interface-lifecycle-browser.cjs",
+      "exit": 0,
+      "seconds": 4.15,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "interface-modes-browser.cjs",
+      "exit": 0,
+      "seconds": 7.42,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "interface-modes.cjs",
+      "exit": 0,
+      "seconds": 0.04,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "interface-refinement-browser.cjs",
+      "exit": 0,
+      "seconds": 7.56,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "interface-refinement-layout-browser.cjs",
+      "exit": 0,
+      "seconds": 20.88,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "interface-refinement-safety-browser.cjs",
+      "exit": 0,
+      "seconds": 20.9,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "ios-safari-package.py",
+      "exit": 0,
+      "seconds": 0.46,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "ios-safari-release.py",
+      "exit": 0,
+      "seconds": 1.48,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "ios-safari.cjs",
+      "exit": 0,
+      "seconds": 0.09,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "live-workspace-browser.cjs",
+      "exit": 0,
+      "seconds": 5.82,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "live-workspace-core-browser.cjs",
+      "exit": 0,
+      "seconds": 17.35,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "live-workspace-layout-browser.cjs",
+      "exit": 0,
+      "seconds": 14.49,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "live-workspace-provenance-browser.cjs",
+      "exit": 0,
+      "seconds": 2.77,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "media-fonts.cjs",
+      "exit": 0,
+      "seconds": 0.11,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "media-resolution-browser.cjs",
+      "exit": 0,
+      "seconds": 13.07,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "notebook.cjs",
+      "exit": 0,
+      "seconds": 0.18,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "peek-contrast-browser.cjs",
+      "exit": 0,
+      "seconds": 6.42,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "peek-polish-browser.cjs",
+      "exit": 0,
+      "seconds": 8.57,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "peek-polish-mobile-browser.cjs",
+      "exit": 0,
+      "seconds": 26.39,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "personalize-browser.cjs",
+      "exit": 0,
+      "seconds": 46.02,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "personalize-preservation.cjs",
+      "exit": 0,
+      "seconds": 0.04,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "personalize.cjs",
+      "exit": 0,
+      "seconds": 0.06,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "polish-themes-browser.cjs",
+      "exit": 0,
+      "seconds": 19.15,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "preplay-video-browser.cjs",
+      "exit": 0,
+      "seconds": 3.77,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "preservation.cjs",
+      "exit": 0,
+      "seconds": 0.04,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "private-workbench-browser.cjs",
+      "exit": 0,
+      "seconds": 3.57,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "refinement.cjs",
+      "exit": 0,
+      "seconds": 0.12,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "reveal-browser.cjs",
+      "exit": 0,
+      "seconds": 28.41,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "reveal.cjs",
+      "exit": 0,
+      "seconds": 0.12,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "settings-touch.cjs",
+      "exit": 0,
+      "seconds": 0.08,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "sources-preservation.cjs",
+      "exit": 0,
+      "seconds": 0.07,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "sources-preview-browser.cjs",
+      "exit": 0,
+      "seconds": 13.83,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "trace-browser.cjs",
+      "exit": 0,
+      "seconds": 8.67,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "trace-preservation.cjs",
+      "exit": 0,
+      "seconds": 0.03,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "trace.cjs",
+      "exit": 0,
+      "seconds": 0.05,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "video-download-browser.cjs",
+      "exit": 0,
+      "seconds": 4.95,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "workbench-browser.cjs",
+      "exit": 0,
+      "seconds": 15.79,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "workbench-safety-browser.cjs",
+      "exit": 0,
+      "seconds": 6.59,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "workbench-status-browser.cjs",
+      "exit": 0,
+      "seconds": 7.99,
+      "skip": false,
+      "tail": ""
+    },
+    {
+      "test": "workbench.cjs",
+      "exit": 0,
+      "seconds": 0.49,
+      "skip": false,
+      "tail": ""
+    }
+  ],
+  "ci": {
+    "url": "https://github.com/JellyFangThunderBucket/Nous/actions/runs/52365454705",
+    "conclusion": "success",
+    "installedExtensionAcceptance": {
+      "passed": 14,
+      "browser": "Chromium 151.0.7922.34",
+      "realExtension": true,
+      "persistentProfileRestart": true,
+      "separateDomainsAndNativeWindows": true
+    },
+    "browserJob": 161967865334,
+    "androidJob": 161967865047,
+    "iosJob": 161967864570,
+    "releasePublished": false
+  },
+  "limitations": [
+    "No physical signed iPhone Safari/Orion check for this upgrade.",
+    "Firefox/WebKit distribution engine tests are not real Firefox or Safari extension-install acceptance.",
+    "Native Android WebView and bookmarklets retain site-local fallback."
+  ]
+}

@@ -28,7 +28,7 @@ extswift=ref('extension.swift','SafariWebExtensionHandler.swift','sourcecode.swi
 extinfo=ref('extension.info','Info.plist','text.plist.xml')
 privacy=ref('privacy','PrivacyInfo.xcprivacy','text.xml')
 resources=[]
-for filename, kind in [('manifest.json','text.json'),('launcher.html','text.html'),('launcher.css','text.css'),('launcher.js','sourcecode.javascript'),('nous.js','sourcecode.javascript'),('source.json','text.json'),('THIRD_PARTY_NOTICES.txt','text'),('icons','folder')]:
+for filename, kind in [('manifest.json','text.json'),('launcher.html','text.html'),('launcher.css','text.css'),('launcher.js','sourcecode.javascript'),('nous.js','sourcecode.javascript'),('background.js','sourcecode.javascript'),('workbench.html','text.html'),('workbench-frame.js','sourcecode.javascript'),('workbench-frame.css','text.css'),('workbench-worker.js','sourcecode.javascript'),('page-evidence.js','sourcecode.javascript'),('source.json','text.json'),('THIRD_PARTY_NOTICES.txt','text'),('icons','folder')]:
     resources.append(ref('resource.'+filename,filename,kind))
 safari=add('SafariServices','PBXFileReference',path='System/Library/Frameworks/SafariServices.framework',lastKnownFileType='wrapper.framework',sourceTree='SDKROOT')
 app_product=add('app.product','PBXFileReference',path='Nous.app',explicitFileType='wrapper.application',includeInIndex='0',sourceTree='BUILT_PRODUCTS_DIR')

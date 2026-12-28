@@ -22,7 +22,7 @@ async function launch(){
     if(/^https?:\/\/(?:chromewebstore\.google\.com|chrome\.google\.com\/webstore)(?:[/?#]|$)/i.test(tab.url)){
       showFailure('Chrome protects its Web Store from extensions.');return;
     }
-    const [injection]=await chrome.scripting.executeScript({target:{tabId:tab.id},world:'MAIN',files:['nous.js']});
+    const [injection]=await chrome.scripting.executeScript({target:{tabId:tab.id},world:'ISOLATED',files:['nous.js']});
     if(!injection?.result?.ok){
       showFailure('Nous could not open on this page.',injection?.result?.error||'The page did not confirm that the inspector changed state.');return;
     }

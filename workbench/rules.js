@@ -65,5 +65,6 @@ function nousWorkbenchDefinitions(){
     for(const item of [...out.rules,...out.pipelines]){if(!/^user[.-][\w.-]+$/.test(item.id)||ids.has(item.id))throw Error('Imported IDs must be distinct user.* IDs; built-ins cannot be overwritten.');ids.add(item.id);}
     return out;
   }
-  return {limits,methods,sources,operations,presets:presets.map(rule),rule,stage,stages,pipeline,configuration};
+  const freeze=value=>{if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}return value;};
+  return {limits,methods,sources,operations,presets:freeze(presets.map(rule)),rule,stage,stages,pipeline,configuration};
 }

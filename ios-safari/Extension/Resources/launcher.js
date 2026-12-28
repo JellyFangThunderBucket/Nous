@@ -6,7 +6,7 @@ function fail(message,detail=''){status.textContent=message;help.hidden=false;de
 function unsupportedWorld(error){return /(?:unknown|unexpected|unrecognized|unsupported)\s+(?:property|argument|key|parameter)[^\n]*\bworld\b|\bworld\b[^\n]*(?:not supported|unsupported|invalid enum|not a valid enum)|(?:invalid value|unexpected value)[^\n]*(?:property|parameter)[^\n]*\bworld\b/i.test(String(error?.message||error));}
 async function inject(tabId){
   const options={target:{tabId},files:['nous.js']};
-  try{return {results:await extensionAPI.scripting.executeScript({...options,world:'MAIN'}),isolated:false};}
+  try{return {results:await extensionAPI.scripting.executeScript({...options,world:'ISOLATED'}),isolated:false};}
   catch(error){
     // Retry only an explicit unsupported-argument error, never a permission,
     // execution or unknown-result failure that could have already toggled Nous.
@@ -25,7 +25,7 @@ async function launch(){
     const {results,isolated}=await inject(tab.id),result=results?.[0]?.result;
     if(!result?.ok){fail('Safari did not confirm that Nous changed state.',result?.error||'If Nous is already visible, close this panel. Otherwise check website access before retrying.');return;}
     status.textContent=result.opened?'Nous is open. Dismiss this panel if Safari keeps it visible.':'Nous closed.';
-    if(isolated){status.textContent+=' This Safari uses an isolated script context; page-defined player globals may be unavailable.';retry.hidden=true;}
+    if(isolated){status.textContent+=' This Safari uses its default isolated extension context.';retry.hidden=true;}
     else {try{window.close();}catch{ /* Safari may keep its popover open. */ }}
   }catch(error){fail('Safari could not run Nous on this page.',String(error?.message||error));}
   finally{running=false;retry.disabled=false;}

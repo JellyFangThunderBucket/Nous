@@ -48,6 +48,7 @@ class Element extends EventTarget {
       item.parentNode=this;this.children.push(item);
     }
   }
+  prepend(...items){for(const item of items.slice().reverse())this.insertBefore(item,this.children[0]||null);}
   appendChild(item){this.append(item);return item;}
   insertBefore(item,reference){if(item.parentNode)item.parentNode.children=item.parentNode.children.filter(child=>child!==item);const index=this.children.indexOf(reference);item.parentNode=this;if(index<0)this.children.push(item);else this.children.splice(index,0,item);return item;}
   replaceChildren(...items){this.children.forEach(x=>{x.parentNode=null;});this.children=[];this.append(...items);}
@@ -100,6 +101,7 @@ class Shadow extends Element {
   }
   get innerHTML(){return this._html;}
   querySelector(selector){
+    if(selector.includes(' '))selector=selector.split(/\s+/).pop();
     return selector.startsWith('#')?this.ids.get(selector.slice(1)):this.classes.get(selector.slice(1));
   }
 }
@@ -169,7 +171,7 @@ function open(){vm.runInContext(source,context);assert(activeHost);return active
   root.querySelector('#save').click();
   assert.equal(downloads.at(-1).name,'nous-resources.json');
   const exported=JSON.parse(await blobs.get(downloads.at(-1).url).text());
-  assert.equal(exported.version,'2.6.3');
+  assert.equal(exported.version,'2.6.4');
   assert.equal(exported.page,'https://example.test/root');
   assert.equal(exported.entries.length,1);
   assert.equal(exported.entries[0].value,'https://example.test/first');
