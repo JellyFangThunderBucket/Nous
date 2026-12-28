@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const folder=path.join(__dirname,'..','chrome-extension'),manifest=JSON.parse(fs.readFileSync(folder+'/manifest.json','utf8'));
 assert.equal(manifest.manifest_version,3);assert.match(manifest.version,/^\d+\.\d+\.\d+$/);
 assert.deepEqual(manifest.permissions,['activeTab','scripting','storage']);
-assert.deepEqual(manifest.background,{service_worker:'background.js'});for(const key of ['host_permissions','optional_host_permissions','content_scripts','web_accessible_resources'])assert.equal(manifest[key],undefined,key);
+assert.deepEqual(manifest.web_accessible_resources,[{resources:['workbench.html','workbench-frame.js','workbench-frame.css'],matches:['http://*/*','https://*/*']}]);assert.deepEqual(manifest.background,{service_worker:'background.js'});for(const key of ['host_permissions','optional_host_permissions','content_scripts'])assert.equal(manifest[key],undefined,key);
 for(const name of [manifest.action.default_popup,'launcher.js','launcher.css','nous.js'])assert(fs.existsSync(path.join(folder,name)),name);
 for(const [size,name] of Object.entries(manifest.icons)){
  const png=fs.readFileSync(path.join(folder,name));assert.equal(png.toString('hex',0,8),'89504e470d0a1a0a');assert.equal(png.readUInt32BE(16),Number(size));assert.equal(png.readUInt32BE(20),Number(size));

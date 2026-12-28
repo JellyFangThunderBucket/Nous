@@ -27,6 +27,19 @@
       "background.js"
     ]
   },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "workbench.html",
+        "workbench-frame.js",
+        "workbench-frame.css"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ],
   "browser_specific_settings": {
     "gecko": {
       "id": "nous@jellyfangthunderbucket.github.io",

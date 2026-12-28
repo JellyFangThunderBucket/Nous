@@ -45,7 +45,7 @@ Resource discovery covers links, images, video and audio references, font files,
 - **Standard mode** provides resource discovery, search, Content capture, predefined extraction rules, copying and exporting.
 - **Developer mode** adds Elements, Sources, live HTML and CSS editing, custom Regex, CSS selector, JSONPath and XPath extraction, pipelines and diagnostics.
 
-Content exports support JSON, plain text, Markdown, CSV and TSV. Extract also supports HTML. Captures, rules, Notes and preferences are stored locally per website; collection files can be exported and imported between sites. Browser permissions and page access restrictions apply.
+Content exports support JSON, plain text, Markdown, CSV and TSV. Extract also supports HTML. Captures, Notes and preferences are stored locally per website; extension rules and pipelines use private browser-wide storage; collection files can be exported and imported between sites. Browser permissions and page access restrictions apply.
 
 Available as a [bookmarklet](Nous_Bookmarklet.txt), [HTML preview](Nous_Preview.html), [Chrome extension](chrome-extension/README.md) [iOS Safari extension](ios-safari/README.md), [Firefox extension](firefox-extension/README.md), [Android app](android/README.md) and [universal bookmarklet](platforms/README.md). The [Android debug APK](android/README.md) ([SHA-256](downloads/Nous-Android-debug.apk.sha256)) uses a temporary signing key. Export collections before uninstalling to update. The iOS IPA requires signing both the app and its embedded extension before installation. 
 [Latest release](https://github.com/JellyFangThunderBucket/Nous/releases/latest).

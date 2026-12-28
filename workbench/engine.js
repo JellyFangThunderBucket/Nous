@@ -42,7 +42,7 @@ function createNousWorkbench(options={}){
       try{
         if(typeof win.Worker!=='function'||!win.Blob||!win.URL?.createObjectURL)throw Error('Worker isolation is unavailable.');
         const code=nousWorkbenchJsonPath.toString()+'\n'+nousWorkbenchCompute.toString()+'\n('+nousWorkbenchWorker.toString()+')();';
-        url=win.URL.createObjectURL(new win.Blob([code],{type:'text/javascript'}));worker=new win.Worker(url);
+        if(options.workerURL)worker=new win.Worker(options.workerURL);else{url=win.URL.createObjectURL(new win.Blob([code],{type:'text/javascript'}));worker=new win.Worker(url);}
         worker.onmessage=event=>{if(event.data.ready){if(url){win.URL.revokeObjectURL(url);url=null;}worker.postMessage(job);}else if(event.data.ok)end(null,event.data.result);else end(Error(event.data.error));};
         worker.onerror=()=>end(Object.assign(Error('Worker execution was blocked or failed. Check browser/CSP support; no regex ran on the UI thread.'),{workerUnavailable:true}));
         timer=win.setTimeout(()=>end(Object.assign(Error('Extraction timed out after '+L.timeout+' ms; worker terminated.'),{code:'timeout'})),L.timeout);

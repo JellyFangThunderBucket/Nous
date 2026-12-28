@@ -75,7 +75,7 @@ def validate(app):
     if sorted(manifest.get('permissions', [])) != ['activeTab','scripting','storage'] or manifest.get('host_permissions') or manifest.get('content_scripts'):
         raise ValueError('Unexpected broad Safari permissions or automatic content injection')
     if manifest.get('version') != info.get('CFBundleShortVersionString'): raise ValueError('Manifest/native version mismatch')
-    paths = ['nous.js','background.js','page-evidence.js','source.json','THIRD_PARTY_NOTICES.txt','launcher.html','launcher.js','launcher.css'] + list(manifest.get('icons', {}).values()) + list(manifest.get('action', {}).get('default_icon', {}).values())
+    paths = ['workbench.html','workbench-frame.js','workbench-frame.css','workbench-worker.js','nous.js','background.js','page-evidence.js','source.json','THIRD_PARTY_NOTICES.txt','launcher.html','launcher.js','launcher.css'] + list(manifest.get('icons', {}).values()) + list(manifest.get('action', {}).get('default_icon', {}).values())
     for value in paths:
         relative = PurePosixPath(value)
         if relative.is_absolute() or '..' in relative.parts or not (extension/value).is_file(): raise ValueError('Missing or unsafe bundled resource: '+value)

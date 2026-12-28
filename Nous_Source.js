@@ -11,7 +11,7 @@
   const host = document.createElement('div');
   host.id = ID;
   host.style.cssText = 'all:initial!important;position:fixed!important;inset:0!important;z-index:2147483647!important;pointer-events:none!important;display:block!important;isolation:isolate!important;';
-  const root = host.attachShadow({mode:platformContext?.privateUI?'closed':'open'});
+  const root = host.attachShadow({mode:'open'});
   /* NOUS_INTERFACE_FEATURES_START */
 /* Interface exposure is separate from capability availability. All shipped
    capabilities are bundled; modes never change engines, data or export rights. */
@@ -3216,7 +3216,7 @@ function createNousWorkbench(options={}){
       try{
         if(typeof win.Worker!=='function'||!win.Blob||!win.URL?.createObjectURL)throw Error('Worker isolation is unavailable.');
         const code=nousWorkbenchJsonPath.toString()+'\n'+nousWorkbenchCompute.toString()+'\n('+nousWorkbenchWorker.toString()+')();';
-        url=win.URL.createObjectURL(new win.Blob([code],{type:'text/javascript'}));worker=new win.Worker(url);
+        if(options.workerURL)worker=new win.Worker(options.workerURL);else{url=win.URL.createObjectURL(new win.Blob([code],{type:'text/javascript'}));worker=new win.Worker(url);}
         worker.onmessage=event=>{if(event.data.ready){if(url){win.URL.revokeObjectURL(url);url=null;}worker.postMessage(job);}else if(event.data.ok)end(null,event.data.result);else end(Error(event.data.error));};
         worker.onerror=()=>end(Object.assign(Error('Worker execution was blocked or failed. Check browser/CSP support; no regex ran on the UI thread.'),{workerUnavailable:true}));
         timer=win.setTimeout(()=>end(Object.assign(Error('Extraction timed out after '+L.timeout+' ms; worker terminated.'),{code:'timeout'})),L.timeout);
@@ -3274,11 +3274,11 @@ function createNousWorkbenchInterchange(options){
   function records(rows){
     return rows.map(row=>core().sanitize({...row,kind:'extraction',parentId:'',category:core().categories.includes(row.category)?row.category:'Unknown or unattributed resources',sourcePageUrl:core().redactURL(row.sourcePageUrl||options.getContext().url),sourceDocumentUrl:core().redactURL(row.sourceDocumentUrl||''),canonicalUrl:'',permalink:'',availability:'recorded',extractionMethod:row.rule?.method||'user rule',...(row.valueType==='object'||row.valueType==='array')&&!row.valueTruncated?{structured:JSON.parse(row.value)}:{}}));
   }
-  function save(rows,result){
+  async function save(rows,result){
     if(!rows.length)throw Error('Select at least one result.');
     const entries=records(rows),url=entries[0].sourcePageUrl;if(!/^https?:\/\//i.test(url))throw Error('Native collections need an HTTP(S) inspector origin. Export these results instead.');
     const capturedAt=new Date().toISOString(),capture={id:'workbench-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),sourcePageUrl:url,canonicalUrl:'',capturedAt,records:entries,stats:{diagnostics:{state:'saved-extraction',method:'Extraction Workbench',source:result.source,matchingRule:result.rule,results:entries.length,message:'Saved user-defined extraction results; inspect each result for original source and rule provenance.'},scope:'extraction-workbench',complete:!result.partial,status:result.partial?'partial':'complete',reasons:result.warnings||[],source:result.source,rule:result.rule,stages:result.stages.map(({rows,...stage})=>stage)}};
-    core().importCollection(JSON.stringify({version:2,captures:[capture]}));return {id:capture.id,count:entries.length,error:core().history().error};
+    await core().importCollection(JSON.stringify({version:2,captures:[capture]}));return {id:capture.id,count:entries.length,error:core().history().error};
   }
   function exportResults(rows,format='json',includeAttribution=true,result={}){
     const clean=records(rows),stats={complete:!result.partial,pending:false,reasons:result.warnings||[],scope:'extraction-workbench'};
@@ -3296,15 +3296,40 @@ function createNousWorkbenchInterchange(options){
   return {records,save,exportResults};
 }
 
+/* The inspected document never renders private rule values or edits. */
+function createPrivateWorkbenchController(){
+  const api=platformContext.api,session=Array.from(crypto.getRandomValues(new Uint32Array(4)),value=>value.toString(16).padStart(8,'0')).join(''),panel=$('#wb-panel'),frame=document.createElement('iframe'),message=document.createElement('p'),open=document.createElement('button');
+  frame.title='Nous private Extract';frame.style.cssText='width:100%;height:100%;min-height:260px;border:0;flex:1';frame.allow='clipboard-write';message.className='contentnote';message.textContent='Loading private extension library…';open.className='actionpill';open.hidden=true;open.textContent='Open private Extract';open.title='Use an extension page if this website blocks embedded extension frames.';panel.replaceChildren(message,open,frame);
+  const sources=createNousWorkbenchSources({window,spec:nousWorkbenchDefinitions(),core:()=>contentCore(),getContext:contentContext,resources:()=>records});let url='',gone=false,ready=false;
+  const view=()=>({url:contentContext().url,theme:preferences.theme,mode:preferences.interfaceMode,density:preferences.density});
+  function notify(event='view'){if(gone)return;api.runtime.sendMessage({channel:'nous-private-workbench-view',session,event,view:view()}).catch(()=>{});}
+  const state={selection:null,sources,view:null,setMode:()=>notify(),render:()=>notify(),stop:()=>notify('pause'),destroy(){gone=true;api.runtime.onMessage.removeListener(receive);api.runtime.sendMessage({channel:'nous-private-workbench-view',session,event:'closed'}).catch(()=>{});frame.remove();}};
+  async function handle(action,payload={}){
+    if(action==='context'){ready=true;message.hidden=true;open.hidden=true;return view();}
+    if(action==='source'){const input={format:['html','json'].includes(payload.format)?payload.format:undefined,selection:state.selection};return sources.capture(payload.kind,input,controller.signal);}
+    if(action==='collection'){if(typeof payload.text!=='string'||payload.text.length>2000000)throw Error('Invalid result collection.');contentCore().importCollection(payload.text);return {error:contentCore().history().error};}
+    if(action==='peek'){if(typeof payload.url!=='string'||!/^https?:\/\//i.test(payload.url)||payload.url.length>20000)throw Error('Unsupported preview URL.');const record=records.find(row=>row.value===payload.url);showPreview(record||{type:'Links',url:true,value:payload.url,label:'Extracted URL',source:'User-selected extraction result'},panel);return true;}
+    if(action==='capture'){if(typeof payload.id!=='string')throw Error('Invalid saved capture.');setWorkbenchView(false,false);setContentView(true);contentSelection=payload.id;contentTechnical=true;$('#content-technical').checked=true;refreshContentHistory();$('#content-history').value=payload.id;$('#content-category').value='all';renderContent();return true;}
+    if(action==='count'){if(Number.isInteger(payload.count)&&payload.count>=0&&payload.count<=1000)$('#total').textContent=payload.count+' results';return true;}
+    throw Error('Unsupported private workbench action.');
+  }
+  function receive(request,sender,respond){if(sender?.id!==api.runtime.id||request?.channel!=='nous-private-workbench-host'||request.session!==session||gone)return false;handle(request.action,request.payload).then(value=>respond({ok:true,value}),reason=>respond({ok:false,error:reason.message}));return true;}
+  api.runtime.onMessage.addListener(receive);
+  api.runtime.sendMessage({channel:'nous-rule-library-v1',op:'identity'}).then(reply=>{if(!reply?.ok||gone)return;const {tabId,frameId}=reply.value;url=api.runtime.getURL('workbench.html')+'#'+encodeURIComponent(JSON.stringify({session,tabId,frameId}));frame.src=url;message.textContent='Private extension frame · if blocked by this page, use Open private Extract.';});
+  later(()=>{if(!gone&&!ready){message.textContent='This page may block private extension frames. Open Extract in an extension page.';message.hidden=false;open.hidden=false;}},5000);
+  on(open,'click',event=>{if(event.isTrusted&&url)api.runtime.sendMessage({channel:'nous-rule-library-v1',op:'open-workbench',url}).catch(()=>{});});
+  return state;
+}
+
   let workbenchOpen=false,workbenchController=null,workbenchLibrary=null;
   function initializeWorkbench(){
-    workbenchLibrary=createNousWorkbenchStorage({window,spec:nousWorkbenchDefinitions(),platform:platformContext});
+    workbenchLibrary=createNousWorkbenchStorage({window,spec:nousWorkbenchDefinitions(),platform:platformContext});if(platformContext)workbenchController=createPrivateWorkbenchController();
     const button=document.createElement('button');button.id='workbenchtab';button.className='tab';button.textContent='Extract';button.title='Extraction Workbench';button.setAttribute('aria-controls','wb-panel');button.setAttribute('aria-pressed','false');$('#tabs').insertBefore(button,$('#contenttab').nextSibling);
     on(button,'pointerdown',()=>{if(!workbenchController)workbenchController=createWorkbenchController();workbenchController.selection=workbenchController.sources.selection();});
     on(button,'click',()=>setWorkbenchView(!workbenchOpen));
   }
   function createWorkbenchController(){
-    const spec=nousWorkbenchDefinitions(),core=contentCore(),state={spec,core,store:workbenchLibrary,engine:createNousWorkbench({window,spec}),source:null,result:null,selection:null,stages:[],selected:new Set(),ruleId:'builtin.urls',standardRuleId:'builtin.urls',mode:preferences.interfaceMode,sourceFormat:'',pipelineId:'',generation:0,debounce:0,abort:null,limit:60,savedCapture:'',fileName:'',view:null,sourceRevision:0,draftDirty:false,pipelineDirty:false,ruleBase:null,pipelineBase:null};
+    const spec=nousWorkbenchDefinitions(),core=contentCore(),state={spec,core,store:workbenchLibrary,engine:createNousWorkbench({window,spec,workerURL:platformContext?.workerURL}),source:null,result:null,selection:null,stages:[],selected:new Set(),ruleId:'builtin.urls',standardRuleId:'builtin.urls',mode:preferences.interfaceMode,sourceFormat:'',pipelineId:'',generation:0,debounce:0,abort:null,limit:60,savedCapture:'',fileName:'',view:null,sourceRevision:0,draftDirty:false,pipelineDirty:false,ruleBase:null,pipelineBase:null};
     state.sources=createNousWorkbenchSources({window,spec,core:()=>core,getContext:contentContext,resources:()=>records});
     state.io=createNousWorkbenchInterchange({core:()=>core,getContext:contentContext});
     const q=id=>$('#wb-'+id);
@@ -3324,7 +3349,7 @@ function createNousWorkbenchInterchange(options){
       const groups=new Map();for(const rule of [...spec.presets,...data.rules]){const category=rule.id.startsWith('builtin.')?'Presets · '+rule.category:rule.category;if(!groups.has(category)){const group=document.createElement('optgroup');group.label=category;groups.set(category,group);q('library').append(group);}const option=document.createElement('option');option.value=rule.id;option.textContent=rule.name;groups.get(category).append(option);}q('library').value=current||state.ruleId;
       q('pipeline-library').replaceChildren();const empty=document.createElement('option');empty.value='';empty.textContent='Current pipeline';q('pipeline-library').append(empty);for(const pipeline of data.pipelines){const option=document.createElement('option');option.value=pipeline.id;option.textContent=pipeline.name;q('pipeline-library').append(option);}q('pipeline-library').value=state.pipelineId;
       q('storage-status').textContent=(data.scope==='global'?'Global · extension library':data.scope==='site'?'Site-local · this website only':'Session only · not saved')+(data.error?' · '+data.error:'');q('storage-status').dataset.scope=data.scope;
-      q('storage-status').title=data.scope==='global'?'Private extension-owned storage; shared across this browser profile.':'Website scripts can access site-local storage. Export/import configuration to move rules between sites.';
+      q('storage-status').title=data.scope==='global'?'Private extension-owned storage; shared across this browser profile.':data.scope==='site'?'Website scripts can access site-local storage. Export/import configuration to move rules between sites.':platformContext?'Extension storage is unavailable; drafts stay in the isolated interface. Export a configuration backup.':'Browser storage is unavailable; export configuration before closing.';
       if(data.error)status(data.error,'warning');
     }
     function sourceUI(){const kind=q('source').value;q('input').hidden=kind!=='pasted'&&kind!=='file';q('file-button').hidden=kind!=='file';q('input').setAttribute('aria-label',kind==='file'?'Imported file content':'Pasted extraction source');}
@@ -3355,7 +3380,7 @@ function createNousWorkbenchInterchange(options){
     }
     function selectedRows(){return viewRows().filter(row=>state.selected.has(row.id)&&(!q('unique').checked||!row.duplicate));}
     function url(value){try{const target=new URL(value);return /^https?:$/.test(target.protocol)&&!target.username&&!target.password?target.href:'';}catch{return '';}}
-    function save(rows=selectedRows()){if(!state.result)throw Error('Run extraction first.');const saved=state.io.save(rows,state.result);state.savedCapture=saved.id;q('open-capture').hidden=false;status(saved.error||'Saved '+saved.count+' results to Content captures.'+(state.result.partial?' Extraction scope is partial.':state.result.warnings.length?' Extraction has warnings.':''),saved.error||state.result.partial||state.result.warnings.length?'warning':'success');return saved;}
+    async function save(rows=selectedRows()){if(!state.result)throw Error('Run extraction first.');const saved=await state.io.save(rows,state.result);state.savedCapture=saved.id;q('open-capture').hidden=false;status(saved.error||'Saved '+saved.count+' results to Content captures.'+(state.result.partial?' Extraction scope is partial.':state.result.warnings.length?' Extraction has warnings.':''),saved.error||state.result.partial||state.result.warnings.length?'warning':'success');return saved;}
     function exportRows(format=q('export-format').value,rows=selectedRows(),result=state.result){if(!result)throw Error('Run extraction first.');if(!rows.length)throw Error('Select at least one result.');download(state.io.exportResults(rows,format,q('attribution').checked,result),format);}
     function renderResults(){
       const rows=filteredRows(),list=q('results');list.replaceChildren();q('count').textContent=rows.length+' shown / '+viewRows().length+' results · '+selectedRows().length+' selected · '+viewRows().filter(row=>row.duplicate).length+' duplicates';$('#total').textContent=viewRows().length+' results';
@@ -3388,7 +3413,7 @@ function createNousWorkbenchInterchange(options){
         state.result=result;state.stale=false;state.selected=new Set(result.rows.map(row=>row.id));state.limit=60;
         q('stage-view').replaceChildren();for(const [value,label]of [[-1,'Final results'],...result.stages.map(stage=>[stage.index,stage.name+' · '+stage.input+' → '+stage.output])]){const option=document.createElement('option');option.value=String(value);option.textContent=label;q('stage-view').append(option);}q('stage-view').value='-1';
         renderStages();renderResults();const resultStatus=result.partial||result.warnings.length?'warning':result.counts.results?'success':'info';status(result.counts.results+' extracted values · '+result.counts.duplicates+' duplicates'+(result.partial?' · partial':'')+(result.warnings.length?' · '+result.warnings.join(' '):''),resultStatus);
-        if(manual)for(const action of result.actions){const rows=result.stages[action.stage].rows,atStage={...result,stages:result.stages.slice(0,action.stage+1)};if(action.op==='save'){const saved=state.io.save(rows,atStage);state.savedCapture=saved.id;q('open-capture').hidden=false;status(saved.error||'Saved '+saved.count+' results to Content captures.'+(state.result.partial?' Extraction scope is partial.':state.result.warnings.length?' Extraction has warnings.':''),saved.error||state.result.partial||state.result.warnings.length?'warning':'success');}else if(action.op==='export')exportRows(action.format,rows,atStage);}else if(result.actions.length)status('Live results updated. Save/export pipeline actions wait for explicit Run.'+(result.warnings.length?' '+result.warnings.join(' '):''),resultStatus==='warning'?'warning':'info');
+        if(manual)for(const action of result.actions){const rows=result.stages[action.stage].rows,atStage={...result,stages:result.stages.slice(0,action.stage+1)};if(action.op==='save'){const saved=await state.io.save(rows,atStage);state.savedCapture=saved.id;q('open-capture').hidden=false;status(saved.error||'Saved '+saved.count+' results to Content captures.'+(state.result.partial?' Extraction scope is partial.':state.result.warnings.length?' Extraction has warnings.':''),saved.error||state.result.partial||state.result.warnings.length?'warning':'success');}else if(action.op==='export')exportRows(action.format,rows,atStage);}else if(result.actions.length)status('Live results updated. Save/export pipeline actions wait for explicit Run.'+(result.warnings.length?' '+result.warnings.join(' '):''),resultStatus==='warning'?'warning':'info');
       }catch(error){if(generation===state.generation)status(error.name==='AbortError'?'Cancelled.':error.message||String(error),error.name==='AbortError'?'info':'error');}
       finally{if(generation===state.generation){q('run').disabled=false;q('cancel').disabled=true;state.abort=null;}}
     }
@@ -3874,7 +3899,7 @@ function createNousMedia(options={}){
   }
   function collect(){
     setScan({...scanDocument(document,location.href,performance),mode:'host'});
-    if(platformContext){const url=location.href;platformContext.refreshEvidence().then(()=>{if(!closed&&currentScan?.mode==='host'&&location.href===url){setScan({...scanDocument(document,url,performance),mode:'host'});render();}});}
+    if(typeof platformContext!=='undefined'&&platformContext){const url=location.href;platformContext.refreshEvidence().then(()=>{if(!closed&&currentScan?.mode==='host'&&location.href===url){setScan({...scanDocument(document,url,performance),mode:'host'});render();}});}
   }
   function scanMessage(mode,action){
     const html=mode==='html';

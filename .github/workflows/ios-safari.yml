@@ -20,6 +20,7 @@ on:
       - 'workbench/**'
       - 'extension/**'
       - 'tests/global-library*'
+      - 'tests/private-workbench-browser.cjs'
       - 'themes/**'
       - 'interface/**'
       - 'THIRD_PARTY_NOTICES.txt'

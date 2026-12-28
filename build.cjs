@@ -29,7 +29,7 @@ for(const [marker,file] of [['CORE','resolver'],['UI','ui']]){
   source=source.replace(pattern,()=> '  /* NOUS_MEDIA_'+marker+'_START */\n'+fs.readFileSync(__dirname+'/media/'+file+'.js','utf8')+'  /* NOUS_MEDIA_'+marker+'_END */');
 }
 for(const marker of ['MODULE','STYLE','PANEL'])for(const edge of ['START','END'])if(!source.includes('NOUS_WORKBENCH_'+marker+'_'+edge))throw Error('Missing workbench build marker: '+marker+' '+edge);
-const workbenchFiles=['workbench/rules.js','workbench/vendor/jsonpath.js','workbench/compute.js','workbench/sources.js','workbench/engine.js','workbench/storage.js','workbench/export.js','workbench/ui.js'];
+const workbenchFiles=['workbench/rules.js','workbench/vendor/jsonpath.js','workbench/compute.js','workbench/sources.js','workbench/engine.js','workbench/storage.js','workbench/export.js','workbench/private-host.js','workbench/ui.js'];
 source=source.replace(/  \/\* NOUS_WORKBENCH_MODULE_START \*\/[\s\S]*?  \/\* NOUS_WORKBENCH_MODULE_END \*\//,()=> '  /* NOUS_WORKBENCH_MODULE_START */\n'+workbenchFiles.map(name=>fs.readFileSync(__dirname+'/'+name,'utf8')).join('\n')+'  /* NOUS_WORKBENCH_MODULE_END */');
 source=source.replace(/    \/\* NOUS_WORKBENCH_STYLE_START \*\/[\s\S]*?    \/\* NOUS_WORKBENCH_STYLE_END \*\//,()=>fs.readFileSync(__dirname+'/workbench/panel.css','utf8').trimEnd());
 source=source.replace(/      <!-- NOUS_WORKBENCH_PANEL_START -->[\s\S]*?      <!-- NOUS_WORKBENCH_PANEL_END -->/,()=>fs.readFileSync(__dirname+'/workbench/panel.html','utf8').trimEnd());

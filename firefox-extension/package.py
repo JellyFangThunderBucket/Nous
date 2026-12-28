@@ -8,7 +8,7 @@ import io
 
 ROOT = Path(__file__).resolve().parent
 FILES = ['manifest.json', 'launcher.html', 'launcher.css', 'launcher.js', 'nous.js',
-         'source.json', 'background.js', 'page-evidence.js', 'THIRD_PARTY_NOTICES.txt', 'README.md'] + ['icons/'+str(n)+'.png' for n in [16,32,48,128]]
+         'source.json', 'workbench.html','workbench-frame.js','workbench-frame.css','workbench-worker.js', 'background.js', 'page-evidence.js', 'THIRD_PARTY_NOTICES.txt', 'README.md'] + ['icons/'+str(n)+'.png' for n in [16,32,48,128]]
 
 
 def main():

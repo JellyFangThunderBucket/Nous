@@ -10,7 +10,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 EXTENSION = ROOT / 'chrome-extension'
 FILES = ['manifest.json', 'launcher.html', 'launcher.css', 'launcher.js', 'nous.js',
-         'source.json', 'background.js', 'page-evidence.js', 'README.md', 'THIRD_PARTY_NOTICES.txt'] + ['icons/' + str(size) + '.png' for size in [16, 32, 48, 128]]
+         'source.json', 'workbench.html','workbench-frame.js','workbench-frame.css','workbench-worker.js', 'background.js', 'page-evidence.js', 'README.md', 'THIRD_PARTY_NOTICES.txt'] + ['icons/' + str(size) + '.png' for size in [16, 32, 48, 128]]
 
 
 def archive_bytes():
