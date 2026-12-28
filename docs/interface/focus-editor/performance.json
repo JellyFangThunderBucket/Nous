@@ -1,0 +1,50 @@
+{
+  "method": "Headless Chromium mobile/touch viewport 390x844, 4x CPU throttle. Launch: 3 warmups/7 alternating warmed samples per source, 1000 links, synchronous layout included, Content/Extract unopened. Workbench: 2 warmups/6 runs per fixture, fresh visible snapshot + Worker URL extraction/normalization/deduplication/sort. Timer gaps are observations, not a hard frame bound. No physical Safari/Orion or heap/cold-launch claim.",
+  "browser": "156.0.8078.79",
+  "baselineSha256": "1b65b0d2bb7d93f9c4ae0cc939d44265612e1099936995608313b69d7315791e",
+  "currentSha256": "a7987c4dcd18502ee029869da690a6f6171b5c1e981c628d947672e3be373762",
+  "launch": {
+    "baselineMedianMs": 304.69999999925494,
+    "currentMedianMs": 302
+  },
+  "fixtures": [
+    {
+      "paragraphs": 100,
+      "medianSourceMs": 23.600000001490116,
+      "medianRunMs": 33.899999998509884,
+      "medianTotalMs": 57.20000000298023,
+      "medianMaximumTimerGapMs": 29.699999999254942,
+      "lastResult": {
+        "sourceMs": 18.699999999254942,
+        "runMs": 26.5,
+        "totalMs": 45.19999999925494,
+        "maxObservedTimerGapMs": 22.400000002235174,
+        "sourceCharacters": 8779,
+        "results": 100,
+        "partial": false,
+        "warnings": [],
+        "serializedResultCharacters": 822223
+      }
+    },
+    {
+      "paragraphs": 1200,
+      "medianSourceMs": 1211.800000000745,
+      "medianRunMs": 99.69999999925494,
+      "medianTotalMs": 1332.7000000029802,
+      "medianMaximumTimerGapMs": 154.09999999776483,
+      "lastResult": {
+        "sourceMs": 1301.6000000014901,
+        "runMs": 99.69999999925494,
+        "totalMs": 1401.300000000745,
+        "maxObservedTimerGapMs": 154.09999999776483,
+        "sourceCharacters": 107759,
+        "results": 400,
+        "partial": true,
+        "warnings": [
+          "Result character budget reached; extraction is incomplete."
+        ],
+        "serializedResultCharacters": 4425764
+      }
+    }
+  ]
+}
