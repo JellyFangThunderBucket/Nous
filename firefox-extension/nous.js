@@ -1,4 +1,4 @@
-/* Generated from Nous_Source.js; sha256: f0963fa302e009e40c6a1cc70c7754ffcb639a880ba35c6712d685a6fdec409f. Do not edit. */
+/* Generated from Nous_Source.js; sha256: 04c732c38f0e67a32bda20a3daca9af5c65d59327e28d73d57106c784564a6bc. Do not edit. */
 (() => {
   const api=globalThis.browser||globalThis.chrome;
 /* Private isolated-world transport. Never send rules through webpage messages. */
@@ -907,7 +907,7 @@ function createNousFocusEditor(options){
   const restoreAttr=(node,name,old)=>old===null?node.removeAttribute(name):node.setAttribute(name,old);
   function metrics(){
     const v=viewport,w=Math.max(1,v?.width||win.innerWidth),h=Math.max(1,v?.height||win.innerHeight),scale=v?.scale||1;
-    const key=orientation(),baseline=idle.get(key)||Math.max(h,win.innerHeight,doc.documentElement.clientHeight);
+    const key=orientation(),saved=idle.get(key),baseline=saved&&Math.abs(saved.scale-scale)<.01?saved.height:Math.max(h,win.innerHeight/scale,doc.documentElement.clientHeight/scale);
     return {width:w,height:h,top:v?.offsetTop||0,left:v?.offsetLeft||0,scale,baseline,orientation:key};
   }
   function eligible(node){
@@ -929,17 +929,17 @@ function createNousFocusEditor(options){
     return {x,y,restore(){for(const fn of undo.reverse())fn();for(const node of empty)if(!node.style.length)node.removeAttribute('style');if(win.scrollX!==x||win.scrollY!==y)win.scrollTo(x,y);}};
   }
   function schedule(){if(!frame&&!destroyed)frame=win.requestAnimationFrame(paint);}
-  function settleRotation(){rotationUntil=Date.now()+700;idle.delete(orientation());if(session){session.keyboardSeen=false;session.keyboardMin=undefined;}if(rotationTimer)win.clearTimeout(rotationTimer);rotationTimer=win.setTimeout(()=>{rotationTimer=0;schedule();},720);schedule();}
+  function settleRotation(){rotationUntil=Date.now()+700;idle.delete(orientation());if(dismissTimer){win.clearTimeout(dismissTimer);dismissTimer=0;}if(session){session.keyboardSeen=false;session.keyboardMin=undefined;}if(rotationTimer)win.clearTimeout(rotationTimer);rotationTimer=win.setTimeout(()=>{rotationTimer=0;schedule();},720);schedule();}
   function observeKeyboard(m){
     if(!session||session.external||Math.abs(m.scale-session.scale)>.05||Date.now()<rotationUntil)return;
     const gap=Math.max(64,m.baseline*.18),reduced=m.height<m.baseline-gap;
     if(reduced){session.keyboardSeen=true;session.keyboardMin=Math.min(session.keyboardMin??Infinity,m.height);if(dismissTimer){win.clearTimeout(dismissTimer);dismissTimer=0;}}
     else if(session.keyboardSeen&&m.height-session.keyboardMin>=gap&&!dismissTimer){
-      const current=session;dismissTimer=win.setTimeout(()=>{dismissTimer=0;if(session===current&&!session.composing)finish(true);},100);
+      const current=session;dismissTimer=win.setTimeout(()=>{dismissTimer=0;if(session===current&&session.keyboardSeen&&!session.composing&&Date.now()>=rotationUntil)finish(true);},100);
     }
   }
   function paint(){
-    frame=0;const m=metrics();if(!session){if(Date.now()>=rotationUntil)idle.set(m.orientation,Math.max(idle.get(m.orientation)||0,m.height));return;}
+    frame=0;const m=metrics();if(!session){if(Date.now()>=rotationUntil){const previous=idle.get(m.orientation);idle.set(m.orientation,{height:previous&&Math.abs(previous.scale-m.scale)<.01?Math.max(previous.height,m.height):m.height,scale:m.scale});}return;}
     if(!session.node.isConnected){finish(true);return;}
     options.geometry?.(m,session.external);
     if(options.host){const host=options.host;for(const [key,next]of Object.entries({top:m.top,left:m.left,width:m.width,height:m.height}))host.style.setProperty(key,next+'px','important');}
@@ -948,7 +948,7 @@ function createNousFocusEditor(options){
     const header=session.external?0:heading.getBoundingClientRect().height,style=dock.style,padding=win.getComputedStyle(chrome),gap=m.height<160?4:12;
     const fieldTop=(parseFloat(padding.paddingTop)||0)+header+gap,room=Math.max(1,m.height-fieldTop-(parseFloat(padding.paddingBottom)||0));
     for(const [key,next]of Object.entries({left:m.left,top:m.top,width:m.width,height:m.height,header,fieldTop,room}))style.setProperty('--nous-focus-'+key,next+'px');
-    if(!session.external)observeKeyboard(remote||m);
+    if(!session.external&&(!options.externalViewport||remote))observeKeyboard(remote||m);
   }
   function activate(node,external=false){
     if(destroyed||session?.node===node||!external&&(!options.enabled()||!eligible(node)))return;
@@ -1002,8 +1002,8 @@ function createNousFocusEditor(options){
   on(win,'orientationchange',()=>{remote=null;settleRotation();},{passive:true});
   on(win,'pagehide',()=>{if(session){session.composing=false;finish(true);}});
   const observer=new win.MutationObserver(()=>{if(session&&!session.node.isConnected)finish(true);});
-  idle.set(orientation(),metrics().height);
-  return {active:()=>!!session,field:()=>session?.node||null,external:()=>!!session?.external,geometry:metrics,openFrame:node=>activate(node,true),finish,layout:schedule,remoteViewport(value){remote=value||null;if(session&&remote){if(remote.orientation!==session.remoteOrientation){if(session.remoteOrientation)settleRotation();session.remoteOrientation=remote.orientation;session.keyboardSeen=false;}observeKeyboard(remote);}},refresh(){if(session&&!options.enabled())finish(true);},destroy(){if(destroyed)return;if(session){session.composing=false;finish(true);}destroyed=true;life.abort();observer.disconnect();if(frame)win.cancelAnimationFrame(frame);if(blurTimer)win.clearTimeout(blurTimer);if(dismissTimer)win.clearTimeout(dismissTimer);if(rotationTimer)win.clearTimeout(rotationTimer);chrome.remove();}};
+  idle.set(orientation(),{height:metrics().height,scale:metrics().scale});
+  return {active:()=>!!session,field:()=>session?.node||null,external:()=>!!session?.external,geometry:metrics,openFrame:node=>activate(node,true),finish,layout:schedule,remoteViewport(value){remote=value||null;if(session&&remote){if(remote.orientation!==session.remoteOrientation){if(session.remoteOrientation)settleRotation();else if(options.externalViewport)session.scale=remote.scale;session.remoteOrientation=remote.orientation;session.keyboardSeen=false;if(dismissTimer){win.clearTimeout(dismissTimer);dismissTimer=0;}}observeKeyboard(remote);}},refresh(){if(session&&!options.enabled())finish(true);},destroy(){if(destroyed)return;if(session){session.composing=false;finish(true);}destroyed=true;life.abort();observer.disconnect();if(frame)win.cancelAnimationFrame(frame);if(blurTimer)win.clearTimeout(blurTimer);if(dismissTimer)win.clearTimeout(dismissTimer);if(rotationTimer)win.clearTimeout(rotationTimer);chrome.remove();}};
 }
 
 /* Plain text, per-origin and outside captures. No HTML interpretation or network. */
