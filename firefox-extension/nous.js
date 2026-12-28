@@ -1,4 +1,4 @@
-/* Generated from Nous_Source.js; sha256: 04c732c38f0e67a32bda20a3daca9af5c65d59327e28d73d57106c784564a6bc. Do not edit. */
+/* Generated from Nous_Source.js; sha256: 3fa422b1c3d3bbc78e6054798a233312f20e8b92b25bc83476e378894f841070. Do not edit. */
 (() => {
   const api=globalThis.browser||globalThis.chrome;
 /* Private isolated-world transport. Never send rules through webpage messages. */
@@ -990,7 +990,7 @@ function createNousFocusEditor(options){
   on(root,'focusout',()=>{if(blurTimer)win.clearTimeout(blurTimer);const current=session;blurTimer=win.setTimeout(()=>{blurTimer=0;if(session===current&&current&&!current.external&&!chrome.contains(activeElement())&&activeElement()!==current.node)finish(true);},0);},{capture:true});
   on(root,'compositionstart',()=>{if(session)session.composing=true;},{capture:true});
   on(root,'compositionend',()=>{if(!session)return;session.composing=false;if(session.completion!==undefined)finish(session.completion);else schedule();},{capture:true});
-  on(root,'keydown',event=>{if(!session||session.external||event.isComposing||session.composing)return;if(event.key==='Escape'){prevent(event);finish(false);}else if(event.key==='Enter'&&!session.node.matches('textarea,[contenteditable]')){prevent(event);finish(true);}},{capture:true});
+  on(root,'keydown',event=>{if(!session||session.external)return;if(event.isComposing||session.composing){if(event.key==='Enter'||event.key==='Escape')event.stopImmediatePropagation();return;}if(event.key==='Escape'){prevent(event);finish(false);}else if(event.key==='Enter'&&!session.node.matches('textarea,[contenteditable]')){prevent(event);finish(true);}},{capture:true});
   /* Capture completion controls before Notes' outside-click handler or page scrolling. */
   on(win,'pointerdown',event=>{if(session&&buttonFor(event))prevent(event);},{capture:true});
   if(!win.PointerEvent){on(win,'mousedown',event=>{if(session&&buttonFor(event))prevent(event);},{capture:true});on(win,'touchstart',event=>{if(session&&buttonFor(event))prevent(event);},{capture:true,passive:false});on(win,'touchend',event=>{const button=session&&buttonFor(event);if(button){prevent(event);finish(button===done);}},{capture:true,passive:false});}
