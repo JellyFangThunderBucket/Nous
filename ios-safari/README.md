@@ -8,6 +8,8 @@ Published versions provide **[Nous.ipa directly under Releases](https://github.c
 
 GitHub Actions → **iOS Safari unsigned IPA** → successful run → **Artifacts → Nous-unsigned-iOS**. Extract the downloaded ZIP to get `Nous.ipa`, `Nous.ipa.sha256` and `Nous-build.json`. This is a device build, not an iOS Simulator app. Verify the checksum with `shasum -a 256 -c Nous.ipa.sha256` before signing; signing changes the IPA's checksum.
 
+CI explicitly uses GitHub's `macos-15-intel` host pool because the `macos-15` label now selects ARM hosts and has encountered runner-allocation capacity failures. The Intel host still archives arm64 iPhoneOS binaries for both native bundles; signing, deployment targets and package validation are unchanged. A job cancelled before any steps run indicates a runner-allocation problem, not a compilation result.
+
 On a Mac with Xcode, build the same unsigned package:
 
 ```sh
