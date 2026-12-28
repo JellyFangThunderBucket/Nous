@@ -13,7 +13,7 @@ public final class SmokeTest extends Instrumentation {
     private String js(String script)throws Exception{
         CountDownLatch latch=new CountDownLatch(1);AtomicReference<String> result=new AtomicReference<>();
         runOnMainSync(()->activity.web.evaluateJavascript(script,value->{result.set(value);latch.countDown();}));
-        if(!latch.await(15,TimeUnit.SECONDS))throw new Exception("WebView evaluation timed out");return result.get();
+        if(!latch.await(15,TimeUnit.SECONDS))throw new Exception("WebView evaluation timed out: "+script.substring(0,Math.min(script.length(),100)));return result.get();
     }
     private void waitFor(String expression)throws Exception{for(int i=0;i<150;i++){if("true".equals(js("!!("+expression+")")))return;Thread.sleep(100);}throw new Exception("Timed out: "+expression);}
     @Override public void onCreate(Bundle arguments){super.onCreate(arguments);start();}
@@ -27,6 +27,9 @@ public final class SmokeTest extends Instrumentation {
             if(visible.get()){booted=true;break;}Thread.sleep(100);
         }
         if(!booted)throw new Exception("Initial app window/page did not become ready");
+        CountDownLatch firstPaint=new CountDownLatch(1);
+        runOnMainSync(()->activity.web.postVisualStateCallback(1,new android.webkit.WebView.VisualStateCallback(){@Override public void onComplete(long id){firstPaint.countDown();}}));
+        if(!firstPaint.await(45,TimeUnit.SECONDS))throw new Exception("Initial WebView paint did not complete");
         runOnMainSync(()->activity.web.setWebChromeClient(new android.webkit.WebChromeClient(){@Override public boolean onConsoleMessage(android.webkit.ConsoleMessage message){console.set(message.message()+" at "+message.lineNumber());return true;}}));
         CountDownLatch ready=new CountDownLatch(1);
         runOnMainSync(()->{
@@ -41,6 +44,9 @@ public final class SmokeTest extends Instrumentation {
             activity.web.loadUrl("https://fixture.nous.invalid/");
         });
         if(!ready.await(45,TimeUnit.SECONDS))throw new Exception("Fixture page did not finish loading");
+        CountDownLatch fixturePaint=new CountDownLatch(1);
+        runOnMainSync(()->activity.web.postVisualStateCallback(2,new android.webkit.WebView.VisualStateCallback(){@Override public void onComplete(long id){fixturePaint.countDown();}}));
+        if(!fixturePaint.await(45,TimeUnit.SECONDS))throw new Exception("Fixture WebView paint did not complete");
         waitFor("document.title==='Android fixture'");runOnMainSync(()->activity.nous.performClick());waitFor("document.getElementById('nous-bookmarklet')?.shadowRoot?.querySelector('#workbenchtab')");
         waitFor("document.getElementById('nous-bookmarklet').dataset.nousNativeSave==='ready'");
         js("window.q=s=>document.getElementById('nous-bookmarklet').shadowRoot.querySelector(s);q('#developer-mode').click();q('#workbenchtab').click();q('#wb-input').value='Repository: https://github.com/JellyFangThunderBucket\\nAPI: https://api.github.com\\nWebsite: https://chatgpt.com';q('#wb-input').dispatchEvent(new Event('input'));q('#wb-run').click();");

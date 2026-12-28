@@ -128,6 +128,12 @@ jobs:
             adb logcat -d -t 1000 > android/dist/emulator-logcat.txt
             adb pull /sdcard/Android/data/com.jellyfangthunderbucket.nous.android.debug/files/validation android/dist/validation || true
             grep -q 'NOUS_ANDROID_SMOKE_PASS' android/dist/smoke-test.txt
+      - name: Print emulator error summary
+        if: failure()
+        run: |
+          if test -f android/dist/emulator-logcat.txt; then
+            grep -E 'chromium|AndroidRuntime|WebView|FATAL|crash|am_anr|Killing' android/dist/emulator-logcat.txt | tail -80 || true
+          fi
       - name: Optionally sign release APK with owner key
         env:
           ANDROID_SIGNING_KEYSTORE_B64: ${{ secrets.ANDROID_SIGNING_KEYSTORE_B64 }}

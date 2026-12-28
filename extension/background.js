@@ -7,7 +7,7 @@
     job.then(value=>respond({ok:true,value}),error=>respond({ok:false,error:String(error?.message||error)}));return true;
   });
   async function workbench(message,sender){
-    if(!sender.url?.startsWith(api.runtime.getURL('workbench.html'))||!Number.isInteger(message.tabId)||!Number.isInteger(message.frameId)||typeof message.session!=='string'||message.session.length>100)throw Error('Invalid workbench source context.');
+    if(sender.url?.split(/[?#]/)[0]!==api.runtime.getURL('workbench.html')||!Number.isInteger(message.tabId)||!Number.isInteger(message.frameId)||typeof message.session!=='string'||message.session.length>100)throw Error('Invalid workbench source context.');
     const response=await api.tabs.sendMessage(message.tabId,{channel:'nous-private-workbench-host',session:message.session,action:message.action,payload:message.payload},{frameId:message.frameId});if(!response?.ok)throw Error(response?.error||'The original source inspection is closed or unavailable.');return response.value;
   }
   async function open(message,sender){if(!sender.tab||typeof message.url!=='string'||!message.url.startsWith(api.runtime.getURL('workbench.html')+'#'))throw Error('Invalid private workbench URL.');await api.tabs.create({url:message.url});return true;}
