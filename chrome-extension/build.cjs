@@ -38,7 +38,7 @@ const read=file=>fs.readFileSync(path.join(__dirname,'..',file),'utf8');
 const ui=read('workbench/ui.js'),controller=ui.slice(ui.indexOf('  function createWorkbenchController('),ui.indexOf('  function setWorkbenchView('));
 const interfaceUI=read('interface/ui.js'),feedback=interfaceUI.slice(interfaceUI.indexOf('  function initializePressFeedback(){'),interfaceUI.indexOf('  function initializeInterface(){')).replace('if(closed||','if(controller.signal.aborted||');
 const frame=read('extension/workbench-frame.js').replace('/* NOUS_FRAME_CONTROLLER */',()=>feedback+controller);
-const frameFiles=['content/adapters/reddit.js','content/engine.js','workbench/rules.js','workbench/vendor/jsonpath.js','workbench/compute.js','workbench/sources.js','workbench/engine.js','workbench/storage.js','workbench/export.js','extension/platform.js'];
+const frameFiles=['interface/focus-editor.js','content/adapters/reddit.js','content/engine.js','workbench/rules.js','workbench/vendor/jsonpath.js','workbench/compute.js','workbench/sources.js','workbench/engine.js','workbench/storage.js','workbench/export.js','extension/platform.js'];
 fs.writeFileSync(path.join(__dirname,'workbench-frame.js'),frameFiles.map(read).join('\n')+'\n'+frame);
 fs.writeFileSync(path.join(__dirname,'workbench-worker.js'),['workbench/vendor/jsonpath.js','workbench/compute.js'].map(read).join('\n')+'\nnousWorkbenchWorker();\n');
 const css=source.slice(source.indexOf('root.innerHTML = `<style>')+'root.innerHTML = `<style>'.length,source.indexOf('</style>')).replace('${interfaceFeatures.css()}',new (require('node:vm').Script)(read('interface/features.js')+';createNousInterfaceFeatures().css()').runInNewContext());

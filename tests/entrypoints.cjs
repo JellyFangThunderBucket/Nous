@@ -131,6 +131,7 @@ doc.documentElement=new Element('html');
 doc.documentElement.appendChild=element=>{activeHost=element;element.parentNode=doc.documentElement;return element;};
 const browser=new EventTarget();
 Object.assign(browser,{
+  document:doc,AbortController,MutationObserver:class{observe(){}disconnect(){}},
   innerWidth:390,innerHeight:844,visualViewport:null,requestAnimationFrame:fn=>setTimeout(fn,0),cancelAnimationFrame:clearTimeout,isSecureContext:false,PointerEvent:function(){},
   localStorage:{getItem(){return null;},setItem(){}}
 });
