@@ -48,6 +48,7 @@ class Element extends EventTarget {
       item.parentNode=this;this.children.push(item);
     }
   }
+  prepend(...items){for(const item of items.slice().reverse())this.insertBefore(item,this.children[0]||null);}
   appendChild(item){this.append(item);return item;}
   insertBefore(item,reference){if(item.parentNode)item.parentNode.children=item.parentNode.children.filter(child=>child!==item);const index=this.children.indexOf(reference);item.parentNode=this;if(index<0)this.children.push(item);else this.children.splice(index,0,item);return item;}
   replaceChildren(...items){this.children.forEach(x=>{x.parentNode=null;});this.children=[];this.append(...items);}
@@ -100,6 +101,7 @@ class Shadow extends Element {
   }
   get innerHTML(){return this._html;}
   querySelector(selector){
+    if(selector.includes(' '))selector=selector.split(/\s+/).pop();
     return selector.startsWith('#')?this.ids.get(selector.slice(1)):this.classes.get(selector.slice(1));
   }
 }

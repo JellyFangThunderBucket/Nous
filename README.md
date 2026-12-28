@@ -55,3 +55,5 @@ Documentation: [usage and installation](docs/content/USAGE.md), [interface modes
 Build with `node build.cjs`; package Chrome with `python3 chrome-extension/package.py`. Native iOS build and signing instructions are in [ios-safari/README.md](ios-safari/README.md).
 
 Additional distribution installation, signing and compatibility boundaries: [platform guide](platforms/README.md).
+
+Custom extraction rules and pipelines are shared privately across websites in extension installs. Bookmarklets retain site-local storage and configuration import/export. See [rule library storage](docs/workbench/GLOBAL_LIBRARY.md).
