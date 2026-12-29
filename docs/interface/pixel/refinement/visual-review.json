@@ -1,0 +1,66 @@
+{
+  "browser": "156.0.8078.79",
+  "limits": "Headless Chromium mobile touch viewport; no native keyboard or physical Safari validation",
+  "panels": [
+    {
+      "build": "before",
+      "panel": "content",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "build": "before",
+      "panel": "extract",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "build": "before",
+      "panel": "elements",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "build": "before",
+      "panel": "sources",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "build": "before",
+      "panel": "settings",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "build": "after",
+      "panel": "content",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "build": "after",
+      "panel": "extract",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "build": "after",
+      "panel": "elements",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "build": "after",
+      "panel": "sources",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "build": "after",
+      "panel": "settings",
+      "width": 390,
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "baseline": "main d0c7f71 (merged PR41); engine/package bytes identical to 1dcf73a",
+  "sourceCommit": "3906d65645f5c99f089c10184381c14e422db7d3",
+  "builds": [
+    {
+      "file": "Nous_Source.js",
+      "beforeBytes": 677290,
+      "afterBytes": 679425,
+      "deltaBytes": 2135,
+      "sha256": "e7ca0af6ee78765a3767b5ae75fd328ebbd3607e12ce37a4e86f5a7c22fba8ea"
+    },
+    {
+      "file": "Nous_Bookmarklet.txt",
+      "beforeBytes": 657947,
+      "afterBytes": 660066,
+      "deltaBytes": 2119,
+      "sha256": "05db2dfd887b9bc2e8f03cf61233e1ee054b209b49978c853f882b4c607c04c6"
+    },
+    {
+      "file": "Nous_Universal_Bookmarklet.txt",
+      "beforeBytes": 925880,
+      "afterBytes": 928647,
+      "deltaBytes": 2767,
+      "sha256": "26dd7b0f9fe7792a8490d7f5c48ebbdd7cd9708f961172bc7eb4a4847fbfbaa7"
+    },
+    {
+      "file": "Nous_Preview.html",
+      "beforeBytes": 2280739,
+      "afterBytes": 2287777,
+      "deltaBytes": 7038,
+      "sha256": "c36a38892cc9e7d6e32d5068b04f64b6357d8c20b029ea75351a92c2656b09bc"
+    },
+    {
+      "file": "chrome-extension/Nous-Chrome.zip",
+      "beforeBytes": 328923,
+      "afterBytes": 330253,
+      "deltaBytes": 1330,
+      "sha256": "a164dd1d8855fb527d152acba77aafb789c8b69958f08664d6bcef8cd1ad894a"
+    },
+    {
+      "file": "firefox-extension/Nous-Firefox-unsigned.xpi",
+      "beforeBytes": 329373,
+      "afterBytes": 330703,
+      "deltaBytes": 1330,
+      "sha256": "baa0077dbc9c2e7a0570d75c9e1a4233d58766aad8e23ca0bba1b3253064f813"
+    }
+  ]
+}
