@@ -27,6 +27,7 @@
     if(next){notesController?.close();peekControlsScroll={before:top,settled:top};}
     peekControlsCollapsed=next;syncPeekControls();layout();list.scrollTop=restore;if(next)peekControlsScroll.settled=list.scrollTop;else peekControlsScroll=null;return restore;
   }
+  function setPreviewDetails(open){$('#previewdetails').hidden=!open;$('#previewinfo').setAttribute('aria-expanded',String(open));}
   function initializePressFeedback(){
     let target=null,timer=0;on(root,'click',event=>{
       const button=event.target.closest?.('button');if(closed||!button||button.disabled||!button.matches('.iconbutton,.actionpill,.tool,.copyitem,.more,.elements-menu>button')||button.hasAttribute('aria-pressed')||button.hasAttribute('aria-expanded'))return;
@@ -37,7 +38,7 @@
     focusEditor=createNousFocusEditor({window,root,dock:$('.dock'),host,enabled:()=>preferences.focusEditor,
       change(active){elementsController?.pauseForFrame(active);if(contentOpen&&!contentCapturing)contentController?.setActive(!active&&!mini&&!document.hidden);if(!active){workbenchController?.resumeFocus?.();if(frameRenderPending){frameRenderPending=false;render();}layout();}},
       geometry(_geometry,external){if(external)workbenchController?.updateFocusViewport?.();}});
-    initializeInsights();initializePressFeedback();on($('#peek-controls'),'click',()=>{setPeekControlsCollapsed(!peekControlsCollapsed);$('#peek-controls').focus({preventScroll:true});});
+    initializeInsights();initializePressFeedback();on($('#previewinfo'),'click',()=>setPreviewDetails($('#previewdetails').hidden));on($('#peek-controls'),'click',()=>{setPeekControlsCollapsed(!peekControlsCollapsed);$('#peek-controls').focus({preventScroll:true});});
     on($('#notes-toggle'),'click',()=>notes().toggle());on($('#inspection-lock'),'click',()=>setInspectionLock(!inspectionLock?.active()));
     on($('#developer-mode'),'change',event=>changeInterfaceMode(event.target.checked?'developer':'standard'));
   }

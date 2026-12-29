@@ -1,0 +1,34 @@
+[
+  {
+    "test": "peek-polish-browser.cjs",
+    "exit": 0
+  },
+  {
+    "test": "peek-polish-mobile-browser.cjs",
+    "exit": 0
+  },
+  {
+    "test": "peek-contrast-browser.cjs",
+    "exit": 0
+  },
+  {
+    "test": "focus-editor-browser.cjs",
+    "exit": 0
+  },
+  {
+    "test": "video-download-browser.cjs",
+    "exit": 0
+  },
+  {
+    "test": "media-resolution-browser.cjs",
+    "exit": 0
+  },
+  {
+    "test": "interface-refinement-browser.cjs",
+    "exit": 0
+  },
+  {
+    "test": "interface-refinement-safety-browser.cjs",
+    "exit": 0
+  }
+]

@@ -1,0 +1,746 @@
+{
+  "before": false,
+  "browser": "chromium",
+  "passed": 37,
+  "measurements": [
+    {
+      "width": 320,
+      "height": 568,
+      "theme": "light",
+      "mode": "standard",
+      "headerPixels": 51,
+      "canvasPixels": 118,
+      "viewerPixels": 193,
+      "children": [
+        {
+          "id": "previewgrab",
+          "cls": "grab",
+          "height": 6,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "peekbar",
+          "height": 44,
+          "hidden": false
+        },
+        {
+          "id": "previewdetails",
+          "cls": "peekdetails",
+          "height": 0,
+          "hidden": true
+        },
+        {
+          "id": "previewcanvas",
+          "cls": "previewcanvas",
+          "height": 118,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "previewfoot",
+          "height": 24,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "theme": "light",
+      "mode": "developer",
+      "headerPixels": 51,
+      "canvasPixels": 118,
+      "viewerPixels": 193,
+      "children": [
+        {
+          "id": "previewgrab",
+          "cls": "grab",
+          "height": 6,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "peekbar",
+          "height": 44,
+          "hidden": false
+        },
+        {
+          "id": "previewdetails",
+          "cls": "peekdetails",
+          "height": 0,
+          "hidden": true
+        },
+        {
+          "id": "previewcanvas",
+          "cls": "previewcanvas",
+          "height": 118,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "previewfoot",
+          "height": 24,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "theme": "dark",
+      "mode": "standard",
+      "headerPixels": 51,
+      "canvasPixels": 118,
+      "viewerPixels": 193,
+      "children": [
+        {
+          "id": "previewgrab",
+          "cls": "grab",
+          "height": 6,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "peekbar",
+          "height": 44,
+          "hidden": false
+        },
+        {
+          "id": "previewdetails",
+          "cls": "peekdetails",
+          "height": 0,
+          "hidden": true
+        },
+        {
+          "id": "previewcanvas",
+          "cls": "previewcanvas",
+          "height": 118,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "previewfoot",
+          "height": 24,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "theme": "dark",
+      "mode": "developer",
+      "headerPixels": 51,
+      "canvasPixels": 118,
+      "viewerPixels": 193,
+      "children": [
+        {
+          "id": "previewgrab",
+          "cls": "grab",
+          "height": 6,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "peekbar",
+          "height": 44,
+          "hidden": false
+        },
+        {
+          "id": "previewdetails",
+          "cls": "peekdetails",
+          "height": 0,
+          "hidden": true
+        },
+        {
+          "id": "previewcanvas",
+          "cls": "previewcanvas",
+          "height": 118,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "previewfoot",
+          "height": 24,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "theme": "dracula",
+      "mode": "standard",
+      "headerPixels": 51,
+      "canvasPixels": 118,
+      "viewerPixels": 193,
+      "children": [
+        {
+          "id": "previewgrab",
+          "cls": "grab",
+          "height": 6,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "peekbar",
+          "height": 44,
+          "hidden": false
+        },
+        {
+          "id": "previewdetails",
+          "cls": "peekdetails",
+          "height": 0,
+          "hidden": true
+        },
+        {
+          "id": "previewcanvas",
+          "cls": "previewcanvas",
+          "height": 118,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "previewfoot",
+          "height": 24,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "theme": "dracula",
+      "mode": "developer",
+      "headerPixels": 51,
+      "canvasPixels": 118,
+      "viewerPixels": 193,
+      "children": [
+        {
+          "id": "previewgrab",
+          "cls": "grab",
+          "height": 6,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "peekbar",
+          "height": 44,
+          "hidden": false
+        },
+        {
+          "id": "previewdetails",
+          "cls": "peekdetails",
+          "height": 0,
+          "hidden": true
+        },
+        {
+          "id": "previewcanvas",
+          "cls": "previewcanvas",
+          "height": 118,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "previewfoot",
+          "height": 24,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "mode": "standard",
+      "headerPixels": 51,
+      "canvasPixels": 212,
+      "viewerPixels": 287,
+      "children": [
+        {
+          "id": "previewgrab",
+          "cls": "grab",
+          "height": 6,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "peekbar",
+          "height": 44,
+          "hidden": false
+        },
+        {
+          "id": "previewdetails",
+          "cls": "peekdetails",
+          "height": 0,
+          "hidden": true
+        },
+        {
+          "id": "previewcanvas",
+          "cls": "previewcanvas",
+          "height": 212,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "previewfoot",
+          "height": 24,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "mode": "developer",
+      "headerPixels": 51,
+      "canvasPixels": 212,
+      "viewerPixels": 287,
+      "children": [
+        {
+          "id": "previewgrab",
+          "cls": "grab",
+          "height": 6,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "peekbar",
+          "height": 44,
+          "hidden": false
+        },
+        {
+          "id": "previewdetails",
+          "cls": "peekdetails",
+          "height": 0,
+          "hidden": true
+        },
+        {
+          "id": "previewcanvas",
+          "cls": "previewcanvas",
+          "height": 212,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "previewfoot",
+          "height": 24,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "mode": "standard",
+      "headerPixels": 51,
+      "canvasPixels": 212,
+      "viewerPixels": 287,
+      "children": [
+        {
+          "id": "previewgrab",
+          "cls": "grab",
+          "height": 6,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "peekbar",
+          "height": 44,
+          "hidden": false
+        },
+        {
+          "id": "previewdetails",
+          "cls": "peekdetails",
+          "height": 0,
+          "hidden": true
+        },
+        {
+          "id": "previewcanvas",
+          "cls": "previewcanvas",
+          "height": 212,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "previewfoot",
+          "height": 24,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "mode": "developer",
+      "headerPixels": 51,
+      "canvasPixels": 212,
+      "viewerPixels": 287,
+      "children": [
+        {
+          "id": "previewgrab",
+          "cls": "grab",
+          "height": 6,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "peekbar",
+          "height": 44,
+          "hidden": false
+        },
+        {
+          "id": "previewdetails",
+          "cls": "peekdetails",
+          "height": 0,
+          "hidden": true
+        },
+        {
+          "id": "previewcanvas",
+          "cls": "previewcanvas",
+          "height": 212,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "previewfoot",
+          "height": 24,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dracula",
+      "mode": "standard",
+      "headerPixels": 51,
+      "canvasPixels": 212,
+      "viewerPixels": 287,
+      "children": [
+        {
+          "id": "previewgrab",
+          "cls": "grab",
+          "height": 6,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "peekbar",
+          "height": 44,
+          "hidden": false
+        },
+        {
+          "id": "previewdetails",
+          "cls": "peekdetails",
+          "height": 0,
+          "hidden": true
+        },
+        {
+          "id": "previewcanvas",
+          "cls": "previewcanvas",
+          "height": 212,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "previewfoot",
+          "height": 24,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dracula",
+      "mode": "developer",
+      "headerPixels": 51,
+      "canvasPixels": 212,
+      "viewerPixels": 287,
+      "children": [
+        {
+          "id": "previewgrab",
+          "cls": "grab",
+          "height": 6,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "peekbar",
+          "height": 44,
+          "hidden": false
+        },
+        {
+          "id": "previewdetails",
+          "cls": "peekdetails",
+          "height": 0,
+          "hidden": true
+        },
+        {
+          "id": "previewcanvas",
+          "cls": "previewcanvas",
+          "height": 212,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "previewfoot",
+          "height": 24,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "light",
+      "mode": "standard",
+      "headerPixels": 51,
+      "canvasPixels": 61.5,
+      "viewerPixels": 136.5,
+      "children": [
+        {
+          "id": "previewgrab",
+          "cls": "grab",
+          "height": 6,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "peekbar",
+          "height": 44,
+          "hidden": false
+        },
+        {
+          "id": "previewdetails",
+          "cls": "peekdetails",
+          "height": 0,
+          "hidden": true
+        },
+        {
+          "id": "previewcanvas",
+          "cls": "previewcanvas",
+          "height": 61.5,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "previewfoot",
+          "height": 24,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "light",
+      "mode": "developer",
+      "headerPixels": 51,
+      "canvasPixels": 61.5,
+      "viewerPixels": 136.5,
+      "children": [
+        {
+          "id": "previewgrab",
+          "cls": "grab",
+          "height": 6,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "peekbar",
+          "height": 44,
+          "hidden": false
+        },
+        {
+          "id": "previewdetails",
+          "cls": "peekdetails",
+          "height": 0,
+          "hidden": true
+        },
+        {
+          "id": "previewcanvas",
+          "cls": "previewcanvas",
+          "height": 61.5,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "previewfoot",
+          "height": 24,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "dark",
+      "mode": "standard",
+      "headerPixels": 51,
+      "canvasPixels": 61.5,
+      "viewerPixels": 136.5,
+      "children": [
+        {
+          "id": "previewgrab",
+          "cls": "grab",
+          "height": 6,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "peekbar",
+          "height": 44,
+          "hidden": false
+        },
+        {
+          "id": "previewdetails",
+          "cls": "peekdetails",
+          "height": 0,
+          "hidden": true
+        },
+        {
+          "id": "previewcanvas",
+          "cls": "previewcanvas",
+          "height": 61.5,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "previewfoot",
+          "height": 24,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "dark",
+      "mode": "developer",
+      "headerPixels": 51,
+      "canvasPixels": 61.5,
+      "viewerPixels": 136.5,
+      "children": [
+        {
+          "id": "previewgrab",
+          "cls": "grab",
+          "height": 6,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "peekbar",
+          "height": 44,
+          "hidden": false
+        },
+        {
+          "id": "previewdetails",
+          "cls": "peekdetails",
+          "height": 0,
+          "hidden": true
+        },
+        {
+          "id": "previewcanvas",
+          "cls": "previewcanvas",
+          "height": 61.5,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "previewfoot",
+          "height": 24,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "dracula",
+      "mode": "standard",
+      "headerPixels": 51,
+      "canvasPixels": 61.5,
+      "viewerPixels": 136.5,
+      "children": [
+        {
+          "id": "previewgrab",
+          "cls": "grab",
+          "height": 6,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "peekbar",
+          "height": 44,
+          "hidden": false
+        },
+        {
+          "id": "previewdetails",
+          "cls": "peekdetails",
+          "height": 0,
+          "hidden": true
+        },
+        {
+          "id": "previewcanvas",
+          "cls": "previewcanvas",
+          "height": 61.5,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "previewfoot",
+          "height": 24,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "dracula",
+      "mode": "developer",
+      "headerPixels": 51,
+      "canvasPixels": 61.5,
+      "viewerPixels": 136.5,
+      "children": [
+        {
+          "id": "previewgrab",
+          "cls": "grab",
+          "height": 6,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "peekbar",
+          "height": 44,
+          "hidden": false
+        },
+        {
+          "id": "previewdetails",
+          "cls": "peekdetails",
+          "height": 0,
+          "hidden": true
+        },
+        {
+          "id": "previewcanvas",
+          "cls": "previewcanvas",
+          "height": 61.5,
+          "hidden": false
+        },
+        {
+          "id": "",
+          "cls": "previewfoot",
+          "height": 24,
+          "hidden": false
+        }
+      ]
+    }
+  ],
+  "limits": "Touch/viewport emulation; physical iPhone Safari layout, keyboard and gesture validation remain separate."
+}

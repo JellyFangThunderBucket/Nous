@@ -483,6 +483,19 @@ SOFTWARE.
     .insightlearn{flex:none;max-height:30%;overflow:auto;padding:6px 9px;border-bottom:1px solid var(--line);background:var(--accent-soft);color:var(--text);font-size:11px}.insightlearn .contentnote{margin:4px 0}.insightlearn small{color:var(--muted)}.insightlearn input,.insightaudit input,.insightaudit select,.insightcompare select{min-width:0;max-width:100%;font:16px -apple-system,sans-serif;color:var(--text);background:var(--surface,#fff);border:1px solid var(--line);border-radius:3px;padding:4px}.insightlearn input{flex:1;width:100px}.insightaudit{flex:none;max-height:60%;overflow:auto;overscroll-behavior:contain;padding:6px 9px;border-bottom:1px solid var(--line);background:var(--surface,#fff)}.insightaudit .contenttools,.insightcompare .contenttools{flex-wrap:wrap}.insightaudit input{width:130px;flex:1}.insightaudit summary,.insightcompare summary{cursor:pointer;color:var(--accent-ink);font-size:11px;padding:5px 0}.insightfinding{border-top:1px solid var(--line);padding:4px 0;overflow-wrap:anywhere}.insightfinding .contentvalue{max-height:180px;overflow:auto;white-space:pre-wrap;user-select:text;-webkit-user-select:text}.insightcompare{padding:7px 10px;border-top:1px solid var(--line);font-size:10px;flex:none;max-height:65%;overflow:auto;overscroll-behavior:contain}.insightcompare select{flex:1;width:125px}.insightaudit .contentnote,.insightcompare .contentnote{overflow-wrap:anywhere}.dock[data-theme=dark] .insightaudit,.dock[data-theme=dark] .insightaudit input,.dock[data-theme=dark] .insightaudit select,.dock[data-theme=dark] .insightcompare select,.dock[data-theme=dark] .insightlearn input{background:#202b24}.dock[data-theme=dracula] .insightaudit,.dock[data-theme=dracula] .insightaudit input,.dock[data-theme=dracula] .insightaudit select,.dock[data-theme=dracula] .insightcompare select,.dock[data-theme=dracula] .insightlearn input{background:#282a36}
     .insightcompare .contenttools{padding:5px 0}.insightcompare .contentnote{margin:6px 0}
 
+    /* One compact Peek strip; source and attribution stay available on demand. */
+    #viewer>#previewgrab{height:6px;min-height:6px}#previewgrab::before{width:28px;height:2px}
+    #viewer>.peekbar{min-height:44px;height:44px;padding:0 4px;gap:0}
+    #viewer>.peekbar .iconbutton{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;flex:none}
+    #viewer>.peekbar .iconbutton .icon{width:17px;height:17px}
+    #viewer>.peekbar .previewaddress{flex:1;min-width:0;height:44px;min-height:0;padding:0 5px;margin:0;border:0;background:transparent}
+    #viewer>.peekbar .previewaddress span{font-size:11px}
+    #viewer .peekdetails{flex:0 1 auto;min-height:0;max-height:min(160px,35vh);overflow:auto;overscroll-behavior:contain;padding:8px 12px;background:var(--surface-soft,#f5f9f6);border-bottom:1px solid var(--line);color:var(--text);-webkit-user-select:text;user-select:text}
+    #viewer .peekdetails .peektitle small{white-space:normal;overflow-wrap:anywhere}
+    #viewer .peekfulladdress{font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:5px}
+    #viewer .peekdetails .resourceprovenance{padding:5px 0 0;background:transparent;border:0}
+    .dock[data-theme=dark] #viewer .peekdetails{background:#26332b}.dock[data-theme=dracula] #viewer .peekdetails{background:#21222c}
+
 .dock .nous-focus-editor{position:fixed!important;inset:auto!important;left:var(--nous-focus-left,0px)!important;top:var(--nous-focus-top,0px)!important;width:var(--nous-focus-width,100%)!important;height:var(--nous-focus-height,100%)!important;background:var(--surface,#fff)!important;color:var(--text)!important;z-index:2147483646!important;pointer-events:auto!important;overflow:hidden!important;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));font:inherit}
 .dock[data-theme=dark] .nous-focus-editor{background:#202b24!important}.dock[data-theme=dracula] .nous-focus-editor{background:#282a36!important}
 .dock .nous-focus-editor header{display:flex;gap:8px;align-items:center;min-height:48px;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -619,8 +632,8 @@ SOFTWARE.
     </section>
     <section class="preview" id="viewer" hidden role="region" aria-label="Nous Peek preview">
       <div class="grab" id="previewgrab" role="separator" tabindex="0" aria-label="Resize preview" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" title="Drag or use arrow keys to resize"></div>
-      <header class="peekbar"><span class="peekmark">${icon('eye')}</span><div class="peektitle"><strong>Peek</strong><small id="previewkind">Follow the thread.</small></div><button class="iconbutton" id="previewcopy" aria-label="Copy preview value" title="Copy">${icon('copy')}</button><button class="actionpill" id="previewopen" aria-label="Open preview in a new tab">Open ${icon('external')}</button><button type="button" class="actionpill" id="inspectpage" hidden>Inspect this page</button><button class="iconbutton" id="previewclose" aria-label="Close preview" title="Close preview">${icon('close')}</button></header>
-      <div class="previewaddress">${icon('link')}<span id="previewaddress"></span></div><div id="previewprovenance" class="resourceprovenance" hidden></div><div class="previewcanvas" id="previewcanvas"></div><footer class="previewfoot">${icon('thread')}<span id="previewfoot">Drag the handle to find your balance.</span></footer>
+      <header class="peekbar"><button type="button" class="iconbutton peekmark" id="previewinfo" aria-label="Preview details" title="Preview details" aria-expanded="false" aria-controls="previewdetails">${icon('eye')}</button><div class="previewaddress"><span id="previewaddress"></span></div><button type="button" class="iconbutton" id="previewcopy" aria-label="Copy preview value" title="Copy">${icon('copy')}</button><button type="button" class="iconbutton" id="previewopen" aria-label="Open preview in a new tab" title="Open">${icon('external')}</button><button type="button" class="iconbutton" id="inspectpage" aria-label="Inspect this page" title="Inspect this page" hidden>${icon('search')}</button><button type="button" class="iconbutton" id="previewclose" aria-label="Close preview" title="Close preview">${icon('close')}</button></header>
+      <section id="previewdetails" class="peekdetails" aria-label="Preview details" hidden><div class="peektitle"><strong>Peek</strong><small id="previewkind">Follow the thread.</small></div><div id="previewfulladdress" class="peekfulladdress"></div><div id="previewprovenance" class="resourceprovenance" hidden></div></section><div class="previewcanvas" id="previewcanvas"></div><footer class="previewfoot">${icon('thread')}<span id="previewfoot">Drag the handle to find your balance.</span></footer>
     </section>
     <section id="notes-panel" class="notespanel" role="dialog" aria-label="Nous Notes" hidden>
       <header class="notesheading"><span class="notesmark">${mark}</span><strong>Nous Notes</strong><small id="notes-status" role="status" aria-live="polite"></small><button id="notes-close" class="iconbutton" aria-label="Close notes">${icon('close')}</button></header>
@@ -1201,6 +1214,7 @@ function createNousInsights(){
     if(next){notesController?.close();peekControlsScroll={before:top,settled:top};}
     peekControlsCollapsed=next;syncPeekControls();layout();list.scrollTop=restore;if(next)peekControlsScroll.settled=list.scrollTop;else peekControlsScroll=null;return restore;
   }
+  function setPreviewDetails(open){$('#previewdetails').hidden=!open;$('#previewinfo').setAttribute('aria-expanded',String(open));}
   function initializePressFeedback(){
     let target=null,timer=0;on(root,'click',event=>{
       const button=event.target.closest?.('button');if(closed||!button||button.disabled||!button.matches('.iconbutton,.actionpill,.tool,.copyitem,.more,.elements-menu>button')||button.hasAttribute('aria-pressed')||button.hasAttribute('aria-expanded'))return;
@@ -1211,7 +1225,7 @@ function createNousInsights(){
     focusEditor=createNousFocusEditor({window,root,dock:$('.dock'),host,enabled:()=>preferences.focusEditor,
       change(active){elementsController?.pauseForFrame(active);if(contentOpen&&!contentCapturing)contentController?.setActive(!active&&!mini&&!document.hidden);if(!active){workbenchController?.resumeFocus?.();if(frameRenderPending){frameRenderPending=false;render();}layout();}},
       geometry(_geometry,external){if(external)workbenchController?.updateFocusViewport?.();}});
-    initializeInsights();initializePressFeedback();on($('#peek-controls'),'click',()=>{setPeekControlsCollapsed(!peekControlsCollapsed);$('#peek-controls').focus({preventScroll:true});});
+    initializeInsights();initializePressFeedback();on($('#previewinfo'),'click',()=>setPreviewDetails($('#previewdetails').hidden));on($('#peek-controls'),'click',()=>{setPeekControlsCollapsed(!peekControlsCollapsed);$('#peek-controls').focus({preventScroll:true});});
     on($('#notes-toggle'),'click',()=>notes().toggle());on($('#inspection-lock'),'click',()=>setInspectionLock(!inspectionLock?.active()));
     on($('#developer-mode'),'change',event=>changeInterfaceMode(event.target.checked?'developer':'standard'));
   }
@@ -4034,7 +4048,7 @@ function createNousMedia(options={}){
   function updatePreviewAddress(url){
     const address=$('#previewaddress');
     address.textContent=url;
-    address.title=url;
+    address.title=url;$('#previewfulladdress').textContent=url;
     $('#previewopen').disabled=!/^https?:\/\//i.test(url);
   }
   function setScan(scan,frame=null){
@@ -4640,19 +4654,21 @@ function createNousMedia(options={}){
     }finally{clearTimeout(request.timer);request.controller.abort();if(readableRequest===request)readableRequest=null;}
   }
   function closePreview(focus=false){
+    setPreviewDetails(false);
     const controlsScroll=peekControlsCollapsed?setPeekControlsCollapsed(false):null;
     if(previewActive)mainHeight=previewReturnHeight;
     previewActive=false;previewEntry=null;releaseMedia();if(contentOpen){mainHeight=vh()-12;contentController?.scan(true);}layout();if(controlsScroll!==null)$('#items').scrollTop=controlsScroll;updateSelected();
     if(focus&&returnFocus&&returnFocus.isConnected)returnFocus.focus({preventScroll:true});
   }
   function showPreview(entry,trigger){
+    setPreviewDetails(false);
     if(!previewActive){previewReturnHeight=mainHeight;mainHeight=Math.max(mainHeight,vh()*.90);}
     previewEntry=entry;previewActive=true;returnFocus=trigger||returnFocus;releaseMedia();
     const token=previewToken, url=entry.value, web=/^https?:\/\//i.test(url), blob=/^blob:/i.test(url);
     const image=entry.type==='Images'||/\.(?:png|jpe?g|gif|webp|avif|bmp|svg)(?:[?#]|$)/i.test(url);
     const video=entry.type==='Video'||/\.(?:mp4|m4v|webm|mov|ogv)(?:[?#]|$)/i.test(url);
     const audio=entry.type==='Audio'||/\.(?:mp3|m4a|ogg|wav|aac|flac)(?:[?#]|$)/i.test(url);
-    $('#previewaddress').textContent=entry.inline?url.slice(0,100)+'… [embedded media]':url;$('#previewaddress').title=$('#previewaddress').textContent;
+    $('#previewaddress').textContent=entry.inline?url.slice(0,100)+'… [embedded media]':url;$('#previewaddress').title=$('#previewaddress').textContent;$('#previewfulladdress').textContent=$('#previewaddress').textContent;
     $('#previewkind').textContent=entry.type+' · '+entry.label;
     const attribution=entry.attribution;$('#previewprovenance').hidden=!attribution;$('#previewprovenance').textContent=attribution?attribution.classification+' · '+attribution.confidence+' confidence · '+attribution.explanation:'';
     $('#previewopen').disabled=!web;
@@ -4810,7 +4826,7 @@ function createNousMedia(options={}){
   on($('#close'),'click',closeNous);on($('#minimize'),'click',toggleMini);on($('#maximize'),'click',toggleFull);
   const closeCopy=()=>{$('#copydialog').hidden=true;$('#find').focus({preventScroll:true});};
   on($('#copydialogclose'),'click',closeCopy);on($('#selecttext'),'click',()=>{$('#copytext').focus();$('#copytext').select();$('#copytext').setSelectionRange(0,$('#copytext').value.length);});
-  on(root,'keydown',event=>{if(event.key==='Escape'){event.preventDefault();if(notesController&&!$('#notes-panel').hidden)notesController.close(true);else if(inspectionLock?.active())setInspectionLock(false);else if(contentExportDialog)closeContentExport();else if(!$('#copydialog').hidden)closeCopy();else if(settingsOpen)setSettingsView(false);else if(sourcesOpen)setSourcesView(false);else if(previewActive)closePreview(true);else if(workbenchOpen)setWorkbenchView(false);else if(elementsOpen)setElementsView(false);else closeNous();}});
+  on(root,'keydown',event=>{if(event.key==='Escape'){event.preventDefault();if(notesController&&!$('#notes-panel').hidden)notesController.close(true);else if(inspectionLock?.active())setInspectionLock(false);else if(contentExportDialog)closeContentExport();else if(!$('#copydialog').hidden)closeCopy();else if(settingsOpen)setSettingsView(false);else if(sourcesOpen)setSourcesView(false);else if(previewActive&&!$('#previewdetails').hidden){setPreviewDetails(false);$('#previewinfo').focus({preventScroll:true});}else if(previewActive)closePreview(true);else if(workbenchOpen)setWorkbenchView(false);else if(elementsOpen)setElementsView(false);else closeNous();}});
   on(window,'resize',layout,{passive:true});
   if(viewport){on(viewport,'resize',layout,{passive:true});on(viewport,'scroll',layout,{passive:true});}
   applyPreferences();syncSettings();collect();render();layout();updateLiveWorkspaceNotice();
