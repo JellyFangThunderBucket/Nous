@@ -58,6 +58,10 @@ jobs:
           node tests/android-adapter-browser.cjs
           node tests/private-workbench-browser.cjs
           NOUS_FOCUS_EDITOR=1 node tests/private-workbench-browser.cjs
+          NOUS_THEME=pixel NOUS_FOCUS_EDITOR=1 node tests/private-workbench-browser.cjs
+          node tests/pixel-theme-browser.cjs
+          NOUS_BROWSER=firefox node tests/pixel-theme-browser.cjs
+          NOUS_BROWSER=webkit node tests/pixel-theme-browser.cjs
           node tests/focus-editor-browser.cjs
           NOUS_ENTRY=bookmarklet node tests/focus-editor-browser.cjs
           NOUS_ENTRY=preview node tests/focus-editor-browser.cjs

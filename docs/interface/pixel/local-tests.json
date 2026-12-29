@@ -1,0 +1,447 @@
+{
+  "sourceSHA256": "63f007e3cecc09d02f72d4366727cc3e7447dea4dce8c563dfad435c1980eeff",
+  "passed": 72,
+  "skipped": 1,
+  "failed": 0,
+  "scope": "73 non-benchmark CJS/Python regression scripts; shared developer helper and installed-extension acceptance excluded. The latter ran in CI.",
+  "tests": [
+    {
+      "test": "accuracy-exports-browser.cjs",
+      "exit": 0,
+      "seconds": 8.54,
+      "skip": false
+    },
+    {
+      "test": "accuracy-integrity.cjs",
+      "exit": 0,
+      "seconds": 0.27,
+      "skip": false
+    },
+    {
+      "test": "accuracy-live-browser.cjs",
+      "exit": 0,
+      "seconds": 11.56,
+      "skip": false
+    },
+    {
+      "test": "accuracy-repro.cjs",
+      "exit": 0,
+      "seconds": 5.25,
+      "skip": false
+    },
+    {
+      "test": "android-adapter-browser.cjs",
+      "exit": 0,
+      "seconds": 5.04,
+      "skip": false
+    },
+    {
+      "test": "bookmarklet-url-browser.cjs",
+      "exit": 0,
+      "seconds": 13.4,
+      "skip": false
+    },
+    {
+      "test": "capture-diagnostics-browser.cjs",
+      "exit": 0,
+      "seconds": 13.7,
+      "skip": false
+    },
+    {
+      "test": "capture-fidelity-browser.cjs",
+      "exit": 0,
+      "seconds": 11.67,
+      "skip": false
+    },
+    {
+      "test": "capture-fidelity.cjs",
+      "exit": 0,
+      "seconds": 0.2,
+      "skip": false
+    },
+    {
+      "test": "chrome-extension-browser.cjs",
+      "exit": 0,
+      "seconds": 10.19,
+      "skip": false
+    },
+    {
+      "test": "chrome-extension-install.cjs",
+      "exit": 0,
+      "seconds": 3.43,
+      "skip": true
+    },
+    {
+      "test": "chrome-extension.cjs",
+      "exit": 0,
+      "seconds": 0.2,
+      "skip": false
+    },
+    {
+      "test": "content-engine-browser.cjs",
+      "exit": 0,
+      "seconds": 14.37,
+      "skip": false
+    },
+    {
+      "test": "content-preservation.cjs",
+      "exit": 0,
+      "seconds": 0.06,
+      "skip": false
+    },
+    {
+      "test": "content-ui-browser.cjs",
+      "exit": 0,
+      "seconds": 25.57,
+      "skip": false
+    },
+    {
+      "test": "content.cjs",
+      "exit": 0,
+      "seconds": 0.29,
+      "skip": false
+    },
+    {
+      "test": "core.cjs",
+      "exit": 0,
+      "seconds": 0.2,
+      "skip": false
+    },
+    {
+      "test": "discovery.cjs",
+      "exit": 0,
+      "seconds": 0.12,
+      "skip": false
+    },
+    {
+      "test": "distribution-packaging.py",
+      "exit": 0,
+      "seconds": 1.29,
+      "skip": false
+    },
+    {
+      "test": "distributions-browser.cjs",
+      "exit": 0,
+      "seconds": 10.75,
+      "skip": false
+    },
+    {
+      "test": "distributions.cjs",
+      "exit": 0,
+      "seconds": 0.12,
+      "skip": false
+    },
+    {
+      "test": "dracula-browser.cjs",
+      "exit": 0,
+      "seconds": 10.72,
+      "skip": false
+    },
+    {
+      "test": "elements-browser.cjs",
+      "exit": 0,
+      "seconds": 24.31,
+      "skip": false
+    },
+    {
+      "test": "elements.cjs",
+      "exit": 0,
+      "seconds": 0.22,
+      "skip": false
+    },
+    {
+      "test": "entrypoints.cjs",
+      "exit": 0,
+      "seconds": 0.2,
+      "skip": false
+    },
+    {
+      "test": "firefox-extension.cjs",
+      "exit": 0,
+      "seconds": 0.05,
+      "skip": false
+    },
+    {
+      "test": "focus-editor-browser.cjs",
+      "exit": 0,
+      "seconds": 17.1,
+      "skip": false
+    },
+    {
+      "test": "global-library.cjs",
+      "exit": 0,
+      "seconds": 0.09,
+      "skip": false
+    },
+    {
+      "test": "insights-browser.cjs",
+      "exit": 0,
+      "seconds": 9.68,
+      "skip": false
+    },
+    {
+      "test": "insights.cjs",
+      "exit": 0,
+      "seconds": 0.18,
+      "skip": false
+    },
+    {
+      "test": "inspection-history.cjs",
+      "exit": 0,
+      "seconds": 0.25,
+      "skip": false
+    },
+    {
+      "test": "interface-lifecycle-browser.cjs",
+      "exit": 0,
+      "seconds": 5.48,
+      "skip": false
+    },
+    {
+      "test": "interface-modes-browser.cjs",
+      "exit": 0,
+      "seconds": 8.35,
+      "skip": false
+    },
+    {
+      "test": "interface-modes.cjs",
+      "exit": 0,
+      "seconds": 0.15,
+      "skip": false
+    },
+    {
+      "test": "interface-refinement-browser.cjs",
+      "exit": 0,
+      "seconds": 8.57,
+      "skip": false
+    },
+    {
+      "test": "interface-refinement-layout-browser.cjs",
+      "exit": 0,
+      "seconds": 27.46,
+      "skip": false
+    },
+    {
+      "test": "interface-refinement-safety-browser.cjs",
+      "exit": 0,
+      "seconds": 28.53,
+      "skip": false
+    },
+    {
+      "test": "ios-safari-compact-peek-browser.cjs",
+      "exit": 0,
+      "seconds": 37.44,
+      "skip": false
+    },
+    {
+      "test": "ios-safari-package.py",
+      "exit": 0,
+      "seconds": 0.95,
+      "skip": false
+    },
+    {
+      "test": "ios-safari-release.py",
+      "exit": 0,
+      "seconds": 1.64,
+      "skip": false
+    },
+    {
+      "test": "ios-safari.cjs",
+      "exit": 0,
+      "seconds": 0.09,
+      "skip": false
+    },
+    {
+      "test": "live-workspace-browser.cjs",
+      "exit": 0,
+      "seconds": 8.5,
+      "skip": false
+    },
+    {
+      "test": "live-workspace-core-browser.cjs",
+      "exit": 0,
+      "seconds": 19.26,
+      "skip": false
+    },
+    {
+      "test": "live-workspace-layout-browser.cjs",
+      "exit": 0,
+      "seconds": 21.59,
+      "skip": false
+    },
+    {
+      "test": "live-workspace-provenance-browser.cjs",
+      "exit": 0,
+      "seconds": 4.25,
+      "skip": false
+    },
+    {
+      "test": "media-fonts.cjs",
+      "exit": 0,
+      "seconds": 0.08,
+      "skip": false
+    },
+    {
+      "test": "media-resolution-browser.cjs",
+      "exit": 0,
+      "seconds": 15.06,
+      "skip": false
+    },
+    {
+      "test": "notebook.cjs",
+      "exit": 0,
+      "seconds": 0.06,
+      "skip": false
+    },
+    {
+      "test": "peek-contrast-browser.cjs",
+      "exit": 0,
+      "seconds": 6.92,
+      "skip": false
+    },
+    {
+      "test": "peek-polish-browser.cjs",
+      "exit": 0,
+      "seconds": 11.78,
+      "skip": false
+    },
+    {
+      "test": "peek-polish-mobile-browser.cjs",
+      "exit": 0,
+      "seconds": 35.96,
+      "skip": false
+    },
+    {
+      "test": "personalize-browser.cjs",
+      "exit": 0,
+      "seconds": 54.25,
+      "skip": false
+    },
+    {
+      "test": "personalize-preservation.cjs",
+      "exit": 0,
+      "seconds": 0.07,
+      "skip": false
+    },
+    {
+      "test": "personalize.cjs",
+      "exit": 0,
+      "seconds": 0.15,
+      "skip": false
+    },
+    {
+      "test": "pixel-theme-browser.cjs",
+      "exit": 0,
+      "seconds": 30.97,
+      "skip": false
+    },
+    {
+      "test": "polish-themes-browser.cjs",
+      "exit": 0,
+      "seconds": 25.45,
+      "skip": false
+    },
+    {
+      "test": "preplay-video-browser.cjs",
+      "exit": 0,
+      "seconds": 6.08,
+      "skip": false
+    },
+    {
+      "test": "preservation.cjs",
+      "exit": 0,
+      "seconds": 0.14,
+      "skip": false
+    },
+    {
+      "test": "private-workbench-browser.cjs",
+      "exit": 0,
+      "seconds": 3.96,
+      "skip": false
+    },
+    {
+      "test": "refinement.cjs",
+      "exit": 0,
+      "seconds": 0.35,
+      "skip": false
+    },
+    {
+      "test": "reveal-browser.cjs",
+      "exit": 0,
+      "seconds": 29.8,
+      "skip": false
+    },
+    {
+      "test": "reveal.cjs",
+      "exit": 0,
+      "seconds": 0.11,
+      "skip": false
+    },
+    {
+      "test": "settings-touch.cjs",
+      "exit": 0,
+      "seconds": 0.06,
+      "skip": false
+    },
+    {
+      "test": "sources-preservation.cjs",
+      "exit": 0,
+      "seconds": 0.04,
+      "skip": false
+    },
+    {
+      "test": "sources-preview-browser.cjs",
+      "exit": 0,
+      "seconds": 14.84,
+      "skip": false
+    },
+    {
+      "test": "trace-browser.cjs",
+      "exit": 0,
+      "seconds": 12.77,
+      "skip": false
+    },
+    {
+      "test": "trace-preservation.cjs",
+      "exit": 0,
+      "seconds": 0.19,
+      "skip": false
+    },
+    {
+      "test": "trace.cjs",
+      "exit": 0,
+      "seconds": 0.27,
+      "skip": false
+    },
+    {
+      "test": "video-download-browser.cjs",
+      "exit": 0,
+      "seconds": 8.27,
+      "skip": false
+    },
+    {
+      "test": "workbench-browser.cjs",
+      "exit": 0,
+      "seconds": 26.52,
+      "skip": false
+    },
+    {
+      "test": "workbench-safety-browser.cjs",
+      "exit": 0,
+      "seconds": 8.35,
+      "skip": false
+    },
+    {
+      "test": "workbench-status-browser.cjs",
+      "exit": 0,
+      "seconds": 15.91,
+      "skip": false
+    },
+    {
+      "test": "workbench.cjs",
+      "exit": 0,
+      "seconds": 0.29,
+      "skip": false
+    }
+  ]
+}

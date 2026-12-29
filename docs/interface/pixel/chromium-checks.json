@@ -1,0 +1,25 @@
+{
+  "entry": "ios",
+  "browser": "chromium",
+  "passed": 17,
+  "checks": [
+    "Pixel is selectable, persistent and isolated; the shared local font actually loads",
+    "Raised native inputs, options, technical text and semantic statuses remain readable",
+    "Searchable grouped commands execute existing actions without losing draft text",
+    "Empty/malicious queries are literal data and bounded",
+    "Keyboard selection, focus containment, backdrop dismissal and original focus work",
+    "Standard mode keeps advanced commands unavailable and native website input is untouched",
+    "Actions recheck current mode before running a stale visible command",
+    "Pixel loaders reflect actual extraction lifecycle, pause when hidden and honor reduced motion",
+    "Switching themes does not change existing palettes or make remote asset requests",
+    "320px standard: touch palette inherits Focus Editor, keeps 16px text, Cancel and Done",
+    "320px developer: touch palette inherits Focus Editor, keeps 16px text, Cancel and Done",
+    "430px standard: touch palette inherits Focus Editor, keeps 16px text, Cancel and Done",
+    "430px developer: touch palette inherits Focus Editor, keeps 16px text, Cancel and Done",
+    "A changed font variable cannot turn local typography into a network request",
+    "Missing FontFace gracefully uses local fallback typography and keeps actions functional",
+    "Page font/image restrictions retain a usable theme and never fetch a replacement",
+    "Closing during a font load prevents late font registration and permits relaunch"
+  ],
+  "limits": "Browser engine/touch emulation; physical Safari typography, keyboard and signing still need device validation. Page CSP may block local data fonts/art; readable fallback is preserved."
+}

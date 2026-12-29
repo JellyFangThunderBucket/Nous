@@ -1,0 +1,25 @@
+{
+  "run": 52469892657,
+  "commit": "a64f19afa0fc88be2add3ebb270682899dbc0f36",
+  "sourceSHA256": "63f007e3cecc09d02f72d4366727cc3e7447dea4dce8c563dfad435c1980eeff",
+  "conclusion": "success",
+  "pixelChecks": {
+    "chromium": 17,
+    "firefox": 17,
+    "webkit": 17
+  },
+  "focusEditorChecks": {
+    "chromiumAllFiveEntryPoints": 23,
+    "firefox": 23,
+    "webkit": 23
+  },
+  "installedExtensionAcceptance": 15,
+  "ipa": {
+    "artifactId": 18122054757,
+    "bytes": 413045,
+    "beforeBytes": 376852,
+    "sha256": "81d2c86c1508ad3f5dff313f09f7116868bcd5c56268cc0409ebef718361bc22",
+    "signing": "Unsigned; sign both app and embedded Safari extension"
+  },
+  "verification": "Native archive/package integrity and bundled engine hash verified through CI logs; artifact redirect unavailable locally. Physical iPhone check pending."
+}

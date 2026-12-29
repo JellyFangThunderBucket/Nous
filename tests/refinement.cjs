@@ -33,7 +33,7 @@ const state=vm.createContext({
   currentScan:null,inspectedFrame:null,peekFrame:null,pendingScan:null,pendingScanTimer:null,inspectionHistory:[],
   records:[],skipped:0,category:'All',limit:80,closed:false,previewEntry:null,
   sheet:{classList:{toggle(){}}},
-  $:key=>{if(!nodes.has(key))nodes.set(key,{value:'',scrollTop:0});return nodes.get(key);},
+  $:key=>{if(!nodes.has(key))nodes.set(key,{value:'',scrollTop:0,setAttribute(name,value){this[name]=value;}});return nodes.get(key);},
   note:message=>logs.push(message),
   render(){state.$('#items').scrollTop=0;},
   fetch:async()=>{throw new Error('Blocked by browser');}
