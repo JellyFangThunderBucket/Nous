@@ -114,7 +114,7 @@ const pageFixtures={
   ],
   'img':[Object.assign(new Element('img'),{alt:'Photo',attributes:{src:'/image.jpg'}})]
 };
-const doc={
+const doc=new EventTarget();Object.assign(doc,{
   title:'Example',baseURI:'https://example.test/root',activeElement:{isConnected:false},body:new Element('body'),
   querySelector:()=>null,
   querySelectorAll:selector=>pageFixtures[selector]||[],
@@ -126,7 +126,7 @@ const doc={
   },
   createDocumentFragment(){const fragment=new Element('fragment');fragment.fragment=true;return fragment;},
   execCommand(command){if(command==='copy'&&clipboardWorks){clipboardText=focused.value;return true;}return false;}
-};
+});
 doc.documentElement=new Element('html');
 doc.documentElement.appendChild=element=>{activeHost=element;element.parentNode=doc.documentElement;return element;};
 const browser=new EventTarget();

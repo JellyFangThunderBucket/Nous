@@ -28,8 +28,8 @@ const state=vm.createContext({preferences:{visibility:{inspectpage:true}},previe
  releaseMedia(){state.previewToken++;state.canvas.children=[];state.peekFrame=null;},
  readablePreview(){},updatePreviewAddress(){},previewUrl:()=>state.previewEntry.value,
  showMediaResolution(resource,token,status){state.mediaCall={resource,token,status};},
- $:s=>nodes[s]||(nodes[s]={})});
-vm.runInContext(source.slice(source.indexOf('function showPreview('),source.indexOf('function openExternal(')),state);
+ $:s=>nodes[s]||(nodes[s]=node('div'))});
+vm.runInContext(source.match(/function setPreviewDetails\(open\)\{[^{}]*\}/)[0]+'\n'+source.slice(source.indexOf('function showPreview('),source.indexOf('function openExternal(')),state);
 let checks=0;
 const foot=()=>nodes['#previewfoot'].textContent;
 function open(resource){state.resource=resource;vm.runInContext('showPreview(resource,null)',state);return state.canvas.children[0];}
