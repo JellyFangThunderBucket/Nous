@@ -39,19 +39,19 @@ class ArtifactTests(unittest.TestCase):
 
     def test_valid_ipa_is_not_modified(self):
         before = self.ipa.read_bytes()
-        self.assertEqual(release.validate_artifact(self.base, 'v2.6.5'), self.report)
+        self.assertEqual(release.validate_artifact(self.base, 'v2.6.6'), self.report)
         self.assertEqual(before, self.ipa.read_bytes())
 
     def test_checksum_failure(self):
         (self.base/'Nous.ipa.sha256').write_text('0'*64+'  Nous.ipa\n')
         with self.assertRaisesRegex(ValueError, 'checksum'):
-            release.validate_artifact(self.base, 'v2.6.5')
+            release.validate_artifact(self.base, 'v2.6.6')
 
     def test_metadata_failure(self):
         self.report['ipaBytes'] += 1
         (self.base/'Nous-build.json').write_text(json.dumps(self.report))
         with self.assertRaisesRegex(ValueError, 'metadata'):
-            release.validate_artifact(self.base, 'v2.6.5')
+            release.validate_artifact(self.base, 'v2.6.6')
 
     def test_version_mismatch(self):
         with self.assertRaisesRegex(ValueError, 'version differ'):
@@ -62,14 +62,14 @@ class ArtifactTests(unittest.TestCase):
             z.writestr('../escape', 'unsafe')
         self.update_digest()
         with self.assertRaisesRegex(ValueError, 'unsafe archive'):
-            release.validate_artifact(self.base, 'v2.6.5')
+            release.validate_artifact(self.base, 'v2.6.6')
 
     def test_signed_archive(self):
         with zipfile.ZipFile(self.ipa, 'a') as z:
             z.writestr('Payload/Nous.app/embedded.mobileprovision', 'fixture')
         self.update_digest()
         with self.assertRaisesRegex(ValueError, 'unsigned'):
-            release.validate_artifact(self.base, 'v2.6.5')
+            release.validate_artifact(self.base, 'v2.6.6')
 
     def test_duplicate_archive_entry(self):
         with warnings.catch_warnings():
@@ -78,13 +78,13 @@ class ArtifactTests(unittest.TestCase):
                 z.writestr('Payload/Nous.app/Nous', b'duplicate')
         self.update_digest()
         with self.assertRaisesRegex(ValueError, 'duplicate'):
-            release.validate_artifact(self.base, 'v2.6.5')
+            release.validate_artifact(self.base, 'v2.6.6')
 
     def test_native_report_mismatch(self):
         self.report['extensionBundleIdentifier'] = 'com.unrelated.extension'
         (self.base/'Nous-build.json').write_text(json.dumps(self.report))
         with self.assertRaisesRegex(ValueError, 'Native bundle'):
-            release.validate_artifact(self.base, 'v2.6.5')
+            release.validate_artifact(self.base, 'v2.6.6')
 
 
 class OriginTests(unittest.TestCase):

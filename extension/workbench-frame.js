@@ -13,12 +13,26 @@
   async function copyText(text){try{await navigator.clipboard.writeText(text);}catch{const box=document.createElement('textarea');box.value=text;box.setAttribute('aria-label','Copy text');document.body.append(box);box.focus();box.select();const ok=document.execCommand('copy');if(ok)box.remove();else{const close=document.createElement('button');close.textContent='Close copy field';close.onclick=()=>{box.remove();close.remove();};document.body.append(close);}}}
   const createNousMedia=()=>({describe:()=>null}),showPreview=entry=>relay('peek',{url:entry.value}),setWorkbenchView=()=>{},setContentView=()=>{},refreshContentHistory=()=>{},renderContent=()=>relay('capture',{id:contentSelection}),setElementsView=()=>{},setSettingsView=()=>{},setSourcesView=()=>{},closePreview=()=>{},endReveal=()=>{},render=()=>{},layout=()=>{},vh=()=>innerHeight,inspectionHistory=[];
   function view(value){if(!value)return;let warning=$('#wb-migration-warning');if(!warning){warning=document.createElement('p');warning.id='wb-migration-warning';warning.className='contentnote';$('#wb-storage-status').after(warning);}warning.textContent=value.migrationWarning||'';warning.hidden=!value.migrationWarning;frameView=value;preferences.interfaceMode=value.mode;preferences.theme=value.theme;const dock=$('.dock');dock.dataset.interface=value.mode;dock.dataset.theme=value.theme;dock.dataset.accent=value.accent||'mint';dock.dataset.density=value.density||'compact';if(Number.isFinite(value.textSize))dock.style.setProperty('--resource-size',value.textSize+'px');dock.style.colorScheme=['light','pixel'].includes(value.theme)?'light':'dark';pixelTheme?.refresh();workbenchController?.setMode(value.mode);focusEditor?.refresh();focusEditor?.remoteViewport(value.focusViewport);}
+  /* A fragment is only a refresh hint. Always read through the authenticated
+     extension RPC with the original identity, never values from the hint. */
+  let viewEpoch=0,viewFrame=0,viewBusy=false,viewPending=false;
+  function refreshView(){
+    if(controller.signal.aborted)return;viewEpoch++;viewPending=true;if(viewFrame||viewBusy)return;
+    viewFrame=requestAnimationFrame(async()=>{viewFrame=0;if(controller.signal.aborted)return;viewPending=false;viewBusy=true;const epoch=viewEpoch;
+      try{const next=await relay('context');if(!controller.signal.aborted&&epoch===viewEpoch)view(next);}catch{}
+      finally{viewBusy=false;if(viewPending&&!controller.signal.aborted)refreshView();}
+    });
+  }
+  on(window,'hashchange',refreshView);on(window,'focus',refreshView);
+  on(document,'visibilitychange',()=>{if(!document.hidden)refreshView();});
+  on(window,'resize',()=>{if(focusEditor?.active())refreshView();},{passive:true});
+  const systemAppearance=window.matchMedia?.('(prefers-color-scheme: dark)');if(systemAppearance?.addEventListener)on(systemAppearance,'change',refreshView);
   /* NOUS_FRAME_CONTROLLER */
   pixelTheme=createNousPixelTheme(window,$('.dock'));view(frameView);initializePressFeedback();workbenchController=createWorkbenchController({openCapture:id=>relay('capture',{id})});
   const embedded=window.top!==window;let focusRequest=0;
   focusEditor=createNousFocusEditor({window,root,dock:$('.dock'),externalViewport:embedded,enabled:()=>frameView.focusEditor??nousFocusEditorDefault(window),change(active){const request=++focusRequest;if(!active)workbenchController.resumeFocus();if(embedded)relay('focus',{active}).then(geometry=>{if(request===focusRequest&&active&&focusEditor.active())focusEditor.remoteViewport(geometry);}).catch(()=>{});}});
   const total=$('#total'),counts=new MutationObserver(()=>relay('count',{count:parseInt(total.textContent)||0}).catch(()=>{}));counts.observe(total,{childList:true,characterData:true,subtree:true});
-  function receive(message,sender){if(sender?.id!==api.runtime.id||message?.channel!=='nous-private-workbench-view'||message.session!==identity.session)return false;if(message.event==='pause'||message.event==='closed')workbenchController.stop('Source inspection paused; saved rules remain available.');view(message.view);return false;}
+  function receive(message,sender){if(sender?.id!==api.runtime.id||message?.channel!=='nous-private-workbench-view'||message.session!==identity.session)return false;viewEpoch++;if(message.event==='pause'||message.event==='closed')workbenchController.stop('Source inspection paused; saved rules remain available.');view(message.view);return false;}
   on(document,'keydown',event=>{if(event.key==='Escape'&&!event.isComposing){event.preventDefault();relay('escape').catch(()=>{});}});
-  api.runtime.onMessage.addListener(receive);view(await relay('context'));addEventListener('pagehide',()=>{focusEditor.destroy();pixelTheme.destroy();counts.disconnect();api.runtime.onMessage.removeListener(receive);workbenchController.destroy();workbenchLibrary.destroy();platformContext.destroy();baseCore.destroy();controller.abort();for(const timer of timers)clearTimeout(timer);for(const url of downloads)URL.revokeObjectURL(url);},{once:true});
+  api.runtime.onMessage.addListener(receive);view(await relay('context'));addEventListener('pagehide',()=>{viewEpoch++;if(viewFrame)cancelAnimationFrame(viewFrame);focusEditor.destroy();pixelTheme.destroy();counts.disconnect();api.runtime.onMessage.removeListener(receive);workbenchController.destroy();workbenchLibrary.destroy();platformContext.destroy();baseCore.destroy();controller.abort();for(const timer of timers)clearTimeout(timer);for(const url of downloads)URL.revokeObjectURL(url);},{once:true});
 })().catch(error=>{const note=document.createElement('p');note.textContent=error.message;document.body.replaceChildren(note);});

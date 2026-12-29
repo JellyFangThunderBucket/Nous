@@ -38,6 +38,7 @@ jobs:
           node tests/content.cjs
           node tests/workbench.cjs
           node tests/global-library.cjs
+          node tests/private-workbench-view.cjs
           node tests/insights.cjs
           node tests/interface-modes.cjs
           node tests/ios-safari.cjs
@@ -58,7 +59,7 @@ jobs:
           node tests/android-adapter-browser.cjs
           node tests/private-workbench-browser.cjs
           NOUS_FOCUS_EDITOR=1 node tests/private-workbench-browser.cjs
-          NOUS_THEME=pixel NOUS_FOCUS_EDITOR=1 node tests/private-workbench-browser.cjs
+          NOUS_THEME=pixel NOUS_VIEW_RECOVERY=1 NOUS_FOCUS_EDITOR=1 node tests/private-workbench-browser.cjs
           node tests/pixel-theme-browser.cjs
           NOUS_BROWSER=firefox node tests/pixel-theme-browser.cjs
           NOUS_BROWSER=webkit node tests/pixel-theme-browser.cjs

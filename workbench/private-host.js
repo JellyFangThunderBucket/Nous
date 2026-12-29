@@ -2,9 +2,13 @@
 function createPrivateWorkbenchController(){
   const api=platformContext.api,session=Array.from(crypto.getRandomValues(new Uint32Array(4)),value=>value.toString(16).padStart(8,'0')).join(''),panel=$('#wb-panel'),frame=document.createElement('iframe'),message=document.createElement('p'),open=document.createElement('button');
   frame.title='Nous private Extract';frame.style.cssText='width:100%;height:100%;min-height:260px;border:0;flex:1';frame.allow='clipboard-write';message.className='contentnote';message.textContent='Loading private extension library…';open.className='actionpill';open.hidden=true;open.textContent='Open private Extract';open.title='Use an extension page if this website blocks embedded extension frames.';panel.replaceChildren(message,open,frame);
-  const sources=createNousWorkbenchSources({window,spec:nousWorkbenchDefinitions(),core:()=>contentCore(),getContext:contentContext,resources:()=>records});let url='',gone=false,ready=false,pendingCapture=null;
-  const view=()=>({url:contentContext().url,theme:$('.dock').dataset.theme||'light',accent:preferences.accent,textSize:preferences.textSize,mode:preferences.interfaceMode,density:preferences.density,focusEditor:preferences.focusEditor,focusViewport:focusEditor?.external()?focusEditor.geometry():null,migrationWarning:workbenchLibrary?.state().error||''});
-  function notify(event='view'){if(gone)return;api.runtime.sendMessage({channel:'nous-private-workbench-view',session,event,view:view()}).catch(()=>{});}
+  const sources=createNousWorkbenchSources({window,spec:nousWorkbenchDefinitions(),core:()=>contentCore(),getContext:contentContext,resources:()=>records});let url='',frameIdentity=null,lastAppearance='',appearanceRevision=0,gone=false,ready=false,pendingCapture=null;
+  const view=()=>({url:contentContext().url,theme:preferences.theme==='system'?(colorQuery?.matches?'dark':'light'):preferences.theme,accent:preferences.accent,textSize:preferences.textSize,mode:preferences.interfaceMode,density:preferences.density,focusEditor:preferences.focusEditor,focusViewport:focusEditor?.external()?focusEditor.geometry():null,migrationWarning:workbenchLibrary?.state().error||''});
+  function notify(event='view'){
+    if(gone)return;const current=view();api.runtime.sendMessage({channel:'nous-private-workbench-view',session,event,view:current}).catch(()=>{});
+    const appearance=JSON.stringify([current.url,current.theme,current.mode,current.accent,current.textSize,current.density,current.focusEditor]);
+    if(ready&&frameIdentity&&appearance!==lastAppearance){lastAppearance=appearance;const address=url.split('#')[0]+'#'+encodeURIComponent(JSON.stringify({...frameIdentity,viewRevision:++appearanceRevision}));try{frame.contentWindow.location.replace(address);}catch{}}
+  }
   const unsubscribeLibrary=workbenchLibrary.subscribe(()=>notify()),viewObserver=new MutationObserver(()=>notify());viewObserver.observe($('.dock'),{attributes:true,attributeFilter:['data-theme','data-accent','data-density']});
   const state={selection:null,sources,view:null,setMode:()=>notify(),render:()=>notify(),updateFocusViewport:()=>notify(),stop:()=>notify('pause'),destroy(){gone=true;viewObserver.disconnect();unsubscribeLibrary();pendingCapture?.abort();api.runtime.onMessage.removeListener(receive);api.runtime.sendMessage({channel:'nous-private-workbench-view',session,event:'closed'}).catch(()=>{});frame.remove();}};
   async function handle(action,payload={}){
@@ -21,7 +25,7 @@ function createPrivateWorkbenchController(){
   }
   function receive(request,sender,respond){if(sender?.id!==api.runtime.id||request?.channel!=='nous-private-workbench-host'||request.session!==session||gone)return false;handle(request.action,request.payload).then(value=>respond({ok:true,value}),reason=>respond({ok:false,error:reason.message}));return true;}
   api.runtime.onMessage.addListener(receive);
-  api.runtime.sendMessage({channel:'nous-rule-library-v1',op:'identity'}).then(reply=>{if(!reply?.ok||gone)return;const {tabId,frameId}=reply.value;url=api.runtime.getURL('workbench.html')+'#'+encodeURIComponent(JSON.stringify({session,tabId,frameId}));frame.src=url;message.textContent='Private extension frame · if blocked by this page, use Open private Extract.';});
+  api.runtime.sendMessage({channel:'nous-rule-library-v1',op:'identity'}).then(reply=>{if(!reply?.ok||gone)return;const {tabId,frameId}=reply.value;frameIdentity={session,tabId,frameId};url=api.runtime.getURL('workbench.html')+'?v='+encodeURIComponent(api.runtime.getManifest?.().version||'2.6.6')+'#'+encodeURIComponent(JSON.stringify(frameIdentity));frame.src=url;message.textContent='Private extension frame · if blocked by this page, use Open private Extract.';});
   later(()=>{if(!gone&&!ready){message.textContent='This page may block private extension frames. Open Extract in an extension page.';message.hidden=false;open.hidden=false;}},5000);
   on(open,'click',event=>{if(event.isTrusted&&url)api.runtime.sendMessage({channel:'nous-rule-library-v1',op:'open-workbench',url}).catch(()=>{});});
   return state;
