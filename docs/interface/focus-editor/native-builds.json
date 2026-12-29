@@ -1,0 +1,30 @@
+{
+  "run": 52402086957,
+  "commit": "97399d8fb910c74e3137d35106c0379e24450bf6",
+  "conclusion": "success",
+  "sourceSHA256": "a7987c4dcd18502ee029869da690a6f6171b5c1e981c628d947672e3be373762",
+  "verifiedThrough": "GitHub Actions native build/package logs; binary artifact redirect unavailable locally",
+  "artifacts": [
+    {
+      "file": "Nous.ipa",
+      "artifactId": 18095530879,
+      "bytes": 376101,
+      "sha256": "be3079bb6f87222fb04868d4cc05f1d2579bde6e7a306b79de0fd973b6fdc877",
+      "signing": "Unsigned; app and embedded Safari extension require signing"
+    },
+    {
+      "file": "Nous-Android-unsigned.apk",
+      "artifactId": 18093348551,
+      "bytes": 218771,
+      "sha256": "90640eaf3caf16660fc8ef7f3f5d63e56043129387f91015bee610f8afea16ba",
+      "signing": "Unsigned release"
+    },
+    {
+      "file": "Nous-Android-debug.apk",
+      "artifactId": 18093348551,
+      "bytes": 266292,
+      "sha256": "29526b3f339882a5aa50d143a67d90a0e023ac9de1bc68ae82c7a7a17778374f",
+      "signing": "Development key"
+    }
+  ]
+}
