@@ -1,3 +1,9 @@
+## 2.6.6 — Pixel refinement (unreleased)
+
+- Apply Pixel and interface mode updates consistently inside the protected Extract document. Recover missed view notifications through authenticated, coalesced context refreshes without rebuilding fields or exposing rule data. Version/fingerprint bundled private-view assets.
+- Give Pixel sage/forest navigation and actions, pale green alternate rows, butter utilities and muted rose exports while retaining cream/plum, restrained lavender, readable technical text and semantic statuses. Other themes retain their existing rules.
+- Add missed-notification, strict private-URL, cache-fingerprint and real extension draft-preservation regressions. Document the theme palette, usage boundaries and a reusable handoff prompt; regenerate shared distributions. Physical Safari review remains separate from desktop engine tests.
+
 ## 2.6.5 — Focus Editor (unreleased)
 
 - Fix Safari touch completion on pointer release, retain keyboard Cancel semantics and consume delayed clicks so Done/Cancel cannot tap through the restored inspector.

@@ -1,5 +1,7 @@
 # Pixel theme and quick actions
 
+**Current refinement:** [2.6.6 palette, protected Extract fix and review build](PIXEL_REFINEMENT.md). [Reusable theme specification](PIXEL_THEME_SPEC.md). The measurements and screenshots below preserve the original 2.6.5 implementation.
+
 Choose **Settings → Theme → Pixel**. It uses Thalamark's cream/purple palette, Pixelify Sans for interface labels, the same small dusk artwork, square/stepped frames, raised input edges and native selects. Source text, extracted values and technical editors keep their existing readable typefaces. The default theme and existing Light, Dark, Dracula and Device choices remain available. The existing per-website preference stores the theme; no storage schema changes.
 
 **Settings → Quick actions → Open** opens a grouped, searchable action palette. While the main Nous interface has focus, **⌘K / Ctrl+K** opens or closes it. Arrow keys move, Enter selects and Escape closes. The palette calls existing resource tabs, Content, Extract, Elements, Sources, Notes, rescan, copy/export and theme handlers. It respects Developer mode and hidden-control preferences, and rechecks availability before execution. It cannot run imported scripts or user-defined commands. Website input shortcuts are not intercepted.
