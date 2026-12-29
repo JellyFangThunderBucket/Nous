@@ -47,6 +47,8 @@ Resource discovery covers links, images, video and audio references, font files,
 
 On mobile, [Focus Editor](docs/interface/FOCUS_EDITOR.md) expands a Nous text field above the keyboard with Done and Cancel. It can be disabled in Settings; desktop editing stays inline by default.
 
+[Pixel](docs/interface/PIXEL.md) is an optional theme in Settings, with locally bundled typography/art and raised controls. Settings → Quick actions opens a searchable list of existing Nous actions; ⌘K or Ctrl+K opens it while the main inspector has keyboard focus.
+
 Content exports support JSON, plain text, Markdown, CSV and TSV. Extract also supports HTML. Captures, Notes and preferences are stored locally per website; extension rules and pipelines use private browser-wide storage; collection files can be exported and imported between sites. Browser permissions and page access restrictions apply.
 
 Available as a [bookmarklet](Nous_Bookmarklet.txt), [HTML preview](Nous_Preview.html), [Chrome extension](chrome-extension/README.md) [iOS Safari extension](ios-safari/README.md), [Firefox extension](firefox-extension/README.md), [Android app](android/README.md) and [universal bookmarklet](platforms/README.md). The [Android debug APK](android/README.md) ([SHA-256](downloads/Nous-Android-debug.apk.sha256)) uses a temporary signing key. Export collections before uninstalling to update. The iOS IPA requires signing both the app and its embedded extension before installation. 

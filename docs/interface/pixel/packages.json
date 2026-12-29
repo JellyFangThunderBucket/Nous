@@ -1,0 +1,56 @@
+{
+  "baselineCommit": "698297c",
+  "baselineMethod": "Clean archive of main rebuilt through the existing packaging scripts before measuring; source hash verified.",
+  "baselineSourceSHA256": "cc2f8affdf697e38bd51d25d73d8f1d9a5137a51a51a3394e28da93ea42cf724",
+  "sourceSHA256": "63f007e3cecc09d02f72d4366727cc3e7447dea4dce8c563dfad435c1980eeff",
+  "assets": [
+    {
+      "path": "Nous_Source.js",
+      "beforeBytes": 637679,
+      "bytes": 677290,
+      "difference": 39611,
+      "percent": 6.21,
+      "sha256": "63f007e3cecc09d02f72d4366727cc3e7447dea4dce8c563dfad435c1980eeff"
+    },
+    {
+      "path": "Nous_Bookmarklet.txt",
+      "beforeBytes": 618690,
+      "bytes": 657947,
+      "difference": 39257,
+      "percent": 6.35,
+      "sha256": "725b3fb0db17f9d4484499680a371cf40f94ff53b565dd1b4b708b1709591b4a"
+    },
+    {
+      "path": "Nous_Universal_Bookmarklet.txt",
+      "beforeBytes": 875821,
+      "bytes": 925880,
+      "difference": 50059,
+      "percent": 5.72,
+      "sha256": "ac528f3dd4280409881dfe116f0317c3c99d8b80305fa542568830fa5ea8f0b9"
+    },
+    {
+      "path": "Nous_Preview.html",
+      "beforeBytes": 2151477,
+      "bytes": 2280739,
+      "difference": 129262,
+      "percent": 6.01,
+      "sha256": "dd0002fe1c9b407eeb22d8710d94c57fd46315e1788d5d5238de3ce967545ca3"
+    },
+    {
+      "path": "chrome-extension/Nous-Chrome.zip",
+      "beforeBytes": 292780,
+      "bytes": 328923,
+      "difference": 36143,
+      "percent": 12.34,
+      "sha256": "2bad657942f633a30ec1149436b4813fef4cfec9d95d8896519ed169097a2a75"
+    },
+    {
+      "path": "firefox-extension/Nous-Firefox-unsigned.xpi",
+      "beforeBytes": 293230,
+      "bytes": 329373,
+      "difference": 36143,
+      "percent": 12.33,
+      "sha256": "403789f9693791f1372f9f60ebdb7851d4ab61909d9f6b12867925b591db4b12"
+    }
+  ]
+}

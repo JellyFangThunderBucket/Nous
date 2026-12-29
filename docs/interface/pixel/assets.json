@@ -1,0 +1,14 @@
+[
+  {
+    "path": "themes/pixel/pixelify-sans.woff2",
+    "bytes": 8216,
+    "sha256": "9ee47c039a991caea6072eecfe03cf36debf4f70bb2566bd602b9eada1ab1112",
+    "source": "https://github.com/JellyFangThunderBucket/Thalamark/tree/main/ThalamarkExtension/Resources/pixel"
+  },
+  {
+    "path": "themes/pixel/dusk.png",
+    "bytes": 1249,
+    "sha256": "063e41d47239aba8cec6f8afc0a198d15f55f5e538c37ed525c8d2aaea9b4489",
+    "source": "https://github.com/JellyFangThunderBucket/Thalamark/tree/main/ThalamarkExtension/Resources/pixel"
+  }
+]
