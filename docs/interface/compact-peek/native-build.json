@@ -1,0 +1,21 @@
+{
+  "run": 52415943675,
+  "commit": "c8137aef176d3277c80fdfaa0510b2a15e3e74d7",
+  "sourceSHA256": "cc2f8affdf697e38bd51d25d73d8f1d9a5137a51a51a3394e28da93ea42cf724",
+  "iosJob": 162139423936,
+  "nativeBuild": "success",
+  "artifactId": 18101121702,
+  "file": "Nous.ipa",
+  "bytes": 376852,
+  "beforeBytes": 376101,
+  "sha256": "119729ccfabfec712a180d8c41a5d29c504fa9563a1051eec073f123dcc72cd4",
+  "signing": "Unsigned: app and embedded Safari extension require signing",
+  "verification": "CI archive/package validation and matching bundled source hash. Native artifact redirect unavailable locally. Physical iPhone check pending.",
+  "workflowConclusion": "success",
+  "browserJob": 162139424320,
+  "compactChecks": {
+    "chromium": 37,
+    "webkit": 37
+  },
+  "installedExtensionAcceptance": 15
+}
