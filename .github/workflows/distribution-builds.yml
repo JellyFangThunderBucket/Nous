@@ -65,6 +65,8 @@ jobs:
           NOUS_ENTRY=ios node tests/focus-editor-browser.cjs
           NOUS_BROWSER=firefox node tests/focus-editor-browser.cjs
           NOUS_BROWSER=webkit node tests/focus-editor-browser.cjs
+          node tests/ios-safari-compact-peek-browser.cjs
+          NOUS_BROWSER=webkit node tests/ios-safari-compact-peek-browser.cjs
           NOUS_LIBRARY_BUNDLED_BROWSER=1 NOUS_REQUIRE_EXTENSION_TEST=1 node tests/global-library-extension.cjs
           NOUS_BROWSER=firefox node tests/distributions-browser.cjs
           NOUS_BROWSER=webkit node tests/distributions-browser.cjs

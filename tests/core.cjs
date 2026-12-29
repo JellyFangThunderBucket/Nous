@@ -108,9 +108,9 @@ const previewContext=vm.createContext({
  preferences:{visibility:{inspectpage:true}},previewActive:false,previewReturnHeight:600,mainHeight:600,previewEntry:null,previewToken:0,closed:false,returnFocus:null,
  vh:()=>844,releaseMedia(){previewContext.previewToken++;previewContext.canvas.children=[];},
  canvas:makeNode('canvas'),document:{createElement:makeNode},icon:()=>'',layout(){},updateSelected(){},
- $:s=>nodes[s]||(nodes[s]={})
+ $:s=>nodes[s]||(nodes[s]=makeNode('div'))
 });
-vm.runInContext(statusSource,previewContext);
+vm.runInContext(source.match(/  function setPreviewDetails\(open\)\{[^\n]+/)[0]+'\n'+statusSource,previewContext);
 function preview(type,value,url=true){
  previewContext.entry={type,value,url,label:'Fixture'};
  vm.runInContext('showPreview(entry,null)',previewContext);
@@ -120,6 +120,7 @@ assert.equal(preview('Images','https://test.example/photo.jpg').children[0].tagN
 assert.equal(preview('Video','https://test.example/movie.mp4').tagName,'video');
 assert.equal(preview('Audio','https://test.example/audio.wav').children[0].tagName,'audio');
 const frame=preview('Links','https://test.example/story');
+assert.equal(nodes['#previewdetails'].hidden,true);assert.equal(nodes['#previewinfo'].attrs['aria-expanded'],'false');
 assert.equal(frame.tagName,'iframe');
 assert.equal(frame.attrs.sandbox,'allow-scripts allow-forms allow-same-origin');
 assert.equal(preview('Metadata','<script>alert(1)</script>',false).textContent,'<script>alert(1)</script>');

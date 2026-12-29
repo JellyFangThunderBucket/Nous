@@ -1,5 +1,6 @@
 ## 2.6.5 — Focus Editor (unreleased)
 
+- Refine the Safari Peek header into a single compact URL/action strip. Keep Copy, Open, Inspect, Close and resizing; make full source and attribution details available through the eye button. No engine, permission or saved-data changes.
 - Add one shared, in-place editor for Nous text controls, enabled automatically on mobile/touch-first devices with an optional Settings override. Preserve desktop inline editing.
 - Use actual Visual Viewport geometry, safe-area padding, native control attributes/events, composition-aware completion and Done/Cancel/native-dismissal handling. Retain panels, selections, scroll and original fields while editing.
 - Coordinate the protected Extract iframe through private editing-state/viewport messages without exposing rule text or keyboard events to the inspected page. Rebuild shared distributions and add focused mobile/browser regressions. Physical Safari keyboard verification remains separate from emulation.
