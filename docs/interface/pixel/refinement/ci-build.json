@@ -1,0 +1,28 @@
+{
+  "runId": 52543442311,
+  "commit": "c3b8b9bcaaca80c6a03a0af47e186da882a62eb5",
+  "jobId": 162566943089,
+  "artifactId": 18153119949,
+  "artifactUrl": "https://github.com/JellyFangThunderBucket/Nous/actions/runs/52543442311/artifacts/18153119949",
+  "verifiedVia": "Successful native build/package verification logs and GitHub artifact metadata; binary redirect unavailable locally",
+  "appBundleIdentifier": "com.jellyfangthunderbucket.nous",
+  "extensionBundleIdentifier": "com.jellyfangthunderbucket.nous.SafariExtension",
+  "extensionPoint": "com.apple.Safari.web-extension",
+  "minimumIOS": "15.4",
+  "version": "2.6.6",
+  "build": "1",
+  "architectures": {
+    "Nous.app": "arm64",
+    "NousSafariExtension.appex": "arm64"
+  },
+  "sourceSHA256": "e7ca0af6ee78765a3767b5ae75fd328ebbd3607e12ce37a4e86f5a7c22fba8ea",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "requiresSigning": true,
+  "provisioned": false,
+  "ipaBytes": 414373,
+  "ipaSHA256": "a32d521a72826031728e8c9d86c70be26537207988d4f34bae17f7c11e71950a"
+}

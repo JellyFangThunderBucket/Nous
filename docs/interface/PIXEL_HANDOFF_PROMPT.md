@@ -1,5 +1,7 @@
 # Paste into the next theme chat
 
+Reference: [Nous PR #42](https://github.com/JellyFangThunderBucket/Nous/pull/42), branch `codex/pixel-extract-palette`. Check whether it has merged before choosing a base. For another project, reuse the palette and presentation rules while adapting its existing components; do not import Nous's engines or privacy transport.
+
 Continue the Nous Pixel theme established in v2.6.6. Inspect the current implementation before editing; preserve the architecture, features, saved data, other themes and compact mobile layout. Use `docs/interface/PIXEL_THEME_SPEC.md` as the implementation spec and `PIXEL_REFINEMENT.md` for tested scope/limitations.
 
 The visual direction is retro developer tooling: warm cream `#fff8f0` reading/input surfaces, dark plum `#392f5a` text/frame edges, forest `#285c45` primary actions, green `#2f6b4f` selection/focus, green ink `#234f3b`, sage `#dce8d8` navigation/toolbars and pale green `#edf3e8` alternate rows. Lavender `#e9e1ef` is limited to brand chrome and technical section headings; butter `#f8edc6` marks refresh/utilities and group headings; muted rose `#f4e0dc` marks result exports. Use colors by function, not a random rainbow. Preserve distinct red error, amber warning, green success and neutral information styles.
