@@ -1,3 +1,9 @@
+## Unreleased — release reliability
+
+- Publish Safari, browser and Android downloads independently after their own validation and shared release-safety checks. Add per-platform readiness and read-only existing-build/public-download audits; preserve exact-tag provenance, checksums and existing release bytes.
+- Fix the Android smoke harness retaining a destroyed Activity after emulator display reconfiguration. Use lifecycle-aware setup, a recreation-safe loopback fixture and two forced Activity recreation checks while retaining real toolbar/worker/extraction/capture assertions and existing timeouts.
+- Detach the Android WebView before destruction. Keep the published v2.6.6 tag/assets, Safari engine, application permissions and signing requirements unchanged.
+
 ## 2.6.6 — Pixel refinement (unreleased)
 
 - Apply Pixel and interface mode updates consistently inside the protected Extract document. Recover missed view notifications through authenticated, coalesced context refreshes without rebuilding fields or exposing rule data. Version/fingerprint bundled private-view assets.

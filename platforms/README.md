@@ -16,7 +16,7 @@ The universal transport percent-encodes Unicode, reserved characters and whitesp
 
 ## Automation and release assets
 
-The existing iOS workflow calls `distribution-builds.yml` for browser packages and Android builds. A version tag waits for all distributions before the existing release publisher attaches actual files (IPA, XPI, APK, Chrome ZIP, bookmarklets), individual SHA-256 sidecars and build reports. Published mismatching assets are never overwritten. Manual publication of an older successful iOS run remains IPA-only. No new release is published simply by opening this feature branch.
+The iOS workflow calls `distribution-builds.yml` separately for browser packages and Android. Version tags publish Safari, browser and Android assets independently after each platform's own validation; Android failures do not suppress a verified IPA and cannot publish APKs. Shared release-safety regressions also gate every publisher. The Actions **Platform readiness** table reports which platforms passed and published. Existing assets are compared before any upload, different bytes are never overwritten, and downloads/checksum sidecars are verified after upload. An optional `release_run_id` reuses only eligible main/tag artifacts; **verify_only** performs a read-only audit first. See [release reliability](../docs/releases/RELIABILITY.md).
 
 Optional unlisted Mozilla signing on version tags uses `AMO_JWT_ISSUER` / `AMO_JWT_SECRET`. Signing/review can fail or remain pending; without credentials the unsigned XPI is explicitly named. Optional stable Android signing is documented separately. The unsigned IPA still requires signing **both** the app and embedded Safari extension; its existing workflow is preserved.
 

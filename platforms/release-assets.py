@@ -91,7 +91,7 @@ def checked(*arguments):
 
 
 def state(tag):
-    result = run('release', 'view', tag, '--repo', os.environ['GH_REPO'], '--json', 'tagName,isDraft,assets,databaseId')
+    result = run('release', 'view', tag, '--repo', os.environ['GH_REPO'], '--json', 'tagName,isDraft,assets,apiUrl')
     if result.returncode == 0:
         value = json.loads(result.stdout)
         if value['tagName'] != tag:
@@ -153,7 +153,10 @@ def publish(tag, files, notes):
     if metadata['isDraft']:
         # GitHub chooses the latest stable semantic version atomically, even if
         # another version finishes concurrently. Never overwrite release notes.
-        checked('api', '--method', 'PATCH', 'repos/'+os.environ['GH_REPO']+'/releases/'+str(metadata['databaseId']), '-F', 'draft=false', '-f', 'make_latest=legacy')
+        prefix = 'https://api.github.com/repos/'+os.environ['GH_REPO']+'/releases/'
+        if not metadata.get('apiUrl', '').startswith(prefix) or not metadata['apiUrl'][len(prefix):].isdigit():
+            raise ValueError('Unexpected release API identity')
+        checked('api', '--method', 'PATCH', 'repos/'+os.environ['GH_REPO']+'/releases/'+metadata['apiUrl'][len(prefix):], '-F', 'draft=false', '-f', 'make_latest=legacy')
     verify_downloads(tag, files, direct=True)
 
 

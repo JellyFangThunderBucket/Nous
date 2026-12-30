@@ -38,8 +38,9 @@ if args[0]=='api':
  if '/contents/' in path:done(json.dumps({'content':base64.b64encode(json.dumps(data['source']).encode()).decode()}))
  done('Unexpected API '+path,1)
 if args[:2]==['release','view']:
+ if set(option('--json').split(','))-{'tagName','isDraft','assets','apiUrl'}:done('Unknown gh release JSON field',1)
  if not data['exists']:done('release not found',1)
- done(json.dumps({'tagName':'v2.6.6','databaseId':100,'isDraft':data['draft'],'assets':[{'name':name} for name in data['assets']]}))
+ done(json.dumps({'tagName':'v2.6.6','apiUrl':'https://api.github.com/repos/JellyFangThunderBucket/Nous/releases/100','isDraft':data['draft'],'assets':[{'name':name} for name in data['assets']]}))
 if args[:2]==['release','create']:
  if data.get('race_create'):
   data['exists']=True;done('release already exists',1)
