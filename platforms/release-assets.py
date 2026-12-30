@@ -91,7 +91,7 @@ def checked(*arguments):
 
 
 def state(tag):
-    result = run('release', 'view', tag, '--repo', os.environ['GH_REPO'], '--json', 'tagName,isDraft,assets')
+    result = run('release', 'view', tag, '--repo', os.environ['GH_REPO'], '--json', 'tagName,isDraft,assets,databaseId')
     if result.returncode == 0:
         value = json.loads(result.stdout)
         if value['tagName'] != tag:
@@ -151,8 +151,9 @@ def publish(tag, files, notes):
         with tempfile.TemporaryDirectory(prefix='nous-release-uploaded-') as temporary:
             downloaded(tag, file, temporary)
     if metadata['isDraft']:
-        # Do not overwrite notes or force an old rerun to become the latest release.
-        checked('release', 'edit', tag, '--repo', os.environ['GH_REPO'], '--draft=false')
+        # GitHub chooses the latest stable semantic version atomically, even if
+        # another version finishes concurrently. Never overwrite release notes.
+        checked('api', '--method', 'PATCH', 'repos/'+os.environ['GH_REPO']+'/releases/'+str(metadata['databaseId']), '-F', 'draft=false', '-f', 'make_latest=legacy')
     verify_downloads(tag, files, direct=True)
 
 

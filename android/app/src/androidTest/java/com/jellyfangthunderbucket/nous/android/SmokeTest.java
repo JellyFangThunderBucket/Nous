@@ -79,6 +79,15 @@ public final class SmokeTest extends Instrumentation {
         }catch(ActivityChanged changed){event("setup-rebind",current.get());}}
         throw new Exception("Activity kept changing during inspector setup");
     }
+    private void developer()throws Exception{
+        long deadline=SystemClock.elapsedRealtime()+45000;
+        while(SystemClock.elapsedRealtime()<deadline){try{
+            inspector();
+            js("if(!q('#developer-mode').checked)q('#developer-mode').click();if(q('#wb-panel').hidden)q('#workbenchtab').click();q('#wb-source').value='pasted';q('#wb-source').dispatchEvent(new Event('change',{bubbles:true}));");
+            waitFor("q('#developer-mode').checked&&!q('#wb-panel').hidden&&!q('#wb-input').hidden");return;
+        }catch(ActivityChanged changed){event("developer-setup-rebind",current.get());}}
+        throw new Exception("Activity kept changing during Developer setup");
+    }
     private MainActivity recreate()throws Exception{
         MainActivity old=live();runOnMainSync(old::recreate);
         MainActivity replacement=window("Android fixture");
@@ -95,10 +104,9 @@ public final class SmokeTest extends Instrumentation {
     @Override public void onStart(){Bundle result=new Bundle();int outcome=Activity.RESULT_CANCELED;try{
         server=new FixtureServer();Intent intent=new Intent(getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);startActivitySync(intent);waitForIdleSync();paint(window("Nous"));
         phase="fixture";MainActivity initial=live();runOnMainSync(()->initial.web.loadUrl(server.url()));paint(window("Android fixture"));inspector();
-        phase="recreate before Developer mode";recreate();inspector();
-        System.out.println("NOUS_ANDROID_LIFECYCLE_PASS: destroyed non-finishing original; live replacement; stale evaluation rejected; generation="+generation.get());
+        phase="recreate before Developer mode";recreate();developer();
         phase="Developer and worker";
-        js("if(!q('#developer-mode').checked)q('#developer-mode').click();q('#workbenchtab').click();q('#wb-source').value='pasted';q('#wb-source').dispatchEvent(new Event('change',{bubbles:true}));q('#wb-input').value='Repository: https://github.com/JellyFangThunderBucket\\nAPI: https://api.github.com\\nWebsite: https://chatgpt.com';q('#wb-input').dispatchEvent(new Event('input'));q('#wb-run').click();");
+        js("q('#wb-input').value='Repository: https://github.com/JellyFangThunderBucket\\nAPI: https://api.github.com\\nWebsite: https://chatgpt.com';q('#wb-input').dispatchEvent(new Event('input'));q('#wb-run').click();");
         waitFor("q('#wb-results').querySelectorAll('.wb-row').length===3");
         if(!"true".equals(js("q('#developer-mode').checked&&!!q('#elementstab')&&!!q('#sourcestab')")))throw new Exception("Developer Elements unavailable");
         phase="capture";js("q('#contenttab').click()");waitFor("!q('#content-capture').disabled");js("q('#content-capture').click()");waitFor("q('#content-history').querySelectorAll('option[value^=capture-]').length===1");
@@ -106,7 +114,7 @@ public final class SmokeTest extends Instrumentation {
         phase="capture persistence across Activity recreation";recreate();inspector();js("q('#contenttab').click()");waitFor("q('#content-history').querySelectorAll('option[value^=capture-]').length===1");
         android.graphics.Bitmap image=getUiAutomation().takeScreenshot();File folder=new File(getTargetContext().getExternalFilesDir(null),"validation");folder.mkdirs();
         if(image!=null){try(FileOutputStream file=new FileOutputStream(new File(folder,"android-nous.png"))){image.compress(android.graphics.Bitmap.CompressFormat.PNG,100,file);}image.recycle();}
-        result.putString("stream","NOUS_ANDROID_SMOKE_PASS: native toolbar; real WebView; Developer mode; worker URL extraction (3 results); capture persistence; close/relaunch; two Activity recreations; WebView "+WebView.getCurrentWebViewPackage().versionName+"\n"+diagnostics()+"\n");outcome=Activity.RESULT_OK;
+        result.putString("stream","NOUS_ANDROID_LIFECYCLE_PASS: original destroyed without finishing; live replacement and stale evaluation guard; two recreations\nNOUS_ANDROID_SMOKE_PASS: native toolbar; real WebView; Developer mode; worker URL extraction (3 results); capture persistence; close/relaunch; two Activity recreations; WebView "+WebView.getCurrentWebViewPackage().versionName+"\n"+diagnostics()+"\n");outcome=Activity.RESULT_OK;
     }catch(Throwable error){result.putString("stream","NOUS_ANDROID_SMOKE_FAIL: "+error+"; "+diagnostics()+"\n");}
     finally{if(server!=null)try{server.close();}catch(IOException ignored){}finish(outcome,result);}}
     private static final class FixtureServer implements AutoCloseable {

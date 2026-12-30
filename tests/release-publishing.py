@@ -26,6 +26,8 @@ def done(value='', code=0):
 def option(name):return args[args.index(name)+1]
 if tool=='curl':
  name=args[-1].split('/')[-1];body=base64.b64decode(data['assets'][name]);pathlib.Path(option('--output')).write_bytes(body+(b'corrupt' if data.get('corrupt_direct') else b''));done()
+if args[:3]==['api','--method','PATCH']:
+ data['draft']=False;done()
 if args[0]=='api':
  path=args[1]
  if '/jobs?' in path:done(json.dumps({'jobs':data['jobs']}))
@@ -37,7 +39,7 @@ if args[0]=='api':
  done('Unexpected API '+path,1)
 if args[:2]==['release','view']:
  if not data['exists']:done('release not found',1)
- done(json.dumps({'tagName':'v2.6.6','isDraft':data['draft'],'assets':[{'name':name} for name in data['assets']]}))
+ done(json.dumps({'tagName':'v2.6.6','databaseId':100,'isDraft':data['draft'],'assets':[{'name':name} for name in data['assets']]}))
 if args[:2]==['release','create']:
  if data.get('race_create'):
   data['exists']=True;done('release already exists',1)
@@ -86,7 +88,7 @@ class PublisherTests(unittest.TestCase):
         return result
     def attach(self, name, content=None):
         self.data['assets'][name] = base64.b64encode(content if content is not None else (self.directory/name).read_bytes()).decode()
-    def writes(self): return [call for call in self.read()['calls'] if call[1:3] in (['release','upload'], ['release','create'], ['release','edit'])]
+    def writes(self): return [call for call in self.read()['calls'] if call[1:3] in (['release','upload'], ['release','create'], ['release','edit']) or call[1:4]==['api','--method','PATCH']]
 
     def test_verified_ios_publishes_while_android_failed(self):
         self.invoke()
@@ -112,12 +114,12 @@ class PublisherTests(unittest.TestCase):
         self.invoke();before=self.read()['assets'];self.invoke()
         self.assertEqual(before,self.read()['assets'])
         self.assertEqual(sum(call[1:3]==['release','upload'] for call in self.writes()),2)
-        self.assertEqual(sum(call[1:3]==['release','edit'] for call in self.writes()),1)
+        self.assertEqual(sum(call[1:4]==['api','--method','PATCH'] for call in self.writes()),1)
 
     def test_matching_public_ipa_missing_checksum_is_repaired(self):
         self.data['exists']=True;self.attach('Nous.ipa');self.save();self.invoke()
         self.assertEqual([call[4].split('/')[-1] for call in self.writes() if call[1:3]==['release','upload']],['Nous.ipa.sha256'])
-        self.assertFalse(any(call[1:3]==['release','edit'] for call in self.writes()))
+        self.assertFalse(any(call[1:4]==['api','--method','PATCH'] for call in self.writes()))
 
     def test_different_public_or_draft_asset_is_never_overwritten(self):
         for draft in (False,True):
@@ -128,6 +130,13 @@ class PublisherTests(unittest.TestCase):
     def test_all_existing_files_are_preflighted_before_any_upload(self):
         self.data['exists']=True;self.attach('Nous.ipa.sha256',b'wrong checksum');self.save()
         self.invoke(success=False);self.assertEqual(self.writes(),[])
+
+    def test_publication_uses_semantic_latest_without_replacing_notes(self):
+        self.invoke()
+        patches=[call for call in self.writes() if call[1:4]==['api','--method','PATCH']]
+        self.assertEqual(len(patches),1)
+        self.assertIn('make_latest=legacy',patches[0])
+        self.assertFalse(any('notes' in part or 'body=' in part for part in patches[0]))
 
     def test_wrong_tag_build_cannot_publish(self):
         self.data['tagCommit']='b'*40;self.save();self.invoke(success=False);self.assertEqual(self.writes(),[])
