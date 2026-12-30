@@ -11,6 +11,7 @@ import stat
 import subprocess
 import tempfile
 import zipfile
+from datetime import datetime
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('nous_ios_package', ROOT/'ios-safari/package.py')
@@ -66,7 +67,45 @@ def validate_artifact(directory, tag):
     return report
 
 
-def validate_origin(repository, run_id, tag, report, current_run='', current_tag=''):
+PLATFORMS = {
+    'ios': ('Build unsigned Nous.ipa', 'Nous-unsigned-iOS'),
+    'browsers': ('Firefox, universal bookmarklet and browser regressions', 'Nous-browser-distributions'),
+    'android': ('Native Android APK and WebView smoke test', 'Nous-Android'),
+}
+
+
+def pages(repository, path, key):
+    records = []
+    for page in range(1, 11):
+        data = api(repository, path+('&' if '?' in path else '?')+'per_page=100&page='+str(page))[key]
+        records.extend(data)
+        if len(data) < 100:
+            return records
+    raise ValueError('Release API pagination exceeds validation bounds')
+
+
+def platform_evidence(repository, run_id, platform):
+    label, artifact_name = PLATFORMS[platform]
+    jobs = [job for job in pages(repository, 'actions/runs/'+run_id+'/jobs?filter=latest', 'jobs')
+            if job['name'] == label or job['name'].endswith(' / '+label)]
+    if len(jobs) != 1 or jobs[0].get('status') != 'completed' or jobs[0].get('conclusion') != 'success':
+        raise ValueError('A completed successful '+platform+' job is required')
+    job = jobs[0]
+    artifacts = [item for item in pages(repository, 'actions/runs/'+run_id+'/artifacts', 'artifacts')
+                 if item['name'] == artifact_name and not item.get('expired')]
+    if len(artifacts) != 1:
+        raise ValueError('Expected one unexpired '+platform+' artifact')
+    artifact = artifacts[0]
+    if str(artifact.get('workflow_run', {}).get('id')) != run_id:
+        raise ValueError('Artifact belongs to another build run')
+    # A rerun must not consume an artifact left by a different execution of this job.
+    stamp = lambda value: datetime.fromisoformat(value.replace('Z', '+00:00'))
+    if not stamp(job['started_at']) <= stamp(artifact['created_at']) <= stamp(job['completed_at']):
+        raise ValueError('Artifact was not uploaded by the successful platform job')
+    return job, artifact
+
+
+def validate_origin(repository, run_id, tag, report, current_run='', current_tag='', platform='ios'):
     if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repository) or not re.fullmatch(r'[1-9]\d*', run_id):
         raise ValueError('Invalid repository or build run ID')
     run = api(repository, 'actions/runs/'+run_id)
@@ -78,8 +117,8 @@ def validate_origin(repository, run_id, tag, report, current_run='', current_tag
     if same_tag_run:
         if run.get('event') != 'push':
             raise ValueError('Automatic releases require a version-tag push')
-    elif run.get('status') != 'completed' or run.get('conclusion') != 'success' or run.get('head_branch') != 'main':
-        raise ValueError('Reused artifacts require a completed successful main-branch build')
+    elif run.get('status') != 'completed' or run.get('head_branch') not in ('main', tag):
+        raise ValueError('Reused artifacts require a completed main-branch or matching tag build')
     ref = api(repository, 'git/ref/tags/'+tag)['object']
     for _ in range(5):
         if ref['type'] != 'tag':
@@ -94,6 +133,9 @@ def validate_origin(repository, run_id, tag, report, current_run='', current_tag
     source = json.loads(base64.b64decode(source['content']))
     if source.get('sha256') != report['sourceSHA256']:
         raise ValueError('IPA engine hash differs from the tagged source')
+    _, artifact = platform_evidence(repository, run_id, platform)
+    if artifact.get('workflow_run', {}).get('head_sha') != ref['sha']:
+        raise ValueError('Artifact commit differs from the intended tag')
     return ref['sha']
 
 

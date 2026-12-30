@@ -1,6 +1,11 @@
 name: Additional Nous distributions
 on:
   workflow_call:
+    inputs:
+      platform:
+        description: Build only one independently gated platform
+        type: string
+        default: all
     secrets:
       AMO_JWT_ISSUER:
         required: false
@@ -18,6 +23,7 @@ permissions:
   contents: read
 jobs:
   browsers:
+    if: ${{ inputs.platform == 'all' || inputs.platform == 'browsers' }}
     name: Firefox, universal bookmarklet and browser regressions
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -99,6 +105,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   android:
+    if: ${{ inputs.platform == 'all' || inputs.platform == 'android' }}
     name: Native Android APK and WebView smoke test
     runs-on: ubuntu-latest
     timeout-minutes: 35
