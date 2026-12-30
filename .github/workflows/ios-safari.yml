@@ -3,9 +3,13 @@ on:
   workflow_dispatch:
     inputs:
       release_run_id:
-        description: 'Optional: publish an existing successful main build (requires its matching version tag)'
+        description: 'Optional: reuse eligible platform artifacts from a completed main/tag build'
         required: false
         type: string
+      verify_only:
+        description: 'Read-only audit of release_run_id and matching public downloads; never publish'
+        type: boolean
+        default: false
   push:
     branches: ['**']
     tags: ['v*']
@@ -29,6 +33,7 @@ on:
       - 'THIRD_PARTY_NOTICES.txt'
       - 'chrome-extension/**'
       - 'tests/ios-safari*'
+      - 'tests/release-*'
       - 'firefox-extension/**'
       - 'android/**'
       - 'platforms/**'
@@ -41,12 +46,31 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ios-safari-${{ github.ref }}
-  cancel-in-progress: true
+  group: ios-safari-${{ github.ref }}-${{ inputs.release_run_id || 'build' }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' && inputs.release_run_id == '' && !inputs.verify_only }}
 jobs:
+  release_checks:
+    name: Release safety regressions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test-only YAML parser
+        run: python3 -m pip install PyYAML==6.0.3
+      - name: Exercise workflow failure gates and immutable publication
+        run: |
+          node platforms/package.cjs
+          python3 tests/ios-safari-release.py
+          python3 tests/release-workflow.py
+          python3 tests/release-publishing.py
+          python3 tests/distribution-packaging.py
+      - name: Check workflow syntax and expressions
+        uses: docker://rhysd/actionlint:1.7.12
   build:
     name: Build unsigned Nous.ipa
-    if: ${{ inputs.release_run_id == '' }}
+    if: ${{ inputs.release_run_id == '' && !inputs.verify_only }}
     # macos-15 now selects ARM hosts; pin Intel to avoid that pool's capacity failures.
     # Xcode still archives the same arm64 iPhoneOS app and embedded extension.
     runs-on: macos-15-intel
@@ -88,15 +112,57 @@ jobs:
           path: ${{ runner.temp }}/Nous-iOS-build/xcodebuild.log
           if-no-files-found: ignore
           retention-days: 7
-  distributions:
-    name: Additional platforms
-    if: ${{ inputs.release_run_id == '' }}
+  browsers:
+    name: Browser packages
+    if: ${{ inputs.release_run_id == '' && !inputs.verify_only }}
     uses: ./.github/workflows/distribution-builds.yml
+    with:
+      platform: browsers
     secrets: inherit
+  android:
+    name: Android packages
+    if: ${{ inputs.release_run_id == '' && !inputs.verify_only }}
+    uses: ./.github/workflows/distribution-builds.yml
+    with:
+      platform: android
+    secrets: inherit
+  reuse:
+    name: Verify existing build eligibility
+    needs: [release_checks]
+    if: ${{ inputs.release_run_id != '' || inputs.verify_only }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      ios: ${{ steps.plan.outputs.ios }}
+      browsers: ${{ steps.plan.outputs.browsers }}
+      android: ${{ steps.plan.outputs.android }}
+      tag: ${{ steps.plan.outputs.tag }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SOURCE_RUN_ID: ${{ inputs.release_run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        name: Validate source run and per-platform evidence
+        run: python3 platforms/release-plan.py --run-id "$SOURCE_RUN_ID" --output release-plan.json
+      - name: Read-only public download and historical diagnostics audit
+        if: inputs.verify_only
+        run: python3 platforms/release-plan.py --run-id "$SOURCE_RUN_ID" --output release-plan.json --audit audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Nous-release-audit
+          path: |
+            release-plan.json
+            audit/diagnostics/**/emulator-logcat.txt
+          if-no-files-found: ignore
   release:
-    name: Publish unsigned IPA release assets
-    needs: [build, distributions]
-    if: ${{ !cancelled() && (needs.build.result == 'success' || needs.build.result == 'skipped') && (needs.distributions.result == 'success' || needs.distributions.result == 'skipped') && (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_run_id != '')) }}
+    name: Publish verified Safari IPA
+    needs: [build, reuse, release_checks]
+    if: ${{ !cancelled() && needs.release_checks.result == 'success' && !inputs.verify_only && ((inputs.release_run_id == '' && startsWith(github.ref, 'refs/tags/v') && needs.build.result == 'success') || (inputs.release_run_id != '' && needs.reuse.result == 'success' && needs.reuse.outputs.ios == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -106,65 +172,78 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       SOURCE_RUN_ID: ${{ inputs.release_run_id || github.run_id }}
-      RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+      RELEASE_TAG: ${{ needs.reuse.outputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
-      - name: Download the compiled IPA, without rebuilding it
+      - name: Download compiled IPA without rebuilding
         uses: actions/download-artifact@v4
         with:
           name: Nous-unsigned-iOS
           run-id: ${{ env.SOURCE_RUN_ID }}
           github-token: ${{ github.token }}
-          path: release
-      - name: Download new platform packages
-        if: needs.distributions.result == 'success'
+          path: release/ios
+      - name: Validate, publish and verify actual IPA and checksum downloads
+        run: python3 platforms/release-assets.py --publish release/ios --platform ios --run-id "$SOURCE_RUN_ID" --tag "$RELEASE_TAG"
+  release-browsers:
+    name: Publish verified browsers packages
+    needs: [browsers, reuse, release_checks]
+    if: ${{ !cancelled() && needs.release_checks.result == 'success' && !inputs.verify_only && ((inputs.release_run_id == '' && startsWith(github.ref, 'refs/tags/v') && needs.browsers.result == 'success') || (inputs.release_run_id != '' && needs.reuse.result == 'success' && needs.reuse.outputs.browsers == 'true')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SOURCE_RUN_ID: ${{ inputs.release_run_id || github.run_id }}
+      RELEASE_TAG: ${{ needs.reuse.outputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download validated browsers packages
         uses: actions/download-artifact@v4
         with:
-          pattern: Nous-browser-distributions
-          path: release/platforms
-          merge-multiple: true
-      - name: Download native Android packages
-        if: needs.distributions.result == 'success'
+          name: Nous-browser-distributions
+          run-id: ${{ env.SOURCE_RUN_ID }}
+          github-token: ${{ github.token }}
+          path: release/browsers
+      - name: Validate provenance, publish and verify downloads
+        run: python3 platforms/release-assets.py --publish release/browsers --platform browsers --run-id "$SOURCE_RUN_ID" --tag "$RELEASE_TAG"
+  release-android:
+    name: Publish verified android packages
+    needs: [android, reuse, release_checks]
+    if: ${{ !cancelled() && needs.release_checks.result == 'success' && !inputs.verify_only && ((inputs.release_run_id == '' && startsWith(github.ref, 'refs/tags/v') && needs.android.result == 'success') || (inputs.release_run_id != '' && needs.reuse.result == 'success' && needs.reuse.outputs.android == 'true')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SOURCE_RUN_ID: ${{ inputs.release_run_id || github.run_id }}
+      RELEASE_TAG: ${{ needs.reuse.outputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download validated android packages
         uses: actions/download-artifact@v4
         with:
           name: Nous-Android
-          path: release/platforms
-      - name: Validate provenance, version, native bundles and checksum
-        run: python3 ios-safari/release.py --directory release --run-id "$SOURCE_RUN_ID" --tag "$RELEASE_TAG"
-      - name: Verify additional packages before publishing
-        if: needs.distributions.result == 'success'
-        run: python3 platforms/release-assets.py --verify release/platforms
-      - name: Attach actual IPA and checksum, then publish
-        run: |
-          RELEASE_TAG="$(cat release/RELEASE_TAG)"
-          if gh release view "$RELEASE_TAG" --json isDraft --jq '.isDraft' > release/draft-state; then
-            if test "$(cat release/draft-state)" != true; then
-              gh release download "$RELEASE_TAG" --pattern Nous.ipa --pattern Nous.ipa.sha256 --dir release/verify-existing
-              (cd release/verify-existing && sha256sum -c ../Nous.ipa.sha256)
-              cmp release/Nous.ipa.sha256 release/verify-existing/Nous.ipa.sha256
-              if test -d release/platforms; then python3 platforms/release-assets.py --publish release/platforms --tag "$RELEASE_TAG"; fi
-              echo 'Published assets match the source build; preserving the release unchanged.'
-              exit 0
-            fi
-          else
-            gh release create "$RELEASE_TAG" --verify-tag --draft --title "Nous $RELEASE_TAG" --notes-file release/RELEASE_NOTES.md
-          fi
-          gh release upload "$RELEASE_TAG" release/Nous.ipa release/Nous.ipa.sha256 --clobber
-          gh release download "$RELEASE_TAG" --pattern Nous.ipa --pattern Nous.ipa.sha256 --dir release/verify-draft
-          (cd release/verify-draft && sha256sum -c Nous.ipa.sha256)
-          if test -d release/platforms; then python3 platforms/release-assets.py --publish release/platforms --tag "$RELEASE_TAG"; fi
-          gh release edit "$RELEASE_TAG" --draft=false --latest --notes-file release/RELEASE_NOTES.md
-          gh release download "$RELEASE_TAG" --pattern Nous.ipa --pattern Nous.ipa.sha256 --dir release/verify-published
-          (cd release/verify-published && sha256sum -c Nous.ipa.sha256)
-          gh release view "$RELEASE_TAG" --json url,tagName,isDraft,assets
-      - name: Verify direct release download URLs
-        run: |
-          RELEASE_TAG="$(cat release/RELEASE_TAG)"
-          mkdir -p release/verify-direct
-          curl --fail --silent --show-error --location --retry 3 --max-time 60 --write-out 'IPA HTTP %{http_code}\n' --output release/verify-direct/Nous.ipa "https://github.com/$GH_REPO/releases/download/$RELEASE_TAG/Nous.ipa"
-          curl --fail --silent --show-error --location --retry 3 --max-time 60 --write-out 'Checksum HTTP %{http_code}\n' --output release/verify-direct/Nous.ipa.sha256 "https://github.com/$GH_REPO/releases/download/$RELEASE_TAG/Nous.ipa.sha256"
-          (cd release/verify-direct && sha256sum -c ../Nous.ipa.sha256)
-          cmp release/Nous.ipa.sha256 release/verify-direct/Nous.ipa.sha256
-      - name: Verify additional direct download URLs
-        if: needs.distributions.result == 'success'
-        run: python3 platforms/release-assets.py --direct release/platforms --tag "$(cat release/RELEASE_TAG)"
+          run-id: ${{ env.SOURCE_RUN_ID }}
+          github-token: ${{ github.token }}
+          path: release/android
+      - name: Validate provenance, publish and verify downloads
+        run: python3 platforms/release-assets.py --publish release/android --platform android --run-id "$SOURCE_RUN_ID" --tag "$RELEASE_TAG"
+  summary:
+    name: Platform readiness
+    if: always()
+    needs: [build, browsers, android, reuse, release_checks, release, release-browsers, release-android]
+    runs-on: ubuntu-latest
+    env:
+      RESULTS: ${{ toJSON(needs) }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_TAG: ${{ needs.reuse.outputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Report independent package readiness
+        run: python3 platforms/release-summary.py

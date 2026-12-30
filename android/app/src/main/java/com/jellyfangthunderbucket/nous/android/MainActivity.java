@@ -150,5 +150,5 @@ public final class MainActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle state){web.saveState(state);super.onSaveInstanceState(state);}
     @Override protected void onPause(){web.onPause();super.onPause();}
     @Override protected void onResume(){super.onResume();web.onResume();}
-    @Override protected void onDestroy(){invalidatePort();if(chooser!=null)chooser.onReceiveValue(null);hideFullscreen();web.stopLoading();web.destroy();io.shutdown();super.onDestroy();}
+    @Override protected void onDestroy(){invalidatePort();if(chooser!=null)chooser.onReceiveValue(null);hideFullscreen();web.stopLoading();if(web.getParent() instanceof ViewGroup)((ViewGroup)web.getParent()).removeView(web);web.destroy();io.shutdown();super.onDestroy();}
 }

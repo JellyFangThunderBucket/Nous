@@ -91,6 +91,8 @@ class OriginTests(unittest.TestCase):
     def setUp(self):
         self.run = {'path':'.github/workflows/ios-safari.yml', 'head_sha':'a'*40, 'head_branch':'main', 'event':'push', 'status':'completed', 'conclusion':'success'}
         self.run['head_repository'] = {'full_name':'JellyFangThunderBucket/Nous'}
+        self.job = {'name':'Build unsigned Nous.ipa', 'status':'completed', 'conclusion':'success', 'started_at':'2026-12-29T10:00:00Z', 'completed_at':'2026-12-29T10:02:00Z'}
+        self.artifact = {'name':'Nous-unsigned-iOS', 'expired':False, 'created_at':'2026-12-29T10:01:50Z', 'workflow_run':{'id':1234, 'head_sha':'a'*40}}
         self.ref = {'type':'commit', 'sha':'a'*40}
         self.source = 'b'*64
         self.comparison = 'identical'
@@ -100,6 +102,10 @@ class OriginTests(unittest.TestCase):
         self.addCleanup(self.mock.stop)
 
     def api(self, repository, path):
+        if '/jobs?' in path:
+            return {'jobs':[self.job]}
+        if '/artifacts?' in path:
+            return {'artifacts':[self.artifact]}
         if path.startswith('actions/runs/'):
             return self.run
         if path.startswith('git/ref/tags/'):
@@ -127,10 +133,32 @@ class OriginTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'main-branch'):
             self.validate()
 
-    def test_failed_run_is_rejected(self):
+    def test_other_platform_failure_does_not_block_verified_ios(self):
         self.run['conclusion'] = 'failure'
-        with self.assertRaisesRegex(ValueError, 'successful'):
+        self.assertEqual(self.validate(), 'a'*40)
+
+    def test_failed_ios_job_is_rejected(self):
+        self.job['conclusion'] = 'failure'
+        with self.assertRaisesRegex(ValueError, 'successful ios'):
             self.validate()
+
+    def test_stale_artifact_from_previous_attempt_is_rejected(self):
+        self.artifact['created_at'] = '2026-12-28T10:01:00Z'
+        with self.assertRaisesRegex(ValueError, 'successful platform job'):
+            self.validate()
+
+    def test_expired_or_wrong_run_artifact_is_rejected(self):
+        self.artifact['expired'] = True
+        with self.assertRaisesRegex(ValueError, 'unexpired'):
+            self.validate()
+        self.artifact['expired'] = False
+        self.artifact['workflow_run']['id'] = 999
+        with self.assertRaisesRegex(ValueError, 'another build run'):
+            self.validate()
+
+    def test_completed_failed_tag_run_can_reuse_its_verified_ios(self):
+        self.run.update(head_branch='v2.6.2', conclusion='failure')
+        self.assertEqual(self.validate(), 'a'*40)
 
     def test_fork_or_pull_request_is_rejected(self):
         self.run['head_repository']['full_name'] = 'elsewhere/Nous'
