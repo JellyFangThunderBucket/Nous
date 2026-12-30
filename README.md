@@ -8,7 +8,7 @@
 
 | Platform | Package |
 | --- | --- |
-| iPhone and iPad Safari | [Unsigned IPA v2.6.6](https://github.com/JellyFangThunderBucket/Nous/actions/runs/52545157460) · Sign in to GitHub and download **Nous-unsigned-iOS**. [Public v2.6.3 IPA](https://github.com/JellyFangThunderBucket/Nous/releases/tag/v2.6.3). [Signing and setup](ios-safari/README.md) |
+| iPhone and iPad Safari | [Unsigned IPA](https://github.com/JellyFangThunderBucket/Nous/releases/latest) · [Signing and setup](ios-safari/README.md) |
 | Chromium | [Extension ZIP](https://raw.githubusercontent.com/JellyFangThunderBucket/Nous/main/chrome-extension/Nous-Chrome.zip) · [Installation](chrome-extension/README.md) |
 | Firefox | [Unsigned development XPI](https://raw.githubusercontent.com/JellyFangThunderBucket/Nous/main/firefox-extension/Nous-Firefox-unsigned.xpi) · [Installation](firefox-extension/README.md) |
 | Android | [Debug APK](https://raw.githubusercontent.com/JellyFangThunderBucket/Nous/main/downloads/Nous-Android-debug.apk) · [Installation and update instructions](android/README.md) |
