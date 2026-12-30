@@ -149,6 +149,7 @@ jobs:
             timeout 180s adb shell am instrument -w com.jellyfangthunderbucket.nous.android.debug.test/com.jellyfangthunderbucket.nous.android.SmokeTest | tee android/dist/smoke-test.txt
             adb logcat -d -t 1000 > android/dist/emulator-logcat.txt
             adb pull /sdcard/Android/data/com.jellyfangthunderbucket.nous.android.debug/files/validation android/dist/validation || true
+            grep -q 'NOUS_ANDROID_LIFECYCLE_PASS' android/dist/smoke-test.txt
             grep -q 'NOUS_ANDROID_SMOKE_PASS' android/dist/smoke-test.txt
       - name: Print emulator error summary
         if: failure()
